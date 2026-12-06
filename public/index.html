@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZV tanuló – Záróvizsga tételek</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=10">
+<link rel="stylesheet" href="assets/style.css?v=11">
 </head>
 <body data-page="home">
 
@@ -39,14 +39,14 @@
       </div>
       <div class="dash-side">
         <div class="levelbar" id="levelbar" aria-hidden="true"></div>
-        <ul class="legend" id="legend"></ul>
       </div>
     </div>
     <p class="dash-note" id="dash-note"></p>
     <details class="howto">
       <summary>Hogyan működik?</summary>
       <ul>
-        <li>Egy tétel szintje: <b>Nem olvastam</b> → <b>Elkezdtem</b> (belekezdtél) → <b>Olvastam</b> → <b>Ismételtem</b> (legalább egyszer átismételted) → <b>Tudom</b> → <b>Magabiztos</b> (Tudom, és legalább háromszor ismételted).</li>
+        <li>Egy tételnek három állapota van: <b>Nem olvastam</b>, <b>Olvastam</b>, <b>Tudom</b>. Ezt te állítod a tétel oldalán. Ha legalább egy percig olvasol és a végére érsz, magától „Olvastam” lesz.</li>
+        <li>Az ismétléseket („＋ Átismételtem”) külön számolja, és a tétel mellett látod, hányszor és mikor ismételted. Ha belekezdtél, de még nem olvastad végig, azt is látod, hány százaléknál tartasz.</li>
         <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
         <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
         <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
@@ -54,10 +54,10 @@
     </details>
   </section>
   <div class="filters" role="group" aria-label="Szűrés">
-    <button type="button" class="chip active" data-filter="all">Mind</button>
-    <button type="button" class="chip" data-filter="new">Nem olvastam</button>
-    <button type="button" class="chip" data-filter="read">Olvastam</button>
-    <button type="button" class="chip" data-filter="known">Tudom</button>
+    <button type="button" class="chip active" data-filter="all" aria-pressed="true">Mind <b>23</b></button>
+    <button type="button" class="chip" data-filter="new" data-level="0" aria-pressed="false"><span class="dot"></span>Nem olvastam <b></b></button>
+    <button type="button" class="chip" data-filter="read" data-level="2" aria-pressed="false"><span class="dot"></span>Olvastam <b></b></button>
+    <button type="button" class="chip" data-filter="known" data-level="4" aria-pressed="false"><span class="dot"></span>Tudom <b></b></button>
   </div>
   <section class="part-sec"><h2>I. rész</h2><ul class="list"><li class="item" data-slug="i-1-1">
   <div class="item-top">
@@ -244,6 +244,7 @@
   <div class="item-prog" aria-hidden="true"><i data-prog></i></div>
   <details class="points"><summary>Tételpontok</summary><ul><li>Számítógép hálózatok osztályozási szempontjai</li><li>Hálózati rétegmodellek</li><li>IP technológia címzési rendszere és vezérelve</li><li>Forgalomirányítás elve és az útválasztási kategóriák jellemzése</li><li>TCP és UDP mechanizmusok</li></ul></details>
 </li></ul></section>
+  <p class="filter-empty" id="filter-empty" hidden>Ebben az állapotban most nincs tétel.</p>
   <section class="sync" id="sync">
     <h2>Szinkron több eszköz között</h2>
     <p>Válassz egy saját kódot (legalább 8 karakter, pl. <code>matyi-zv-2026</code>), és add meg ugyanazt minden eszközön. A haladásod a kód alatt mentődik a szerverre. Aki tudja a kódot, látja és módosíthatja a haladásodat, ezért ne legyen könnyen kitalálható.</p>
@@ -263,6 +264,6 @@
   <button type="button" class="linkbtn danger" id="reset">Haladás törlése</button>
 </footer>
 
-<script src="assets/app.js?v=10"></script>
+<script src="assets/app.js?v=11"></script>
 </body>
 </html>
