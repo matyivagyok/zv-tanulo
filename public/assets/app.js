@@ -94,6 +94,15 @@
     el.textContent = LEVELS[lv];
   }
 
+  // ---------------- visszaszámláló ----------------
+  const EXAM = { y: 2027, m: 0, d: 5 }; // 2027. január 5.
+  function daysToExam() {
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((Date.UTC(EXAM.y, EXAM.m, EXAM.d) - today) / 86400000);
+  }
+  const fmt1 = (x) => x.toLocaleString("hu-HU", { maximumFractionDigits: 1 });
+
   // ---------------- segédek ----------------
   function relTime(ts) {
     if (!ts) return "";
@@ -221,6 +230,8 @@
 
     state.last = { slug, at: Date.now() };
     save({ sync: false });
+    const dleft = daysToExam();
+    if (dleft > 0) document.getElementById("cd-mini").textContent = ` · ${dleft} nap a ZV-ig`;
 
     // tartalomjegyzék mobilon
     const toc = document.getElementById("toc");
@@ -331,6 +342,29 @@
     const bySlug = Object.fromEntries(list.map((t) => [t.slug, t]));
     let filter = "all";
 
+    function renderCountdown() {
+      const box = document.getElementById("countdown");
+      const days = daysToExam();
+      const exam = new Date(EXAM.y, EXAM.m, EXAM.d);
+      const dayName = exam.toLocaleDateString("hu-HU", { weekday: "long" });
+      box.hidden = false;
+      const big = document.getElementById("cd-days"), label = document.getElementById("cd-label"), detail = document.getElementById("cd-detail");
+      if (days > 1) {
+        big.textContent = days;
+        label.textContent = "nap a ZV-ig";
+        const w = Math.floor(days / 7), r = days % 7;
+        detail.textContent = (w ? `${w} hét${r ? " " + r + " nap" : ""} · ` : "") + `január 5., ${dayName}`;
+      } else if (days === 1) {
+        big.textContent = "Holnap";
+        label.textContent = "van a ZV";
+        detail.textContent = "Pihend ki magad!";
+      } else if (days === 0) {
+        big.textContent = "Ma";
+        label.textContent = "van a ZV";
+        detail.textContent = "Sok sikert!";
+      } else box.hidden = true;
+    }
+
     function render() {
       const lvCounts = LEVELS.map(() => 0);
       let totalReviews = 0, score = 0;
@@ -360,7 +394,6 @@
       const n = list.length;
       const ready = Math.round((score / (n * MAX_LEVEL)) * 100);
       const ring = document.getElementById("ring");
-      ring.style.setProperty("--p", ready);
       ring.dataset.level = Math.min(MAX_LEVEL, Math.ceil(ready / 20));
       document.getElementById("ring-val").textContent = ready + "%";
       document.getElementById("levelbar").innerHTML = lvCounts
@@ -368,8 +401,15 @@
       document.getElementById("legend").innerHTML = lvCounts
         .map((c, lv) => `<li data-level="${lv}"><span class="dot"></span>${LEVELS[lv]}<b>${c}</b></li>`).join("");
       const known = lvCounts[4] + lvCounts[5];
-      document.getElementById("dash-note").textContent =
-        `${known}/${n} tételt tudsz · ${totalReviews} ismétlés összesen`;
+      const left = n - known, days = daysToExam();
+      let note = `${known}/${n} tételt tudsz, eddig ${totalReviews} ismétlés.`;
+      if (days > 0 && left > 0) {
+        note += left >= days
+          ? ` A hátralévő ${left} tételhez kb. ${fmt1(left / days)} tétel kell naponta.`
+          : ` A hátralévő ${left} tételhez elég ${fmt1(days / left)} naponta egyet megtanulni.`;
+      } else if (left === 0) note += " Mindet tudod, már csak ismételni kell.";
+      document.getElementById("dash-note").textContent = note;
+      renderCountdown();
       document.getElementById("heat").innerHTML = heat.join("");
       const cont = document.getElementById("continue");
       const last = state.last && bySlug[state.last.slug];

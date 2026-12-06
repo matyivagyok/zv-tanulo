@@ -27,7 +27,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "6"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "7"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -96,7 +96,7 @@ def page(title: str, body: str, *, root: str, extra_head: str = "", body_attrs: 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
 <link rel="stylesheet" href="{root}assets/style.css?v={ASSET_VER}">
 {extra_head}</head>
 <body{body_attrs}>
@@ -146,7 +146,7 @@ def main() -> int:
         content = f"""
 <header class="topbar">
   <a class="home" href="../../">← Tételek</a>
-  <span class="topbar-title">{html.escape(t["code"])}</span>
+  <span class="topbar-title">{html.escape(t["code"])}<span class="cd-mini" id="cd-mini"></span></span>
   <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
 </header>
 <div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
@@ -208,27 +208,37 @@ def main() -> int:
         sections.append(f'<section class="part-sec"><h2>{label}</h2><ul class="list">{"".join(items)}</ul></section>')
 
     index_body = f"""
-<header class="hero">
-  <p class="eyebrow">🎓 ZV tanuló</p>
-  <h1>Záróvizsga tételek</h1>
-  <p class="sub">{len(tetelek)} tétel · a haladásod ebben a böngészőben mentődik</p>
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="mast-title">
+      <p class="kicker">Záróvizsga · 2027. január 5.</p>
+      <h1>Tételek</h1>
+      <p class="sub">{len(tetelek)} tétel. A haladásod ebben a böngészőben mentődik.</p>
+    </div>
+    <div class="countdown" id="countdown" hidden>
+      <b id="cd-days"></b>
+      <span id="cd-label"></span>
+      <small id="cd-detail"></small>
+    </div>
+  </div>
 </header>
 <main class="home-main">
   <section class="dash" id="dash">
     <div class="dash-top">
-      <div class="ring" id="ring" style="--p:0">
-        <div class="ring-inner"><b id="ring-val">0%</b><small>felkészültség</small></div>
+      <div class="ready" id="ring">
+        <b id="ring-val">0%</b>
+        <span>felkészültség</span>
       </div>
       <div class="dash-side">
         <div class="levelbar" id="levelbar" aria-hidden="true"></div>
         <ul class="legend" id="legend"></ul>
-        <p class="dash-note" id="dash-note"></p>
       </div>
     </div>
+    <p class="dash-note" id="dash-note"></p>
     <div class="heat" id="heat" aria-label="Tételek áttekintése"></div>
     <div class="actions">
-      <a class="btn big" id="continue" hidden href="#">Folytatás</a>
-      <button class="btn big primary" id="pick" type="button">🎯 Mit vegyek át most?</button>
+      <button class="btn primary" id="pick" type="button">Mit vegyek át most?</button>
+      <a class="btn" id="continue" hidden href="#">Folytatás</a>
     </div>
     <p class="pick-result" id="pick-result" hidden></p>
   </section>

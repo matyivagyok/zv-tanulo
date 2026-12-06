@@ -4,32 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZV tanuló – Záróvizsga tételek</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body data-page="home">
 
-<header class="hero">
-  <p class="eyebrow">🎓 ZV tanuló</p>
-  <h1>Záróvizsga tételek</h1>
-  <p class="sub">23 tétel · a haladásod ebben a böngészőben mentődik</p>
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="mast-title">
+      <p class="kicker">Záróvizsga · 2027. január 5.</p>
+      <h1>Tételek</h1>
+      <p class="sub">23 tétel. A haladásod ebben a böngészőben mentődik.</p>
+    </div>
+    <div class="countdown" id="countdown" hidden>
+      <b id="cd-days"></b>
+      <span id="cd-label"></span>
+      <small id="cd-detail"></small>
+    </div>
+  </div>
 </header>
 <main class="home-main">
   <section class="dash" id="dash">
     <div class="dash-top">
-      <div class="ring" id="ring" style="--p:0">
-        <div class="ring-inner"><b id="ring-val">0%</b><small>felkészültség</small></div>
+      <div class="ready" id="ring">
+        <b id="ring-val">0%</b>
+        <span>felkészültség</span>
       </div>
       <div class="dash-side">
         <div class="levelbar" id="levelbar" aria-hidden="true"></div>
         <ul class="legend" id="legend"></ul>
-        <p class="dash-note" id="dash-note"></p>
       </div>
     </div>
+    <p class="dash-note" id="dash-note"></p>
     <div class="heat" id="heat" aria-label="Tételek áttekintése"></div>
     <div class="actions">
-      <a class="btn big" id="continue" hidden href="#">Folytatás</a>
-      <button class="btn big primary" id="pick" type="button">🎯 Mit vegyek át most?</button>
+      <button class="btn primary" id="pick" type="button">Mit vegyek át most?</button>
+      <a class="btn" id="continue" hidden href="#">Folytatás</a>
     </div>
     <p class="pick-result" id="pick-result" hidden></p>
   </section>
@@ -241,6 +251,6 @@
   <button type="button" class="linkbtn" id="reset">Haladás törlése</button>
 </footer>
 
-<script src="assets/app.js?v=6"></script>
+<script src="assets/app.js?v=7"></script>
 </body>
 </html>
