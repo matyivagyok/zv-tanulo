@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZV tanuló – Záróvizsga tételek</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/style.css?v=13">
 </head>
 <body data-page="home">
 
@@ -32,6 +32,11 @@
         <a class="btn" id="continue" hidden href="#">Folytatás</a>
       </div>
     </div>
+    <div class="drill-entry" id="drill">
+      <p class="drill-entry-line">Gyakorold a vizsgát</p>
+      <p class="next-why" id="drill-note">Egy tétel az I. részből, egy a II. részből. Egy órád van papírra leírni őket, aztán összeveted a jegyzettel.</p>
+      <div class="actions"><a class="btn" id="drill-go" href="huzas/">Tételhúzás</a></div>
+    </div>
     <div class="dash-top">
       <div class="ready" id="ring">
         <b id="ring-val">0/23</b>
@@ -47,7 +52,8 @@
       <ul>
         <li>Egy tételnek három állapota van: <b>Nem olvastam</b>, <b>Olvastam</b>, <b>Tudom</b>. Ezt te állítod a tétel oldalán. Ha legalább egy percig olvasol és a végére érsz, magától „Olvastam” lesz.</li>
         <li>Az ismétléseket („＋ Átismételtem”) külön számolja, naponta legfeljebb egyet, és a tétel mellett látod, hányszor és mikor ismételted. Ha belekezdtél (legalább 10%-ig olvastad), de még nem a végéig, azt is látod, hány százaléknál tartasz.</li>
-        <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
+        <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán ami a legutóbbi húzáson nem ment jól, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
+        <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: húz egy tételt az I. és egyet a II. részből, egy órád van papírra leírni őket, aztán a jegyzettel összeveted. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és az ajánlás előreveszi.</li>
         <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
         <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
       </ul>
@@ -264,6 +270,6 @@
   <button type="button" class="linkbtn danger" id="reset">Haladás törlése</button>
 </footer>
 
-<script src="assets/app.js?v=12"></script>
+<script src="assets/app.js?v=13"></script>
 </body>
 </html>
