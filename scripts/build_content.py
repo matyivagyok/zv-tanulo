@@ -27,7 +27,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "7"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "8"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -76,7 +76,21 @@ def convert(docx: Path, outdir: Path) -> str:
     body = re.sub(r"<img((?:(?!alt=)[^>])*?)\s*/?>", r'<img\1 alt="">', body)
     # táblázatok vízszintesen görgethetők legyenek mobilon
     body = body.replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
-    return body
+    return wrap_points(body)
+
+
+def wrap_points(body: str) -> str:
+    """A tétel elején álló tételpontokat (a sorszám h1 és az utána jövő bekezdések az első
+    címsorig) keretbe tesszük, hogy kiemelve látszódjanak. A szöveg nem változik; a h1 helyére
+    egy címke kerül, így az oldalon egy h1 marad, és a blokkok száma sem változik
+    (az olvasási pozíció blokkindex alapján mentődik)."""
+    m = re.match(r'\s*<h1 id="[^"]*">(.*?)</h1>\s*((?:<p>.*?</p>\s*)+)(?=<h[2-6])', body, re.S)
+    if not m:
+        return body
+    num, paras = m.group(1).strip(), m.group(2).strip()
+    block = (f'<section class="pontok" aria-label="Tételpontok">'
+             f'<p class="pontok-head">Tételpontok <span>{num}</span></p>\n{paras}\n</section>\n')
+    return block + body[m.end():]
 
 
 def build_toc(body: str) -> list[tuple[int, str, str]]:
@@ -146,10 +160,10 @@ def main() -> int:
         content = f"""
 <header class="topbar">
   <a class="home" href="../../">← Tételek</a>
-  <span class="topbar-title">{html.escape(t["code"])}<span class="cd-mini" id="cd-mini"></span></span>
+  <span class="topbar-title"><span class="topbar-code">{html.escape(t["code"])}</span><span class="topbar-sec" id="topbar-sec"></span><span class="cd-mini" id="cd-mini"></span></span>
   <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+  <div class="progress-line" aria-hidden="true"><div class="progress-line-fill" id="readbar"></div></div>
 </header>
-<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
