@@ -80,6 +80,7 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
 .btn.ghost { background: transparent; }
+.btn[aria-disabled="true"] { color: var(--l4-fg); border-color: var(--line); background: transparent; cursor: default; }
 .btn.s-new[aria-pressed="true"], .btn.s-read[aria-pressed="true"], .btn.s-known[aria-pressed="true"] { font-weight: 600; }
 .btn.s-new[aria-pressed="true"] { background: var(--l0-bg); color: var(--l0-fg); border-color: var(--l0); }
 .btn.s-read[aria-pressed="true"] { background: var(--l2-bg); color: var(--l2-fg); border-color: var(--l2); }
