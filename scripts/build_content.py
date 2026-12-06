@@ -27,7 +27,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "10"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "11"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -171,7 +171,7 @@ def main() -> int:
   </nav>
   <main class="tetel">
     <div class="tetel-head">
-      <p class="part">{PARTS[t["part"]]} <span class="lvl-pill" id="tetel-pill"></span></p>
+      <p class="part">{PARTS[t["part"]]}</p>
       <h1 class="tetel-title">{html.escape(t["code"])} {html.escape(t["name"])}</h1>
       <div class="tetel-panel" data-tetel-panel></div>
       <div class="resume" id="resume" hidden>
@@ -252,14 +252,14 @@ def main() -> int:
       </div>
       <div class="dash-side">
         <div class="levelbar" id="levelbar" aria-hidden="true"></div>
-        <ul class="legend" id="legend"></ul>
       </div>
     </div>
     <p class="dash-note" id="dash-note"></p>
     <details class="howto">
       <summary>Hogyan működik?</summary>
       <ul>
-        <li>Egy tétel szintje: <b>Nem olvastam</b> → <b>Elkezdtem</b> (belekezdtél) → <b>Olvastam</b> → <b>Ismételtem</b> (legalább egyszer átismételted) → <b>Tudom</b> → <b>Magabiztos</b> (Tudom, és legalább háromszor ismételted).</li>
+        <li>Egy tételnek három állapota van: <b>Nem olvastam</b>, <b>Olvastam</b>, <b>Tudom</b>. Ezt te állítod a tétel oldalán. Ha legalább egy percig olvasol és a végére érsz, magától „Olvastam” lesz.</li>
+        <li>Az ismétléseket („＋ Átismételtem”) külön számolja, és a tétel mellett látod, hányszor és mikor ismételted. Ha belekezdtél, de még nem olvastad végig, azt is látod, hány százaléknál tartasz.</li>
         <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
         <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
         <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
@@ -267,12 +267,13 @@ def main() -> int:
     </details>
   </section>
   <div class="filters" role="group" aria-label="Szűrés">
-    <button type="button" class="chip active" data-filter="all">Mind</button>
-    <button type="button" class="chip" data-filter="new">Nem olvastam</button>
-    <button type="button" class="chip" data-filter="read">Olvastam</button>
-    <button type="button" class="chip" data-filter="known">Tudom</button>
+    <button type="button" class="chip active" data-filter="all" aria-pressed="true">Mind <b>{len(tetelek)}</b></button>
+    <button type="button" class="chip" data-filter="new" data-level="0" aria-pressed="false"><span class="dot"></span>Nem olvastam <b></b></button>
+    <button type="button" class="chip" data-filter="read" data-level="2" aria-pressed="false"><span class="dot"></span>Olvastam <b></b></button>
+    <button type="button" class="chip" data-filter="known" data-level="4" aria-pressed="false"><span class="dot"></span>Tudom <b></b></button>
   </div>
   {"".join(sections)}
+  <p class="filter-empty" id="filter-empty" hidden>Ebben az állapotban most nincs tétel.</p>
   <section class="sync" id="sync">
     <h2>Szinkron több eszköz között</h2>
     <p>Válassz egy saját kódot (legalább 8 karakter, pl. <code>matyi-zv-2026</code>), és add meg ugyanazt minden eszközön. A haladásod a kód alatt mentődik a szerverre. Aki tudja a kódot, látja és módosíthatja a haladásodat, ezért ne legyen könnyen kitalálható.</p>

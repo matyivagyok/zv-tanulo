@@ -79,19 +79,14 @@
     return out;
   }
 
-  // ---------------- haladási szint ----------------
-  // 0 Nem olvastam · 1 Elkezdtem · 2 Olvastam · 3 Ismételtem · 4 Tudom · 5 Magabiztos
-  const LEVELS = ["Nem olvastam", "Elkezdtem", "Olvastam", "Ismételtem", "Tudom", "Magabiztos"];
-  const MAX_LEVEL = LEVELS.length - 1;
-  function level(it) {
-    if (it.status === "known") return (it.reviews || 0) >= 3 ? 5 : 4;
-    if (it.status === "read") return (it.reviews || 0) >= 1 ? 3 : 2;
-    return it.pos && it.pos.pct > 2 ? 1 : 0;
-  }
-  function pill(el, lv) {
+  // ---------------- állapot színe ----------------
+  // Egyetlen szótár: a három állapot, amit te állítasz (Nem olvastam · Olvastam · Tudom).
+  // Az olvasottság (%) és az ismétlések száma ezek mellett minősítőként jelenik meg, nem külön szintként.
+  const STATUS_LEVEL = { new: 0, read: 2, known: 4 }; // a style.css --l0 / --l2 / --l4 színei
+  function pill(el, status) {
     if (!el) return;
-    el.dataset.level = lv;
-    el.textContent = LEVELS[lv];
+    el.dataset.level = STATUS_LEVEL[status];
+    el.textContent = STATUS[status];
   }
 
   // ---------------- visszaszámláló ----------------
@@ -211,8 +206,6 @@
       `<span class="sep"></span>` +
       `<button type="button" class="btn" data-review>＋ Átismételtem</button>` +
       `<span class="reviews">${it.reviews ? `${it.reviews}× ismételve, utoljára ${relTime(it.lastReview)}` : "Még nem ismételted"}</span>`;
-    pill(document.getElementById("tetel-pill"), level(it));
-    document.body.dataset.level = level(it);
     document.querySelectorAll("[data-tetel-panel]").forEach((p) => {
       p.innerHTML = html;
       p.onclick = (ev) => {
@@ -417,36 +410,41 @@
     }
 
     function render() {
-      const lvCounts = LEVELS.map(() => 0);
+      const counts = { new: 0, read: 0, known: 0 };
       let totalReviews = 0;
       document.querySelectorAll(".item[data-slug]").forEach((li) => {
         const it = item(li.dataset.slug);
-        const lv = level(it);
-        lvCounts[lv]++;
+        counts[it.status]++;
         totalReviews += it.reviews || 0;
         li.dataset.status = it.status;
-        li.dataset.level = lv;
+        li.dataset.level = STATUS_LEVEL[it.status];
         li.classList.toggle("hidden", filter !== "all" && it.status !== filter);
-        pill(li.querySelector("[data-pill]"), lv);
+        pill(li.querySelector("[data-pill]"), it.status);
         const parts = [];
         if (it.reviews) parts.push(`${it.reviews}× ismételve · utoljára ${relTime(it.lastReview)}`);
         else if (it.status !== "new") parts.push("Még nem ismételted");
         if (it.pos && it.pos.pct > 2 && it.pos.pct < 97) parts.push(`${it.pos.pct}%-nál tartasz`);
         li.querySelector("[data-meta]").textContent = parts.join(" · ");
-        // a csík a haladás mértékét mutatja: szintenként 20%, az „Elkezdtem” szinten az olvasottság szerint
-        const w = lv === 1 ? Math.max(4, (it.pos.pct / 100) * (100 / MAX_LEVEL)) : (lv / MAX_LEVEL) * 100;
-        li.querySelector("[data-prog]").style.width = w + "%";
+        // a vékony csík csak a félbehagyott, még nem olvasott tételeknél látszik: mennyit olvastál belőle
+        const started = it.status === "new" && it.pos && it.pos.pct > 2;
+        li.classList.toggle("started", !!started);
+        li.querySelector("[data-prog]").style.width = (started ? Math.max(4, it.pos.pct) : 0) + "%";
       });
       document.querySelectorAll(".item.missing").forEach((li) => li.classList.toggle("hidden", filter !== "all"));
+      // szűréskor ne maradjon üres részcím
+      document.querySelectorAll(".part-sec").forEach((sec) => { sec.hidden = !sec.querySelector(".item:not(.hidden)"); });
+      document.getElementById("filter-empty").hidden = !!document.querySelector(".part-sec:not([hidden])");
       const n = list.length;
-      const known = lvCounts[4] + lvCounts[5];
-      const ring = document.getElementById("ring");
-      ring.dataset.level = known ? Math.min(MAX_LEVEL, Math.ceil((known / n) * MAX_LEVEL)) : 0;
+      const known = counts.known;
+      document.getElementById("ring").dataset.level = known ? STATUS_LEVEL.known : 0;
       document.getElementById("ring-val").textContent = `${known}/${n}`;
-      document.getElementById("levelbar").innerHTML = lvCounts
-        .map((c, lv) => (c ? `<i data-level="${lv}" style="flex:${c}" title="${LEVELS[lv]}: ${c}"></i>` : "")).join("");
-      document.getElementById("legend").innerHTML = lvCounts
-        .map((c, lv) => `<li data-level="${lv}"><span class="dot"></span>${LEVELS[lv]}<b>${c}</b></li>`).join("");
+      // összesítő csík: ugyanaz a három állapot, ugyanazokkal a színekkel, mint a szűrők és a gombok
+      document.getElementById("levelbar").innerHTML = ["known", "read", "new"]
+        .map((k) => (counts[k] ? `<i data-level="${STATUS_LEVEL[k]}" style="flex:${counts[k]}"></i>` : "")).join("");
+      document.querySelectorAll(".chip[data-filter]").forEach((c) => {
+        const k = c.dataset.filter;
+        c.querySelector("b").textContent = k === "all" ? n : counts[k];
+      });
       const left = n - known, days = daysToExam();
       let note = totalReviews ? `Eddig ${totalReviews} ismétlés.` : "Még nem ismételtél.";
       if (days > 0 && left > 0) {
@@ -480,7 +478,10 @@
       const b = e.target.closest(".chip");
       if (!b) return;
       filter = b.dataset.filter;
-      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === b));
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", c === b);
+        c.setAttribute("aria-pressed", String(c === b));
+      });
       render();
     });
 

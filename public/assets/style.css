@@ -137,13 +137,6 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 .dash-side { flex: 1; min-width: 0; }
 .levelbar { display: flex; height: 8px; border-radius: 2px; overflow: hidden; background: var(--l0-bg); gap: 2px; }
 .levelbar i { display: block; height: 100%; background: var(--lv); }
-.legend {
-  list-style: none; padding: 0; margin: .7rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .15rem 1.2rem; font-size: var(--fs-meta); color: var(--muted);
-}
-.legend li { display: flex; align-items: center; gap: .45em; }
-.legend .dot { width: .6em; height: .6em; border-radius: 50%; background: var(--lv); flex: 0 0 auto; }
-.legend b { margin-left: auto; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .dash-note { margin: 1rem 0 0; font-size: var(--fs-small); color: var(--muted); }
 
 .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -151,8 +144,6 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 
 @media (max-width: 560px) {
   .dash-top { flex-direction: column; align-items: stretch; gap: .9rem; }
-  .legend { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
-  .legend b { margin-left: .1em; }
   .next-line { font-size: 1.25rem; }
   .ready { display: flex; align-items: baseline; gap: .5rem; }
   .ready b { display: inline; font-size: 2.2rem; }
@@ -167,6 +158,13 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 }
 .chip:hover { color: var(--ink); }
 .chip.active { color: var(--ink); border-bottom-color: var(--accent); }
+/* a szűrők egyben a jelmagyarázat: ugyanaz a pötty, mint a sorok szélén és az összesítő csíkban */
+.chip .dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--lv); margin-right: .45em; vertical-align: .05em; }
+.chip b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; margin-left: .15em; }
+.chip b:empty { display: none; }
+/* telefonon két sorban, rendezetten (egy sorba nem fér ki a négy szűrő a darabszámokkal) */
+@media (max-width: 420px) { .filters { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 1.6rem; } .chip { justify-self: start; } }
+.filter-empty { color: var(--muted); font-size: var(--fs-small); margin: 1.4rem 0; }
 
 .part-sec h2 {
   font: 400 1.3rem/1.25 var(--serif); margin: 1.8rem 0 .4rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line);
@@ -188,8 +186,8 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 .item-meta { font-size: var(--fs-meta); color: var(--muted); margin-top: .1rem; }
 .item-meta:empty { display: none; }
 .item-prog { height: 2px; background: var(--l0-bg); margin-top: .5rem; max-width: 14rem; }
-.item[data-level="0"] .item-prog { display: none; }
-.item-prog i { display: block; height: 100%; width: 0; background: var(--lv, var(--l0)); }
+.item:not(.started) .item-prog { display: none; }
+.item-prog i { display: block; height: 100%; width: 0; background: var(--l2); }
 .points { position: relative; z-index: 1; }
 .points summary { font-size: var(--fs-meta); color: var(--muted); cursor: pointer; margin-top: .1rem; padding: .35rem .6rem .35rem 0; width: max-content; list-style: none; }
 .points summary::-webkit-details-marker { display: none; }
@@ -317,10 +315,12 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 .content figure { margin: 1.2rem 0; }
 .content figcaption { color: var(--muted); font-size: var(--fs-meta); }
 .content math[display="block"] { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+/* széles sorközi képlet telefonon: a bekezdés görgethető oldalra, nem az egész oldal */
+.content p:has(> math) { overflow-x: auto; overflow-y: hidden; padding-block: .15em; }
 .content math { font-size: 1.05em; }
-.table-wrap {
-  overflow-x: auto; margin: 1.1rem 0;
-  /* görgethető táblázatnál a szélén halvány árnyék jelzi, hogy van még */
+.table-wrap { overflow-x: auto; margin: 1.1rem 0; }
+.table-wrap, .content p:has(> math) {
+  /* görgethető táblázatnál és képletes bekezdésnél a szélén halvány árnyék jelzi, hogy van még */
   background:
     linear-gradient(to right, var(--bg) 30%, transparent) left / 2rem 100% no-repeat local,
     linear-gradient(to left, var(--bg) 30%, transparent) right / 2rem 100% no-repeat local,
