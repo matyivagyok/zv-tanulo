@@ -1,0 +1,12 @@
+{
+  "name": "zv-tanulo",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build:content": "python3 scripts/build_content.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.45.0"
+  }
+}

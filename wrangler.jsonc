@@ -1,0 +1,15 @@
+// Cloudflare Workers beállítás (Workers Builds / `wrangler deploy`).
+// A "name" egyezzen meg a Cloudflare-en létrehozott Worker nevével.
+{
+  "name": "zv-tanulo",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  // ID nélkül a wrangler (4.45+) első deploykor magától létrehozza és hozzáköti a KV tárhelyet.
+  "kv_namespaces": [{ "binding": "ZV_KV" }]
+}

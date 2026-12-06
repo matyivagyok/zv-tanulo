@@ -129,7 +129,13 @@
         headers: { "content-type": "application/json" },
         body: JSON.stringify(state),
       });
-      if (!res.ok) throw new Error((await res.text()) || "HTTP " + res.status);
+      const isJson = (res.headers.get("content-type") || "").includes("application/json");
+      if (!res.ok || !isJson) {
+        const msg = (await res.text()).trim();
+        throw new Error(res.ok || !msg || msg.length > 200
+          ? "a szinkron szerver most nem érhető el, próbáld később. A haladásod ezen az eszközön megmaradt."
+          : msg);
+      }
       const remote = await res.json();
       state = merge(state, sanitize(remote));
       save({ sync: false });

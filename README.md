@@ -17,7 +17,9 @@ A tételek szövege a Word jegyzetből változatlanul került át (képletek, k�
 | `content/tetelek/` | A forrás: tételenkénti `.docx` fájlok és a `00_Tételjegyzék.md` |
 | `scripts/build_content.py` | A `.docx` fájlokból legenerálja a `public/` oldalait (pandoc kell hozzá) |
 | `public/` | A kész statikus oldal, ezt szolgálja ki a Cloudflare Pages (`index.html`, `t/<tétel>/`, `assets/`) |
-| `functions/api/sync/[code].js` | Szinkron API (Cloudflare Pages Function + KV) |
+| `lib/sync.js` | Szinkron API logika (KV-ban tárolva) |
+| `src/worker.js`, `wrangler.jsonc` | Cloudflare Worker belépési pont és beállítás |
+| `functions/api/sync/[code].js` | Ugyanez Pages Functions formában (ha Pages projektként fut) |
 
 A generált `public/` mappa is a tárolóban van, így a Cloudflare-nek nem kell semmit buildelnie.
 
@@ -36,23 +38,25 @@ A push után a Cloudflare magától frissíti az oldalt. Ha a `style.css` vagy `
 ## Helyi futtatás
 
 ```sh
-npx wrangler pages dev public --kv ZV_KV
+npm install
+npx wrangler dev
 ```
 
-Ezután: http://localhost:8788 (a szinkron is működik, helyi tárolóval).
+Ezután: http://localhost:8787 (a szinkron is működik, helyi tárolóval).
 
 ## Szinkron
 
 A felhasználó választ egy kódot (min. 8 karakter). A szerver a kód SHA-256 hash-ét használja kulcsként a KV-ban (a kódot magát nem tárolja), és tételenként összefésüli a beküldött állapotot a tárolttal: a frissebb módosítás nyer. Nincs regisztráció; aki tudja a kódot, eléri az adott haladást.
 
-## Cloudflare beállítás (egyszeri)
+## Cloudflare beállítás
 
-1. **KV tárhely létrehozása:** Cloudflare dashboard → *Storage & Databases* → *Workers KV* → *Create* → név: `zv-tanulo-progress`.
-2. **Pages projekt:** *Workers & Pages* → *Create* → *Pages* fül → *Connect to Git* → válaszd a `matyivagyok/zv-tanulo` tárolót (ha nem látszik, a GitHub-on engedélyezd a Cloudflare appnak).
-   - Production branch: `main`
-   - Framework preset: *None*
-   - Build command: *üres*
-   - Build output directory: `public`
-   - *Save and Deploy*
-3. **KV hozzákötése:** a projektben *Settings* → *Bindings* → *Add* → *KV namespace* → Variable name: `ZV_KV`, namespace: `zv-tanulo-progress` → *Save*. Utána *Deployments* → a legutóbbi deploy → *Retry deployment*, hogy érvénybe lépjen.
-4. **Saját domain:** a projektben *Custom domains* → *Set up a custom domain* → `zv.karancsi.eu` → a DNS rekordot a Cloudflare magától felveszi.
+Az oldal **Cloudflare Worker**-ként fut statikus fájlokkal (`wrangler.jsonc`): a `public/` mappát szolgálja ki, a `/api/sync/...` kéréseket a `src/worker.js` kezeli. A szinkronhoz egy `ZV_KV` nevű KV tárhely kell, ezt a wrangler az első deploykor magától létrehozza és hozzáköti (nincs benne azonosító a configban).
+
+Ha a Worker GitHubról frissül (*Workers & Pages* → a Worker → *Settings* → *Build*):
+- a Worker neve egyezzen a `wrangler.jsonc`-ben lévő `name` mezővel (`zv-tanulo`), vagy írd át ott;
+- Build command: *üres*, Deploy command: `npx wrangler deploy`;
+- a domain: *Settings* → *Domains & Routes* → `zv.karancsi.eu`.
+
+Pages projektként is működik (ott a `functions/` mappa adja ugyanazt az API-t): build output `public`, és a projekt *Settings* → *Bindings* alatt kell egy `ZV_KV` KV binding.
+
+Ellenőrzés: a `https://zv.karancsi.eu/api/sync/tesztkod123` címen JSON-nak kell megjelennie (`{"v":1,...}`), nem „Hello world”-nek.
