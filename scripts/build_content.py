@@ -27,7 +27,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "8"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "9"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -225,9 +225,8 @@ def main() -> int:
 <header class="masthead">
   <div class="mast-inner">
     <div class="mast-title">
-      <p class="kicker">Záróvizsga · 2027. január 5.</p>
-      <h1>Tételek</h1>
-      <p class="sub">{len(tetelek)} tétel. A haladásod ebben a böngészőben mentődik.</p>
+      <h1>Záróvizsga-tételek</h1>
+      <p class="sub">{len(tetelek)} tétel. <span id="save-where">A haladásod ebben a böngészőben mentődik.</span></p>
     </div>
     <div class="countdown" id="countdown" hidden>
       <b id="cd-days"></b>
@@ -238,10 +237,18 @@ def main() -> int:
 </header>
 <main class="home-main">
   <section class="dash" id="dash">
+    <div class="next" id="next" hidden>
+      <p class="next-line">Most ezt vedd át: <a id="next-link" href="#"></a></p>
+      <p class="next-why" id="next-why"></p>
+      <div class="actions">
+        <a class="btn primary" id="next-go" href="#">Megnyitás</a>
+        <a class="btn" id="continue" hidden href="#">Folytatás</a>
+      </div>
+    </div>
     <div class="dash-top">
       <div class="ready" id="ring">
-        <b id="ring-val">0%</b>
-        <span>felkészültség</span>
+        <b id="ring-val">0/{len(tetelek)}</b>
+        <span>tételt tudsz</span>
       </div>
       <div class="dash-side">
         <div class="levelbar" id="levelbar" aria-hidden="true"></div>
@@ -249,12 +256,15 @@ def main() -> int:
       </div>
     </div>
     <p class="dash-note" id="dash-note"></p>
-    <div class="heat" id="heat" aria-label="Tételek áttekintése"></div>
-    <div class="actions">
-      <button class="btn primary" id="pick" type="button">Mit vegyek át most?</button>
-      <a class="btn" id="continue" hidden href="#">Folytatás</a>
-    </div>
-    <p class="pick-result" id="pick-result" hidden></p>
+    <details class="howto">
+      <summary>Hogyan működik?</summary>
+      <ul>
+        <li>Egy tétel szintje: <b>Nem olvastam</b> → <b>Elkezdtem</b> (belekezdtél) → <b>Olvastam</b> → <b>Ismételtem</b> (legalább egyszer átismételted) → <b>Tudom</b> → <b>Magabiztos</b> (Tudom, és legalább háromszor ismételted).</li>
+        <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
+        <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
+        <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
+      </ul>
+    </details>
   </section>
   <div class="filters" role="group" aria-label="Szűrés">
     <button type="button" class="chip active" data-filter="all">Mind</button>
@@ -275,9 +285,11 @@ def main() -> int:
   </section>
 </main>
 <footer class="foot">
-  <button type="button" class="linkbtn" id="export">Haladás mentése fájlba</button> ·
-  <label class="linkbtn">Visszatöltés fájlból<input type="file" id="import" accept="application/json" hidden></label> ·
-  <button type="button" class="linkbtn" id="reset">Haladás törlése</button>
+  <div class="foot-io">
+    <button type="button" class="linkbtn" id="export">Haladás mentése fájlba</button>
+    <label class="linkbtn">Visszatöltés fájlból<input type="file" id="import" accept="application/json" hidden></label>
+  </div>
+  <button type="button" class="linkbtn danger" id="reset">Haladás törlése</button>
 </footer>
 """
     (OUT / "index.html").write_text(

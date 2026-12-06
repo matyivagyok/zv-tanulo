@@ -80,8 +80,8 @@
   }
 
   // ---------------- haladási szint ----------------
-  // 0 Nem kezdtem · 1 Elkezdtem · 2 Olvastam · 3 Ismételtem · 4 Tudom · 5 Magabiztos
-  const LEVELS = ["Nem kezdtem", "Elkezdtem", "Olvastam", "Ismételtem", "Tudom", "Magabiztos"];
+  // 0 Nem olvastam · 1 Elkezdtem · 2 Olvastam · 3 Ismételtem · 4 Tudom · 5 Magabiztos
+  const LEVELS = ["Nem olvastam", "Elkezdtem", "Olvastam", "Ismételtem", "Tudom", "Magabiztos"];
   const MAX_LEVEL = LEVELS.length - 1;
   function level(it) {
     if (it.status === "known") return (it.reviews || 0) >= 3 ? 5 : 4;
@@ -117,13 +117,28 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
   let toastTimer;
-  function toast(msg) {
+  // undo: ha meg van adva, „Visszavon” gomb jelenik meg az üzenet mellett
+  function toast(msg, undo) {
     let el = document.querySelector(".toast");
     if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
     el.textContent = msg;
+    el.classList.toggle("has-action", !!undo);
+    if (undo) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "Visszavon";
+      b.onclick = () => { el.classList.remove("show"); undo(); };
+      el.append(" ", b);
+    }
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    toastTimer = setTimeout(() => el.classList.remove("show"), undo ? 6000 : 2200);
+  }
+  // egy tétel előző haladásának visszaállítása (frissebb időbélyeggel, hogy a szinkron is ezt vigye tovább)
+  function restoreItem(slug, prev, after) {
+    setProgress(slug, { status: prev.status, reviews: prev.reviews, lastReview: prev.lastReview });
+    after && after();
+    toast("Visszavonva");
   }
   let tetelekCache;
   async function tetelek() {
@@ -203,19 +218,20 @@
       p.onclick = (ev) => {
         const b = ev.target.closest("button");
         if (!b) return;
+        const prev = item(slug);
+        const rerender = () => { renderPanels(slug, onChange); onChange && onChange(); };
         if (b.dataset.status) {
+          if (b.dataset.status === prev.status) return;
           setProgress(slug, { status: b.dataset.status });
-          toast("Állapot: " + STATUS[b.dataset.status]);
+          toast("Állapot: " + STATUS[b.dataset.status], () => restoreItem(slug, prev, rerender));
         } else if ("review" in b.dataset) {
-          const cur = item(slug);
           setProgress(slug, {
-            reviews: (cur.reviews || 0) + 1, lastReview: Date.now(),
-            status: cur.status === "new" ? "read" : cur.status,
+            reviews: (prev.reviews || 0) + 1, lastReview: Date.now(),
+            status: prev.status === "new" ? "read" : prev.status,
           });
-          toast("Ismétlés rögzítve");
+          toast("Ismétlés rögzítve", () => restoreItem(slug, prev, rerender));
         }
-        renderPanels(slug, onChange);
-        onChange && onChange();
+        rerender();
       };
     });
   }
@@ -284,6 +300,8 @@
     const tocLinks = [...toc.querySelectorAll("a")];
     const heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
     let posTimer, ready = false, autoMarked = false;
+    const openedAt = Date.now();
+    const MIN_READ_MS = 60000; // az aljára ugrás magában még nem olvasás
 
     function onScroll() {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -305,11 +323,12 @@
         setItem(slug, { pos: p, posAt: Date.now() });
         state.last = { slug, at: Date.now() };
         const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-        if (atBottom && item(slug).status === "new" && !autoMarked) {
+        if (atBottom && item(slug).status === "new" && !autoMarked && Date.now() - openedAt > MIN_READ_MS) {
           autoMarked = true;
+          const prev = item(slug);
           setItem(slug, { status: "read", t: Date.now() });
           renderPanels(slug);
-          toast("A végére értél – „Olvastam”-ra állítva");
+          toast("A végére értél, „Olvastam”-ra állítva", () => restoreItem(slug, prev, () => renderPanels(slug)));
         }
         save();
       }, 400);
@@ -346,14 +365,27 @@
   }
 
   // ---------------- főoldal ----------------
+  // Mindig ugyanazt ajánlja ugyanarra az állapotra (nincs véletlen). Sorrend:
+  // 1. félbehagyott (belekezdtél, de nincs kész) – a legutóbb olvasott
+  // 2. olvasott, de még nem ismételt – a legrégebben olvasott
+  // 3. még nem olvasott – tételsorrendben
+  // 4. olvasott/ismételt, de még nem „Tudom” – a legrégebben ismételt
+  // 5. ha mindet tudod: a legrégebben ismételt
+  const inProgress = (s) => s.status === "new" && s.pos && s.pos.pct > 2 && s.pos.pct < 97;
   function pickNext(list) {
-    const withState = list.map((t) => ({ t, s: item(t.slug) }));
-    let pool = withState.filter((x) => x.s.status !== "known");
-    if (!pool.length) pool = withState;
-    pool.sort((a, b) => (a.s.reviews || 0) - (b.s.reviews || 0) || (a.s.lastReview || 0) - (b.s.lastReview || 0));
-    const best = pool[0];
-    const ties = pool.filter((x) => (x.s.reviews || 0) === (best.s.reviews || 0) && (x.s.lastReview || 0) === (best.s.lastReview || 0));
-    return ties[Math.floor(Math.random() * ties.length)];
+    const xs = list.map((t, i) => ({ t, i, s: item(t.slug) }));
+    const first = (arr, cmp) => arr.slice().sort((a, b) => cmp(a, b) || a.i - b.i)[0];
+    let x = first(xs.filter((x) => inProgress(x.s)), (a, b) => (b.s.posAt || 0) - (a.s.posAt || 0));
+    if (x) return { ...x, why: `${x.s.pos.pct}%-nál hagytad abba`, resume: true };
+    x = first(xs.filter((x) => x.s.status === "read" && !x.s.reviews), (a, b) => (a.s.t || 0) - (b.s.t || 0));
+    if (x) return { ...x, why: `olvastad ${relTime(x.s.t)}, de még nem ismételted` };
+    x = xs.find((x) => x.s.status === "new");
+    if (x) return { ...x, why: "még nem olvastad, ez a következő a sorban" };
+    const lastRev = (a, b) => (a.s.lastReview || 0) - (b.s.lastReview || 0);
+    x = first(xs.filter((x) => x.s.status !== "known"), lastRev);
+    if (x) return { ...x, why: `még nem tudod, utoljára ${relTime(x.s.lastReview)} ismételted` };
+    x = first(xs, lastRev);
+    return { ...x, why: `mindet tudod; ezt ismételted a legrégebben (${relTime(x.s.lastReview)})` };
   }
 
   async function initHome() {
@@ -386,13 +418,11 @@
 
     function render() {
       const lvCounts = LEVELS.map(() => 0);
-      let totalReviews = 0, score = 0;
-      const heat = [];
+      let totalReviews = 0;
       document.querySelectorAll(".item[data-slug]").forEach((li) => {
         const it = item(li.dataset.slug);
         const lv = level(it);
         lvCounts[lv]++;
-        score += lv;
         totalReviews += it.reviews || 0;
         li.dataset.status = it.status;
         li.dataset.level = lv;
@@ -406,36 +436,43 @@
         // a csík a haladás mértékét mutatja: szintenként 20%, az „Elkezdtem” szinten az olvasottság szerint
         const w = lv === 1 ? Math.max(4, (it.pos.pct / 100) * (100 / MAX_LEVEL)) : (lv / MAX_LEVEL) * 100;
         li.querySelector("[data-prog]").style.width = w + "%";
-        const t = bySlug[li.dataset.slug];
-        heat.push(`<a href="t/${t.slug}/" class="cell" data-level="${lv}" title="${esc(t.code + " " + t.name + " – " + LEVELS[lv])}"><span>${esc(t.code)}</span></a>`);
       });
       document.querySelectorAll(".item.missing").forEach((li) => li.classList.toggle("hidden", filter !== "all"));
       const n = list.length;
-      const ready = Math.round((score / (n * MAX_LEVEL)) * 100);
+      const known = lvCounts[4] + lvCounts[5];
       const ring = document.getElementById("ring");
-      ring.dataset.level = Math.min(MAX_LEVEL, Math.ceil(ready / 20));
-      document.getElementById("ring-val").textContent = ready + "%";
+      ring.dataset.level = known ? Math.min(MAX_LEVEL, Math.ceil((known / n) * MAX_LEVEL)) : 0;
+      document.getElementById("ring-val").textContent = `${known}/${n}`;
       document.getElementById("levelbar").innerHTML = lvCounts
         .map((c, lv) => (c ? `<i data-level="${lv}" style="flex:${c}" title="${LEVELS[lv]}: ${c}"></i>` : "")).join("");
       document.getElementById("legend").innerHTML = lvCounts
         .map((c, lv) => `<li data-level="${lv}"><span class="dot"></span>${LEVELS[lv]}<b>${c}</b></li>`).join("");
-      const known = lvCounts[4] + lvCounts[5];
       const left = n - known, days = daysToExam();
-      let note = `${known}/${n} tételt tudsz, eddig ${totalReviews} ismétlés.`;
+      let note = totalReviews ? `Eddig ${totalReviews} ismétlés.` : "Még nem ismételtél.";
       if (days > 0 && left > 0) {
         note += left >= days
-          ? ` A hátralévő ${left} tételhez kb. ${fmt1(left / days)} tétel kell naponta.`
-          : ` A hátralévő ${left} tételhez elég ${fmt1(days / left)} naponta egyet megtanulni.`;
+          ? ` A hátralévő ${left} tételhez naponta kb. ${fmt1(left / days)} tételt kell megtanulnod.`
+          : ` A hátralévő ${left} tételhez hetente kb. ${fmt1((left / days) * 7)} tételt kell megtanulnod.`;
       } else if (left === 0) note += " Mindet tudod, már csak ismételni kell.";
       document.getElementById("dash-note").textContent = note;
       renderCountdown();
-      document.getElementById("heat").innerHTML = heat.join("");
+      // ajánlás: mindig látszik, indoklással
+      const p = pickNext(list);
+      const href = `t/${p.t.slug}/${p.resume ? "?folytat" : ""}`;
+      document.getElementById("next").hidden = false;
+      const nl = document.getElementById("next-link");
+      nl.href = href;
+      nl.innerHTML = `<span class="code">${esc(p.t.code)}</span> ${esc(p.t.name)}`;
+      document.getElementById("next-why").textContent = p.why.charAt(0).toUpperCase() + p.why.slice(1) + ".";
+      const go = document.getElementById("next-go");
+      go.href = href;
+      go.textContent = p.resume ? "Folytatás" : "Megnyitás";
       const cont = document.getElementById("continue");
       const last = state.last && bySlug[state.last.slug];
-      if (last) {
+      if (last && last.slug !== p.t.slug) {
         cont.hidden = false;
         cont.href = `t/${last.slug}/?folytat`;
-        cont.textContent = `Folytatás: ${last.code} ${last.name}`;
+        cont.textContent = `Legutóbbi: ${last.code} ${last.name}`;
       } else cont.hidden = true;
     }
 
@@ -447,16 +484,6 @@
       render();
     });
 
-    const out = document.getElementById("pick-result");
-    document.getElementById("pick").addEventListener("click", () => {
-      const p = pickNext(list);
-      const s = p.s;
-      const why = s.status === "new" && !s.reviews ? "még nem olvastad"
-        : !s.reviews ? "olvastad, de még nem ismételted"
-        : `${s.reviews}× ismételted, utoljára ${relTime(s.lastReview)}`;
-      out.hidden = false;
-      out.innerHTML = `Javaslat: <a href="t/${p.t.slug}/"><b>${esc(p.t.code)} ${esc(p.t.name)}</b></a> <span style="color:var(--muted)">(${why})</span>`;
-    });
 
     // szinkron űrlap
     const form = document.getElementById("sync-form");
@@ -471,6 +498,10 @@
       offBtn.hidden = !code;
       saveBtn.hidden = !!code;
       status.classList.toggle("err", !!err);
+      const where = document.getElementById("save-where");
+      if (where) where.innerHTML = code
+        ? 'A haladásod <a href="#sync">szinkronkóddal</a> több eszközön is megvan.'
+        : 'A haladásod ebben a böngészőben mentődik (<a href="#sync">szinkron</a>).';
       if (err) status.textContent = "Szinkron hiba: " + err.message;
       else if (code) {
         const at = +localStorage.getItem("zv.sync.at") || 0;
@@ -514,7 +545,7 @@
         save();
         render();
         toast("Haladás visszatöltve");
-      } catch (err) { toast("Nem sikerült beolvasni a fájlt"); }
+      } catch (err) { toast("Ez a fájl nem ZV haladásmentés, vagy sérült. A mostani haladásod nem változott."); }
       e.target.value = "";
     });
     document.getElementById("reset").addEventListener("click", () => {
