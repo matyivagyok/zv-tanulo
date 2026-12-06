@@ -6,6 +6,9 @@
   const LS_SYNC = "zv.sync.code";
   const STATUS = { new: "Nem olvastam", read: "Olvastam", known: "Tudom" };
   const root = document.body.dataset.page === "tetel" ? "../../" : "";
+  const STATUS_KEYS = new Set(Object.keys(STATUS));
+  const num = (x) => (Number.isFinite(x) && x >= 0 ? x : 0);
+  const SLUG_RE = /^[a-z0-9-]{1,40}$/;
 
   // ---------------- állapot ----------------
   // state = { v:1, items: { slug: { status, reviews, lastReview, t, pos:{i,o,pct}, posAt } }, last: { slug, at } }
@@ -38,9 +41,6 @@
 
   // Csak az ismert mezőket tartjuk meg (fájlból vagy szerverről jövő adatnál),
   // így nem kerülhet ismeretlen tartalom a felületre. (A szerveren ugyanez fut.)
-  const STATUS_KEYS = new Set(Object.keys(STATUS));
-  const num = (x) => (Number.isFinite(x) && x >= 0 ? x : 0);
-  const SLUG_RE = /^[a-z0-9-]{1,40}$/;
   function sanitize(s) {
     const out = emptyState();
     if (!s || typeof s !== "object" || !s.items || typeof s.items !== "object") return out;
@@ -77,6 +77,21 @@
     const la = a.last, lb = b.last;
     out.last = !la ? lb || null : !lb ? la : (lb.at > la.at ? lb : la);
     return out;
+  }
+
+  // ---------------- haladási szint ----------------
+  // 0 Nem kezdtem · 1 Elkezdtem · 2 Olvastam · 3 Ismételtem · 4 Tudom · 5 Magabiztos
+  const LEVELS = ["Nem kezdtem", "Elkezdtem", "Olvastam", "Ismételtem", "Tudom", "Magabiztos"];
+  const MAX_LEVEL = LEVELS.length - 1;
+  function level(it) {
+    if (it.status === "known") return (it.reviews || 0) >= 3 ? 5 : 4;
+    if (it.status === "read") return (it.reviews || 0) >= 1 ? 3 : 2;
+    return it.pos && it.pos.pct > 2 ? 1 : 0;
+  }
+  function pill(el, lv) {
+    if (!el) return;
+    el.dataset.level = lv;
+    el.textContent = LEVELS[lv];
   }
 
   // ---------------- segédek ----------------
@@ -172,6 +187,8 @@
       `<span class="sep"></span>` +
       `<button type="button" class="btn" data-review>＋ Átismételtem</button>` +
       `<span class="reviews">${it.reviews ? `${it.reviews}× ismételve, utoljára ${relTime(it.lastReview)}` : "Még nem ismételted"}</span>`;
+    pill(document.getElementById("tetel-pill"), level(it));
+    document.body.dataset.level = level(it);
     document.querySelectorAll("[data-tetel-panel]").forEach((p) => {
       p.innerHTML = html;
       p.onclick = (ev) => {
@@ -315,27 +332,45 @@
     let filter = "all";
 
     function render() {
-      const counts = { new: 0, read: 0, known: 0 };
-      let totalReviews = 0;
+      const lvCounts = LEVELS.map(() => 0);
+      let totalReviews = 0, score = 0;
+      const heat = [];
       document.querySelectorAll(".item[data-slug]").forEach((li) => {
         const it = item(li.dataset.slug);
-        counts[it.status] = (counts[it.status] || 0) + 1;
+        const lv = level(it);
+        lvCounts[lv]++;
+        score += lv;
         totalReviews += it.reviews || 0;
         li.dataset.status = it.status;
+        li.dataset.level = lv;
         li.classList.toggle("hidden", filter !== "all" && it.status !== filter);
-        const parts = [`<span class="st ${it.status}">${STATUS[it.status]}</span>`];
-        if (it.reviews) parts.push(`${it.reviews}× ismételve (${relTime(it.lastReview)})`);
+        pill(li.querySelector("[data-pill]"), lv);
+        const parts = [];
+        if (it.reviews) parts.push(`${it.reviews}× ismételve · utoljára ${relTime(it.lastReview)}`);
+        else if (it.status !== "new") parts.push("Még nem ismételted");
         if (it.pos && it.pos.pct > 2 && it.pos.pct < 97) parts.push(`${it.pos.pct}%-nál tartasz`);
-        li.querySelector("[data-meta]").innerHTML = parts.join(" · ");
+        li.querySelector("[data-meta]").textContent = parts.join(" · ");
+        // a csík a haladás mértékét mutatja: szintenként 20%, az „Elkezdtem” szinten az olvasottság szerint
+        const w = lv === 1 ? Math.max(4, (it.pos.pct / 100) * (100 / MAX_LEVEL)) : (lv / MAX_LEVEL) * 100;
+        li.querySelector("[data-prog]").style.width = w + "%";
+        const t = bySlug[li.dataset.slug];
+        heat.push(`<a href="t/${t.slug}/" class="cell" data-level="${lv}" title="${esc(t.code + " " + t.name + " – " + LEVELS[lv])}"><span>${esc(t.code)}</span></a>`);
       });
       document.querySelectorAll(".item.missing").forEach((li) => li.classList.toggle("hidden", filter !== "all"));
       const n = list.length;
-      document.getElementById("stats").innerHTML =
-        `<div class="stat new"><b>${counts.new}</b><span>nem olvastam</span></div>` +
-        `<div class="stat read"><b>${counts.read}</b><span>olvastam</span></div>` +
-        `<div class="stat known"><b>${counts.known}</b><span>tudom</span></div>` +
-        `<div class="stat"><b>${totalReviews}</b><span>ismétlés összesen</span></div>` +
-        `<div class="bar" style="flex-basis:100%"><i class="b-known" style="width:${(counts.known / n) * 100}%"></i><i class="b-read" style="width:${(counts.read / n) * 100}%"></i></div>`;
+      const ready = Math.round((score / (n * MAX_LEVEL)) * 100);
+      const ring = document.getElementById("ring");
+      ring.style.setProperty("--p", ready);
+      ring.dataset.level = Math.min(MAX_LEVEL, Math.ceil(ready / 20));
+      document.getElementById("ring-val").textContent = ready + "%";
+      document.getElementById("levelbar").innerHTML = lvCounts
+        .map((c, lv) => (c ? `<i data-level="${lv}" style="flex:${c}" title="${LEVELS[lv]}: ${c}"></i>` : "")).join("");
+      document.getElementById("legend").innerHTML = lvCounts
+        .map((c, lv) => `<li data-level="${lv}"><span class="dot"></span>${LEVELS[lv]}<b>${c}</b></li>`).join("");
+      const known = lvCounts[4] + lvCounts[5];
+      document.getElementById("dash-note").textContent =
+        `${known}/${n} tételt tudsz · ${totalReviews} ismétlés összesen`;
+      document.getElementById("heat").innerHTML = heat.join("");
       const cont = document.getElementById("continue");
       const last = state.last && bySlug[state.last.slug];
       if (last) {

@@ -27,7 +27,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "5"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "6"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -157,7 +157,7 @@ def main() -> int:
   </nav>
   <main class="tetel">
     <div class="tetel-head">
-      <p class="part">{PARTS[t["part"]]}</p>
+      <p class="part">{PARTS[t["part"]]} <span class="lvl-pill" id="tetel-pill"></span></p>
       <h1 class="tetel-title">{html.escape(t["code"])} {html.escape(t["name"])}</h1>
       <div class="tetel-panel" data-tetel-panel></div>
       <div class="resume" id="resume" hidden>
@@ -195,8 +195,12 @@ def main() -> int:
         for t in (x for x in tetelek if x["part"] == part):
             pts = "".join(f"<li>{html.escape(p)}</li>" for p in t["points"])
             items.append(f"""<li class="item" data-slug="{t["slug"]}">
-  <a class="item-link" href="t/{t["slug"]}/"><span class="code">{html.escape(t["code"])}</span> <span class="name">{html.escape(t["name"])}</span></a>
+  <div class="item-top">
+    <a class="item-link" href="t/{t["slug"]}/"><span class="code">{html.escape(t["code"])}</span> <span class="name">{html.escape(t["name"])}</span></a>
+    <span class="lvl-pill" data-pill></span>
+  </div>
   <div class="item-meta" data-meta></div>
+  <div class="item-prog" aria-hidden="true"><i data-prog></i></div>
   <details class="points"><summary>Tételpontok</summary><ul>{pts}</ul></details>
 </li>""")
             if part == "I" and t["code"] == "I-5.2":
@@ -205,15 +209,26 @@ def main() -> int:
 
     index_body = f"""
 <header class="hero">
+  <p class="eyebrow">🎓 ZV tanuló</p>
   <h1>Záróvizsga tételek</h1>
   <p class="sub">{len(tetelek)} tétel · a haladásod ebben a böngészőben mentődik</p>
 </header>
 <main class="home-main">
   <section class="dash" id="dash">
-    <div class="stats" id="stats"></div>
+    <div class="dash-top">
+      <div class="ring" id="ring" style="--p:0">
+        <div class="ring-inner"><b id="ring-val">0%</b><small>felkészültség</small></div>
+      </div>
+      <div class="dash-side">
+        <div class="levelbar" id="levelbar" aria-hidden="true"></div>
+        <ul class="legend" id="legend"></ul>
+        <p class="dash-note" id="dash-note"></p>
+      </div>
+    </div>
+    <div class="heat" id="heat" aria-label="Tételek áttekintése"></div>
     <div class="actions">
       <a class="btn big" id="continue" hidden href="#">Folytatás</a>
-      <button class="btn big primary" id="pick" type="button">Mit vegyek át most?</button>
+      <button class="btn big primary" id="pick" type="button">🎯 Mit vegyek át most?</button>
     </div>
     <p class="pick-result" id="pick-result" hidden></p>
   </section>
