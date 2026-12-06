@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-5.2 Intelligens ágensek, megerősítéses tanulás – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-5-2">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-5.2</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#ágens">Ágens</a></li><li class="lvl3"><a href="#intelligens-racionális-ágens">Intelligens / racionális ágens</a></li><li class="lvl3"><a href="#ágensek-környezetét-leíró-tulajdonságok">Ágensek környezetét leíró tulajdonságok</a></li><li class="lvl3"><a href="#ágensek-típusai">Ágensek típusai</a></li><li class="lvl2"><a href="#megerősítéses-tanulás">Megerősítéses tanulás</a></li><li class="lvl3"><a href="#építőkövei">Építőkövei:</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl3"><a href="#markov-döntési-folyamat">Markov döntési folyamat</a></li><li class="lvl2"><a href="#adaptív-dinamikus-programozás">Adaptív dinamikus programozás</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-5.2 Intelligens ágensek, megerősítéses tanulás</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">5.2</h1>
+<p>Intelligens ágensek, ágensek típusai, ágensek környezetét leíró tulajdonságok</p>
+<p>Markov döntési folyamatok és adaptív dinamikus programozás alapú ágens</p>
+<p>TD (temporal difference) alapon hasznosságot tanuló ágens</p>
+<p>Aktív megerősítéses tanuló ágens, exploration-exploitation módszere</p>
+<p>Q-tanuló ágens</p>
+<h2 id="ágens">Ágens</h2>
+<p>Az ágens alapvetően egy függvény, mely egy érzékeléssorozatot cselekvésekre képez le</p>
+<p>f : P* → A</p>
+<p>Ágens program fizikai architektúrán fut, hogy f-et megvalósítsa.</p>
+<h3 id="intelligens-racionális-ágens">Intelligens / racionális ágens</h3>
+<h4 id="racionalitás">Racionalitás</h4>
+<p>Van egy rögzített teljesítményérték, ami a környezeti sorozatot értékeli – Racionális ágens azt a műveletet választja, ami maximalizálja a várható teljesítményértéket adott érzékeléssorozathoz.</p>
+<h5 id="szükséges-feltételek">Szükséges feltételek</h5>
+<p>Felfedezés, tanulás, autonómia</p>
+<h4 id="vizsgajegyzetes-megfogalmazás">Vizsgajegyzetes megfogalmazás</h4>
+<p>Racionális ágens egy olyan ágens, melynek függvénye egy számolt teljesítményérték alapján dönt úgy, hogy azt a műveletet választja, mely maximalizálja a teljesítményértéket adott érzékeléssorozathoz. Racionális ágens az érzékelésre támaszkodik, melyek alapján a teljesítményértéket számoltuk, de ezek nem minden lényeges információt tartalmaznak, tehát nem mindenttudó.</p>
+<p>Az ágens nem lát előre, nem látnak, és mivel az információk melyet az érzékelőktől kaptunk nem tökéletesek, a racionális ágens nem feltétlen sikeres</p>
+<h5 id="racionális-ágens-tervezéséhez-a-környezet"><img decoding="async" src="./media/image58.png" style="width:3.91111in;height:1.49306in" alt="">Racionális ágens tervezéséhez a környezet</h5>
+<ul>
+<li><p>Teljesítményérték</p></li>
+<li><p>Környezet</p></li>
+<li><p>Beavatkozók</p></li>
+<li><p>Érzékelők</p></li>
+</ul>
+<h3 id="ágensek-környezetét-leíró-tulajdonságok">Ágensek környezetét leíró tulajdonságok</h3>
+<h4 id="megfigyelhetőség">Megfigyelhetőség</h4>
+<p>Ágens szenzorai képesek-e a teljes környezet megismerését adott pillanatban.</p>
+<p><strong>Teljesen / részben megfigyelhető</strong></p>
+<h4 id="determinisztikusság">Determinisztikusság </h4>
+<p>A környezet következő állapotát egyértelműen meghatározza-e az aktuális állapot és az ágens cselekedete.</p>
+<p><strong>Determinisztikus</strong> (igen) / <strong>Sztochasztikus</strong> (nem) / <strong>Stratégiai</strong> (más ágenst leszámítva igen)</p>
+<h4 id="epizódszerűség-sorozatszerűség">Epizódszerűség / Sorozatszerűség</h4>
+<p>Az ágens tapasztalata atomi epizódokra bontható, ahol minden epizód észlelésekből és cselekedetekből áll, és emellet epizód független az előzőtől</p>
+<h4 id="statikusság-dinamikusság">Statikusság / Dinamikusság</h4>
+<p>Környezet megváltozhat-e amíg az ágens kiválasztja a következő műveletet</p>
+<p><strong>Statikus</strong> / <strong>Dinamikus</strong> / <strong>szemidinamikus</strong> (időben nem, csak teljesitményértékben)</p>
+<h4 id="diszkrét-folytonos">Diszkrét / Folytonos</h4>
+<p>Környezet szerkezete, az idő múlása, ágens észleléseinek / cselekedeteinek típusa</p>
+<h4 id="ágensek-száma">Ágensek száma</h4>
+<p>Hány ágens található a környezetben</p>
+<p><strong>Egy-</strong> / <strong>Többágenses</strong> (kooperatív / többágenses)</p>
+<h3 id="ágensek-típusai">Ágensek típusai</h3>
+<h4 id="egyszerű-reflexszerű-ágens">Egyszerű reflexszerű ágens</h4>
+<p><em>Ha-akkor</em> szabályokból álló szabálylista van, és az érzékelők által kapott információkat ezek alapján értékeli ki és cselekszik.</p>
+<h4 id="modellalapú-reflex-szerű-ágens">Modellalapú reflex-szerű ágens</h4>
+<p>Reflex-szerű ágenshez hasonló. <em>Ha-akkor</em> szabályokból álló szabálylista alapján dönt, érzékelők által kapott információkkal a memóriájában épít egy modellt a környezetéről, és hogy az ágens milyen hatással van a környezetére. Ezáltal az aktuális érzékelés és a memóriában felállított modellt veti alá a szabálylistának.</p>
+<h4 id="célorientált-ágens">Célorientált ágens</h4>
+<p>Modell alapú ágenshez hasonlóan rendelkezik memóriával, mely alapján felállít egy modellt a környezetéről, ami alapján vizsgálhatja az érzékelők által kapott információkat. Miután megvizsgálta hogy fog kinézni adott cselekvés után a környezet, szabályok helyett célok alapján választja a következő cselekvést.</p>
+<h4 id="hasznosságorientált-ágens">Hasznosságorientált ágens</h4>
+<p>Célorientált ágens az alapja, csak célok helyett hasznosság, azaz teljesítményérték alapján dönt, hogy melyik cselekvést hatja végre.</p>
+<h4 id="tanuló-ágens">Tanuló ágens</h4>
+<p>Ezen ágens lényege, hogy kívülről figyeljük az ágens viselkedését, a külvilágból érkező inputot a kritikus összeveti a teljesítményszabvánnyal. A tanuló eleme, végrehajtó, és probléma generátor között van egy ciklus, mely alapján a tanuló elem az aktuális szabályokat / célokat / hasznosságfüggvényeket módosíthatja, ezek tesztelése a külvilág tudta nélkül. Ha jobb irányba mozdul, a módosításokat rögzíti.</p>
+<p>A végrehajtó elem, egy az előző teljes ágensek közül.</p>
+<h2 id="megerősítéses-tanulás">Megerősítéses tanulás</h2>
+<p>A megerősítéses tanulás a gépi tanulás egy olyan területe, mely azzal foglalkozik, hogy intelligens ágens miként cselekedjen egy környezetben, hogy maximalizálja az összjutalmat</p>
+<h3 id="építőkövei">Építőkövei:</h3>
+<ul>
+<li><p>Környezet</p></li>
+<li><p>Allapot (s)</p></li>
+<li><p>Jutalom (r)</p></li>
+<li><p>Ágens</p></li>
+<li><p>Cselekvés (a)</p></li>
+</ul>
+<h3 id="formálisan">Formálisan </h3>
+<p>t – adott időpillanat</p>
+<ul>
+<li><p>State(s<strong><sub>t</sub></strong>) – A környezet jelenlegi állapota</p></li>
+<li><p>Action(a<strong><sub>t</sub></strong>) – Az ágens által választott cselekvés</p></li>
+<li><p>reward (r<strong><sub>t+1</sub>)</strong> – A jutalom amit az ágens kapna, ha s<strong><sub>t</sub></strong> állapotban az a<strong><sub>t</sub></strong> cselekvést teszi meg</p></li>
+<li><p>next state(s<strong><sub>t+1</sub></strong>) – Az állapot, mely s<strong><sub>t</sub></strong> állapotban a<strong><sub>t</sub></strong> cselekvés megtevésének következménye</p></li>
+</ul>
+<h3 id="markov-döntési-folyamat">Markov döntési folyamat</h3>
+<p>Markov tulajdonság – Minden állapot csak az őt megelőző állapottól függ</p>
+<h4 id="alkotóelemek">Alkotóelemek</h4>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 76%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>S – States</th>
+<th>Megfigyelt világ állapota, lehet részlegesen megfigyelhető, véges/végtelen, diszkrét/folytonos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A – Actions</td>
+<td>Megadja, hogy az ágens mit léphet adott állapotban, lehet véges/végtelen, diszkrét/folytonos</td>
+</tr>
+<tr class="even">
+<td>R – Reward function</td>
+<td>Jutalomfüggvény</td>
+</tr>
+<tr class="odd">
+<td>P – State transition probabilities</td>
+<td>Állapot-átmenet valószínűség</td>
+</tr>
+<tr class="even">
+<td>γ – Discount factor</td>
+<td>Azonnal, vagy hosszútávon maximalizáljuk a jutalmat</td>
+</tr>
+</tbody>
+</table></div>
+<p>S<strong><sub>0</sub></strong> kezdőállapotból állapot-átmenet modell (s,a,s’) segitségével eljutunk a következő állapotba, amit az R jutalomfüggvény kiértékel.</p>
+<h2 id="adaptív-dinamikus-programozás">Adaptív dinamikus programozás</h2>
+<p>Működésének lényege, hogy menet közben megtanulja a környezet állapot-átmenet modelljét és dinamikus programozási módszerekkel megoldja a hozzá kapcsolható Markov döntési folyamatot.</p>
+<p>Passzív tanuló ágens esetén ez azt jelenti, hogy megtanult állapot-átmenet modellt és megfigyelt jutalmakat behelyettesíti a Bellmann egyenletbe.</p>
+<h4 id="passzív-tanuló-ágens">Passzív tanuló ágens</h4>
+<p>π stratégiája rögzített, az s állapotban mindig π(s) cselekvést hajtja végre.π &amp;Łasdfasdasdasdasd&amp;</p>
+<p>Nem ismeri az állapot-átmenet függvényt, és az R jutalomfüggvényt sem.</p>
+<p>Az egyetlen cél a hasznosságfüggvény megtanulása.</p>
+<h4 id="állapot-átmenet-függvény">Állapot-átmenet függvény</h4>
+<p>Adott s állapot esetén visszaadja a rendezett &lt;cselekvés, utóállapot&gt; párok halmazát. – Legális lépések, azok következménye</p>
+<p><strong>Markov</strong> döntési folyamatnál (s, a, S) (állapot, cselekvés, új állapot)</p>
+<h4 id="megerősítéses-tanuláson-alapuló-algoritmusok">Megerősítéses tanuláson alapuló algoritmusok</h4>
+<h5 id="policy-based-irányelv-alapú">Policy based – Irányelv alapú</h5>
+<p>Cél, hogy közvetlen megtanuljunk egy <strong>π policy-t</strong>, ami minden <strong>s</strong> állapothoz rendel egy <strong>a</strong> cselekvést, úgy hogy az összjutalmat maximalizálja.</p>
+<h5 id="model-based-modell-alapú">Model based – modell alapú</h5>
+<p>Cél egy modell készítése a világról, ami alapján cselekszik.</p>
+<h5 id="value-based-hasznosság-érték-alapú">Value based – (Hasznosság) Érték alapú</h5>
+<p>Célunk, hogy megtanuljon az ágens egy V(s) függvényt, mely az állapotot írja le, vagy egy Q(s, a) függvényt, ami s állapotban a cselekvés jóságát / hasznosságát írja le, ez alapján meg tudja mondani melyik állapot a jobb – Tehát V, azaz Value alapján állapotokat tudunk összehasonlítani, Q, azaz Quality alapján pedig cselekvéseket.</p>
+<h4 id="aktív-megerősítéses-tanuló-ágens">Aktív megerősítéses tanuló ágens</h4>
+<p>Passzív ágensek rögzített stratégiája van, ezzel szemben az aktív ágensnek el kell döntenie melyik cselekvést válassza, nincs egy előre megadott „szabályrendszer”.</p>
+<p>Nem csak egy rögzített stratégia modelljét kell megtanulnia, hanem egy teljes modellt, amibe az összes cselekvésének lehetséges eredményeihez tartozó valószínűségek is beletartoznak.</p>
+<h4 id="felfedezés-kihasználás-exploration-exploitation">Felfedezés / kihasználás – Exploration / Exploitation</h4>
+<p>Ágensek sokszor ragaszkodnak szuboptimális stratégiához, mert az egy ismert, és abból a szempontból nézve hasznos stratégia, nem tanulja meg a többi állapot hasznosságát – Mohó ágens. Erre megoldás a felfedezés és kihasználás közötti kompromisszum.</p>
+<p>A kihasználás a jelenlegi hasznosságbecslésben tükrözött modell alapján történő maximalizálás, a felfedezés pedig új állapotok, cselekvések megtétele, kisérletezés, vizsgálja az új állapotok, vagy cselekvések hasznosságát a környezetben.</p>
+<h5 id="epsilon-mohó-stratégia">Epsilon-mohó stratégia</h5>
+<p>1-ε valószínűséggel kihasználás, ahol ε ∈ [0,1], folyamatosan csökken</p>
+<h4 id="hasznosságérték-alapú-módszerek">Hasznosságérték alapú módszerek</h4>
+<p>Nem egy policy-t keresünk, hanem hasznosság / jóságértéket akarunk rendelni minden állapothoz.</p>
+<p>Azt mondjuk egy adott <strong>s</strong> állapot jóságértéke az összjutalom, <strong>s</strong> kezdőállapotból – <strong>V(s)</strong></p>
+<h5 id="bellman-egyenlet">Bellman egyenlet</h5>
+<p><img decoding="async" src="./media/image59.png" style="width:6.26806in;height:1.39792in" alt=""></p>
+<h4 id="temporal-difference-időbeli-különbség-alapú-ágens">Temporal difference / időbeli különbség alapú ágens</h4>
+<p>Felhasználjuk a megfigyelt állapotátmeneteket a megfigyelt állapotok olyan módosítására, hogy megfeleljenek a korlátozó egyenletek.</p>
+<h5 id="magyarul">Magyarul</h5>
+<p>A kiértékelő függvényünk várható értékét frissítjük minden időpillanatban – Time step</p>
+<p><img decoding="async" src="./media/image60.png" style="width:3.568in;height:1.0344in" alt=""></p>
+<h4 id="q-tanuló-ágens">Q-tanuló ágens</h4>
+<p>Temporal difference alapú ágens, azonban állapotok helyett cselekvések jóságát becsli</p>
+<p><img decoding="async" src="./media/image61.png" style="width:3.56693in;height:0.75609in" alt=""></p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-5-1/">← Előző<br><small>I-5.1 Mátrixok</small></a><a class="next" href="../i-6-2/">Következő →<br><small>I-6.2 Automaták, formális nyelvek</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

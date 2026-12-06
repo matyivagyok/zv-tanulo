@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>II-1 Adatbázisok – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="ii-1">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">II-1</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#adatbázis">Adatbázis</a></li><li class="lvl3"><a href="#adat">Adat</a></li><li class="lvl3"><a href="#kisvilág">Kisvilág</a></li><li class="lvl3"><a href="#adatbázis-kezelő-rendszer-dbms">Adatbázis kezelő rendszer – DBMS</a></li><li class="lvl3"><a href="#adatbázisrendszer">Adatbázisrendszer</a></li><li class="lvl3"><a href="#adatmodell">Adatmodell</a></li><li class="lvl2"><a href="#dbms-jellemzői">DBMS Jellemzői</a></li><li class="lvl3"><a href="#feladatai">Feladatai</a></li><li class="lvl3"><a href="#tulajdonságok">Tulajdonságok</a></li><li class="lvl3"><a href="#sémák-háromséma-architektúra">Sémák – Háromséma architektúra</a></li><li class="lvl3"><a href="#program-adatfüggetlenség">Program – adatfüggetlenség</a></li><li class="lvl2"><a href="#dbms-architektúrák">DBMS Architektúrák</a></li><li class="lvl3"><a href="#centralizált">Centralizált</a></li><li class="lvl3"><a href="#két-rétegű-kliens-szerver">Két rétegű kliens-szerver</a></li><li class="lvl3"><a href="#három-rétegű-kliens-szerver">Három rétegű kliens-szerver</a></li><li class="lvl3"><a href="#mikor-kell-dbms">Mikor kell DBMS?</a></li><li class="lvl3"><a href="#nyelvek">Nyelvek</a></li><li class="lvl2"><a href="#egyed-tulajdonság-kapcsolat-fogalma-tulajdonságai">Egyed, tulajdonság, kapcsolat fogalma, tulajdonságai</a></li><li class="lvl3"><a href="#egyed">Egyed</a></li><li class="lvl3"><a href="#tulajdonság">Tulajdonság</a></li><li class="lvl3"><a href="#kapcsolat">Kapcsolat</a></li><li class="lvl3"><a href="#bachman-féle-fogalomrendszer">Bachman féle fogalomrendszer</a></li><li class="lvl3"><a href="#tulajdonságok-osztályozása">Tulajdonságok osztályozása</a></li><li class="lvl3"><a href="#kapcsolattípusok-osztályozása">Kapcsolattípusok osztályozása</a></li><li class="lvl2"><a href="#relációs-adatbázisok-jellemzése">Relációs adatbázisok jellemzése</a></li><li class="lvl3"><a href="#alapfogalmak">Alapfogalmak</a></li><li class="lvl3"><a href="#reláció-1">Reláció</a></li><li class="lvl3"><a href="#megszorítások">Megszorítások</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl2"><a href="#objektum-relációs-objektum-orientált-adatbázisrendszerek">Objektum-Relációs / Objektum orientált Adatbázisrendszerek</a></li><li class="lvl3"><a href="#objektum">Objektum</a></li><li class="lvl2"><a href="#objektum-relációs-adatbázisok">Objektum-relációs adatbázisok</a></li><li class="lvl3"><a href="#sql">SQL</a></li><li class="lvl3"><a href="#udt-user-defined-type">UDT – User-Defined Type</a></li><li class="lvl2"><a href="#nosql-adatbázisok-jellemzői">NoSQL adatbázisok jellemzői</a></li><li class="lvl3"><a href="#cap-tétel">CAP tétel</a></li><li class="lvl3"><a href="#erős-konzisztencia">Erős konzisztencia</a></li><li class="lvl3"><a href="#gyenge-konzisztencia">Gyenge konzisztencia</a></li><li class="lvl3"><a href="#ütemezés">Ütemezés</a></li><li class="lvl2"><a href="#nosql-adatbázistípusok">NoSQL adatbázistípusok</a></li><li class="lvl3"><a href="#kulcs-érték-modell">Kulcs-érték modell</a></li><li class="lvl3"><a href="#oszlopcsalád-modell">Oszlopcsalád modell</a></li><li class="lvl3"><a href="#dokumentum-modell">Dokumentum modell</a></li><li class="lvl3"><a href="#gráf-modell">Gráf modell</a></li><li class="lvl2"><a href="#nosql-adatmodellezés">NoSQL adatmodellezés</a></li><li class="lvl3"><a href="#funkcionális-függés">Funkcionális függés</a></li><li class="lvl3"><a href="#szabályok">Szabályok</a></li><li class="lvl2"><a href="#koncepcionális-adatbázis-tervezés">Koncepcionális adatbázis-tervezés</a></li><li class="lvl2"><a href="#er-modell">ER-modell</a></li><li class="lvl3"><a href="#erős-gyenge-egyedtípus">Erős-gyenge egyedtípus</a></li><li class="lvl3"><a href="#er-modell-leképezése">ER-modell leképezése</a></li><li class="lvl2"><a href="#ddl-dml-dcl">DDL, DML, DCL</a></li><li class="lvl3"><a href="#egyszerű-lekérdezések">Egyszerű lekérdezések</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">II. rész</p>
+      <h1 class="tetel-title">II-1 Adatbázisok</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">1.1</h1>
+<p>Adatbázis, adatbázisrendszerek, adatbázis kezelő rendszer (Dragon Ball Movement Speed)(DBMS) fogalma és jellemzői</p>
+<p>Egyed, tulajdonság, kapcsolat fogalma / tulajdonságai</p>
+<p>Relációs, objektum-relációs és NoSQL adatbázisok jellemzése</p>
+<p>Funkcionális függés fogalma</p>
+<p>Koncepcionális adatbázis-tervezés, ER modell leképezése relációs modellre</p>
+<p>SQL elemei: DDL, DML, DCL, egyszerű lekérdezés, táblák összekapcsolása</p>
+<h2 id="fogalmak">Fogalmak</h2>
+<h3 id="adatbázis">Adatbázis</h3>
+<h4 id="naiv">Naiv</h4>
+<p>Egymással logikailag összefüggő egymáshoz kapcsolódó, belső jelentéssel bíró adatok összessége.</p>
+<h4 id="vagy">Vagy</h4>
+<p>Speciális célra tervezett, felépített és közzétett adatok együttese</p>
+<h4 id="formálisan">Formálisan</h4>
+<p>Adatmodell és egyed/tulajdonság/kapcsolat előfordulások összege</p>
+<h3 id="adat">Adat</h3>
+<p>Ismert tény, mely számszerűsíthető és implicit jelentése van</p>
+<h3 id="kisvilág">Kisvilág</h3>
+<p>A valós világ azon része, melyről az adatbázis az adatokat tárolja</p>
+<h3 id="adatbázis-kezelő-rendszer-dbms">Adatbázis kezelő rendszer – DBMS</h3>
+<p>Olyan rendszer vagy szoftvercsomag, amely számitógépes adatbázisok létrehozását és karbantartását támogatja</p>
+<h3 id="adatbázisrendszer">Adatbázisrendszer</h3>
+<p>A DBMS és az adatok összessége</p>
+<h3 id="adatmodell">Adatmodell</h3>
+<p>Fogalmak olyan összessége, amely leírja az adatbázis szerkezetét, azokat a műveleteket, melyekkel módosítható, és bizonyos megszorításokat</p>
+<h4 id="típusai">Típusai</h4>
+<h5 id="koncepcionális">Koncepcionális</h5>
+<p>Magas szintű, olyan fogalmakkal dolgozik, ahogy a legtöbb felhasználó gondolkozik az adatokról</p>
+<h5 id="fizikai">Fizikai</h5>
+<p>Alacsony szintű, olyan fogalmakkal dolgozik, amik azt írják le, hogy az adatok hogyan vannak eltárolva</p>
+<h5 id="implementációs">Implementációs</h5>
+<p>Előző két típus közötti, pl: relációs modell</p>
+<h2 id="dbms-jellemzői">DBMS Jellemzői</h2>
+<h3 id="feladatai">Feladatai</h3>
+<ul>
+<li><p>Konkrét adatbázis definiálása megszorítások révén</p></li>
+<li><p>Kezdeti tartalom betöltése</p></li>
+<li><p>Adatbázis kezelés, adatok érvényességének, konzisztenciájának fenntartása</p></li>
+</ul>
+<h3 id="tulajdonságok">Tulajdonságok</h3>
+<ul>
+<li><p>Program-adat függetlenség</p></li>
+<li><p>Többféle nézet</p></li>
+</ul>
+<h3 id="sémák-háromséma-architektúra">Sémák – Háromséma architektúra</h3>
+<h4 id="belső">Belső </h4>
+<p>Belső szerkezet</p>
+<p>Elérési utak</p>
+<p>Fizikai adatmodell</p>
+<h4 id="koncepcionális-1">Koncepcionális</h4>
+<p>Teljes adatbázis szerkezetének és megszorításainak leírása</p>
+<p>Felhasználók számára szánt</p>
+<p>Koncepcionális vagy interpretációs adatmodell</p>
+<h4 id="külső">Külső</h4>
+<p>Különböző felhasználói nézetek leírása – Általában az, ami a koncepcionális séma adatmodellje</p>
+<h3 id="program-adatfüggetlenség">Program – adatfüggetlenség</h3>
+<h4 id="logikai-adatfüggetlenség">Logikai adatfüggetlenség </h4>
+<p>Koncepcionális séma megváltozhat a belső és külső séma változtatása nélkül</p>
+<h4 id="fizikai-adatfüggetlenség">Fizikai adatfüggetlenség</h4>
+<p>Belső séma megváltozhat a koncepcionális séma változtatása nélkül</p>
+<p><img decoding="async" src="./media/image91.png" style="width:2.2671in;height:2.97517in" alt=""><img decoding="async" src="./media/image92.png" style="width:3.77953in;height:2.98016in" alt=""></p>
+<h2 id="dbms-architektúrák">DBMS Architektúrák</h2>
+<h3 id="centralizált">Centralizált</h3>
+<p>Egy helyen minden, DBMS, hardver, alkalmazói programok, távoli terminállal érik el, a feldolgozás központosított.</p>
+<h3 id="két-rétegű-kliens-szerver">Két rétegű kliens-szerver</h3>
+<p>Több különböző specializált szerverből és kliensből áll, azt érik el a kliensnek ami éppen kell.</p>
+<h3 id="három-rétegű-kliens-szerver">Három rétegű kliens-szerver</h3>
+<p>Kliens – Webszerver (alkalmazás szerver) – Adatbázis szerver</p>
+<h3 id="mikor-kell-dbms">Mikor kell DBMS?</h3>
+<p>Ha komplex, változó az adatbázis</p>
+<p>Ha konkurens hozzáférés kell</p>
+<h3 id="nyelvek">Nyelvek</h3>
+<h4 id="ddl-data-definition-language">DDL – Data Definition Language</h4>
+<p>Belső kapcsolat, koncepcionális séma definició, belső és külső sémák definiálása, tehát adminok (DBA-k és tervezők) nyelve.</p>
+<h4 id="dml-data-manipulation-language">DML – Data Manipulation Language</h4>
+<p>Adatbázisban való keresés – frissítés specifikálása – Lekérdező nyelvek</p>
+<h2 id="egyed-tulajdonság-kapcsolat-fogalma-tulajdonságai">Egyed, tulajdonság, kapcsolat fogalma, tulajdonságai</h2>
+<h3 id="egyed">Egyed </h3>
+<p>A valós világnak azon eleme, mely a modellezés tárgyát képezi</p>
+<h5 id="egyedtípus">Egyedtípus</h5>
+<p>Azonos tulajdonsággal rendelkező egyedek absztrakciója</p>
+<h3 id="tulajdonság">Tulajdonság</h3>
+<p>Egyednek a modellezés szempontjából lényeges jellemzője</p>
+<h5 id="tulajdonságtípus">Tulajdonságtípus</h5>
+<p>Azonos szerepű tulajdonságok absztrakciója</p>
+<h3 id="kapcsolat">Kapcsolat</h3>
+<p>Két- vagy több egyedtípus közt fennálló viszony</p>
+<h5 id="kapcsolattípus">Kapcsolattípus</h5>
+<p>Két- vagy több egyedtípus közt egyértelműen meghatározott viszony</p>
+<h3 id="bachman-féle-fogalomrendszer">Bachman féle fogalomrendszer</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Absztrakt</th>
+<th>Konkrét</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Egyed</td>
+<td>Egyedtípus</td>
+<td>Egyed-előfordulás</td>
+</tr>
+<tr class="even">
+<td>Tulajdonság</td>
+<td>Tulajdonságtípus</td>
+<td>Tulajdonság-előfordulás</td>
+</tr>
+<tr class="odd">
+<td>Kapcsolat</td>
+<td>Kapcsolattípus</td>
+<td>Kapcsolat-előfordulás</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tulajdonságok-osztályozása">Tulajdonságok osztályozása</h3>
+<ul>
+<li><p>Szerkezet: Összetett, vagy atomi</p>
+<ul>
+<li><p>Atomi: születési hely</p></li>
+<li><p>Összetett: lakcím</p></li>
+</ul></li>
+<li><p>Hány értéket vehet fel egyszerre:</p>
+<ul>
+<li><p>Egyértékű: születési év</p></li>
+<li><p>Többértékű: Felvett kurzusok</p></li>
+</ul></li>
+<li><p>Tárolt / származtatott</p></li>
+</ul>
+<h5 id="null-érték-mint-tulajdonságtípus">Null érték mint tulajdonságtípus</h5>
+<ul>
+<li><p>Nem értelmezett</p></li>
+<li><p>Ismeretlen, nem feltétlen tudjuk létezik-e</p></li>
+</ul>
+<h3 id="kapcsolattípusok-osztályozása">Kapcsolattípusok osztályozása</h3>
+<ul>
+<li><p><strong>Kapcsolat foka</strong>: bináris, tenáris</p></li>
+<li><p><strong>Bináris kapcsolat számossága</strong>: 1:1 (one to one), 1:N (one to many), M:N (many to many)</p></li>
+<li><p><strong>Bináris kapcsolat szorossága</strong>: Kötelező, félig kötelező, opcionális</p></li>
+</ul>
+<h2 id="relációs-adatbázisok-jellemzése">Relációs adatbázisok jellemzése</h2>
+<h3 id="alapfogalmak">Alapfogalmak</h3>
+<h5 id="reláció">Reláció</h5>
+<p>Értékek egy táblázata, mely sorok halmaza</p>
+<h5 id="sor-rekord">Sor / Rekord </h5>
+<p>Minden egyes sor adatelemei a modellezett kisvilág egyed / tulajdonság / kapcsolat előfordulásánál tartalmaznak adatokat</p>
+<h5 id="oszlop">Oszlop</h5>
+<p>Címmel, azaz attribútummal rendelkezik, mely az oszlopban levő adatok jelentéséről ad információt</p>
+<h5 id="kulcs">Kulcs</h5>
+<p>Minden sor rendelkezik egy adatelemmel, ami egyértelműen azonosítja a sort a táblázatban</p>
+<h5 id="szuperkulcs">Szuperkulcs</h5>
+<p>Ha bármely két rekordot nézve, a két rekord az attribútum értékeit nézve különböző, az attribútumhalmaz szuperkulcs</p>
+<h3 id="reláció-1">Reláció</h3>
+<p>R Relációséma egy r relációja r(R), elem n-esek, azaz rekordok halmaza, minden rekord értékek rendezett listája – legalábbis fizikailag rendezett, egymás utáni index-el.</p>
+<h4 id="definició-másképpen-fogalmazva">Definició – másképpen fogalmazva</h4>
+<p>A relációs adatmodellben egy r(R) reláció nem más, mint egy dom(A<sub>1</sub>), dom(A<sub>2</sub>), ..., dom(A<sub>n</sub>) tartományokon értelmezett n-ed fokú matematikai reláció, amely részhalmaza azon tartományok Descartes-szorzatának, amelyek R-et definiálják:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊆</mo><mi>d</mi><mi>o</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>d</mi><mi>o</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>…</mi><mo>×</mo><mi>d</mi><mi>o</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(R) \subseteq dom\left( A_{1} \right) \times dom\left( A_{2} \right) \times \ldots \times dom(A_{n})</annotation></semantics></math></p>
+<p>Ebben a definicióban a NULL értéket beleértjük dom(A<sub>i</sub>)-ba.</p>
+<p><img decoding="async" src="./media/image93.png" style="width:5.21081in;height:2.05234in" alt=""></p>
+<p>Relációséma nem változik, de egy reláció mindig a valós világ pillanatnyi állapotát tükrözi – ráláció aktuális állapota.</p>
+<h3 id="megszorítások">Megszorítások</h3>
+<h5 id="modellalapú-implicit">Modellalapú / Implicit</h5>
+<p>Egy matematikai struktúrába szerveződnek, holott lehetne más is</p>
+<h5 id="sémaalapú-explicit">Sémaalapú / Explicit</h5>
+<p>Adatmodell sémáiban közvetlenül kifejezett megszorítások:</p>
+<ul>
+<li><p>Tartomány</p></li>
+<li><p>Kulcs</p></li>
+<li><p>NULL érték</p></li>
+<li><p>Egyedintegritás</p></li>
+<li><p>Hivatkozási integritás</p></li>
+</ul>
+<h5 id="szemantikus-üzleti-szabályok">Szemantikus, üzleti szabályok</h5>
+<p>Alkalmazott fizetése nem lehet nagyobb mint a menedzseré</p>
+<h4 id="definició">Definició</h4>
+<p>Egy <strong>S</strong> relációs adatbázisséma az S = { <em>R<sub>1</sub>, R<sub>2</sub>, ..., R<sub>m</sub></em> } relációséma-halmaz, valamint integritási megszorítások – IC-vel jelölt – halmazának együttese.</p>
+<h4 id="definició-1">Definició</h4>
+<p>S egy DB relációs adatbázis(állapot)a olyan DB = { <em>r<sub>1</sub>, r<sub>2</sub>, ... , r<sub>m </sub></em>} reláció(állapoto)k halmaza, ahol minden <em>r<sub>i</sub></em> az <em>R<sub>i</sub></em> séma egy relációja, és minden <em>r<sub>i</sub></em> reláció kielégíti az IC-ben megadott integritási megszorításokat.</p>
+<h3 id="műveletek">Műveletek</h3>
+<ul>
+<li><p>Insert</p></li>
+<li><p>Modify</p></li>
+<li><p>Delete</p></li>
+</ul>
+<p><img decoding="async" src="./media/image94.png" style="width:5.72889in;height:3.62419in" alt=""></p>
+<h2 id="objektum-relációs-objektum-orientált-adatbázisrendszerek">Objektum-Relációs / Objektum orientált Adatbázisrendszerek</h2>
+<p><strong>ODB</strong>: Objektum orientált adatbázis</p>
+<p><strong>ODBMS</strong>: Objektum orientált adatbáziskezelő rendszer</p>
+<p><strong>ORDBMS</strong>: Objektum-relációs rendszerek, hagyományos RDBMS + OOP</p>
+<p><strong>OID</strong>: Objektum azonosító</p>
+<h5 id="miért">Miért?</h5>
+<ul>
+<li><p>Igény komplex adatábzisokra</p></li>
+<li><p>Igény komplex, összetett és tetszőleges adattípusokra, ezekkel működő műveletekre</p></li>
+<li><p>OOP nyelvek, paradigmák elterjedése</p></li>
+</ul>
+<p>Lehetőségünk van az osztályt definiálni, belső adatstruktúrát leírni, absztrakt adattípust használni – Objektum szerkezete, típus konstruktorok.</p>
+<h3 id="objektum">Objektum</h3>
+<p>Két komponensből áll: <strong>Állapot</strong> (tulajdonság, érték), <strong>viselkedés</strong> (műveletek).</p>
+<p>Mindnek van OID-je.</p>
+<p>Majdnem változó, de lehet összetett.</p>
+<p>Programozási nyelvekkel ellentétben perzisztens.</p>
+<p>Az ORDBMS több OOP programnyelvhez kapcsolódik állandó és osztott objektumokat szolgáltatva.</p>
+<h4 id="példányváltozók">Példányváltozók</h4>
+<p>Értéket hordoznak, amik az objektum belső állapotát írják le.</p>
+<p>Mint egy attribútum RDBMS-ben, de külső felhasználók nem látják</p>
+<h4 id="teljes-egységbezárás">Teljes egységbezárás</h4>
+<p>Minden felhasználói művelet előre definiált</p>
+<p>Minden művelet két részből áll</p>
+<ul>
+<li><p>Interface – Művelet neve, paraméterei</p></li>
+<li><p>Metódus – Művelet implementációja</p></li>
+</ul>
+<h4 id="verziókezelés">Verziókezelés</h4>
+<p>Minden objektumnak időben történet</p>
+<p>Típus és osztály hierarchia, öröklés</p>
+<h4 id="method-overloading">Method-overloading</h4>
+<p>Ugyanaz a művelet több implementációval</p>
+<p>Objektumok és literálok tetszőleges összetettségű típus szerkezetűek</p>
+<h2 id="objektum-relációs-adatbázisok">Objektum-relációs adatbázisok</h2>
+<h3 id="sql">SQL</h3>
+<p>2008 szabvány: a tradicionális RDBMS-ek OO szemlélettel való bővítése (pl. Oracle, MS SQL Server)</p>
+<p>A következő objektumorientált jellemzőkkel bővült az SQL:</p>
+<ul>
+<li><p><strong>Típuskonstruktorok</strong>, melyekkel összetett objektumokat hozhatunk létre: rekord, tömb, halmaz, lista, stb.</p></li>
+<li><p>Objektumok <strong>azonosítását</strong> biztosító mechanizmus a reference type segitségével</p></li>
+<li><p>Műveletek <strong>egységbezárása</strong> a felhasználó által definiált típusokon (UDT). A felhasználó által definiált eljárás (UDR) szintén megjelenik.</p></li>
+<li><p><strong>Öröklődési mechanizmus</strong> az UNDER kulcsszó segitségével.</p></li>
+</ul>
+<h3 id="udt-user-defined-type">UDT – User-Defined Type</h3>
+<p>Az SQL által nyújtott felhasználó által definiált típus célja</p>
+<ul>
+<li><p>Összetett szerkezetű objektumok létrehozása</p></li>
+<li><p>Egy típus deklarációjának elválasztása a tábla (reláció) létrehozásától</p></li>
+<li><p>Rekord típusú konstruktor a ROW kulcsszóval rekord típusú attribútumok létrehozására (duh)</p></li>
+<li><p>4-féle kollekció típus: ARRAY (a kezdeti specifikációban csak ez volt), MULTISET, LIST és SET</p></li>
+</ul>
+<h4 id="létrehozásának-módja">Létrehozásának módja:</h4>
+<p>CREATE TYPE &lt;típus_neve&gt; AS &lt;komponens deklarációja&gt;</p>
+<h2 id="nosql-adatbázisok-jellemzői">NoSQL adatbázisok jellemzői</h2>
+<h3 id="cap-tétel">CAP tétel</h3>
+<p>Egy elosztott rendszer alábbi 3 alapvető képességből max kettőt tud megvalósítani</p>
+<ol type="1">
+<li><p><strong>Konzisztencia</strong>: Minden csomópont adott időpillanatban ugyanazt látja</p></li>
+<li><p><strong>Rendelkezésre állás</strong>: Minden kérésre érkezik válasz – Sikeres/Sikertelen</p></li>
+<li><p><strong>Particionálás tűrés</strong>: A rendszer egy tetszőleges üzenet elvesztése, vagy a rendszer részének elvesztése esetén is tovább működik</p></li>
+</ol>
+<h4 id="mit-hagyjunk-el">Mit hagyjunk el?</h4>
+<ul>
+<li><p>Partiticionálás tűrés – Centralizált, minden egy helyen – skálázhatósági probléma</p></li>
+<li><p>Rendelkezésre állás – Megvárják az érintett szolgáltatások helyreállását – ezalatt elérhetetlenek</p></li>
+<li><p>Konzisztencia – Ez írja le legjobban a valóságban, Availability fontosabb</p></li>
+</ul>
+<h3 id="erős-konzisztencia">Erős konzisztencia</h3>
+<p>Miután a módosítás végrehajtódott, minden (akárki által végzett) hozzáférés a módosított értéket adja eredményül.</p>
+<h3 id="gyenge-konzisztencia">Gyenge konzisztencia</h3>
+<p>A rendszer nem garantálja, hogy a későbbi hozzáférések a módosított értéket adják eredményül.</p>
+<p>Több feltételnek is teljesülnie kell, mielőtt az érték visszaadásra kerül.</p>
+<p>Ezt az időt inkonzisztenciaablaknak (megint a kurva tükörfordítás) hívjuk.</p>
+<h3 id="ütemezés">Ütemezés</h3>
+<p>Ha a tranzakciókezelőtől befut egy kérés az ütemezőhöz, 3 lehetőség van:</p>
+<ul>
+<li><p>Azonnal végrehajtani</p></li>
+<li><p>Késleltetni (sorba állítani)</p></li>
+<li><p>Visszautasítani (abortálni)</p></li>
+</ul>
+<p>Az <strong>agresszív</strong> (optimista) stratégia az azonnali végrehajtást favorizálja, azzal együtt, hogy amit adott időn belül nem lehet befejezni, vagy problémát okozna, ott az abortálást javasolja.</p>
+<p>A <strong>konzervatív</strong> (pesszimista) megközelítés szerint a sorba állítás a jó</p>
+<h2 id="nosql-adatbázistípusok">NoSQL adatbázistípusok</h2>
+<h3 id="kulcs-érték-modell">Kulcs-érték modell</h3>
+<ul>
+<li><p>Lényegében Hash-táblák</p></li>
+<li><p>Skálázhatóság</p></li>
+<li><p>Esetleges konzisztencia</p></li>
+</ul>
+<h3 id="oszlopcsalád-modell">Oszlopcsalád modell</h3>
+<ul>
+<li><p>Sorokban tárolt kapcsolódó adatok csoportja</p></li>
+<li><p>Egy sor kulcsához számos oszlop, egy oszlop egy kulcs-érték</p></li>
+<li><p>Minden oszlopba időbélyeg</p></li>
+</ul>
+<h3 id="dokumentum-modell">Dokumentum modell</h3>
+<ul>
+<li><p>XML, JSON, stb. tárolására</p></li>
+<li><p>Önleíró, hierarchikus dokumentumok</p></li>
+<li><p>Kulcs-érték tárolók, ahol az érték megvizsgálható, maga a dokumentum</p></li>
+<li><p>Egyetlen dokumentum szintjén atomi tranzakciók</p></li>
+</ul>
+<h3 id="gráf-modell">Gráf modell</h3>
+<ul>
+<li><p>Minden csomópont egyedek tulajdonságokkal együtt történő leírása</p></li>
+<li><p>Élek irányítottak, egyedek kapcsolatait írja le, lehet típusuk, attribútumuk</p></li>
+<li><p>Egy lekérdezés egy bejárás</p></li>
+<li><p>Minden egy helyen, mivel az összekapcsolódó csomópontok miatt nem lehet több szerverre osztani</p></li>
+<li><p>Nehéz a skálázhatóság</p></li>
+</ul>
+<p><img decoding="async" src="./media/image95.png" style="width:4.34768in;height:3.432in" alt=""></p>
+<h2 id="nosql-adatmodellezés">NoSQL adatmodellezés</h2>
+<p>A relációs modellével szemben alkalmazásorientált megközelítést használunk</p>
+<ul>
+<li><p>A relációs modellezést az elérhető adatok szerkezete vezérli, „milyen válaszaim vannak?”</p></li>
+<li><p>A NoSQL modellezést az alkalmazásfüggő elérési minták (támogatandó lekérdezés fajtái) vezérlik, „milyen kérdéseim vannak?”</p></li>
+</ul>
+<p>Az adatszerkezetek és algoritmusok mélyebb megértését igénylik.</p>
+<p>Az adattöbbszörözés és denormalizáció alapértelmezés.</p>
+<h3 id="funkcionális-függés">Funkcionális függés</h3>
+<p>Az R két attribútumhalmaza, X és Y között , X → Y -nal jelölt funkcionális függés előír egy megszorítást azokra a lehetséges rekordokra, amelyek egy R fölötti r relációt alkothatnak. A megszorítás az, hogy bármely két, r-beli t<sub>1</sub> és t<sub>2</sub> rekord esetén, amelyekre t<sub>1</sub>[X] = t<sub>2</sub>[X] teljesül, teljesülnie kell t<sub>1</sub>[Y] = t<sub>2</sub>[Y] -nak is.</p>
+<h4 id="más-szavakkal">Más szavakkal</h4>
+<p>Egy R relációsémában X akkor és csak akkor határozza meg funkcionálisan Y-t, ha valahányszor r(R) két rekordja megegyezik az értékeken, szükségszerűen megegyezik az Y értékben is.</p>
+<h3 id="szabályok">Szabályok</h3>
+<ol type="1">
+<li><p><strong>Reflexivitás</strong>: Ha X ⊇ Y, akkor X → Y</p></li>
+<li><p><strong>Augmentivitás</strong>: { X → Y } ⊨ XZ → YZ</p></li>
+<li><p><strong>Tranzitivitás</strong>: { X → Y, Y → Z } ⊨ X → Z</p></li>
+<li><p><strong>Dekompozíció</strong>: { X → YZ } ⊨ X → Y</p></li>
+<li><p><strong>Additivitás</strong>: { X → Y, X → Z } ⊨ X → YZ</p></li>
+<li><p><strong>Pszeudotranzitivitás</strong>: { X → Y, WY → Z } ⊨ WX → Z</p></li>
+</ol>
+<p>1, 2 és 3 teljesülése esetén beszélünk <strong>Helyesség és teljességről</strong></p>
+<h2 id="koncepcionális-adatbázis-tervezés">Koncepcionális adatbázis-tervezés</h2>
+<ul>
+<li><p>Mi a feladat, mi a kisvilág</p></li>
+<li><p>Mik az üzleti igények</p></li>
+<li><p>Milyen funkciók, egyedek, tulajdonságok, kapcsolatok – Koncepcionális adatmodell elkészítése</p></li>
+<li><p>Műveletek / tranzakciók definiálása</p></li>
+<li><p>DBMS nyelvén logikai tervezés</p></li>
+<li><p>Logikai séma kialakítása – Ezt lefordítva a fizikai / belső séma</p></li>
+</ul>
+<h2 id="er-modell">ER-modell</h2>
+<h3 id="erős-gyenge-egyedtípus">Erős-gyenge egyedtípus</h3>
+<p>Azokat az egyedtípusokat, amelyek nem rendelkeznek saját kulcsattribútumokkal, gyenge egyedtípusoknak nevezzük. Ezzel ellentétben azokat a (hagyományos) egyedtípusokat, amelyeknek van kulcsattribútumuk, erős egyedtípusoknak nevezzük.</p>
+<p>A gyenge egyedtípusoknak részleges kulcsuk (diszkriminátoruk) van, amely azon attribútumok halmaza, amelyek egyértelműen azonosítják azokat a gyenge egyedeket, amelyek ugyanazon tulajdonságú egyedekhez kapcsolódnak.</p>
+<p><img decoding="async" src="./media/image96.png" style="width:3.43888in;height:1.96269in" alt=""></p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Szimbólum</strong></th>
+<th><strong>Jelentés</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img decoding="async" src="./media/image97.png" style="width:0.80519in;height:0.42101in" alt=""></td>
+<td>Egyedtípus</td>
+</tr>
+<tr class="even">
+<td><img decoding="async" src="./media/image98.png" style="width:0.72663in;height:0.42126in" alt=""></td>
+<td>Gyenge egyedtípus</td>
+</tr>
+<tr class="odd">
+<td><img decoding="async" src="./media/image99.png" style="width:0.4121in;height:0.42126in" alt=""></td>
+<td>Kapcsolattípus</td>
+</tr>
+<tr class="even">
+<td><img decoding="async" src="./media/image100.png" style="width:0.4215in;height:0.42126in" alt=""></td>
+<td>Azonosító kapcsolattípus</td>
+</tr>
+<tr class="odd">
+<td><img decoding="async" src="./media/image101.png" style="width:1.24325in;height:0.42126in" alt=""></td>
+<td>Attribútum</td>
+</tr>
+<tr class="even">
+<td><img decoding="async" src="./media/image102.png" style="width:1.18387in;height:0.42126in" alt=""></td>
+<td>Kulcsattribútum</td>
+</tr>
+<tr class="odd">
+<td><img decoding="async" src="./media/image103.png" style="width:1.02523in;height:0.42126in" alt=""></td>
+<td>Többértékű attribútum</td>
+</tr>
+<tr class="even">
+<td><img decoding="async" src="./media/image104.png" style="width:1.7in;height:0.55in" alt=""></td>
+<td>Összetett attribútum</td>
+</tr>
+<tr class="odd">
+<td><img decoding="async" src="./media/image105.png" style="width:1.19255in;height:0.42126in" alt=""></td>
+<td>Származtatott attribútum</td>
+</tr>
+<tr class="even">
+<td><img decoding="async" src="./media/image106.png" style="width:2.37664in;height:0.42126in" alt=""></td>
+<td>az E<sub>2</sub> egyedtípus totális résztvevője az R kapcsolatnak</td>
+</tr>
+<tr class="odd">
+<td><img decoding="async" src="./media/image107.png" style="width:2.40766in;height:0.42126in" alt=""></td>
+<td>az E<sub>1</sub> és E<sub>2</sub> egyedtípusok 1:N számosságú R kapcsolata</td>
+</tr>
+<tr class="even">
+<td><img decoding="async" src="./media/image108.png" style="width:1.80402in;height:0.42126in" alt=""></td>
+<td>az E egyedtípus R-beli részvételére vonatkozó strukturális magszorítás (min, max)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="er-modell-leképezése">ER-modell leképezése</h3>
+<ol type="1">
+<li><p>Erős egyedtípus leképezése</p></li>
+<li><p>Gyenge egyedtípusok leképezése</p></li>
+<li><p>Bináris 1:1 számosságú kapcsolattípusok leképezése</p>
+<ol type="a">
+<li><p>külső kulcs használata</p></li>
+<li><p>összevonás</p></li>
+<li><p>kereszthivatkozás vagy kapcsoló reláció használata</p></li>
+</ol></li>
+<li><p>Bináris 1:N kapcsolattípusok leképezése</p></li>
+<li><p>Bináris M:N kapcsolattípusok leképezése</p></li>
+<li><p>Többértékű attribútumok leképezése</p></li>
+<li><p>N-ed fokú kapcsolattípusok leképezése</p></li>
+</ol>
+<h2 id="ddl-dml-dcl">DDL, DML, DCL</h2>
+<h5 id="ddl-data-definition-language-1">DDL – Data definition language</h5>
+<p>Belső használat, koncepcionális séma definició, belső és külső definiálása, tehát adminok nyelve</p>
+<h5 id="dml-data-manipulation-language-1">DML – Data manipulation language</h5>
+<p>Adatbázisban való keresés, frissítés specifikálása – Lekérdező nyelvek</p>
+<h5 id="dcl-data-central-language">DCL – Data central language</h5>
+<p>Adatbázis felhasználók jogainak meghatározása – Grant / Revoke</p>
+<h3 id="egyszerű-lekérdezések">Egyszerű lekérdezések</h3>
+<p>SELECT * FROM R WHERE &lt;szelekciós_feltétel&gt;;</p>
+<p>σ(Osz = 4 AND Fizetés &gt; 325000) OR (Osz = 5 AND Fizetés &gt; 390000) (DOLGOZÓ)</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 14%" />
+<col style="width: 6%" />
+<col style="width: 8%" />
+<col style="width: 15%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Vnév</strong></th>
+<th><strong>Knév</strong></th>
+<th><strong><u>Szsz</u></strong></th>
+<th><strong>Szdátum</strong></th>
+<th><strong>Lakcím</strong></th>
+<th><strong>Nem</strong></th>
+<th><strong>Fizetés</strong></th>
+<th><strong>Főnök_szsz</strong></th>
+<th><strong>Osz</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Szabó</td>
+<td>Mária</td>
+<td>2 551208 2219</td>
+<td>1955. december 8.</td>
+<td>1097 Budapest</td>
+<td>N</td>
+<td>520000</td>
+<td>1 3711110 4519</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Takács</td>
+<td>József</td>
+<td>1 410620 4902</td>
+<td>1941 június 20.</td>
+<td>4027 Debrecen</td>
+<td>F</td>
+<td>559000</td>
+<td>1 3711110 4519</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Horváth</td>
+<td>Erzsébet</td>
+<td>2 620915 3134</td>
+<td>1962 szeptember 15.</td>
+<td>1092 Budapest</td>
+<td>N</td>
+<td>494000</td>
+<td>2 551208 2219</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="a-feladat-megoldása-sql-ben">A feladat megoldása SQL-ben:</h5>
+<p>SELECT * FROM DOLGOZO</p>
+<p>WHERE (Osz = 4 AND Fizetes &gt; 325000)</p>
+<p>OR (Osz = 5 AND Fizetes &gt; 390000);</p>
+<h4 id="több-összekapcsolás">Több összekapcsolás:</h4>
+<p>SELECT * FROM R NATURAL JOIN S;</p>
+<p>SELECT * FROM R INNER JOIN S USING(ID);</p>
+<p>SELECT * FROM R, S WHERE &lt;összekapcsolási_feltétel&gt;;</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-8-2/">← Előző<br><small>I-8.2 Informatikai biztonság</small></a><a class="next" href="../ii-2/">Következő →<br><small>II-2 Programozási nyelvek alapjai</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

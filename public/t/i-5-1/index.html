@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-5.1 Mátrixok – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-5-1">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-5.1</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#mátrix-fogalma">Mátrix fogalma</a></li><li class="lvl3"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl3"><a href="#mátrix-tulajdonságai">Mátrix tulajdonságai</a></li><li class="lvl2"><a href="#speciális-mátrixok">Speciális mátrixok</a></li><li class="lvl3"><a href="#transzponált-mátrix">Transzponált mátrix</a></li><li class="lvl3"><a href="#egységmátrix">Egységmátrix</a></li><li class="lvl3"><a href="#diagonális-mátrix">Diagonális mátrix</a></li><li class="lvl3"><a href="#nullmátrix-egymátrix">Nullmátrix / Egymátrix</a></li><li class="lvl3"><a href="#mátrixinvertálás-tulajdonságai">Mátrixinvertálás tulajdonságai</a></li><li class="lvl3"><a href="#determináns-kiszámítása">Determináns kiszámítása</a></li><li class="lvl3"><a href="#determináns-és-invertálás-kapcsolata">Determináns és invertálás kapcsolata</a></li><li class="lvl3"><a href="#mátrix-rangja">Mátrix rangja</a></li><li class="lvl3"><a href="#mátrix-mint-lineáris-transzformáció">Mátrix mint lineáris transzformáció</a></li><li class="lvl2"><a href="#sajátérték-sajátvektor">Sajátérték, sajátvektor</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-5.1 Mátrixok</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">5.1</h1>
+<p>Mátrix fogalma, műveletek, determináns, rang</p>
+<p>Speciális mátrixok, inverz</p>
+<p>Mátrix, mint lineáris transzformáció</p>
+<p>Sajátérték, sajátvektor</p>
+<h2 id="mátrix-fogalma">Mátrix fogalma</h2>
+<p><img decoding="async" src="./media/image50.png" style="width:4.35475in;height:2.07628in" alt=""></p>
+<h3 id="fogalmak">Fogalmak</h3>
+<ul>
+<li><p>Ha n = m, akkor a mátrix <strong>négyzetes</strong> vagy <strong>kvadratikus</strong></p></li>
+<li><p>Egy mátrix főátlója alatt az (a<sub>11</sub>, a<sub>22</sub>, a<sub>33</sub>, ... , a<sub>kk</sub>) szám k-ast értjük (k = min(m, n))</p></li>
+<li><p>Két mátrix <strong>egyenlő</strong>, ha azonos típusúak (ugyanannyi sor és oszlop) és a megfelelő elemeik megegyeznek</p></li>
+<li><p>Azon n x n -es mátrixot, melynek főátlóján csupa 1-es áll, minden más eleme 0, <strong>n-ed rendű</strong> vagy <strong>n-dimenziós egységmátrixnak</strong> hívjuk.</p></li>
+</ul>
+<p>Jele: E<sub>n</sub> vagy I<sub>n</sub></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><msub><mi>E</mi><mn>3</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E_{2} = \begin{pmatrix}
+1 &amp; 0 \\
+0 &amp; 1
+\end{pmatrix}\ \ \ \ \ E_{3} = \begin{pmatrix}
+1 &amp; 0 &amp; 0 \\
+0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{pmatrix}</annotation></semantics></math></p>
+<h3 id="műveletek">Műveletek</h3>
+<h4 id="összeadás">Összeadás</h4>
+<p>Csak azonos típusú mátrixokat tudunk összeadni.</p>
+<p>Legyenek A = (a<sub>ij</sub>), B = (b<sub>ij</sub>), C = (c<sub>ij</sub>) m x n-es mátrixok.</p>
+<p>Ekkor C = A + B, ha c<sub>ij</sub> = a<sub>ij</sub> + b<sub>ij</sub>; i = 1, ... ,m , j = 1, ... , n</p>
+<p>Megfelelő indexen lévő elemeket összeadjuk.</p>
+<h4 id="skalárral-való-szorzás">Skalárral való szorzás</h4>
+<p>Elemenként végezzük, azaz ha λ skalár, A = (a<sub>ij</sub>) egy m x n-es mátrix, akkor λA = (λ a<sub>ij</sub>),</p>
+<p>ami szintén egy m x n-es mátrix. Vagyis minden elemét megszorozzuk az adot skalárral.</p>
+<h4 id="mátrix-szorzás"><img decoding="async" src="./media/image51.png" style="width:2.52778in;height:2.58681in" alt="">Mátrix szorzás</h4>
+<p><img decoding="async" src="./media/image52.png" style="width:5.35292in;height:1.38479in" alt=""></p>
+<p>A B mátrixszorzás esetén A oszlopainak a száma meg kell egyezzen B sorainak számával, másképp nem végezhető el.</p>
+<h5 id="elvégezhető-mátrix-szorzások">Elvégezhető mátrix szorzások</h5>
+<p><img decoding="async" src="./media/image53.png" style="width:3.72669in;height:1.22282in" alt=""></p>
+<h3 id="mátrix-tulajdonságai">Mátrix tulajdonságai</h3>
+<p><img decoding="async" src="./media/image54.png" style="width:4.9931in;height:1.80949in" alt=""></p>
+<h2 id="speciális-mátrixok">Speciális mátrixok</h2>
+<h3 id="transzponált-mátrix">Transzponált mátrix</h3>
+<p>Legyen A egy m x n-es mátrix. Azt az A<strong><sup>T</sup></strong>-val jelölt n x m mátrixot, amelynek sorai A oszlopai, A transzponáltjának nevezzük.</p>
+<p>Ha A<strong><sup>T</sup></strong> = A, akkor A-t szimmetrikus mátrixnak nevezzük</p>
+<h4 id="tulajdonságok">Tulajdonságok</h4>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>T</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">{(A^{T})}^{T} = A</annotation></semantics></math></p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mo>=</mo><msup><mi>B</mi><mi>T</mi></msup><mo>*</mo><msup><mi>A</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">{(AB)}^{T} = B^{T}*A^{T}</annotation></semantics></math></p></li>
+</ul>
+<h3 id="egységmátrix">Egységmátrix</h3>
+<p>Az egységmátrix egy olyan négyzetes mátrix, amelyek főátlójában egyesek, mindenhol máshol nullák vannak</p>
+<h3 id="diagonális-mátrix">Diagonális mátrix</h3>
+<p>Egy olyan n-ed rendű mátrix, melyek a főátlón kívü az összes eleme 0.</p>
+<h3 id="nullmátrix-egymátrix">Nullmátrix / Egymátrix</h3>
+<p>Egy mátrix, melynek minden eleme 0/1</p>
+<h3 id="mátrixinvertálás-tulajdonságai">Mátrixinvertálás tulajdonságai</h3>
+<ul>
+<li><p>(A<strong><sup>-1</sup></strong>)<strong><sup>-1</sup></strong> = A</p></li>
+<li><p>A B létezik, (AB)<sup>-1</sup> = B<sup>-1</sup> * A<sup>-1</sup></p></li>
+<li><p>AT invertálható (A<sup>-1</sup>)<sup>T</sup> = (A<sup>T</sup>)<sup>-1</sup></p></li>
+</ul>
+<h3 id="determináns-kiszámítása">Determináns kiszámítása</h3>
+<h4 id="sarrus-szabály">Sarrus szabály</h4>
+<p><img decoding="async" src="./media/image55.png" style="width:6.24792in;height:0.98403in" alt=""></p>
+<h4 id="gauss-elimináció">Gauss elimináció</h4>
+<p>Lásd: 7. tétel</p>
+<h4 id="kifejtési-tétel">Kifejtési tétel</h4>
+<p><img decoding="async" src="./media/image56.png" style="width:6.25625in;height:2.98403in" alt=""></p>
+<h4 id="determináns-tulajdonságai">Determináns tulajdonságai</h4>
+<ul>
+<li><p>Egységmátrix determinánsa <strong>1</strong></p></li>
+<li><p>Diagonális mátrix determinánsa a főátló elemeinek szorzata</p></li>
+<li><p>Háromszögmátrix determinánsa a főátlón levő elemek szorzata – Gauss elimináció</p></li>
+</ul>
+<h4 id="determináns-szorzástétele">Determináns szorzástétele</h4>
+<p>Ha A és B azonos rendű négyzetes mátrixok, akkor det(AB) = det(A) x det(B)</p>
+<h4 id="fun-fact">Fun fact</h4>
+<p>Mátrix determinánsa nem változik, ha egy sorához hozzáadjuk egy másik sor λ-szorosát.</p>
+<p>A determináns (-1)-szeresére változik, ha a mátrix két sorát felcseréljük.</p>
+<p>Háromszögmátrix determinánsa a főátlóbeli elemek szorzata.</p>
+<h3 id="determináns-és-invertálás-kapcsolata">Determináns és invertálás kapcsolata</h3>
+<p>A négyzetes mátrix <strong>szinguláris</strong>, ha det(A) = 0, ellenkező esetben A <strong>reguláris.</strong></p>
+<h4 id="tétel">Tétel</h4>
+<p>Egy négyzetes mátrix pontosan akkor <strong>invertálható</strong>, ha <strong>reguláris.</strong></p>
+<p>Csak olyan mátrixnak van inverze, aminek determinánsa nem nulla.</p>
+<h5 id="notes">Notes</h5>
+<p>det(A) x det(A<sup>-1</sup>) = det(E) = 1</p>
+<p>det(A)<sup>-1</sup> = det(A<sup>-1</sup>) → A és A<sup>-1</sup> determinánsa egymás reciproka</p>
+<h3 id="mátrix-rangja">Mátrix rangja</h3>
+<p>Egy mátrix rangja alatt a mátrix sorai/oszlopai, mint vektorok által alkotott vektorrendszer rangját értjük.</p>
+<p>Mátrix rangja megegyezik a lineárisan független oszlopok számával.</p>
+<p>A rangot is Gauss-elimináció segitségével tudjuk számolni.</p>
+<p>Az alábbi átalakítások nem változtatják meg a mátrix rangját:</p>
+<ul>
+<li><p>Egy sor szorzása λ ≠ 0-val</p></li>
+<li><p>Egy sorhoz hozzáadni egy másik sor λ-szorosát</p></li>
+<li><p>Sorok sorrendjének megváltoztatása</p></li>
+</ul>
+<h3 id="mátrix-mint-lineáris-transzformáció">Mátrix mint lineáris transzformáció</h3>
+<p>Ha A ∈ R<strong><sup>m x n</sup></strong>, akkor A minden n elemű oszlopvektorhoz hozzárendel egy m elemű oszlopvektort.</p>
+<h2 id="sajátérték-sajátvektor">Sajátérték, sajátvektor</h2>
+<p>Legyen A egy n x n-es mátrix. Egy nemnulla x vektor az A sajátvektora, ha létezik olyan λ skalár, hogy</p>
+<p>Ax = ʎx ↔︎ (A - ʎE) = 0</p>
+<p>Ekkor λ az A mátrix x sajátvektorához tartozó sajátértéke.</p>
+<p>Adott λ sajátérték esetén egy homogén lineáris egyenletrendszer nemtriviális megoldásai adják a sajátvektorokat. Pontosan akkor létezik nemtriviális megoldás, ha det(A - ʎE) = 0 (karakterisztikus egyenlet)</p>
+<p><img decoding="async" src="./media/image57.png" style="width:6.26806in;height:2.10278in" alt=""></p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-4-2/">← Előző<br><small>I-4.2 Állapottér, kereső eljárások</small></a><a class="next" href="../i-5-2/">Következő →<br><small>I-5.2 Intelligens ágensek, megerősítéses tanulás</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

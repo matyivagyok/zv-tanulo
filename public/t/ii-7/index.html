@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>II-7 Web alapjai – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="ii-7">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">II-7</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#alapfogalmak">Alapfogalmak</a></li><li class="lvl2"><a href="#web-szabványok">Web szabványok</a></li><li class="lvl3"><a href="#szabványtípusok">Szabványtípusok</a></li><li class="lvl2"><a href="#szabványokért-felelő-szervezetek">Szabványokért felelő szervezetek</a></li><li class="lvl3"><a href="#iana-internet-assigned-numbers-authority">IANA – Internet Assigned Numbers Authority</a></li><li class="lvl3"><a href="#ietf-internet-engineering-task-force">IETF – Internet Engineering Task Force</a></li><li class="lvl3"><a href="#w3c-world-wide-web-consortium">W3C – World Wide Web Consortium</a></li><li class="lvl3"><a href="#whatwg-web-hypertext-application-technology-working-group">WHATWG – Web Hypertext Application Technology Working Group</a></li><li class="lvl2"><a href="#uri-k-felépítéseik">URI-k, felépítéseik</a></li><li class="lvl3"><a href="#uri-két-fajtája">URI két fajtája</a></li><li class="lvl3"><a href="#uri-felépítés-szintaxis">URI felépítés, szintaxis</a></li><li class="lvl2"><a href="#http">HTTP</a></li><li class="lvl3"><a href="#http-metódusok">HTTP Metódusok</a></li><li class="lvl3"><a href="#állapotkódok">Állapotkódok</a></li><li class="lvl3"><a href="#tartalomegyeztetés">Tartalomegyeztetés</a></li><li class="lvl3"><a href="#sütik">Sütik</a></li><li class="lvl2"><a href="#web-jelölőnyelvei">Web jelölőnyelvei</a></li><li class="lvl3"><a href="#xml">XML</a></li><li class="lvl3"><a href="#html-1">HTML</a></li><li class="lvl3"><a href="#dom-document-object-model">DOM – Document Object Model</a></li><li class="lvl3"><a href="#stíluslap-nyelvek-css">Stíluslap nyelvek – CSS</a></li><li class="lvl2"><a href="#json-javascript-object-notation">JSON – JavaScript Object Notation</a></li><li class="lvl3"><a href="#json-vs-xml">JSON vs XML</a></li><li class="lvl3"><a href="#típusok">Típusok</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">II. rész</p>
+      <h1 class="tetel-title">II-7 Web alapjai</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">7.</h1>
+<p>Web működésének alapjai. Web szabványok, szabványügyi szervezetek</p>
+<p>URI-k, felépítésük</p>
+<p>HTTP kérések és válaszok felépítése, metódusok, állapotkódok, tartalomegyeztetés</p>
+<p>Sütik, A web jelölőnyelvei: XML / HTML dokumentumok felépítése</p>
+<p>Stíluslap(XDDDD) nyelvek</p>
+<p>JSON</p>
+<h2 id="alapfogalmak">Alapfogalmak</h2>
+<h5 id="uri">URI</h5>
+<p>Weben használt globális azonosító</p>
+<h5 id="erőforrások">Erőforrások</h5>
+<p>Bármi ami azonosítható URI-val</p>
+<h5 id="információ-erőforrás">Információ erőforrás</h5>
+<p>Erőforrás, melynek minden lényeges jellemzője továbbítható egy üzenetben</p>
+<h5 id="web">Web</h5>
+<p>Az információs tér, melynek lényeges elemeit URI-k azonosítják</p>
+<h5 id="reprezentáció">Reprezentáció</h5>
+<p>Erőforrás állapotról információkat kódoló adatok</p>
+<h5 id="tartalomegyeztetés-content-negotiation">Tartalomegyeztetés – Content Negotiation</h5>
+<p>Egy erőforráshoz több reprezentáció kínálása, ezek közül a megfelelő kiválasztása</p>
+<h5 id="hivatkozás-feloldás-dereferencing">Hivatkozás feloldás – Dereferencing</h5>
+<p>URI használata a hivatkozott erőforrás eléréséhez</p>
+<h5 id="web-agent">Web Agent</h5>
+<p>A weben egy entitás/folyamat nevében cselekvő szoftver</p>
+<h5 id="user-agent">User Agent</h5>
+<p>Egy személy nevében cselekvő szoftver</p>
+<h5 id="azonosítás">Azonosítás</h5>
+<p>Erőforrások azonosítása URI-val történik</p>
+<h5 id="kölcsönhatás">Kölcsönhatás</h5>
+<p>Web agentek protokollokkal (HTTP(S)) lépnek kölcsönhatásba – kommunikálnak</p>
+<h5 id="üzenet">Üzenet</h5>
+<p>Adatok és metaadatok összessége</p>
+<h5 id="adatformátumok">Adatformátumok</h5>
+<p>A protokoll korlátozza az üzenetek formátumát – A web nem</p>
+<h2 id="section-1"></h2>
+<h2 id="web-szabványok">Web szabványok</h2>
+<p>Egy olyan dokumentum, mely követelményeket, erőforrásokat, irányelveket és jellemzőket fogalmaz meg, melyek következetesen használhatóak annak biztosítására, hogy minden rendeltetésszerűen működik.</p>
+<h3 id="szabványtípusok">Szabványtípusok</h3>
+<h5 id="de-facto-gyakorlatban-használt">De-Facto – Gyakorlatban használt</h5>
+<p>Gyakori használatból, piaci elfogadottságból származnak – QWERTY, PDF (2008 előtt)</p>
+<h5 id="de-jure-jogszabályban-rögzített">De-Jure – Jogszabályban rögzített</h5>
+<p>Helyi, állami és/vagy nemzetközi szabványok által előírt szabányok – SI, PDF (2008 után)</p>
+<h5 id="önkéntes-közmegegyezés">Önkéntes közmegegyezés</h5>
+<p>Magánintézmények, szakmai szervezet, egyesület által meghatározott szabványok</p>
+<h2 id="szabványokért-felelő-szervezetek">Szabványokért felelő szervezetek</h2>
+<h3 id="iana-internet-assigned-numbers-authority">IANA – Internet Assigned Numbers Authority</h3>
+<p>Internet működésének alapjául szolgáló kódok és számok kiosztását koordinálja</p>
+<ul>
+<li><p>DNS gyökérzóna felügyelete, .int és ? felső szintű tartományok üzemeltetése</p></li>
+<li><p>IP címek kiosztása, globális koordinálása</p></li>
+<li><p>Nyilvántartja a különböző internet protokollokhoz használt kódokat és számokat</p></li>
+</ul>
+<p>Non-profit cég, ICANN része</p>
+<h3 id="ietf-internet-engineering-task-force">IETF – Internet Engineering Task Force</h3>
+<p>Internet mérnöki munkacsoport, internet szabványokat fejleszti, mint a TCP/IP</p>
+<p>Nincs tagság, tagsági díj, munkacsoportokban dolgoznak</p>
+<p>RFC-kben publikálják a szabványokhoz kötődő specifikációkat</p>
+<h3 id="w3c-world-wide-web-consortium">W3C – World Wide Web Consortium</h3>
+<p>Nemzetközi közösség, ahol tagszervezetek, főállási alkalmazottak és a nyilvánosság munkálkodnak együtt webszabványok fejlesztésén.</p>
+<h5 id="elvei">Elvei </h5>
+<ul>
+<li><p>Web mindenkinek</p></li>
+<li><p>Web mindenhol</p></li>
+<li><p>472 tagszervezet</p></li>
+<li><p>44 munkacsoport</p></li>
+</ul>
+<h5 id="ajánlások-szintjei">Ajánlások szintjei</h5>
+<ul>
+<li><p>Munkaterv – Közösségek megtekintésére közzétett dokumentum</p></li>
+<li><p>Előzetes javaslatterv – Széles körben áttekintett dokumentum, implementációs tapasztalatok szerzése a cél</p></li>
+<li><p>Javaslatterv – Megfelelő minőségű, hogy ajánlás legyen</p></li>
+<li><p>Ajánlás – Széles körben alkalmazható webszabvány</p>
+<ul>
+<li><p>Túlhaladott – van újabb verzió</p></li>
+<li><p>Elavult – már nem ajánlja a W3C</p></li>
+</ul></li>
+<li><p>Csoportos feljegyzés – Nem hivatalos szabvány, legjobb gyakorlatok</p></li>
+</ul>
+<h3 id="whatwg-web-hypertext-application-technology-working-group">WHATWG – Web Hypertext Application Technology Working Group</h3>
+<p>DOM, HTML, URL</p>
+<h2 id="uri-k-felépítéseik">URI-k, felépítéseik</h2>
+<p>URI – Uniform Resource Identifier / Egységes erőforrásazonosító</p>
+<p>Absztrakt, vagy fizikai erőforrást azonosító karaktersorozat</p>
+<p>Nem minden erőforrás a weben, ezeknek is van URI-ja</p>
+<p>Minden URI egy sémával kezdődik</p>
+<h5 id="uri-sémák">URI sémák</h5>
+<ul>
+<li><p>file:</p></li>
+<li><p>http/https:</p></li>
+<li><p>mailto:</p></li>
+<li><p>about:</p></li>
+</ul>
+<h3 id="uri-két-fajtája">URI két fajtája</h3>
+<h5 id="url-uniform-resource-allocator">URL – Uniform Resource Allocator</h5>
+<p>Erőforrás azonosítása az elérés módjával</p>
+<h5 id="urn-uniform-resource-name">URN – Uniform Resource Name</h5>
+<p>Erőforrás helytől független tartós azonosítása, mára értelmét vesztette</p>
+<h3 id="uri-felépítés-szintaxis">URI felépítés, szintaxis</h3>
+<p>Hierarchikus felépítés balról jobbra, fontossági sorrendben</p>
+<h4 id="általános-szintaxis">Általános szintaxis</h4>
+<p>séma ’:’ hierarchikus rész [’?’ lekérdezés][’#’ erőforrásrész]</p>
+<p>A hierarchikus rész egy autoritás (authority) és egy útvonal (path) komponenst tartalmazhat, szintaxisa:</p>
+<p>’//’ autoritás útvonal vagy útvonal</p>
+<p>Ha van autoritás komponens, akkor az útvonal üres kell legyen, vagy a ’/’ karakterrel kell kezdődjön.</p>
+<p>Ha nincss autoritás komponens, akkor az útvonal nem kezdődhet ’//’-el.</p>
+<h4 id="hierarchikus-rész">Hierarchikus rész</h4>
+<h5 id="autoritás">Autoritás</h5>
+<p>[userinfo ’@’] host [’:’ port]</p>
+<h5 id="útvonal">Útvonal</h5>
+<p>/aasdasd/asdasd1/...</p>
+<p><img decoding="async" src="./media/image130.png" style="width:3.90592in;height:1.91791in" alt=""></p>
+<h2 id="http">HTTP</h2>
+<p>Állapot nélküli alkalmazásszintű kérés/válasz protokollok családja, melyek közös általános interfésszel, kiterjeszthető szemantikával és önleíró üzenetekkel teszik lehetővé a rugalmas interakciót hálózat alapú módszerekkel.</p>
+<p>IETF és W3C közösen fejleszti</p>
+<p><img decoding="async" src="./media/image131.png" style="width:4.78261in;height:2.43745in" alt=""></p>
+<h5 id="jellemzők">Jellemzők</h5>
+<ul>
+<li><p>Egységes interface</p></li>
+<li><p>Kliens-szerver modellen alapuló kérés/válasz protokoll – Minden leíró a többitől külön értelmezhető</p></li>
+<li><p>Állapotnélküli protokoll</p></li>
+<li><p>Kiterjeszthető</p></li>
+</ul>
+<h5 id="üzenet-absztrakciója">Üzenet absztrakciója</h5>
+<ul>
+<li><p>Vezérlő adatok – Metódus, kérés cél, verzió</p></li>
+<li><p>Fejléc szakasz – Mezők, Metaadatok (Contet Type, Date, User-Agent, Last-Modified)</p></li>
+<li><p>Tartalom</p></li>
+<li><p>Lezáró szakasz</p></li>
+</ul>
+<h3 id="http-metódusok">HTTP Metódusok</h3>
+<p>Ezek jelentik a HTTP metódusok célját, minden szervernek támogatnia kell:</p>
+<ul>
+<li><p>CONNECT</p></li>
+<li><p>DELETE</p></li>
+<li><p>GET</p></li>
+<li><p>HEAD</p></li>
+<li><p>OPTIONS</p></li>
+<li><p>POST</p></li>
+<li><p>PUT</p></li>
+<li><p>TRACE</p></li>
+</ul>
+<h4 id="get">GET</h4>
+<p>Az erőforrás aktuális kiválasztott reprezentációjának átvitelével kérelmezi.</p>
+<p>Információ-visszakeresés/lekérés elsődleges mechanizmusa.</p>
+<h4 id="head">HEAD</h4>
+<p>GET Metódus, de szerver tartalmat nem küldhet a válaszban.</p>
+<p>Metaadatok szerzése a reprezentációról, tartalom nélkül.</p>
+<h4 id="post">POST</h4>
+<p>Kérelmezi, hogy a cél erőforrás dolgozza fel a kérésben mellékelt információt</p>
+<h5 id="felhasználásai">Felhasználásai</h5>
+<ul>
+<li><p>Űrlap adatok</p></li>
+<li><p>Új erőforrás létrehozása / adat hozzáfűzése</p></li>
+</ul>
+<h4 id="put">PUT</h4>
+<p>Kérelmezi, hogy kerüljön létrehozásra / helyettesítésre a cél erőforrás állapota, a mellékelt reprezentáció alapján</p>
+<p><strong>POST</strong> kezeli az erőforrást, <strong>PUT</strong> állapotot helyettesít</p>
+<h4 id="delete">DELETE </h4>
+<p>Nem sok erőforrás engedi</p>
+<h4 id="options">OPTIONS</h4>
+<p>Erőforrás kommunikációs akciónál rendelkezésre álló információt kér</p>
+<p>Fejléc mezők lekérése</p>
+<h3 id="állapotkódok">Állapotkódok</h3>
+<p>Egy HTTP kérés eredményét írja le – [100, 599]</p>
+<h4 id="xx">1xx</h4>
+<p>Informáló, kapcsolat állapotát írja le</p>
+<h4 id="xx-1">2xx</h4>
+<p>Siker, kérés sikeresen fogadva</p>
+<h4 id="xx-2">3xx</h4>
+<p>Átirányítás, User Agent további műveleteket hajt végre</p>
+<h4 id="xx-3">4xx</h4>
+<p>Kliens hiba, kliens kérés rossz szintaxisú, vagy nem teljesíthető</p>
+<h4 id="xx-4">5xx</h4>
+<p>Szerver hiba, a szerver nem teljesített egy érvényes kérést</p>
+<h3 id="tartalomegyeztetés">Tartalomegyeztetés</h3>
+<h4 id="proaktív-egyeztetés-szerver-vezérelt">Proaktív egyeztetés – Szerver vezérelt</h4>
+<p>Szerver választja ki a reprezentációt User Agent preferenciái alapján</p>
+<h5 id="előnyös-amikor">Előnyös amikor</h5>
+<ul>
+<li><p>Nehéz leírni User Agentnek a reprezentációk közüli választás algoritmusát.</p></li>
+<li><p>Egy kérés-választ meg akarunk spórolni.</p></li>
+</ul>
+<h5 id="hátrányok">Hátrányok</h5>
+<ul>
+<li><p>Szervernek nehéz meghatározni mi a megfelelő tetszőleges felhasználónak</p></li>
+<li><p>Nem hatékony minden kérésben leírni az ágens képességeit</p></li>
+<li><p>Bonyolítja az eredet szerver megvalósítását és a válaszadó algoritmusokat</p></li>
+<li><p>Korlátozza a változók újrafelhasználhatóságát</p></li>
+</ul>
+<h4 id="reaktív-egyeztetés-ágens-vezérelt">Reaktív egyeztetés – Ágens vezérelt</h4>
+<p>Szerver választásra kínálja a User Agentnek a reprezentációk listáját</p>
+<h5 id="előnyős-ha">Előnyős ha</h5>
+<ul>
+<li><p>Általános használt dimenziók mentén válaszoltak</p></li>
+<li><p>Eredet szerver nem képes User Agent képeségeinek megállapítására</p></li>
+</ul>
+<h5 id="hátrányok-1">Hátrányok</h5>
+<ul>
+<li><p>További kérést kell végrehajtani</p></li>
+<li><p>HTTP nem határoz meg mechanizmust automatikus kiválasztásra</p></li>
+</ul>
+<h4 id="tartalomegyeztetési-mérnök">Tartalomegyeztetési mérnök</h4>
+<ul>
+<li><p>Accept</p></li>
+<li><p>Accept-charset</p></li>
+<li><p>Accept-Encoding</p></li>
+<li><p>Accept-Language</p></li>
+</ul>
+<h3 id="sütik">Sütik</h3>
+<p>Egy név-érték pár és kapcsolódó metaadatok melyeket egy eredet szerver egy válasz Set-Cookie fejlécmezőben küld a User Agentnek.</p>
+<p>User kérésekben a Cookie mezőben küldjük vissza a szervernek a név-érték párt.</p>
+<h4 id="felhasználás">Felhasználás</h4>
+<h5 id="munkamenet-kezelés">Munkamenet kezelés </h5>
+<p>Bejelentkezve maradás</p>
+<h5 id="testreszabás">Testreszabás</h5>
+<h5 id="felhasználó-követés">Felhasználó követés</h5>
+<p>Reklámok</p>
+<h4 id="attribútumok">Attribútumok</h4>
+<ul>
+<li><p>Expires</p></li>
+<li><p>Max-Age</p></li>
+<li><p>Domain</p></li>
+<li><p>Path</p></li>
+<li><p>Secure</p></li>
+<li><p>HTTPOnly</p></li>
+</ul>
+<h2 id="web-jelölőnyelvei">Web jelölőnyelvei</h2>
+<h3 id="xml">XML</h3>
+<p>Általános célú jelölőnyelv – Szöveg annotálására szolgáló számitőgépes nyelvek</p>
+<p>Szintaxis strukturált dokumentumok ábrázolására, melyek lehetővé teszik az automatikus feldolgozást.</p>
+<h4 id="elemek">Elemek</h4>
+<p>Minden elemet nyitó és záró címke határol, vagy egyetlen üres címke.</p>
+<h4 id="jólformáltság">Jólformáltság</h4>
+<ul>
+<li><p>Gyökérelem legfelül</p></li>
+<li><p>Megfelelő egymásba ágyazás</p></li>
+<li><p>Minden nyitó cimkéhez záró megegyezik</p></li>
+<li><p>Hivatkozott elemek is jólformáltak</p></li>
+</ul>
+<h4 id="dokumentumtípus-definició-dtd">Dokumentumtípus-definició – DTD </h4>
+<p>Egy sablon, deklarációkból áll</p>
+<h4 id="xml-vs-html">XML vs HTML</h4>
+<h5 id="xml-1">XML</h5>
+<ul>
+<li><p>Nincs előre definiált címkekészlet</p></li>
+<li><p>Célja adatok leírása</p></li>
+<li><p>Adatcsere formátumként használják</p></li>
+</ul>
+<h5 id="html">HTML</h5>
+<ul>
+<li><p>Előre definiált címkekészlet használata</p></li>
+<li><p>Célja információ megjelenítés</p></li>
+<li><p>Egy prezentációs nyelv</p></li>
+<li><p>Tekinthető az XML egy speciális alkalmazásának (XHTML)</p></li>
+</ul>
+<h3 id="html-1">HTML</h3>
+<p>A HTML a Web elsődleges leíró nyelve</p>
+<p>Régen XHTML volt, mely egy szigorúbb szabályokkal rendelkező XML.</p>
+<p>Most HTML5-t használunk – Dokumentumok leírására használt absztrakt nyelvet határoz meg.</p>
+<p>HTML-ben elemeknek attribútumnak és attribútumértéknek meghatározott szemantikája van.</p>
+<p>Ezen elemeket csakis rendeltetés szerűen szabad használni.</p>
+<p><img decoding="async" src="./media/image132.png" style="width:2.85821in;height:2.53542in" alt=""></p>
+<h3 id="dom-document-object-model">DOM – Document Object Model</h3>
+<p>Egy DOM fa egy dokumentum memóriabeli ábrázolása</p>
+<p>Egy API lényegében dokumentumok eléréséhez, manipulálásához</p>
+<p>Minden ilyen dokumentumot egy fa ábrázol, mely az alábbi fajta csomópontokból állnak</p>
+<ul>
+<li><p>Document</p></li>
+<li><p>DocumentType</p></li>
+<li><p>DocumentFragment</p></li>
+<li><p>Element</p></li>
+<li><p>Text</p></li>
+<li><p>ProcessingInstruction</p></li>
+<li><p>Comment</p></li>
+</ul>
+<h3 id="stíluslap-nyelvek-css">Stíluslap nyelvek – CSS</h3>
+<p>Strukturált dokumentumok (XML, HTML) megjelenítését leíró nyelv.</p>
+<p>Cél a tartalom és a megjelenítés szétválasztása</p>
+<p>Legfrissebb a CSS Level 3 – Moduláris felépítésű</p>
+<h4 id="dobozmodell">Dobozmodell</h4>
+<p><img decoding="async" src="./media/image133.png" style="width:1.90556in;height:1.12292in" alt="">Fa struktúrájú dokumentumokból dobozfát állít elő, mely a dokumentum formázási szerkezetét ábrázolja</p>
+<h4 id="tulajdonságok">Tulajdonságok</h4>
+<p>CSS által definiált paraméterek mellyel a megjelenítés vezérelhető</p>
+<p>Név-Érték párok – Léteznek összevont tulajdonságok</p>
+<h4 id="szelektorok">Szelektorok</h4>
+<p><strong>Mintaillesztés</strong> – Meghatározzák egy szabály mely elemekre vonatkozik</p>
+<h5 id="típusai">Típusai</h5>
+<ul>
+<li><p>Egyszerű</p></li>
+<li><p>Összetett: Kombinátorok: <strong>&gt; + &lt;</strong></p></li>
+<li><p>Típuskiválaszók: <strong>p, a, ...</strong></p></li>
+<li><p>Általános kiválasztók: <strong>*</strong></p></li>
+<li><p>Attribútumkiválasztók</p></li>
+<li><p>Osztálykiválasztók</p></li>
+<li><p>ID kiválasztók</p></li>
+<li><p>Pszeudo dolgok: :hover, :active, :nth-child, ::first letter</p></li>
+</ul>
+<h5 id="kombinátorok">Kombinátorok</h5>
+<ul>
+<li><p>Space / nincs semmi – Leszármazott</p></li>
+<li><p>Gyermek - <strong>&gt;</strong></p></li>
+<li><p>Szomszéd, testvér - <strong>+</strong></p></li>
+<li><p>Általános testvér - <strong>~</strong></p></li>
+</ul>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>thead th { background-color: darkgrey }</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>nav &gt; div { display: inline }</td>
+</tr>
+<tr class="even">
+<td>p &gt; img:only-child { margin-left: 0 }</td>
+</tr>
+<tr class="odd">
+<td>h1 + p { text-indent: 0 }</td>
+</tr>
+<tr class="even">
+<td>img ~ span { color: red }</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="specifikusság">Specifikusság</h4>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Kiválasztó</strong></th>
+<th><strong>Specifikusság</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>*</td>
+<td>(<em>a</em> = 0, <em>b</em> = 0, <em>c</em> = 0)</td>
+</tr>
+<tr class="even">
+<td>div</td>
+<td>(<em>a</em> = 0, <em>b</em> = 0, <em>c</em> = 1)</td>
+</tr>
+<tr class="odd">
+<td>p::first-letter</td>
+<td>(<em>a</em> = 0, <em>b</em> = 0, <em>c</em> = 2)</td>
+</tr>
+<tr class="even">
+<td>a img</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>h1 + p</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>div[class=nav]</td>
+<td>(<em>a</em> = 0, <em>b</em> = 1, <em>c</em> = 1)</td>
+</tr>
+<tr class="odd">
+<td>div.nav</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>#main *:lang(en)</td>
+<td>(<em>a</em> = 1, <em>b</em> = 1, <em>c</em> = 0)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="json-javascript-object-notation">JSON – JavaScript Object Notation</h2>
+<ul>
+<li><p>Lightweight szöveges nyelvfüggetlen adatcsere formátum</p></li>
+<li><p>Strukturált adatok ábrázolására szolgál</p></li>
+<li><p>Ember számára könnyen olvasható, szoftverek által könnyen kezelhető</p></li>
+</ul>
+<h3 id="json-vs-xml">JSON vs XML</h3>
+<ul>
+<li><p>JSON az XML előnyeit kínálja a hátrányai nélkül</p></li>
+<li><p>JSON adat-orientált, XML dokumentum-orientált</p></li>
+<li><p>JSON jobb</p></li>
+</ul>
+<h4 id="közös-jellemző">Közös jellemző</h4>
+<ul>
+<li><p>Egyszerűség</p></li>
+<li><p>Embereknek is könnyű írni/olvasni</p></li>
+<li><p>Interoperabilitás</p></li>
+<li><p>Önleíró adatbázis</p></li>
+<li><p>Szoftverek által könnyen kezelhető</p></li>
+<li><p>Nyíltság</p></li>
+<li><p>Univerzális adatcsere formátum</p></li>
+</ul>
+<h3 id="típusok">Típusok</h3>
+<h5 id="primitív">Primitív</h5>
+<ul>
+<li><p>Stringek</p></li>
+<li><p>Számok</p></li>
+<li><p>Logikai érték</p></li>
+<li><p>Null</p></li>
+</ul>
+<h5 id="strukturált">Strukturált</h5>
+<ul>
+<li><p>Tömbök</p></li>
+<li><p>Objektumok</p></li>
+</ul>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../ii-6/">← Előző<br><small>II-6 Szoftverfejlesztési módszertanok</small></a><a class="next" href="../ii-8/">Következő →<br><small>II-8 Számítógép-hálózatok</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>II-8 Számítógép-hálózatok – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="ii-8">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">II-8</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#hálózati-alapfogalmak">Hálózati alapfogalmak</a></li><li class="lvl3"><a href="#számitógép-hálózat">Számitógép hálózat</a></li><li class="lvl3"><a href="#célok">Célok</a></li><li class="lvl3"><a href="#hálózat-összetevői">Hálózat összetevői</a></li><li class="lvl2"><a href="#kommunikációs-alapfogalmak">Kommunikációs alapfogalmak</a></li><li class="lvl3"><a href="#csomópont">Csomópont</a></li><li class="lvl3"><a href="#adatátvitel">Adatátvitel</a></li><li class="lvl3"><a href="#jel">Jel</a></li><li class="lvl3"><a href="#kapcsolódó-módok">Kapcsolódó módok</a></li><li class="lvl2"><a href="#hálózatok-osztályozási-szempontjai">Hálózatok osztályozási szempontjai</a></li><li class="lvl3"><a href="#lefedett-fizikai-terület-mérete-alapján">Lefedett fizikai terület mérete alapján</a></li><li class="lvl3"><a href="#adatátviteli-ráta-szerint">Adatátviteli ráta szerint</a></li><li class="lvl3"><a href="#tulajdonjog-szerint">Tulajdonjog szerint</a></li><li class="lvl3"><a href="#mobilitás">Mobilitás</a></li><li class="lvl2"><a href="#hálózati-rétegmodellek">Hálózati rétegmodellek</a></li><li class="lvl3"><a href="#általános-rétegelt-architektúra">Általános rétegelt architektúra</a></li><li class="lvl3"><a href="#iso-osi-modell">ISO – OSI modell</a></li><li class="lvl2"><a href="#hálózati-köztes-csomópont-típusok">Hálózati köztes csomópont típusok</a></li><li class="lvl2"><a href="#ip-technológia">IP technológia</a></li><li class="lvl3"><a href="#ip-címzés">IP címzés</a></li><li class="lvl3"><a href="#ip-vezérlő-mechanizmusok-icmp">IP vezérlő mechanizmusok – ICMP</a></li><li class="lvl2"><a href="#forgalomirányítás">Forgalomirányítás</a></li><li class="lvl3"><a href="#fogalma">Fogalma</a></li><li class="lvl3"><a href="#routing-tábla">Routing tábla</a></li><li class="lvl3"><a href="#forgalomirányítási-osztályok">Forgalomirányítási osztályok</a></li><li class="lvl3"><a href="#távolságvektor-alapú-forgalomirányítás">Távolságvektor alapú forgalomirányítás</a></li><li class="lvl3"><a href="#link-állapot-alapú-forgalomirányítás">Link-állapot alapú forgalomirányítás</a></li><li class="lvl3"><a href="#transzport-protokollok-ip-felett">Transzport protokollok IP felett</a></li><li class="lvl3"><a href="#transzport-protokollok-szolgáltatásai">Transzport protokollok szolgáltatásai</a></li><li class="lvl2"><a href="#udp-user-datagram-protocol">UDP – User Datagram Protocol</a></li><li class="lvl3"><a href="#alkalmazások-jellemzői">Alkalmazások jellemzői</a></li><li class="lvl3"><a href="#tcp-transmission-control-protocol">TCP – Transmission Control Protocol</a></li><li class="lvl2"><a href="#protokollok-összehasonlítása">Protokollok összehasonlítása</a></li><li class="lvl2"><a href="#szegmens-fejrész-ellenörző-összeg-számolási-algoritmusa-udp-és-tcp-esetén">Szegmens fejrész ellenörző összeg számolási algoritmusa (UDP és TCP esetén)</a></li><li class="lvl3"><a href="#álfejrész-pseudo-header">Álfejrész (Pseudo Header)</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">II. rész</p>
+      <h1 class="tetel-title">II-8 Számítógép-hálózatok</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">8.</h1>
+<p>Számítógép hálózatok osztályozási szempontjai</p>
+<p>Hálózati rétegmodellek</p>
+<p>IP technológia címzési rendszere és vezérelve</p>
+<p>Forgalomirányítás elve és az útválasztási kategóriák jellemzése</p>
+<p>TCP és UDP mechanizmusok</p>
+<h2 id="hálózati-alapfogalmak">Hálózati alapfogalmak</h2>
+<h3 id="számitógép-hálózat">Számitógép hálózat</h3>
+<p>Autonóm gépek összekapcsolt rendszere, valamilyen közös alkalmazás céljából</p>
+<p><strong>vagy</strong></p>
+<p>Számitógépek valamilyen adatátviteli módszerrel megvalósított összekapcsolása</p>
+<h3 id="célok">Célok</h3>
+<ul>
+<li><p>Kommunikáció</p></li>
+<li><p>Erőforrásmegosztás</p></li>
+<li><p>Skálázhatóság</p></li>
+<li><p>Takarékosság</p></li>
+</ul>
+<h3 id="hálózat-összetevői">Hálózat összetevői</h3>
+<ul>
+<li><p>Perifériák</p></li>
+<li><p>Számítógépek</p></li>
+<li><p>Összekötő berendezések</p></li>
+<li><p>Működtető szoftverek</p></li>
+</ul>
+<h2 id="kommunikációs-alapfogalmak">Kommunikációs alapfogalmak</h2>
+<h3 id="csomópont">Csomópont</h3>
+<p>Önálló, kommunikációra képes, saját hálózati címmel rendelkező eszköz.</p>
+<p>Lehet adó, vevő, adó-vevő</p>
+<p><strong>End-node</strong> – kommunikációs végpont</p>
+<p><strong>Network-node</strong> – Köztes csomópont, jelet továbbít</p>
+<h3 id="adatátvitel">Adatátvitel</h3>
+<ul>
+<li><p><strong>Közeg</strong>: eszköz, anyag</p></li>
+<li><p><strong>Csatorna</strong>: Frekvencia, adatút</p></li>
+<li><p><strong>Ütközés</strong>: Két jel közös csatornán</p></li>
+</ul>
+<h3 id="jel">Jel</h3>
+<p>Helytől és időtől függő, adatot hordozó fizikai mennyiségek.</p>
+<p><strong>Analóg</strong> vagy <strong>Digitális</strong></p>
+<h5 id="moduláció-demoduláció">Moduláció / Demoduláció</h5>
+<p>Digitális jel ↔︎ Analóg jel</p>
+<h5 id="multiplexelés">Multiplexelés</h5>
+<p>Két jól elkülöníthető kommunikáció azonos vonalon való küldése</p>
+<h3 id="kapcsolódó-módok">Kapcsolódó módok</h3>
+<ul>
+<li><p>Vonalkapcsolt: telefon</p></li>
+<li><p>Üzenetkapcsolt: Telex</p></li>
+<li><p>Csomagkapcsolt: Internet</p></li>
+</ul>
+<h2 id="hálózatok-osztályozási-szempontjai">Hálózatok osztályozási szempontjai</h2>
+<h3 id="lefedett-fizikai-terület-mérete-alapján">Lefedett fizikai terület mérete alapján</h3>
+<h5 id="ban-body-area-network">BAN – Body Area Network</h5>
+<p>Hálózat az emberi testen xd</p>
+<h5 id="pan-personal-area-network">PAN – Personal Area Network</h5>
+<p>Semélyi hálózat</p>
+<h5 id="soho-otthoni-kiscéges-hálózat">SOHO – Otthoni / kiscéges hálózat</h5>
+<h5 id="lan-local-area-network">LAN – Local Area Network</h5>
+<ul>
+<li><p>Néhány km<sup>2</sup> , egy intézmény</p></li>
+<li><p>Kiépítését, menedzselését az intézmény végzi</p></li>
+<li><p>Rövid táv miatt biztonságos</p></li>
+<li><p>Repeater, Bridge, Switch, Router</p></li>
+<li><p>Állandó hozzáférés</p></li>
+<li><p>Vezetékes, vagy nélküli</p></li>
+</ul>
+<h5 id="man-metropolitan-area-network">MAN – Metropolitan Area Network</h5>
+<ul>
+<li><p>Városi hálózat</p></li>
+<li><p>Területe egy város, vagy néhány kerület</p></li>
+<li><p>Két vagy több LAN</p></li>
+<li><p>Szolgáltatótól bérelt</p></li>
+<li><p>LAN technológiája</p></li>
+<li><p>Pl: Egyetem több telephellyel</p></li>
+</ul>
+<h5 id="wan-wide-area-network">WAN – Wide Area Network</h5>
+<p>Nagy, földrajzilag elkülönített terület</p>
+<h3 id="adatátviteli-ráta-szerint">Adatátviteli ráta szerint</h3>
+<h5 id="klasszikus">Klasszikus</h5>
+<p>Kbps-Mbps</p>
+<h5 id="nagysebességű">Nagysebességű</h5>
+<p>Gbps-Tbps</p>
+<h3 id="tulajdonjog-szerint">Tulajdonjog szerint</h3>
+<ul>
+<li><p>Magán</p></li>
+<li><p>Nyilvános</p></li>
+</ul>
+<h3 id="mobilitás">Mobilitás</h3>
+<ul>
+<li><p>Rögzített</p></li>
+<li><p>Mobil</p></li>
+</ul>
+<h2 id="hálózati-rétegmodellek">Hálózati rétegmodellek</h2>
+<h3 id="általános-rétegelt-architektúra">Általános rétegelt architektúra</h3>
+<ul>
+<li><p>Minden rétegnek saját protokoll</p></li>
+<li><p>Minden réteg között függőleges interface</p></li>
+</ul>
+<h4 id="encapsulation">Encapsulation</h4>
+<p>Minden réteg hozzáteszi a saját protokolljához tartozó metaadatokat, csomagokra bontja</p>
+<h4 id="decapsulation">Decapsulation</h4>
+<p>Visszafelé az egész üzenet visszanézése</p>
+<h3 id="iso-osi-modell">ISO – OSI modell</h3>
+<h5 id="fizikai"><img decoding="async" src="./media/image134.png" style="width:2.57639in;height:3.47014in" alt="">1. Fizikai </h5>
+<p>Elektromos és mechanikai jellemzők specifikációja két eszköz közötti jeltovábbítás céljából – <em>Vezeték, bitek</em></p>
+<h5 id="adatkapcsolati-réteg">2. Adatkapcsolati réteg</h5>
+<p>Megbízható adatátvitelt biztosít fizikai összeköttetéseken keresztük</p>
+<p><em>Fizikai címzés, topológia, MAC, LLC, Keret</em></p>
+<h5 id="hálózati-réteg">3. Hálózati réteg</h5>
+<p>Összeköttetést és útvonalkiválasztást biztosít két hálózatbeli csomópont között</p>
+<p><em>Hálózati címzés, útvonalkiválasztási routing, csomag</em></p>
+<h5 id="szállítási-réteg">4. Szállítási réteg</h5>
+<p>Összeköttetést biztosít két csomópont között</p>
+<p>Virtuális áramkörök, átviteli hibák kezelése, szegmens</p>
+<h5 id="viszony-réteg">5. Viszony réteg</h5>
+<p>Kiépíti, kezeli és befejezi az applikációk közötti dialógusokat</p>
+<p><em>Üzenet</em></p>
+<h5 id="megjelenítési-réteg">6. Megjelenítési réteg</h5>
+<p>Feloldja a csomópontokon használt különböző adatstruktúrából eredő információ-értelmezési problémákat</p>
+<h5 id="alkalmazási-réteg">7. Alkalmazási réteg</h5>
+<p>Applikációk működésében nélkülözhetetlen szolgáltatásokat biztosítja</p>
+<h4 id="tcpip-vs-osi">TCP/IP vs OSI</h4>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 5%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>OSI Rétegek</strong></th>
+<th><strong>TCP/IP Rétegek</strong></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7</td>
+<td>Applikációs réteg</td>
+<td>Applikációs réteg</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Prezentációs réteg</td>
+<td></td>
+<td><strong>↘</strong></td>
+<td rowspan="2">Nincs jelen a TCP/IP modellben</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Session réteg</td>
+<td></td>
+<td><strong>↗</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Transzport réteg</td>
+<td>Transport réteg</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Hálózati réteg</td>
+<td>Hálózati réteg</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Adatkapcsolati réteg</td>
+<td rowspan="2">Gép a hálózathoz réteg</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>Fizikai réteg</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="hibrid-referenciamodell">Hibrid Referenciamodell</h4>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 67%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>5</th>
+<th>Applikációs réteg</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>Transzport réteg</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Hálózati réteg</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="3">----------------------------------------</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Adatkapcsolati réteg</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>Fizikai réteg</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hálózati-köztes-csomópont-típusok">Hálózati köztes csomópont típusok</h2>
+<ul>
+<li><p>Repeater</p></li>
+<li><p>Bridge</p></li>
+<li><p>Switch</p></li>
+<li><p>Router, Access point</p></li>
+</ul>
+<h2 id="ip-technológia">IP technológia</h2>
+<p>A TCP/IP referenciamodell általános adatszállításra szolgáló hálózati réteg protokollja.</p>
+<p>Összeköttetés mentes szolgáltatás szállítási réteg felé – Datagram</p>
+<h4 id="datagram">Datagram</h4>
+<p>Önálló adatcsomag, mely tartalmazzza az összes kézbesítéshez és azonosításhoz szükséges elvet.</p>
+<p>IP Csomag</p>
+<h5 id="header">Header</h5>
+<p>4 byte-os szavak, 5-15</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 2%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 0%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="8"></th>
+<th colspan="8"></th>
+<th colspan="9"></th>
+<th colspan="8"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td colspan="2"></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="4">Verzió</td>
+<td colspan="4">IHL</td>
+<td colspan="8">Szolgáltatás típusa</td>
+<td colspan="17">Teljes hossz</td>
+</tr>
+<tr class="odd">
+<td colspan="16">Azonosító</td>
+<td></td>
+<td>D<br />
+F</td>
+<td colspan="2">M<br />
+F</td>
+<td colspan="13">Fragment offset</td>
+</tr>
+<tr class="even">
+<td colspan="8">TTL</td>
+<td colspan="8">Transzport réteg protokoll</td>
+<td colspan="17">Fejrész ellenörző összeg</td>
+</tr>
+<tr class="odd">
+<td colspan="33">Feladó (forrás) IP címe</td>
+</tr>
+<tr class="even">
+<td colspan="33">Címzett (cél) IP címe</td>
+</tr>
+<tr class="odd">
+<td colspan="33">Opcionális mező(k)</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="payload">Payload</h5>
+<p>Szállítási réteg adateleme, max 64kB (keret méretéhez igazodik), nincs checksum</p>
+<p>Ha túl nagy a csomag, akkor daraboljuk, ezt a router végzi.</p>
+<h3 id="ip-címzés">IP címzés</h3>
+<p>Hálózati rétegbeli logikai azonosító – Interfészt egyértelműen azonosít</p>
+<p>Hostnak és routernek is van</p>
+<p>IANA szervezi a kiosztást</p>
+<p>Azonosítja a broadcast tartományt és a host címet</p>
+<h4 id="címkezelés">Címkezelés</h4>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 30%" />
+<col style="width: 14%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>/n</strong></th>
+<th><strong>Decimális</strong></th>
+<th><strong>/n</strong></th>
+<th><strong>Decimális</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>/1</td>
+<td>128.0.0.0</td>
+<td>/17</td>
+<td>255.255.128.0</td>
+</tr>
+<tr class="even">
+<td>/2</td>
+<td>192.0.0.0</td>
+<td>/18</td>
+<td>255.255.192.0</td>
+</tr>
+<tr class="odd">
+<td>/3</td>
+<td>224.0.0.0</td>
+<td>/19</td>
+<td>255.255.224.0</td>
+</tr>
+<tr class="even">
+<td>/4</td>
+<td>240.0.0.0</td>
+<td>/20</td>
+<td>255.255.240.0</td>
+</tr>
+<tr class="odd">
+<td>/5</td>
+<td>248.0.0.0</td>
+<td>/21</td>
+<td>255.255.248.0</td>
+</tr>
+<tr class="even">
+<td>/6</td>
+<td>252.0.0.0</td>
+<td>/22</td>
+<td>255.255.252.0</td>
+</tr>
+<tr class="odd">
+<td>/7</td>
+<td>254.0.0.0</td>
+<td>/23</td>
+<td>255.255.254.0</td>
+</tr>
+<tr class="even">
+<td>/8</td>
+<td>255.0.0.0</td>
+<td>/24</td>
+<td>255.255.255.0</td>
+</tr>
+<tr class="odd">
+<td>/9</td>
+<td>255.128.0.0</td>
+<td>/25</td>
+<td>255.255.255.128</td>
+</tr>
+<tr class="even">
+<td>/10</td>
+<td>255.192.0.0</td>
+<td>/26</td>
+<td>255.255.255.192</td>
+</tr>
+<tr class="odd">
+<td>/11</td>
+<td>255.224.0.0</td>
+<td>/27</td>
+<td>255.255.255.224</td>
+</tr>
+<tr class="even">
+<td>/12</td>
+<td>255.240.0.0</td>
+<td>/28</td>
+<td>255.255.255.240</td>
+</tr>
+<tr class="odd">
+<td>/13</td>
+<td>255.248.0.0</td>
+<td>/29</td>
+<td>255.255.255.248</td>
+</tr>
+<tr class="even">
+<td>/14</td>
+<td>255.252.0.0</td>
+<td>/30</td>
+<td>255.255.255.252</td>
+</tr>
+<tr class="odd">
+<td>/15</td>
+<td>255.254.0.0</td>
+<td>/31</td>
+<td>255.255.255.254</td>
+</tr>
+<tr class="even">
+<td>/16</td>
+<td>255.255.0.0</td>
+<td>/32</td>
+<td>255.255.255.255</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 6%" />
+<col style="width: 7%" />
+<col style="width: 6%" />
+<col style="width: 10%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="8"><strong>IP címosztályok</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td rowspan="2"><strong>A osztály</strong></td>
+<td>1</td>
+<td colspan="3">7</td>
+<td colspan="3">24</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td colspan="3">Network #</td>
+<td colspan="3">Host #</td>
+</tr>
+<tr class="odd">
+<td rowspan="2"><strong>B osztály</strong></td>
+<td>1</td>
+<td>1</td>
+<td colspan="3">14</td>
+<td colspan="2">16</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td colspan="3">Network #</td>
+<td colspan="2">Host #</td>
+</tr>
+<tr class="odd">
+<td rowspan="2"><strong>C osztály</strong></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td colspan="3">21</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td colspan="3">Network #</td>
+<td>Host #</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ip-vezérlő-mechanizmusok-icmp">IP vezérlő mechanizmusok – ICMP</h3>
+<p>IP-n épülő logikailag felsőbb szintű protokoll, de funkciója miatt hálózati réteg.</p>
+<p>Az IP problémáit hivatott megoldani – Szállítás közbeni torlódás, szakadás</p>
+<h4 id="icmp-csomag-szerkezete">ICMP csomag szerkezete</h4>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="8"></th>
+<th colspan="8"></th>
+<th colspan="8"></th>
+<th colspan="8"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="8">Típus</td>
+<td colspan="8">Kód</td>
+<td colspan="16">Ellenörző összeg</td>
+</tr>
+<tr class="odd">
+<td colspan="32">Típus specifikus adat</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="típus">Típus</h5>
+<p>Üzenet oka – Redirect, destination unreachable</p>
+<h5 id="kód">Kód</h5>
+<p>Kiegészítő kód destination unreachable esetén</p>
+<h5 id="adat">Adat</h5>
+<p>Címzési és egyéb infók az üzenettel kapcsolatban</p>
+<h5 id="ellenörző-csomag">Ellenörző csomag</h5>
+<p>Checksum, volt-e bármi hiba „út közben”</p>
+<h2 id="forgalomirányítás">Forgalomirányítás</h2>
+<h3 id="fogalma">Fogalma</h3>
+<p>Csomagok, azaz IP datagramok továbbítási irányának meghatározásával kapcsolatos döntések meghozatala. Host és Router szinten megy</p>
+<h3 id="routing-tábla">Routing tábla</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 12%" />
+<col style="width: 22%" />
+<col style="width: 37%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Célhálózat</th>
+<th>Netmask</th>
+<th>Kimenő interface</th>
+<th>Következő csomópont (next hop)</th>
+<th>Metrika</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<h3 id="forgalomirányítási-osztályok">Forgalomirányítási osztályok</h3>
+<h4 id="minimális-routing">Minimális routing</h4>
+<p>Izolált, router nélküli megoldás</p>
+<h4 id="statikus-routing">Statikus routing</h4>
+<p>Router tábla manuális feltöltése rendszergazda által</p>
+<h4 id="dinamikus-routing">Dinamikus routing</h4>
+<p>Forgalomirányítás táblázatok bejegyzéseit routing protokoll végzi</p>
+<h5 id="belső-forgalomirányítás">Belső forgalomirányítás</h5>
+<p>Autonóm rendszeren belül legelőnyösebb útvonal</p>
+<p>Távolságvektor/Link – állapot → RIP, EIGRP, OSPF, IS-IS</p>
+<h5 id="külső-forgalomirányítás">Külső forgalomirányítás</h5>
+<p>Autonóm rendszerek között útvonal meghatározása</p>
+<p>Útvonalvektor – BGP</p>
+<h3 id="távolságvektor-alapú-forgalomirányítás">Távolságvektor alapú forgalomirányítás</h3>
+<p>Routing tábla bejegyzése adott célhoz a legjobb küldési irány</p>
+<p>Metrikája távolságvektor, alapból <strong>Bellman-Ford</strong> algoritmus</p>
+<h4 id="algoritmus-lépései">Algoritmus lépései</h4>
+<p>cs = csomópont</p>
+<p><strong>1.</strong> cs<sub>i</sub> mindegyik k szomszédjától megkapja a D(k, j) értéket.</p>
+<p><strong>2.</strong> Mindegyik cs<sub>k</sub> szomszédtól érkezett D(k, j) érték alapján távolság metrika számolás:</p>
+<p>X<sub>i, k, j</sub> := d(i, k) + D(k, j)</p>
+<p><strong>3.</strong> Ha X<sub>i, k, j</sub> &lt; D(i, j), akkor cs<sub>k</sub> előnyösebb úton van, ezért D(i, j) := X<sub>i, k, j</sub></p>
+<p><strong>4.</strong> Ciklusidő várakozás, majd folytatás 1. lépésnél.</p>
+<p>Az eljárás véges számú lépés után optimális utat szolgáltat a forrás és a cél csomópontok között.</p>
+<h4 id="problémák">Problémák</h4>
+<ul>
+<li><p>Túl kicsi keződérték: Baj van ha az optimális út sérül</p></li>
+<li><p>Végtelenig számlálás: Lassan reagál a topológiai változásokra</p></li>
+</ul>
+<h4 id="rip">RIP</h4>
+<p>Kis méretű hálózatok – Nincs autentikáció</p>
+<h4 id="eigrp">EIGRP</h4>
+<p>CISCO</p>
+<p>LAN hálózatok</p>
+<h3 id="link-állapot-alapú-forgalomirányítás">Link-állapot alapú forgalomirányítás</h3>
+<p>Routing tábla bejegyzése alatt célhoz a legjobb küldési irány</p>
+<h4 id="mechanizmus-ismételt-lépései">Mechanizmus ismételt lépései</h4>
+<p>1. Szomszédok felfedezése</p>
+<p>2. A szomszédok felé vezető kapcsolat (link) költségének mérése (érzékelés és számolás)</p>
+<p>3. PDU készítése a mérési eredményekről</p>
+<p>4. A készített PDU küldése (update) a hálózati forgalomirányítási tartomány összes útválasztójának, többes formájában (elárasztás)</p>
+<p>5. Minden router ismeri a teljes hálózati topológiát, és ki tudja számítani (pl. Dijkstra algoritmussal) a többi routerhez vezető optimális utat (feszítőfa, spanning tree számítás)</p>
+<h5 id="dijkstra-nem-temeria">Dijkstra – Nem Temeria</h5>
+<p>Gráfban optimális útvonal keresése</p>
+<h5 id="ospf">OSPF</h5>
+<ul>
+<li><p>LAN/MAN</p></li>
+<li><p>IP felett</p></li>
+</ul>
+<h5 id="is-is">IS-IS</h5>
+<ul>
+<li><p>Gerinchálózatok</p></li>
+<li><p>Adatkapcsolati felett</p></li>
+</ul>
+<h3 id="transzport-protokollok-ip-felett">Transzport protokollok IP felett</h3>
+<p>Alkalmazás / Legfelső rétegben is szabványos kell legyen a kommunikáció</p>
+<h4 id="transzport-réteg-funkciói">Transzport réteg funkciói</h4>
+<h5 id="címzés">Címzés</h5>
+<p>Végponti kommunikáló programok egyértelmű azonosítása</p>
+<h5 id="kapcsolat-építésbontás">Kapcsolat építés/bontás</h5>
+<p>Szegmens sorozat küldése / fogadása</p>
+<h5 id="adatfolyam-szabályozása">Adatfolyam szabályozása</h5>
+<p>Torlódás kezelése, forgalomelakadás kezelése</p>
+<h5 id="multiplexelés-1">Multiplexelés</h5>
+<p>Hálózati réteg hatékony kihasználása</p>
+<h3 id="transzport-protokollok-szolgáltatásai">Transzport protokollok szolgáltatásai</h3>
+<ul>
+<li><p>Szegmensek kézbesítése sorrendben, megbízható módon</p></li>
+<li><p>Adatfolyam vezérlés</p></li>
+<li><p>Multiplexelés</p></li>
+</ul>
+<h2 id="udp-user-datagram-protocol">UDP – User Datagram Protocol</h2>
+<p>Összeköttetés nélküli szállítási réteg protokoll</p>
+<p>Nem megbízható, nyugta nélküli kapcsolat, hibajavítás alkalmazás szinten</p>
+<h3 id="alkalmazások-jellemzői">Alkalmazások jellemzői</h3>
+<ul>
+<li><p>Adatvesztés tolerancia</p></li>
+<li><p>Adatátviteli érzékenység</p></li>
+</ul>
+<h4 id="udp-fejrész-szerkezete">UDP fejrész szerkezete</h4>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="16"></th>
+<th colspan="16"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="16">Forrás portszám</td>
+<td colspan="16">Cél portszám</td>
+</tr>
+<tr class="odd">
+<td colspan="16">Hossz (byte)</td>
+<td colspan="16">Ellenörző összeg</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="szó">1. szó</h5>
+<p>Forrás portszám (16 bit), Cél portszám (16 bit)</p>
+<h5 id="szó-1">2. szó</h5>
+<p>UDP szegmens hossza (16 bit), Fejrész ellenörző összeg (16 bit)</p>
+<h4 id="udp-szegmens-rakrész">UDP szegmens rakrész</h4>
+<ul>
+<li><p>Tetszőleges tartalom (bármilyen réteg PDU)</p></li>
+<li><p>Előnyös tűzfalakon továbbított protokollok áthidalására</p></li>
+<li><p>Bithiba javítását, illetve egynél több vagy kevesebb pédányos kézbesítés kezelését a rakrészben szállított PDU protokolljára bízza.</p></li>
+</ul>
+<h3 id="tcp-transmission-control-protocol">TCP – Transmission Control Protocol</h3>
+<p>Összeköttetés alapú, megbízható, nyugtázott</p>
+<p>Minden elküldött adatbájt sorszámozása</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 0%" />
+<col style="width: 3%" />
+<col style="width: 0%" />
+<col style="width: 3%" />
+<col style="width: 0%" />
+<col style="width: 4%" />
+<col style="width: 0%" />
+<col style="width: 3%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 0%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="8"></th>
+<th colspan="12"></th>
+<th colspan="8"></th>
+<th colspan="9"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td colspan="2"></td>
+<td colspan="2"></td>
+<td colspan="2"></td>
+<td colspan="2"></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td colspan="2"></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="20">Forrás portszám</td>
+<td colspan="17">Cél portszám</td>
+</tr>
+<tr class="odd">
+<td colspan="37">Sorszám (SEQ No.)</td>
+</tr>
+<tr class="even">
+<td colspan="37">Megerősítés száma (ACK No.)</td>
+</tr>
+<tr class="odd">
+<td colspan="4">Data offset</td>
+<td colspan="7">Foglalt</td>
+<td colspan="2"><p>U</p>
+<p>R</p>
+<p>G</p></td>
+<td colspan="2"><p>A</p>
+<p>C</p>
+<p>K</p></td>
+<td colspan="2"><p>P</p>
+<p>S</p>
+<p>H</p></td>
+<td><p>R</p>
+<p>S</p>
+<p>T</p></td>
+<td><p>S</p>
+<p>Y</p>
+<p>N</p></td>
+<td><p>F</p>
+<p>I</p>
+<p>N</p></td>
+<td colspan="17">Ablakméret</td>
+</tr>
+<tr class="even">
+<td colspan="20">Ellenörző összeg</td>
+<td colspan="17">URG Pointer</td>
+</tr>
+<tr class="odd">
+<td colspan="29">Opciók</td>
+<td colspan="8">Kitöltés</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="tcp-kommunikációs-mechanizmusok">TCP kommunikációs mechanizmusok</h4>
+<h5 id="felépítés-fázis-setup"><img decoding="async" src="./media/image135.png" style="width:3.17708in;height:1.41667in" alt="">Felépítés Fázis – Setup </h5>
+<p>Háromutas kézfogás (three-way handshake): SYN – SYN/ACK – ACK</p>
+<ol type="1">
+<li><p><strong>Kliens</strong>: Kapcsolat kiépítésének kezdeményezése</p></li>
+</ol>
+<p>Portszámok és kezdősorszám beállítása (pl. SEQ_No = 200);</p>
+<p>Jelzőbitek: SYN = 1, ACK = 0</p>
+<ol start="2" type="1">
+<li><p><strong>Szerver</strong>: Jóváhagyó válasz-üzenet küldése</p></li>
+</ol>
+<blockquote>
+<p>Portszámok felcserélése</p>
+<p>Saját kezdősorszám beállítása (pl. SEQ_No = 1450).</p>
+<p>Nyugta sorszám beállítása: kapott SEQ érték +1 (pl ACK_No = 201). SYN = 1; ACK = 1.</p>
+</blockquote>
+<ol start="3" type="1">
+<li><p><strong>Kliens</strong>: Jóváhagyás küldése</p></li>
+</ol>
+<blockquote>
+<p>Portszámok felcserélése</p>
+<p>Saját szegmens-sorszám beállítása (pl. SEQ_No = 201).</p>
+<p>Nyugta sorszám beállítása: kapott SEQ érték +1 (pl. ACK_No = 1451); SYN = 0; ACK = 1.</p>
+</blockquote>
+<p><img decoding="async" src="./media/image136.png" style="width:2.72917in;height:2.3875in" alt=""><img decoding="async" src="./media/image137.png" style="width:4.43264in;height:2.52222in" alt=""></p>
+<h2 id="protokollok-összehasonlítása">Protokollok összehasonlítása</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 34%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Szempont</strong></th>
+<th><strong>TCP</strong></th>
+<th><strong>UDP</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kapcsolat típusa</td>
+<td>Összeköttetés alapú</td>
+<td>Összeköttetés mentes</td>
+</tr>
+<tr class="even">
+<td>Felhasználó alkalmazás</td>
+<td>Magas megbízhatóság, korlátos időérzékenység</td>
+<td>Rövid kérelmek, időérzékeny jelleggel</td>
+</tr>
+<tr class="odd">
+<td>Tipikus alkalmazások</td>
+<td>HTTP, HTTPs, FTP, SMTP, Telnet, SSH</td>
+<td>DNS, DHCP, TFTP, SNMP, RIP, VoIP</td>
+</tr>
+<tr class="even">
+<td>Szegmens sorrend tartás</td>
+<td>Igen</td>
+<td>Nem</td>
+</tr>
+<tr class="odd">
+<td>Átviteli sebesség</td>
+<td>Alacsonyabb, mint UDP esetén</td>
+<td>Magasabb, mint TCP esetén</td>
+</tr>
+<tr class="even">
+<td>Szegmens overhead</td>
+<td>20 ... 60 B</td>
+<td>8 B</td>
+</tr>
+<tr class="odd">
+<td>Hasonló mezők fejrészben</td>
+<td>Forrás port, Cél Port, Ellenörző összeg</td>
+<td>Forrás port, Cél port, Ellenörző összeg</td>
+</tr>
+<tr class="even">
+<td>Adatok streamelés</td>
+<td>Bytesorozat szinten</td>
+<td>Üzenet szinten</td>
+</tr>
+<tr class="odd">
+<td>Költség</td>
+<td>Kapcsolat felépítés miatt magas</td>
+<td>Alacsony (datagram-szerű)</td>
+</tr>
+<tr class="even">
+<td>Adatfolyam szabályozás</td>
+<td>Igen</td>
+<td>Nem</td>
+</tr>
+<tr class="odd">
+<td>Nyugtázás</td>
+<td>Igen</td>
+<td>Nem</td>
+</tr>
+<tr class="even">
+<td>Kézfogás</td>
+<td>Három-utas (Setup), Négy-utas (release)</td>
+<td>Nincs</td>
+</tr>
+<tr class="odd">
+<td>Ipv6 felhasználás</td>
+<td>Igen</td>
+<td>Igen</td>
+</tr>
+<tr class="even">
+<td>Tárgyak Internete (IoT)</td>
+<td>Korlátozottan</td>
+<td>Igen</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="szegmens-fejrész-ellenörző-összeg-számolási-algoritmusa-udp-és-tcp-esetén">Szegmens fejrész ellenörző összeg számolási algoritmusa (UDP és TCP esetén)</h2>
+<ul>
+<li><p>Socket = (IP cím, Port) azonosítópár</p></li>
+<li><p>Biztonsági funkció célja: a kapcsolathoz tartozó Socket pár ellenörzése</p></li>
+</ul>
+<blockquote>
+<p>Forrás_Socket(Forrás IP, Forrás Port) és Cél_Socket(Cél IP, Cél Port)</p>
+</blockquote>
+<ul>
+<li><p>Ellenörző kód kiszámolája álfejrész segitségével</p></li>
+</ul>
+<h3 id="álfejrész-pseudo-header">Álfejrész (Pseudo Header)</h3>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 39%" />
+<col style="width: 26%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="2">IP forráscím (4 byte)</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="2">IP célcím (4 byte)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Prot. ID</td>
+<td>ZERO</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="2">L4 PDU hossz</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="4">________________________</td>
+</tr>
+<tr class="odd">
+<td colspan="2">L4 ellenörző összeg</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="szerkezete">Szerkezete</h4>
+<h5 id="ip-fejrészből-származó-mezők">IP fejrészből származó mezők</h5>
+<ul>
+<li><p>Forrás IP (32 bit)</p></li>
+<li><p>Cél IP (32 bit)</p></li>
+<li><p>Töltelék (0x00)</p></li>
+<li><p>Protokoll ID (TCP: 0x06, UDP: 0x17)</p></li>
+</ul>
+<h5 id="szegmens-fejrészből-származó-mezők">Szegmens fejrészből származó mezők</h5>
+<ul>
+<li><p>L4 PDU hossz (fejrész + rakrész)</p></li>
+</ul>
+<h5 id="ellenörző-összeg">Ellenörző összeg</h5>
+<ul>
+<li><p>12 byte összesen</p></li>
+</ul>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../ii-7/">← Előző<br><small>II-7 Web alapjai</small></a><span class="next"></span></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-4.2 Állapottér, kereső eljárások – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-4-2">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-4.2</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#problémák-reprezentálása-állapottérben">Problémák reprezentálása állapottérben</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl2"><a href="#kényszerkielégítés">Kényszerkielégítés</a></li><li class="lvl3"><a href="#kényszerkielégítési-problémák">Kényszerkielégítési problémák</a></li><li class="lvl2"><a href="#visszalépéses-keresés">Visszalépéses keresés</a></li><li class="lvl3"><a href="#visszalépéses-keresés-hatékonyságának-növelése">Visszalépéses keresés hatékonyságának növelése</a></li><li class="lvl3"><a href="#előrenéző-ellenörzés">Előrenéző ellenörzés</a></li><li class="lvl2"><a href="#szisztematikus-és-heurisztikus-fa--és-gráfkereső-eljárások">Szisztematikus és heurisztikus fa- és gráfkereső eljárások</a></li><li class="lvl3"><a href="#szisztematikus-fa--és-gráfkeresés-neminformált-keresések">Szisztematikus fa- és gráfkeresés – Neminformált keresések</a></li><li class="lvl3"><a href="#heurisztikus-keresések">Heurisztikus keresések</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-4.2 Állapottér, kereső eljárások</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">4.2</h1>
+<p>Problémák reprezentálása állapottérben</p>
+<p>A megoldás keresése visszalépéssel</p>
+<p>Szisztematikus és heurisztikus fa- és gráfkereső eljárások</p>
+<h2 id="problémák-reprezentálása-állapottérben">Problémák reprezentálása állapottérben</h2>
+<p>Célunk egy probléma absztrakt leírása. Honnan indulunk, mi a cél, hogyan-milyen állapotokba kerülhetünk. Mindezt formálisan, absztrakt módon, mindenféle implementációs részletet nem figyelembevéve.</p>
+<p><strong>Állapottér</strong>: Összes állapot véges halmaza</p>
+<p>Kiinduló állapot → Adatállapot (az állapotátmeneteket is le kell írnunk) → Célállapot</p>
+<h3 id="formálisan">Formálisan</h3>
+<h4 id="állapottér-reprezentáció">Állapottér reprezentáció</h4>
+<p>&lt;A, a<sub>0</sub>, C, O&gt;</p>
+<ul>
+<li><p>+: Jellemzők, azaz hogyan írjuk le az állapotot. Ez technikailag nem része, de kell</p></li>
+<li><p>A: Valódi, azaz érvényes állapotok halmaza</p></li>
+<li><p>a<sub>0</sub>: kezdőállapot</p></li>
+<li><p>C: Célállapot</p></li>
+<li><p>O: Operátorok halmaza, az összes végrehajtható cselekvés – Nem csak érvényesek. Alkalmazási előfeltétel, azaz adott állapotban mely operátorok alkalmazhatóak. Hatásdefiníció, azaz adott állapotból adott operátor használatával milyen új állapotot kapunk.</p></li>
+</ul>
+<h5 id="hanoi-tornyai">Hanoi tornyai</h5>
+<p><img decoding="async" src="./media/image39.png" style="width:6.26806in;height:2.42292in" alt=""></p>
+<h2 id="kényszerkielégítés">Kényszerkielégítés</h2>
+<p>Kényszerkielégítési feladatra alkalmazott mélységi keresés, ahol egyszerre <strong>egy</strong> változó kap értéket.</p>
+<p>Alapvetően nem informált keresési módszer kényszerkielégítési feladatokban.</p>
+<h3 id="kényszerkielégítési-problémák">Kényszerkielégítési problémák</h3>
+<p>Az állapotot D<strong><sub>i</sub></strong> tartományból X<strong><sub>i</sub></strong> változókkal definiáljuk.</p>
+<p>A célteszt a kényszerek halmaza, mely mindegyike változók részhalmazát és megfelelő értékeket tartalmazzák. (Minek mi kell legyen az értéke)</p>
+<p><img decoding="async" src="./media/image40.png" style="width:6.26806in;height:1.56736in" alt=""></p>
+<h4 id="kényszergráf">Kényszergráf</h4>
+<p>A csúcsok a változók, az élek a kényszerek, a gráf szerkezete miatt a keresés felgyorsítható.</p>
+<p>Kénszerkielégítési feladatok fajtái:</p>
+<ul>
+<li><p>Diszkrét</p>
+<ul>
+<li><p>Véges</p></li>
+<li><p>Végtelen</p></li>
+</ul></li>
+<li><p>Folytonos</p></li>
+</ul>
+<h4 id="kényszerek-fajtái">Kényszerek fajtái</h4>
+<h5 id="kemény-kényszerek">Kemény kényszerek</h5>
+<ul>
+<li><p>Unáris – 1 változó van benne (SA != zöld)</p></li>
+<li><p>Bináris – 2 változó van benne (SA != WA)</p></li>
+<li><p>Magasabb rendű – Legalább 3 változó</p></li>
+</ul>
+<h5 id="puha-kényszer-preferencia">Puha kényszer – Preferencia</h5>
+<p>Való életben: Órarend, Hardver konfig, gyártásütemezés, menetrend, logisztika</p>
+<h2 id="visszalépéses-keresés"><img decoding="async" src="./media/image41.png" style="width:2.125in;height:1.83194in" alt="">Visszalépéses keresés</h2>
+<p>Értékek hozzárendelése kommutatív.</p>
+<p>Minden csúcsban egy változó kap értéket.</p>
+<h3 id="visszalépéses-keresés-hatékonyságának-növelése">Visszalépéses keresés hatékonyságának növelése</h3>
+<ul>
+<li><p>Mely változó kap értéket?</p></li>
+<li><p>Értékeket milyen sorrendben próbáljuk ki?</p></li>
+<li><p>Mikor ismerjük fel a zsákutcákat</p></li>
+</ul>
+<h4 id="legkevesebb-fennmaradó-érték">Legkevesebb fennmaradó érték</h4>
+<p>Azt a változót választjuk, mely a legkevesebb megengedett értékkel rendelkezik – Gyorsan rátalál a hibákra</p>
+<p><img decoding="async" src="./media/image42.png" style="width:4.3937in;height:0.71022in" alt=""></p>
+<h5 id="fokszám-heuriszika">Fokszám heuriszika</h5>
+<p>Holtverseny esetén azt választjuk, ami a legtöbbször szerepel hozzárendeletlen ?? vonatkozó kényszerekben.</p>
+<p><img decoding="async" src="./media/image43.png" style="width:4.43828in;height:0.77459in" alt=""></p>
+<h4 id="legkevésbé-korlátozó-érték">Legkevésbé korlátozó érték</h4>
+<p>Azt az értéket választjuk, mely a legkevesebb értéket zárja ki a hozzárendeletlen változóknál.</p>
+<p><img decoding="async" src="./media/image44.png" style="width:5.11417in;height:1.2098in" alt=""></p>
+<h3 id="előrenéző-ellenörzés">Előrenéző ellenörzés</h3>
+<p>Nyílvántartjuk a hozzárendeletlen változók lehetséges értékeit, leállítjuk a keresést, ha valamely változónak már nem maradt érték.</p>
+<p><img decoding="async" src="./media/image45.png" style="width:5.11417in;height:2.49419in" alt=""></p>
+<h4 id="élkonzisztencia">Élkonzisztencia</h4>
+<p>Az előrenéző nem vesz észre minden inkonzisztenciát, ezért élkonzisztenciával „tesztelhetjük” a kényszereket, minden élt konzisztenssé teszünk.</p>
+<p>X→Y konzisztens, ha X minden x értékhez van egy y ∈ Y megengedett érték. Minden értékadás után lefuttatjuk az összes élre.</p>
+<p><img decoding="async" src="./media/image46.png" style="width:5.11417in;height:1.62401in" alt=""></p>
+<h2 id="szisztematikus-és-heurisztikus-fa--és-gráfkereső-eljárások">Szisztematikus és heurisztikus fa- és gráfkereső eljárások</h2>
+<h3 id="szisztematikus-fa--és-gráfkeresés-neminformált-keresések">Szisztematikus fa- és gráfkeresés – Neminformált keresések</h3>
+<p>Neminformált keresések csak a probléma definiálásakor megadott információkat használja fel.</p>
+<h4 id="fogalmak">Fogalmak</h4>
+<h5 id="fakereső-algoritmus">Fakereső algoritmus</h5>
+<ul>
+<li><p>Állapottér szisztematikus felfedezése</p></li>
+<li><p>Kiterjesztés: A már felfedezett állapotok rákövetkezőinek generálása</p></li>
+</ul>
+<h6 id="állapot-csúcs">Állapot / csúcs</h6>
+<ul>
+<li><p>Az állapot a probléma fizikai konfigurációja (reprezentációja)</p></li>
+<li><p>A csúcs egy adatszerkezet, melyeket adatok nyilvántartására használunk</p>
+<ul>
+<li><p>Szülő, gyerek, mélység, útköltség</p></li>
+</ul></li>
+<li><p>A csúcs nem állapot!</p></li>
+</ul>
+<h5 id="keresési-stratégiák-csoportosítása">Keresési stratégiák csoportosítása</h5>
+<ul>
+<li><p>Teljesség – Ha van megoldás, megtaláljuk</p></li>
+<li><p>Időbonyolultság – Hány csúcsot generál / terjeszt ki?</p></li>
+<li><p>Tárbonyolultság – Egyszerre mennyi csúcsot kell memóriában tartani</p></li>
+<li><p>Optimalitás – Mindig a legkisebb költségű megoldást találja meg</p></li>
+</ul>
+<h6 id="konstansok">Konstansok</h6>
+<ul>
+<li><p>b – Maximális elágazási faktor a kereső fában</p></li>
+<li><p>d – A legkisebb költségű megoldás mélysége</p></li>
+<li><p>m – Állapottér maximális mélysége (lehet végtelen)</p></li>
+</ul>
+<h4 id="szélességi-keresés">Szélességi keresés</h4>
+<p>A legkisebb mélységű, még ki nem terjesztett csúcsot terjeszti ki.</p>
+<h4 id="mélységi-keresés">Mélységi keresés</h4>
+<p>A legmélyebb, még ki nem terjesztett csúcsot terjeszti ki.</p>
+<h4 id="egyenletes-költségű-keresés">Egyenletes költségű keresés</h4>
+<p>Sor alapú, mindig a legkisebb költségű még nem kiterjesztett csúcsot terjeszti ki.</p>
+<h4 id="mélységkorlátozott-keresés">Mélységkorlátozott keresés</h4>
+<p>Mélységi keresés, ahol megadjuk a maximum mélységet.</p>
+<h4 id="iteratívan-mélyülő-keresés">Iteratívan mélyülő keresés</h4>
+<p>Limit alapján a mélységi és szélességi előnyeinek ötvözete</p>
+<h4 id="algoritmusok-összefoglalása">Algoritmusok összefoglalása</h4>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 19%" />
+<col style="width: 16%" />
+<col style="width: 11%" />
+<col style="width: 16%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tulajdonság</th>
+<th>Szélességi</th>
+<th>Egyenletes költségű</th>
+<th>Mélységi</th>
+<th>Mélység-korlátozott</th>
+<th>Iteratívan mélyülő mélységi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Teljes</td>
+<td>Igen – Ha b véges</td>
+<td>Igen – Ha élköltség &gt; 0 és &gt; ε</td>
+<td>Nem</td>
+<td>Igen – Ha l ≥ d</td>
+<td>Igen</td>
+</tr>
+<tr class="even">
+<td>Idő-bonyolultság</td>
+<td>b<sup>d+1</sup></td>
+<td>b<sup>[C*/ε]</sup></td>
+<td>b<sup>m</sup></td>
+<td>b<sup>l</sup></td>
+<td>bd</td>
+</tr>
+<tr class="odd">
+<td>Tár-bonyolultság</td>
+<td>b<sup>d+1</sup></td>
+<td>b<sup>[C*/ε]</sup></td>
+<td>bm</td>
+<td>bl</td>
+<td>bd</td>
+</tr>
+<tr class="even">
+<td>Optimális</td>
+<td>Igen – Ha minden lépés azonos költségű</td>
+<td>Igen</td>
+<td>Nem</td>
+<td>Nem</td>
+<td>Igen – Ha élköltség 1</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="gráfkeresés">Gráfkeresés</h4>
+<p>A gráfkeresés hozzáad egy <strong>explored</strong> listát, amibe beteszi a felfedezett csúcsokat, és azokkal nem foglalkozik már többet feleslegesen – Nem terjeszti ki.</p>
+<p>Exponenciálisan hatékonyabb lehet.</p>
+<h3 id="heurisztikus-keresések">Heurisztikus keresések </h3>
+<p>Nem csak alapinformáció van</p>
+<h4 id="legjobbat-elősször-keresés-gondolata">„Legjobbat elősször” keresés gondolata</h4>
+<p>Minden csúcson egy kiértékelő függvényt futtatunk, a csúcs állapotának kivánatosságát becsüljük meg – A legkívánatosabbat terjesztjük ki.</p>
+<p>A perem egy sor.</p>
+<h5 id="mohó-legjobbat-elősször">Mohó „legjobbat elősször”</h5>
+<p>h(n) – kiértékelő / heurisztikus függvény</p>
+<p>Megbecsüli a távolságot a legközelebbi céltól, legkevesebbet kiterjeszti</p>
+<h5 id="tulajdonságok">Tulajdonságok</h5>
+<ul>
+<li><p>Teljesség – Nem teljes, beragadhat</p></li>
+<li><p>Időbonyolultság – O(b<sup>m</sup>) , jó heurisztika felgyorsíthatja</p></li>
+<li><p>Tárhelybonyolultság – O(b<sup>m</sup>) , minden csúcsot a memóriában</p></li>
+<li><p>Optimalitás – Nem.</p></li>
+</ul>
+<p><img decoding="async" src="./media/image47.png" style="width:6.26806in;height:0.86597in" alt=""></p>
+<h4 id="a-keresés">A* keresés</h4>
+<p>Nem csak a csúcs céltól való távolságát vesszük, hanem azt is mennyire van messze a csúcs.</p>
+<p>Kiértékelési függvénye: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(n)\  = \ g(n)\  + \ h(n)</annotation></semantics></math></p>
+<ul>
+<li><p>g(n) – útköltség n-ig</p></li>
+<li><p>h(n) – célig tartó út becsült költsége n-től</p></li>
+<li><p>f(n) – az n-en célba vezető út becsült teljes költsége</p></li>
+</ul>
+<p>Az A* keresés elfogadható heurisztikát használva:</p>
+<ul>
+<li><p>h(n) ≤ h*(n), ahol h*(n) a valós költség – Mindig alábecsli a függvényünk értékére valós költséget</p></li>
+<li><p>h(n) ≥ 0 így h(0) = 0 minden c cél esetén</p></li>
+</ul>
+<p><img decoding="async" src="./media/image48.png" style="width:6.26806in;height:0.79583in" alt=""></p>
+<p><img decoding="async" src="./media/image49.png" style="width:6.26806in;height:2.44375in" alt=""></p>
+<h5 id="tulajdonságai">Tulajdonságai</h5>
+<ul>
+<li><p>Teljesség – Igen, ha a csúcsok száma véges</p></li>
+<li><p>Időbonyolultség – Exponenciális – h relatív hibája</p></li>
+<li><p>Tárbonyolultság – O(b<sup>n</sup>), minden csúcs a memóriában</p></li>
+<li><p>Optimális – Igen</p></li>
+</ul>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-4-1/">← Előző<br><small>I-4.1 Függvények, görbék, felületek</small></a><a class="next" href="../i-5-1/">Következő →<br><small>I-5.1 Mátrixok</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

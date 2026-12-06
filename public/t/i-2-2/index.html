@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-2.2 Lépésszám, keresések, hash, gráfbejárás – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-2-2">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-2.2</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#algoritmusok-lépésszáma">Algoritmusok lépésszáma</a></li><li class="lvl3"><a href="#lépésszámok-osztályozása">Lépésszámok osztályozása</a></li><li class="lvl2"><a href="#aszimptotikus-jelölések">Aszimptotikus jelölések</a></li><li class="lvl3"><a href="#aszimptotikus-felső-korlát">Aszimptotikus felső korlát</a></li><li class="lvl3"><a href="#aszimptotikus-alsó-korlát">Aszimptotikus alsó korlát</a></li><li class="lvl3"><a href="#aszimptotikus-éles-korlát">Aszimptotikus éles korlát</a></li><li class="lvl2"><a href="#beszúrásos-rendezés">Beszúrásos rendezés</a></li><li class="lvl2"><a href="#keresések-lineáris-és-logaritmikus-lépésszámmal">Keresések lineáris és logaritmikus lépésszámmal</a></li><li class="lvl3"><a href="#lineáris">Lineáris</a></li><li class="lvl3"><a href="#logaritmikus">Logaritmikus</a></li><li class="lvl2"><a href="#táblázatok">Táblázatok</a></li><li class="lvl3"><a href="#tulajdonságok">Tulajdonságok</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl3"><a href="#típusok">Típusok</a></li><li class="lvl3"><a href="#gráfok">Gráfok</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-2.2 Lépésszám, keresések, hash, gráfbejárás</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">2.2</h1>
+<p>Algoritmusok lépésszáma,</p>
+<p>Aszimptotikus jelölések, beszúrásos rendezés,</p>
+<p>Keresések lineáris és log lépésszámal.</p>
+<p>Táblázatok, hash függvények, hash táblák,</p>
+<p>Gráfok, szélességi és mélységi bejárás</p>
+<h2 id="algoritmusok-lépésszáma">Algoritmusok lépésszáma</h2>
+<p>Algoritmusok futási ideje egy adott bemenetre végrehajtott alapműveletek, vagy <strong>lépések</strong> száma.</p>
+<p>Feltételezzük pszeudokód minden sora 1 lépés, konstans idő végrehajtás</p>
+<h3 id="lépésszámok-osztályozása">Lépésszámok osztályozása</h3>
+<ul>
+<li><p>Legjobb eset: Senkit nem érdekel, nem releváns</p></li>
+<li><p>Átlag: Nem rossz, de nem sokat használt</p></li>
+<li><p>Legrosszabb eset: Általában ez a mérvadó</p></li>
+</ul>
+<h2 id="aszimptotikus-jelölések">Aszimptotikus jelölések</h2>
+<h3 id="aszimptotikus-felső-korlát">Aszimptotikus felső korlát</h3>
+<p><img decoding="async" src="./media/image20.png" style="width:1.47638in;height:1.59843in" alt="">Egy adott g(n) függvény esetén <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(g(n))</annotation></semantics></math> jelöli a függvények azon halmazát, amelyre</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(g(n))\  = \ f(n)</annotation></semantics></math> : létezik c és n<sub>0</sub> pozitív állandó úgy, hogy</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><mi>c</mi><mo>•</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0\  \leq \ f(n)\  \leq \ c \bullet g(n)</annotation></semantics></math> teljesül minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><msub><mi>n</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">n\  \geq \ n_{0}</annotation></semantics></math> esetén.</p>
+<p>Egy adott pont után az f függvény mindig <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>•</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c \bullet g(n)</annotation></semantics></math> alatt lesz – Felső korlát</p>
+<h3 id="aszimptotikus-alsó-korlát">Aszimptotikus alsó korlát</h3>
+<p><img decoding="async" src="./media/image21.png" style="width:1.47638in;height:1.60236in" alt="">Egy adott g(n) függvény esetén <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{\Omega}(g(n))</annotation></semantics></math> jelöli a függvényeknek azt a halmazát, amleyre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{\Omega}(g(n))\  = \ f(n)</annotation></semantics></math> : létezik c és n<sub>0</sub> pozitív állandó úgy, hogy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><mi>c</mi><mo>•</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0\  \leq \ c \bullet g(n)\  \leq \ f(n)</annotation></semantics></math> teljesül minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><msub><mi>n</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">n\  \geq \ n_{0}</annotation></semantics></math> esetén.</p>
+<p>Egy adott pont után az f függvény mindig <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>•</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c \bullet g(n)</annotation></semantics></math> felett lesz – Alsó korlát</p>
+<h3 id="aszimptotikus-éles-korlát"><img decoding="async" src="./media/image22.png" style="width:1.47638in;height:1.58268in" alt="">Aszimptotikus éles korlát</h3>
+<p>Egy adott <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(n)</annotation></semantics></math> függvény esetén <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(g(n))</annotation></semantics></math> jelöli a függvénynek azt a halmazát, amelyre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(g(n))\  = \ f(n)</annotation></semantics></math> : létezik <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub><mo>,</mo><msub><mi>n</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">c_{1},c_{2},n_{0}</annotation></semantics></math> pozitív állandó úgy, hogy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.222em"></mspace><mo>≤</mo><msub><mi>c</mi><mn>1</mn></msub><mo>•</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>c</mi><mn>2</mn></msub><mo>•</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0\  \leq c_{1} \bullet g(n) \leq f(n) \leq c_{2} \bullet g(n)</annotation></semantics></math> teljesül minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mspace width="0.222em"></mspace><mo>≥</mo><msub><mi>n</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">n\  \geq n_{0}</annotation></semantics></math> esetén.</p>
+<p>Egy adott pont után az f függvény egy függvény két különböző szoros közé esik – Éles korlát</p>
+<p>Bármely két <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(n)</annotation></semantics></math> és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(n)</annotation></semantics></math> függvény esetén <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(n)\  = \ O(g(n))</annotation></semantics></math> akkor és csak akkor, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(n)\  = \ O(g(n))</annotation></semantics></math> és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi mathvariant="normal">Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(n)\  = \ \mathrm{\Omega}(g(n))</annotation></semantics></math></p>
+<h2 id="beszúrásos-rendezés">Beszúrásos rendezés</h2>
+<p>Legjobb eset: n (rendezett alapból)</p>
+<p>Legrosszabb eset: n<sup>2</sup></p>
+<p><img decoding="async" src="./media/image23.png" style="width:3.77559in;height:0.94094in" alt=""></p>
+<h4 id="insertion-sort">Insertion-Sort</h4>
+<p>for <strong>j</strong> = 2 to A.<strong>length</strong></p>
+<p><strong>key</strong> = A[<strong>j</strong>]</p>
+<p>// Insert A[<strong>j</strong>] into sorted sequence A[1..<strong>j</strong> - 1]</p>
+<p><strong>i</strong> = <strong>j</strong> – 1</p>
+<p>while <strong>i</strong> &gt; 0 and A[<strong>i</strong>] &gt; <strong>key</strong></p>
+<p>A[<strong>i</strong> + 1] = A[<strong>i</strong>]</p>
+<p><strong>i</strong> = <strong>i</strong> -1</p>
+<p>A[<strong>i</strong> + 1] = <strong>key</strong></p>
+<h2 id="keresések-lineáris-és-logaritmikus-lépésszámmal">Keresések lineáris és logaritmikus lépésszámmal</h2>
+<h3 id="lineáris">Lineáris</h3>
+<ul>
+<li><p>Lineáris keresés – legrosszabb eset</p></li>
+<li><p>Sélességi keresés</p></li>
+<li><p>Mélységi keresés</p></li>
+</ul>
+<h3 id="logaritmikus">Logaritmikus</h3>
+<ul>
+<li><p>Bináris keresés</p></li>
+<li><p>Legrosszabb eset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{2}{(n + 1)}</annotation></semantics></math></p></li>
+</ul>
+<h2 id="táblázatok">Táblázatok</h2>
+<p>Olyan összetett adatelemeket tartalmaz, melyek mindegyike egy kulcs-érték pár</p>
+<p>Elemeket kulcs alapján azonosítjuk</p>
+<p>Kulcs – egyedi</p>
+<p>Érték – Összetett</p>
+<h3 id="tulajdonságok">Tulajdonságok</h3>
+<ul>
+<li><p>Homogén</p></li>
+<li><p>Dinamikus</p></li>
+<li><p>Asszociatív</p></li>
+<li><p>Folytonos/szétszórt</p></li>
+</ul>
+<h3 id="műveletek">Műveletek</h3>
+<ul>
+<li><p>Beszúrás</p></li>
+<li><p>Keresés</p></li>
+<li><p>Törlés</p></li>
+</ul>
+<h3 id="típusok">Típusok</h3>
+<ul>
+<li><p>Soros táblázat</p></li>
+<li><p>Önátrendező táblázat</p></li>
+<li><p>Hash tábla</p></li>
+</ul>
+<h4 id="önátrendező-tábla">Önátrendező tábla</h4>
+<p>Akkor ideális, ha az adatok feldolgozási gyakorisága eltérő.</p>
+<p>Minden alkalommal amikor keresünk, majd elérünk egy elemet, az elemet a tábla legtetejére hozzuk – Lineáris keresés és szétszórt reprezentáció az ideális.</p>
+<h4 id="közvetlen-címzésű-táblázat"><img decoding="async" src="./media/image24.png" style="width:3.31042in;height:1.60833in" alt="">Közvetlen címzésű táblázat</h4>
+<p>Olyan táblázat, melyben az elemekhez a kulcs alapján közvetlen hozzáférünk.</p>
+<p>Csak abban az esetben hatékony, ha az U kulcstér viszonylag kicsi.</p>
+<p>Ha nagy a kulcstér, nagy a táblázat – közvetlen címzés nem hatékony.</p>
+<h4 id="hash-tábla">Hash-tábla </h4>
+<p>Közvetlen címzésű táblázat problémáit akarja megoldani – Hash függvény</p>
+<h5 id="hash-függvény"><img decoding="async" src="./media/image25.png" style="width:3.31102in;height:1.828in" alt="">Hash-függvény</h5>
+<p>A <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> hash függvény az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> kulcstér elemeihez rendel egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>.</mi><mi>.</mi><mi>.</mi><mspace width="0.222em"></mspace><mo>,</mo><mspace width="0.222em"></mspace><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">T\lbrack 0,\ ...\ ,\ m - 1\rbrack</annotation></semantics></math> hash tábla poziciót – <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> jóval kisebb mint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mspace width="0.222em"></mspace><mi>U</mi><mspace width="0.222em"></mspace><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|\ U\ |</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mspace width="0.222em"></mspace><mo>:</mo><mspace width="0.222em"></mspace><mi>U</mi><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>.</mi><mi>.</mi><mi>.</mi><mspace width="0.222em"></mspace><mo>,</mo><mspace width="0.222em"></mspace><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">h\ :\ U\  \rightarrow \ \{ 0,1,\ ...\ ,\ m - 1\}</annotation></semantics></math></p>
+<p>Probléma – ütközés – több kulcshoz ugyanaz a pozició</p>
+<h5 id="ütközés-feloldása">Ütközés feloldása</h5>
+<h6 id="osztásos-módszer">Osztásos módszer</h6>
+<p>h hash függvény a k kulcshoz az m poziciók egyikét rendeli maradékos osztással.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>k</mi><mspace width="0.222em"></mspace><mi>m</mi><mi>o</mi><mi>d</mi><mspace width="0.222em"></mspace><mi>m</mi></mrow><annotation encoding="application/x-tex">h(k)\  = \ k\ mod\ m</annotation></semantics></math></p>
+<h6 id="ütközésfeloldás-láncolással"><img decoding="async" src="./media/image26.png" style="width:3.07153in;height:1.24444in" alt="">Ütközésfeloldás láncolással</h6>
+<p>Azonos hash értékű elemeket egy láncolt listában tároljuk.</p>
+<p>A hash egy pointer.</p>
+<h6 id="nyílt-címzés">Nyílt címzés</h6>
+<p>Addig megyünk a táblában, amig nem találunk egy üres helyet</p>
+<p>Minden elem a táblázatban tárolódik, minden pozicióban érték, vagy null</p>
+<p>Előnye, hogy nincs szükség más adatszerkezetre</p>
+<p><em>Lineáris próba</em> – Lineáris függvénnyel próbálunk kulcsot rendelni az elemhez</p>
+<p><em>Kvadratikus próba</em> – Négyzetes függvénnyel próbálunk kulcsot rendelni az elemhez</p>
+<h3 id="gráfok">Gráfok</h3>
+<p>Gráfnak nevezzük pontok és élek halmazát, ahol az élek pontokat kötnek össze, úgy hogy minden élre legalább egy, legfeljebb kettő pont illeszkedik.</p>
+<p>Minden adatelemnek tetszőleges számú megelőzője, rákövetkezője van – Hálós adatszerkezet</p>
+<h4 id="fogalmak">Fogalmak</h4>
+<h5 id="séta">Séta</h5>
+<p>Csúcsok és őket összekötő élek sorozata, nem feltétlen érintjük minden csúcsát a gráfnak, haladhat át egy élen többször.</p>
+<ul>
+<li><p>Hossz: Azon élek száma, melyen keresztül áthalad</p></li>
+<li><p>Zárt séta: Ha kezdő és végpontja ugyanaz, ha nem – nyílt</p></li>
+<li><p>Egyszerű séta: Minden élen pontossan egyszer halad végig – vonal</p></li>
+</ul>
+<h5 id="út">Út</h5>
+<p>Csúcsok és élek olyan sorozata, melyben minden csúcsot legfeljebb egyszer érintünk.</p>
+<ul>
+<li><p>Hossz: Az élek száma</p></li>
+<li><p>Zárt út: Kezdő és végpontja megegyezik</p></li>
+</ul>
+<h5 id="összefüggőség">Összefüggőség</h5>
+<p>Egy gráf összefüggő, ha létezik út bármely két csúcs között – irányítás nem számít</p>
+<h5 id="kör">Kör</h5>
+<p>Zárt út, kezdő és végpontja ugyanaz, mindent pontosan egyszer érintünk.</p>
+<h4 id="irányítatlan-gráf">Irányítatlan gráf</h4>
+<p>Csúcsok és élek véges halmaza</p>
+<p>Élek halmaza a csúcsok halmazának elemeiből alkotott rendezetlen párok</p>
+<p><img decoding="async" src="./media/image12.png" style="width:2.48611in;height:1.56944in" alt=""></p>
+<p><em>G</em> = (V, E), ahol <em>V</em> = {1, 2, 3, 4, 5, 6, 7, 8, 9}, és</p>
+<p><em>E</em> = {(1, 2), (1, 5), (1, 9), (2, 1), (2, 3), (2, 5), (3, 2), (3, 4), (3, 7), (4, 6), (8, 9)} – Élek</p>
+<h5 id="reprezentáció">Reprezentáció</h5>
+<p><img decoding="async" src="./media/image13.png" style="width:3.57808in;height:0.97244in" alt=""> <img decoding="async" src="./media/image14.png" style="width:2.04in;height:0.97143in" alt=""></p>
+<p><em>Szomszédsági lista Szomségsági mátrix</em></p>
+<h4 id="irányított-gráf">Irányított gráf</h4>
+<p>Élek halmazában a csúcspárok rendezettek – meghatározott irány</p>
+<p><img decoding="async" src="./media/image15.png" style="width:2.36111in;height:1.48611in" alt=""></p>
+<p><em>G</em> = (V, E), ahol</p>
+<p><em>V</em> = {1, 2, 3, 4, 5, 6, 7, 8, 9} , és</p>
+<p><em>E</em> = {(1, 2), (2, 3), (2, 5), (3, 2), (3,4), (4, 3), (4, 5), (5, 1), (5, 2), (5, 4), (6, 4), (7, 3), (8, 9), (9, 1)}</p>
+<h5 id="reprezentáció-1">Reprezentáció</h5>
+<p>Szomszédsági lista:</p>
+<p><img decoding="async" src="./media/image16.png" style="width:2.98443in;height:1.18778in" alt=""> <img decoding="async" src="./media/image17.png" style="width:2.85487in;height:1.18504in" alt=""></p>
+<p><em>Szomszédsági lista Szomszédsági mátrix</em></p>
+<h4 id="nevezetes-gráfok">Nevezetes gráfok</h4>
+<h5 id="egyszerű-gráf">Egyszerű gráf</h5>
+<p>Bármely két csúcs között legfeljebb egy él, nincs hurok</p>
+<h5 id="páros-gráf">Páros gráf</h5>
+<p>Minden csúcsának fokszáma – Páros számú él csatlakozik hozzá</p>
+<h5 id="teljes-gráf">Teljes gráf</h5>
+<p>Olyan gráf, melynek bármely két csúcsa között van él</p>
+<h5 id="fa">Fa</h5>
+<p>Összefüggő, kör nélküli gráf, csúcsok száma = élek száma +1</p>
+<h5 id="súlyozott-gráf">Súlyozott gráf</h5>
+<p>Olyan gráf, melyben minden élhez egy számértéket rendelünk, ez lehet költséget, fontosságot reprezentáló érték</p>
+<h4 id="szélességi-keresés-bejárás">Szélességi keresés / bejárás</h4>
+<p>Alapja egy sor adatszerkezet – Üres sor Q</p>
+<p>Három állapotú lehet egy csúcs (nem látogatott, már benne van a sorban, látogatott)</p>
+<h5 id="lépések">Lépések:</h5>
+<ol type="1">
+<li><p>Üres sor inicializálása – Q</p></li>
+<li><p>Kezdő csomópont felvétele – Enqueue(Q, s)</p></li>
+<li><p>Felvesszük a sor elején lévő csúcs gyerekeit – Enqueue(Q, gyerekei a Dequeue(Q)-nak), a csúcs látogatott</p></li>
+<li><p>Repeat 3. amíg üres a sor – Return</p></li>
+</ol>
+<p><img decoding="async" src="./media/image18.png" style="width:4.63369in;height:2.32711in" alt=""></p>
+<h4 id="mélységi-keresés-bejárás">Mélységi keresés / bejárás</h4>
+<p>Alapja egy verem adatszerkezet – Üres verem S</p>
+<p>Három állapotú lehet egy csúcs: Nem látogatott, már benne van a veremben, látogatott</p>
+<h5 id="lépések-1">Lépések</h5>
+<ol type="1">
+<li><p>Üres verem inicializálása – S</p></li>
+<li><p>Kezdő csomópont felvétele – Push(S,x)</p></li>
+<li><p>Felvesszük a verem tetején lévő csúcs gyerekeit – Push(S, gyerekei a Pop(S)-nek), a csúcs látogatott)</p></li>
+<li><p>Repeat 3. – Ha keresés, return ha megtaláltuk</p></li>
+</ol>
+<p><img decoding="async" src="./media/image19.png" style="width:4.62205in;height:2.04423in" alt=""></p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-2-1/">← Előző<br><small>I-2.1 Valószínűség, kombinatorika, Bayes</small></a><a class="next" href="../i-3-1/">Következő →<br><small>I-3.1 Szélsőérték, függvényvizsgálat</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

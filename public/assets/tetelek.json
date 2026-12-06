@@ -1,0 +1,286 @@
+[
+ {
+  "code": "I-1.1",
+  "name": "Valószínűségi eloszlások",
+  "slug": "i-1-1",
+  "part": "I",
+  "points": [
+   "Diszkrét és folytonos valószínűségi eloszlás fogalma",
+   "Nevezetes eloszlások: binomiális, Poisson, egyenletes, exponenciális, normális"
+  ]
+ },
+ {
+  "code": "I-1.2",
+  "name": "Adatszerkezetek",
+  "slug": "i-1-2",
+  "part": "I",
+  "points": [
+   "Adatszerkezetekkel kapcsolatos alapfogalmak",
+   "Absztrakció, absztrakt adatszerkezetek.",
+   "Elemi adatszerkezetek: lista, verem, sor, halmaz, multihalmaz, tömb",
+   "Fák ábrázolása, bejárások, keresés, beszúrás, törlés"
+  ]
+ },
+ {
+  "code": "I-2.1",
+  "name": "Valószínűség, kombinatorika, Bayes",
+  "slug": "i-2-1",
+  "part": "I",
+  "points": [
+   "Valószínűség fogalma, kiszámításának kombinatorikus módszerei; Permutációk, variációk, kombinációk",
+   "Feltételes valószínűség, függetlenség",
+   "Bayes formula"
+  ]
+ },
+ {
+  "code": "I-2.2",
+  "name": "Lépésszám, keresések, hash, gráfbejárás",
+  "slug": "i-2-2",
+  "part": "I",
+  "points": [
+   "Algoritmusok lépésszáma",
+   "Aszimptotikus jelölések, beszúrásos rendezés",
+   "Keresések lineáris és log lépésszámal.",
+   "Táblázatok, hash függvények, hash táblák",
+   "Gráfok, szélességi és mélységi bejárás"
+  ]
+ },
+ {
+  "code": "I-3.1",
+  "name": "Szélsőérték, függvényvizsgálat",
+  "slug": "i-3-1",
+  "part": "I",
+  "points": [
+   "Függvények szélsőértéke",
+   "Függvényvizsgálat",
+   "Legkisebb négyzetek módszere"
+  ]
+ },
+ {
+  "code": "I-3.2",
+  "name": "Elsőrendű logika",
+  "slug": "i-3-2",
+  "part": "I",
+  "points": [
+   "Elsőrendű logika nyelvének szintaxisa",
+   "Változók kötött és szabad előfordulása",
+   "Nyelv implementációja, változó kiértékelés",
+   "Term-ek és formulák értéke interpretációban, változókiértékelés mellett",
+   "Törvény, ellentmondás, ekvivalencia, következmény",
+   "Normálformák, prenex formulák",
+   "Logikai kalkulusok"
+  ]
+ },
+ {
+  "code": "I-4.1",
+  "name": "Függvények, görbék, felületek",
+  "slug": "i-4-1",
+  "part": "I",
+  "points": [
+   "Függvények, görbék, felületek leírása, számítógépes ábrázolása"
+  ]
+ },
+ {
+  "code": "I-4.2",
+  "name": "Állapottér, kereső eljárások",
+  "slug": "i-4-2",
+  "part": "I",
+  "points": [
+   "Problémák reprezentálása állapottérben",
+   "A megoldás keresése visszalépéssel",
+   "Szisztematikus és heurisztikus fa- és gráfkereső eljárások"
+  ]
+ },
+ {
+  "code": "I-5.1",
+  "name": "Mátrixok",
+  "slug": "i-5-1",
+  "part": "I",
+  "points": [
+   "Mátrix fogalma, műveletek, determináns, rang",
+   "Speciális mátrixok, inverz",
+   "Mátrix, mint lineáris transzformáció",
+   "Sajátérték, sajátvektor"
+  ]
+ },
+ {
+  "code": "I-5.2",
+  "name": "Intelligens ágensek, megerősítéses tanulás",
+  "slug": "i-5-2",
+  "part": "I",
+  "points": [
+   "Intelligens ágensek, ágensek típusai, ágensek környezetét leíró tulajdonságok",
+   "Markov döntési folyamatok és adaptív dinamikus programozás alapú ágens",
+   "TD (temporal difference) alapon hasznosságot tanuló ágens",
+   "Aktív megerősítéses tanuló ágens, exploration-exploitation módszere",
+   "Q-tanuló ágens"
+  ]
+ },
+ {
+  "code": "I-6.2",
+  "name": "Automaták, formális nyelvek",
+  "slug": "i-6-2",
+  "part": "I",
+  "points": [
+   "Determinisztikus és nemdeterminisztikus véges automaták",
+   "Reguláris nyelvek",
+   "Környezetfüggetlen grammatikák és környezetfüggetlen nyelvek",
+   "Veremautomaták"
+  ]
+ },
+ {
+  "code": "I-7.1",
+  "name": "Lineáris egyenletrendszerek",
+  "slug": "i-7-1",
+  "part": "I",
+  "points": [
+   "Lineáris egyenletrendszer fogalma, megoldása Gauss eliminációval"
+  ]
+ },
+ {
+  "code": "I-7.2",
+  "name": "Turing-gépek, eldönthetőség",
+  "slug": "i-7-2",
+  "part": "I",
+  "points": [
+   "Turing gépek, algoritmus eldönthetősége, eldönthetetlen problémák",
+   "Rekurzív és rekurzívan felsorolható nyelvek",
+   "Generatív grammatikák, nevezetes nyelvosztályok",
+   "Chomsky-hierarchia"
+  ]
+ },
+ {
+  "code": "I-8.1",
+  "name": "Statisztikai minta, becslések",
+  "slug": "i-8-1",
+  "part": "I",
+  "points": [
+   "Statisztikai minta és becslések",
+   "Átlag, szórás",
+   "Konfidenciaintervallumok",
+   "U-próba"
+  ]
+ },
+ {
+  "code": "I-8.2",
+  "name": "Informatikai biztonság",
+  "slug": "i-8-2",
+  "part": "I",
+  "points": [
+   "Az informatikai biztonság fogalma, legfontosabb biztonsági célok",
+   "Algoritmikus védelem eszközei: titkosítás, digitális aláírás, hash függvények",
+   "AES és RSA",
+   "Kártékony programok, osztályozásuk terjedési mód és büntető rutin szerint",
+   "Fizikai védelem"
+  ]
+ },
+ {
+  "code": "II-1",
+  "name": "Adatbázisok",
+  "slug": "ii-1",
+  "part": "II",
+  "points": [
+   "Adatbázis, adatbázisrendszerek, adatbázis kezelő rendszer (Dragon Ball Movement Speed)(DBMS) fogalma és jellemzői",
+   "Egyed, tulajdonság, kapcsolat fogalma / tulajdonságai",
+   "Relációs, objektum-relációs és NoSQL adatbázisok jellemzése",
+   "Funkcionális függés fogalma",
+   "Koncepcionális adatbázis-tervezés, ER modell leképezése relációs modellre",
+   "SQL elemei: DDL, DML, DCL, egyszerű lekérdezés, táblák összekapcsolása"
+  ]
+ },
+ {
+  "code": "II-2",
+  "name": "Programozási nyelvek alapjai",
+  "slug": "ii-2",
+  "part": "II",
+  "points": [
+   "Adattípusok, változók, műveletek, operátorok, operandusok",
+   "Vezérlési szerkezetek, kifejezések, utasítások",
+   "Programegységek, paraméterátadás, blokk",
+   "Hatáskörkezelés, láthatóság",
+   "Absztrakt adattípus, kivételkezelés"
+  ]
+ },
+ {
+  "code": "II-3",
+  "name": "Objektumorientált paradigma",
+  "slug": "ii-3",
+  "part": "II",
+  "points": [
+   "Az objektumorientált praradigma alapfogalmai",
+   "Osztály, objektum, példányosítás.",
+   "Öröklődés, osztályhierarchia",
+   "Polimorfizmus, metódusterhelés.",
+   "A bezárási eszközrendszer",
+   "Absztrakt osztályok és interfészek",
+   "Típustagok"
+  ]
+ },
+ {
+  "code": "II-4",
+  "name": "Operációs rendszerek",
+  "slug": "ii-4",
+  "part": "II",
+  "points": [
+   "Operációs rendszerek fogalma, felépítése, osztályozások",
+   "Fájlok, fájlrendszerek",
+   "Speciális fájlok UNIX alatt",
+   "Átirányítás, csővezeték(behugyozok), folyamatkezelés",
+   "Jelzések, szignálok, ütemezett végrehajtás"
+  ]
+ },
+ {
+  "code": "II-5",
+  "name": "Verziókezelés, tesztelés, tervezési elvek",
+  "slug": "ii-5",
+  "part": "II",
+  "points": [
+   "Verziókezelés, verziókezelő rendszerek",
+   "Szoftvertesztelési alapfogalmak, tesztszintek, teszttípusok, teszttervezés",
+   "Objektum orientált tervezési alapelvek: GoF, SOLID",
+   "Függőség befecskendezés",
+   "Architektúrális minták",
+   "Tervezési minták",
+   "Szabad és nem szabad szoftverek",
+   "Szoftverlicenszek, szabad és nyílt licenszek"
+  ]
+ },
+ {
+  "code": "II-6",
+  "name": "Szoftverfejlesztési módszertanok",
+  "slug": "ii-6",
+  "part": "II",
+  "points": [
+   "Hagyományos szoftverfejlesztési módszertanok: Vízesés modell, V-modell, Spirális fejlesztési modell, prototípus alapú fejlesztés",
+   "Iteratív és inkrementális módszertanok, gyors alkalmazásfejlesztés",
+   "Agilis szoftverfejlesztési módszertanok, SCRUM"
+  ]
+ },
+ {
+  "code": "II-7",
+  "name": "Web alapjai",
+  "slug": "ii-7",
+  "part": "II",
+  "points": [
+   "Web működésének alapjai. Web szabványok, szabványügyi szervezetek",
+   "URI-k, felépítésük",
+   "HTTP kérések és válaszok felépítése, metódusok, állapotkódok, tartalomegyeztetés",
+   "Sütik, A web jelölőnyelvei: XML / HTML dokumentumok felépítése",
+   "Stíluslap(XDDDD) nyelvek",
+   "JSON"
+  ]
+ },
+ {
+  "code": "II-8",
+  "name": "Számítógép-hálózatok",
+  "slug": "ii-8",
+  "part": "II",
+  "points": [
+   "Számítógép hálózatok osztályozási szempontjai",
+   "Hálózati rétegmodellek",
+   "IP technológia címzési rendszere és vezérelve",
+   "Forgalomirányítás elve és az útválasztási kategóriák jellemzése",
+   "TCP és UDP mechanizmusok"
+  ]
+ }
+]

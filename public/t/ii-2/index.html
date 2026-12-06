@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>II-2 Programozási nyelvek alapjai – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="ii-2">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">II-2</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#adattípusok">Adattípusok</a></li><li class="lvl2"><a href="#változó">Változó</a></li><li class="lvl2"><a href="#műveletek">Műveletek</a></li><li class="lvl2"><a href="#kifejezések">Kifejezések</a></li><li class="lvl3"><a href="#utasítások">Utasítások</a></li><li class="lvl2"><a href="#programegységek">Programegységek</a></li><li class="lvl3"><a href="#alprogramok">Alprogramok</a></li><li class="lvl3"><a href="#blokk">Blokk</a></li><li class="lvl3"><a href="#csomag">Csomag</a></li><li class="lvl2"><a href="#hatáskörkezelés-láthatóság">Hatáskörkezelés, láthatóság</a></li><li class="lvl2"><a href="#paraméterkiértékelés-paraméteradás">Paraméterkiértékelés, paraméteradás</a></li><li class="lvl3"><a href="#paraméterkiértékelés">Paraméterkiértékelés</a></li><li class="lvl3"><a href="#paraméterátadás">Paraméterátadás</a></li><li class="lvl2"><a href="#absztrakt-adattípus">Absztrakt adattípus</a></li><li class="lvl2"><a href="#kivételkezelés">Kivételkezelés</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">II. rész</p>
+      <h1 class="tetel-title">II-2 Programozási nyelvek alapjai</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">2.</h1>
+<p>Adattípusok, változók, műveletek, operátorok, operandusok</p>
+<p>Vezérlési szerkezetek, kifejezések, utasítások</p>
+<p>Programegységek, paraméterátadás, blokk</p>
+<p>Hatáskörkezelés, láthatóság</p>
+<p>Absztrakt adattípus, kivételkezelés</p>
+<h2 id="adattípusok">Adattípusok</h2>
+<p>Adatabsztrakció első megjelenési formája, absztrakt programozási eszköz, konkrét programozási eszköz egy komponense. Minden adattípusnak van neve, ami egy azonosító.</p>
+<p>Vannak típusos és nem típusos nyelvek</p>
+<p>Adattípust három dolog határoz meg:</p>
+<ul>
+<li><p>Tartomány: Milyen értéket vehet fel</p></li>
+<li><p>Műveletek</p></li>
+<li><p>Reprezentáció: memóriában hogyan</p></li>
+</ul>
+<p>Minden típusos nyelv rendelkezik beépített típusokkal, vannak egyszerű és összetett típusok</p>
+<h5 id="egyszerű-típusok">Egyszerű típusok</h5>
+<ul>
+<li><p>int, float, double</p></li>
+<li><p>char / string</p></li>
+<li><p>logikai / boolean</p></li>
+<li><p>pointer</p></li>
+</ul>
+<h5 id="összetett-típusok">Összetett típusok</h5>
+<p>Olyan adatszerkezetek, mely egyszerű típusokat tárolnak:</p>
+<ul>
+<li><p>Tömb</p>
+<ul>
+<li><p>Dimenziók száma</p></li>
+<li><p>Indexkészlet</p></li>
+<li><p>Elemeinek típusa</p></li>
+</ul></li>
+<li><p>Osztályok</p></li>
+<li><p>Saját típusok</p></li>
+</ul>
+<h2 id="változó">Változó</h2>
+<p>Egy nevesített objektum, melynek neve, típusa és értéke van.</p>
+<p>Definiálhatjuk őket érték megadásával, deklarálhatjuk őket érték nélkül.</p>
+<p>Egyes nyelvekben memóriacímet is elérünk – Statikus és dinamikus tárkiosztás, programozó kiadhatja.</p>
+<p>Deklaráció lehet <em><strong>explicit</strong></em>, <em><strong>implicit</strong></em> vagy <em><strong>automatikus</strong></em></p>
+<h2 id="műveletek">Műveletek</h2>
+<ul>
+<li><p>Aritmetikai (+ - * / %)</p></li>
+<li><p>Logikai (&amp;&amp; || !)</p></li>
+<li><p>Összehasonlító (== != &lt; &gt;)</p></li>
+<li><p>Csökkentés/Növelés (+= -= ++ --)</p></li>
+</ul>
+<h5 id="operandus">Operandus</h5>
+<p>Változó, literál, nevesített konstans, függvényhívás</p>
+<h2 id="kifejezések">Kifejezések</h2>
+<p>Szintaktikai eszköz, mely egy értéket számít ismert értékből.</p>
+<p>Két komponens: érték, típus</p>
+<h4 id="formális-összetevői">Formális összetevői</h4>
+<ul>
+<li><p>Operandus: Literál, nevesített konstans, változó, függvényhívás, az érték</p></li>
+<li><p>Operátorok: Műveleti jelek</p></li>
+<li><p>Zárójelek: Végrehajtási sorrendet befolyásolják</p></li>
+</ul>
+<p>Egyetlen operandusból áll a legegyszerűbb kifejezés.</p>
+<h4 id="kifejezések-három-alakja">Kifejezések három alakja</h4>
+<ul>
+<li><p>Prefix: * 3 5</p></li>
+<li><p>Infix: 3 * 5</p></li>
+<li><p>Postfix: 3 5 *</p></li>
+</ul>
+<h5 id="vezérlési-szerkezetek">Vezérlési szerkezetek</h5>
+<p>Egy nyelv vezérlésátadó utasításai az egyes műveletek végrehajtási sorrendjét határozzák meg.</p>
+<h3 id="utasítások">Utasítások</h3>
+<h5 id="deklarációs-utasítások">Deklarációs utasítások</h5>
+<p>Befolyásolják a tárgykódot, de nem kerülnek lefordításra.</p>
+<h5 id="végrehajtható-utasítások">Végrehajtható utasítások</h5>
+<h4 id="ezekből-generálja-a-fordítóprogram-a-tárgykódot">Ezekből generálja a fordítóprogram a tárgykódot</h4>
+<ul>
+<li><p>Értékadás</p></li>
+<li><p>Üres utasítás</p></li>
+<li><p>GOTO / ugrás</p></li>
+</ul>
+<h4 id="vezérlési-szerkezetet-megvalósító-utasítások">Vezérlési szerkezetet megvalósító utasítások</h4>
+<ul>
+<li><p>Elágaztató – if-else</p></li>
+<li><p>Ciklusszervező – for, while</p></li>
+<li><p>Hívó utasítás</p></li>
+<li><p>Vezérlésátadó – break, pass</p></li>
+</ul>
+<h4 id="elágazások">Elágazások</h4>
+<ul>
+<li><p>if else, else if</p></li>
+<li><p>switch</p></li>
+</ul>
+<h4 id="ciklusszervezés">Ciklusszervezés</h4>
+<ul>
+<li><p>while – logikai kifejezés kiértékelése, majd utasítás</p></li>
+<li><p>do while – utasítás után kiértékelés</p></li>
+<li><p>for – előírt lépésszámú</p></li>
+</ul>
+<h2 id="programegységek">Programegységek</h2>
+<p>Program kódját tároló elemek, amelyek a program logikáját kisebb, kezelhetőbb részekre bontják – Good practice</p>
+<p>Program szövege „többé-kevésbé” független, szuverén részekre, programegységekre tagolható.</p>
+<h3 id="alprogramok">Alprogramok</h3>
+<p>Procedurális absztrakció első megjelenési formája, bemeneti adatcsoportot képez le egy kimeneti adatcsoportra, ismerjük a specifikációt, de az implementációt nem.</p>
+<p>Az újrafelhasználás eszköze, ismétlődő programrészt kiemeljük, csak hivatkoznunk kell rá.</p>
+<p>attól absztrakciós eszköz, hogy formális paraméterekkel látjuk el – Általánosabban írjuk meg</p>
+<h4 id="felépítés">Felépítés</h4>
+<ul>
+<li><p>Fej / specifikáció (azonosító és argumentumok)</p></li>
+<li><p>Törzs / implementáció</p></li>
+<li><p>Vég</p></li>
+</ul>
+<h4 id="komponensei">Komponensei</h4>
+<ul>
+<li><p>Név – Azonosító</p></li>
+<li><p>Formális paraméterlista – Argumentumok</p></li>
+<li><p>Törzs – Deklarálás, végrehajtói utasítások</p></li>
+<li><p>Környezet – Globális változók együttese</p></li>
+</ul>
+<h5 id="eljárás---void">Eljárás - void</h5>
+<p>Futás befejezte után nem tér vissza értékkel.</p>
+<p>Tekinthetünk rá úgy, mint <strong>valami</strong> ami elvégzi a dolgát és folytatódik a program.</p>
+<p>pl. System.<strong>out</strong>.println(myList);</p>
+<h5 id="függvény---return">Függvény - return</h5>
+<p>Futás befejezte után van visszatérési értéke, átadhatjuk egy változónak.</p>
+<p>pl. newList = oldList.subList(x, y);</p>
+<h3 id="blokk">Blokk</h3>
+<p>Olyan programegység, amely másik programegység belsejében helyezkedik el.</p>
+<p>Nincs paramétere!</p>
+<p>Kezdetét, végét karaktersorozat jelzi, deklarációs és végrehajtható rész is lehet benne.</p>
+<h3 id="csomag">Csomag</h3>
+<p>Programegység, mely egyaránt szolgálja a procedurális- és adatabsztrakciót.</p>
+<p>Procedurális absztrakciót tekintve programozási eszközök újrafelhasználható gyűjteménye:</p>
+<ul>
+<li><p>Típus</p></li>
+<li><p>Változó</p></li>
+<li><p>Konstans</p></li>
+<li><p>Kivétel</p></li>
+<li><p>Alprogram</p></li>
+<li><p>Csomag</p></li>
+</ul>
+<p>Megvalósítja a bezárást – absztrakt adattípus implementálása.</p>
+<h2 id="hatáskörkezelés-láthatóság">Hatáskörkezelés, láthatóság</h2>
+<p><img decoding="async" src="./media/image109.png" style="width:2.86042in;height:2.33542in" alt="">Egy hatáskör, azaz scope a kód egy része, melyben egy változó, objektum létezik. A legkülső scope a globális, mely a kód egész. Egy név hatásköre alatt értjük a program szövegének azon részét, ahol az adott név ugyanazt a programozási eszközt hivatkozza.</p>
+<p>Hatáskör szinonimája a <em><strong>láthatóság</strong></em>.</p>
+<p>A név hatásköre eljárásorientált programnyelvekben a programegységekhez és forditási egységekhez kapcsolódik.</p>
+<p>Programegységben deklarált név – <strong>Lokális</strong> név</p>
+<p>Hatáskör befelé terjed, kifelé soha.</p>
+<h2 id="paraméterkiértékelés-paraméteradás">Paraméterkiértékelés, paraméteradás</h2>
+<h3 id="paraméterkiértékelés">Paraméterkiértékelés</h3>
+<p>Az a folyamat, amikor egy alprogram hívásánál egymáshoz rendelődnek a formális és aktuális paraméterek, és meghatározásra kerülnek azok az információk, amelyek a paraméterátadásnál a kommunikációt szolgáltatják – Sorrendi / név szerint kötés</p>
+<h3 id="paraméterátadás">Paraméterátadás</h3>
+<p>Alprogramok és más programegységek közötti kommunikáció formája, mindig van egy tetszőleges programegység – a <em><strong>hívó</strong></em> – és egy <em><strong>hívott</strong></em>, ami mindig egy alprogram.</p>
+<h4 id="típusai">Típusai</h4>
+<ul>
+<li><p>Érték szerint</p></li>
+<li><p>Cím szerint</p></li>
+<li><p>Eredmény szerint</p></li>
+<li><p>Név szerint</p></li>
+</ul>
+<h2 id="absztrakt-adattípus">Absztrakt adattípus</h2>
+<p>Egy olyan adattípus, mely megvalósítja a bezárást és információ rejtést, azaz nem ismerjük a reprezentációt, se a műveletek implementációját. Csak interfészen keresztül férünk hozzá. Biztonságos programozás egy eszköze.</p>
+<h2 id="kivételkezelés">Kivételkezelés</h2>
+<p>A kivételkezelési eszközrendszer azt teszi lehetővé, hogy az OS-től átvegyük a megszakítások kezelését, program szintjén kezeljük.</p>
+<p>A <em><strong>kivételek</strong></em> olyan események, melyek megszorítást okoznak.</p>
+<p>A kivételkezelő olyan programrész, mely adott kivétel bekövetkezte után lép működésbe, reagálva az eseményre.</p>
+<p>Kivételkezelés lehetővé teszi az eseményvezérlést.</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../ii-1/">← Előző<br><small>II-1 Adatbázisok</small></a><a class="next" href="../ii-3/">Következő →<br><small>II-3 Objektumorientált paradigma</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

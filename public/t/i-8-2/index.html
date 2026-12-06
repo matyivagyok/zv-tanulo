@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-8.2 Informatikai biztonság – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-8-2">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-8.2</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#informatikai-biztonság-fogalma">Informatikai biztonság fogalma</a></li><li class="lvl3"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#információ-biztonság">Információ biztonság</a></li><li class="lvl3"><a href="#legfontosabb-biztonsági-célok">Legfontosabb biztonsági célok</a></li><li class="lvl3"><a href="#sérülési-szintek">Sérülési szintek</a></li><li class="lvl2"><a href="#algoritmikus-védelem-eszközei">Algoritmikus védelem eszközei</a></li><li class="lvl3"><a href="#titkosítás">Titkosítás</a></li><li class="lvl3"><a href="#digitális-aláírás">Digitális aláírás</a></li><li class="lvl3"><a href="#kriptográfiai-hash-függvények">Kriptográfiai Hash függvények</a></li><li class="lvl3"><a href="#aes-szimmetrikus-titkosítás">AES – Szimmetrikus titkosítás</a></li><li class="lvl3"><a href="#rsa">RSA</a></li><li class="lvl2"><a href="#kártékony-programok-osztályozása">Kártékony programok osztályozása</a></li><li class="lvl3"><a href="#terjedés-módja-szerint">Terjedés módja szerint</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-rendszer-károsítása">Büntető rutin szerint – Rendszer károsítása</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-támadó-ügynök-xddddd">Büntető rutin szerint – támadó ügynök (xddddd)</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-információszerzés">Büntető rutin szerint – információszerzés</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-lopakodás">Büntető rutin szerint – lopakodás</a></li><li class="lvl2"><a href="#fizikai-védelem">Fizikai védelem</a></li><li class="lvl3"><a href="#fizikai-infrastruktúra">Fizikai infrastruktúra</a></li><li class="lvl3"><a href="#fenyegetés-kategóriái">Fenyegetés kategóriái</a></li><li class="lvl3"><a href="#preventív-kontroll">Preventív kontroll</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-8.2 Informatikai biztonság</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">8.2</h1>
+<p>Az informatikai biztonság fogalma, legfontosabb biztonsági célok</p>
+<p>Algoritmikus védelem eszközei: titkosítás, digitális aláírás, hash függvények</p>
+<p>AES és RSA</p>
+<p>Kártékony programok, osztályozásuk terjedési mód és büntető rutin szerint</p>
+<p>Fizikai védelem</p>
+<h2 id="informatikai-biztonság-fogalma">Informatikai biztonság fogalma</h2>
+<p>Informatikai biztonság egy rendszer olyan állapota, melyben a kiemelt adatok bizalmassága, sértetlensége, rendelkezésre állása biztosított,</p>
+<p>valamint a rendszerelemek sértetlensége és rendelkezésre állása szempontjából zárt, teljes körű, folytonos és kockázatokkal arányos.</p>
+<h3 id="fogalmak">Fogalmak</h3>
+<p><strong>Zárt védelem</strong>: Védelem, mely az összes releváns fenyegetést figyelembe veszi</p>
+<p><strong>Teljeskörű</strong>: Védelmi intézkedések rendszer minden elemére kiterjednek</p>
+<p><strong>Folytonos</strong>: Időben változó körülmények nem befolyásolják</p>
+<p><strong>Kockázatokkal arányos</strong>: Védelemre szánt költség arányos a potenciális kárértékkel</p>
+<h3 id="információ-biztonság">Információ biztonság</h3>
+<p>Informatikai biztonságnál szélesebb, szóban, írásban, stb., bármely módon közvetített információk védelmére vonatkoznak.</p>
+<h4 id="adatvédelem">Adatvédelem</h4>
+<p>Személyes adatok jogszerű kezelése, ezek védelme</p>
+<h4 id="adatbiztonság">Adatbiztonság</h4>
+<p>Informatikai biztonság részhalmaza, adatok jogosulatlan megszerzése, módosítása, törlése elleni műszaki és szervezési megoldások.</p>
+<h3 id="legfontosabb-biztonsági-célok">Legfontosabb biztonsági célok </h3>
+<p><strong>CIA + AA</strong></p>
+<h4 id="confidentiality-bizalmasság">Confidentiality / Bizalmasság</h4>
+<p>Titkos / személyes információk nem kerülhetnek jogosulatlanok kezébe. Adatok tárolásánál, feldolgozásánál, továbbításánál biztosítani kell.</p>
+<h4 id="integrity-sértetlenség">Integrity / Sértetlenség</h4>
+<h5 id="adatintegritás">Adatintegritás</h5>
+<p>Adat nem módosul tárolása, feldolgozása, továbbítása során</p>
+<h5 id="rendszerintegritás">Rendszerintegritás</h5>
+<p>Rendszer az elvártak szerint működik, jogosulatlan módosításoktól mentes.</p>
+<h4 id="availability-rendelkezésre-állás">Availability / Rendelkezésre állás</h4>
+<p>A szolgáltatás a jogosultak számára szükséges időben, szükséges ideig használható</p>
+<h4 id="accountability-nyomonkövethetőség">Accountability / Nyomonkövethetőség</h4>
+<p>Tevékenységek visszakövethetőek – Letagadhatatlanság</p>
+<h4 id="assurance-biztosítás-garancia">Assurance / Biztosítás, Garancia</h4>
+<p>Bizalom, hogy az előbbi 4 biztonsági célt a biztonsági alrendszer megfelelően ellátja</p>
+<h3 id="sérülési-szintek">Sérülési szintek</h3>
+<h4 id="alacsony">Alacsony</h4>
+<p>Korlátozott hatás, szervezet képes legfőbb feladatait végrehajtani, csak minimális kár keletkezik vagyontárgyakban / bevételében, személyi sérülés minimális</p>
+<h4 id="közepes">Közepes</h4>
+<p>Komoly hatás, jelentős kár, bevétel csökken, szervezet képes ellátni feladatait, de hatásfoka csökken</p>
+<h4 id="magas">Magas</h4>
+<p>Végzetes hatás, katasztrofális kár, szervezet nem képes ellátni feladatait</p>
+<h2 id="algoritmikus-védelem-eszközei">Algoritmikus védelem eszközei</h2>
+<h3 id="titkosítás">Titkosítás</h3>
+<h4 id="szimmetrikus-titkosítási-séma">Szimmetrikus titkosítási séma</h4>
+<p>Titkosító és visszafejtő kulcs megegyezik, vagy a titkosító kulcsból könnyen, polinomiális időn belül kiszámítható.</p>
+<p>SE = (Key, Enc, Dec) hármas egy szimmetrikus titkosítási séma, ahol</p>
+<h5 id="key">Key</h5>
+<p>Kulcsgeneráló algoritmus, mely egy k biztonsági paraméterhez megad egy K titkos kulcsot.</p>
+<h5 id="enc">Enc</h5>
+<p>Titkosító algoritmus, mely egy m nyílt üzenetben és K titkos kulcshoz generál c titkosított üzenetet</p>
+<p>c = Enc<sub>K</sub>(m)</p>
+<h5 id="dec">Dec</h5>
+<p>Visszafejtő algoritmus, mely egy c titkosított üzenethez és egy adott K kulcshoz megad egy nyílt üzenetet</p>
+<p>m = Dec<sub>K</sub>(c)</p>
+<p>Dec<sub>K</sub>(Enc<sub>K</sub>(m)) = m</p>
+<h4 id="asszimmetrikus-titkosítás">Asszimmetrikus titkosítás</h4>
+<p>A titkosító és visszafejtő kulcs különbözik olyannyira, hogy a visszafejtő a titkos kulcsból csak nem polinomiális időben számítható ki.</p>
+<p>AE = (Key, Enc, Dec) hármas asszimmetrikus titkosítási séma, ahol</p>
+<h5 id="key-1">Key</h5>
+<p>Kulcsgeneráló algoritmus, mely egy k biztonsági paraméterhez megad egy (PK, SK) nyilvános és titkos kulcsból álló párt</p>
+<h5 id="enc-1">Enc</h5>
+<p>Titkosító algoritmus, mely m nyílt üzenetben és PK nyilvános kulcshoz generál egy c titkosított üzenetet.</p>
+<p>c = Enc<sub>PK</sub>(m)</p>
+<h5 id="dec-1">Dec</h5>
+<p>Visszafejtő algoritmus, mely egy c titkosított üzenethez és egy adott titkos kulcshoz megad egy m nyílt üzenetet</p>
+<p>m = Dec<sub>SK</sub>(m)</p>
+<p>Dec<sub>SK</sub>(Enc<sub>PK</sub>(m)) = m</p>
+<h4 id="magyarul">Magyarul</h4>
+<p>A szimmetrikus titkosításnál egy kulcs van, amelyet két fél elcserél és ugyanazzal a kulccsal fejt vissza, mint amivel titkosít. Ez gyors, de nagy méretűek az üzenetek és a kulcsot meg kell adni valahogy.</p>
+<p>Az asszimmetrikus titkosításnál kulcspárunk van, a titkos <strong>(SK)</strong> kulcs csak számunkra ismert, a publikus <strong>(PK)</strong> kulcs pedig mindenki által ismert.</p>
+<p>Ha valakinek akarok küldeni egy üzenetet, az ő publikus kulcsaival titkosítom, visszafejteni csak az fogja tudni aki a privát kulcsot ismeri.</p>
+<h3 id="digitális-aláírás">Digitális aláírás</h3>
+<p>Asszimmetrikus sémában használt algoritmus, mellyel az aláírt üzenet / dokumentum / bármi hitelességét és letagadhatatlanságát biztosítjuk. Csak titkos kulccsal tudunk aláírni és publikussal bárki ellenőrizhet.</p>
+<p>DS = (Key, Sign, Ver) digitális séma, ahol</p>
+<h4 id="key-2">Key</h4>
+<p>Kulcsgeneráló algoritmus k biztonsági paraméter alapján kiszámítja a (PK, SK) kulcspárt</p>
+<h4 id="sign">Sign</h4>
+<p>Aláíró algoritmus, m üzenetre SK titkos kulccsal generál aláírást</p>
+<p>S = Sign<sub>SK</sub>(m)</p>
+<h4 id="ver">Ver</h4>
+<p>Ellenörző algoritmus, mely S aláírásra és PK nyilvános kulcsra Igaz, vagy Hamis értéket ad, attól függően, hogy az aláírás érvényes-e</p>
+<p><img decoding="async" src="./media/image87.png" style="width:5.4451in;height:1.99983in" alt=""></p>
+<h3 id="kriptográfiai-hash-függvények">Kriptográfiai Hash függvények</h3>
+<p>Tetszőleges <strong>véges</strong> hosszú üzenethez <strong>n hosszú</strong> üzenetet rendelünk. Az <strong>n</strong> attól függ, milyen hashelő algoritmust használunk.</p>
+<p><strong>Adatintegritás</strong> védi, mivel küldés előtt hasheljük, hash-t is elküldjük, hogy adat megkapása után hasheljük újra és összehasonlítjuk</p>
+<p>Hash érték: <strong>lenyomat / fingerprint</strong></p>
+<p>Lavinahatás: 1 bit változás az inputban, jelentős változást jelent az outputban</p>
+<p>Nem injektív</p>
+<h4 id="jellemzői-elvárásai">Jellemzői / Elvárásai</h4>
+<p><strong>Ősképellenáló</strong> – y-hoz nehéz olyan x, hogy H(x) = y</p>
+<p><strong>Második ösképellenálló</strong> – x értékhez nehéz olyan x’-t találni, hogy x ≠ x’ és H(x) = H(x’)</p>
+<p><strong>Ütközésmentes</strong> – nehéz olyan x, x’ ∈ X értéket találni, hogy H(x) = H(x’)</p>
+<h3 id="aes-szimmetrikus-titkosítás">AES – Szimmetrikus titkosítás</h3>
+<p>SE = (Key, Enc, Dec) szimmetrikus titkosítási séma</p>
+<p>P = {0, 1}<sup>128</sup></p>
+<p>C = {0, 1}<sup>128</sup></p>
+<p>K = {0,1}<sup>k</sup>, k ∈ {128, 192, 256}</p>
+<h4 id="titkosítás-menete">Titkosítás menete </h4>
+<p>Elősször elkészítjük az első körkulcsot a cipher key alapján, majd ezzel titkosítjuk a bejövő állapotot és lefuttatunk x körös – jelen esetben 9 – transzformáció sorozatot, a végén pedig még 3 lépést elvégzünk, és egy utolsó körkulcs transformációt.</p>
+<p><img decoding="async" src="./media/image88.png" style="width:5.37392in;height:4.472in" alt=""></p>
+<h3 id="rsa">RSA</h3>
+<h4 id="kulcsgenerálás">Kulcsgenerálás</h4>
+<ol type="1">
+<li><p>Két nagy prím <strong>p, q</strong></p></li>
+<li><p>Kiszámítjuk az RSA modulust: <strong>n = p * q</strong></p></li>
+<li><p>Kiszámítjuk az Euler féle függvényt: <strong>E(n) = (p-1) * (q-1)</strong></p></li>
+<li><p>Választunk egy véletlen e egészt: <strong>1 &lt; e &lt; E(n) és (e, E(n)) = 1</strong></p></li>
+<li><p>Kiszámítjuk d-t <strong>1 &lt; d &lt; E(n) és ed ≡ 1 (mod E(n))</strong></p></li>
+</ol>
+<p><strong>e</strong> – titkosító</p>
+<p><strong>d</strong> – visszafejtő</p>
+<p><strong>PK(n,e)</strong></p>
+<p><strong>SK(n,d)</strong></p>
+<h4 id="rsa-titkosítás">RSA titkosítás</h4>
+<h5 id="titkosítás-1">Titkosítás</h5>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>E</mi><mi>n</mi><mi>c</mi></mrow><mrow><mi>P</mi><mi>K</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><msup><mi>m</mi><mi>e</mi></msup><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>o</mi><mi>d</mi><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>é</mi><mi>s</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>P</mi><mi>K</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">{Enc}_{PK}(m) = \ m^{e}\ (mod\ n)\ \ és\ \ PK = (n,\ e)</annotation></semantics></math></p>
+<h5 id="visszafejtés">Visszafejtés</h5>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>D</mi><mi>e</mi><mi>c</mi></mrow><mrow><mi>S</mi><mi>K</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><msup><mi>c</mi><mi>d</mi></msup><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>o</mi><mi>d</mi><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>é</mi><mi>s</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>S</mi><mi>K</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">{Dec}_{SK}(c) = \ c^{d}\ (mod\ n)\ \ és\ \ SK = (n,d)</annotation></semantics></math></p>
+<h4 id="rsa-digitális-aláírás">RSA Digitális aláírás</h4>
+<h5 id="aláírás">Aláírás</h5>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>S</mi><mi>i</mi><mi>g</mi><mi>n</mi></mrow><mrow><mi>S</mi><mi>K</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><msup><mi>m</mi><mi>d</mi></msup><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>o</mi><mi>d</mi><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>S</mi></mrow><annotation encoding="application/x-tex">{Sign}_{SK}(m) = \ m^{d}\ (mod\ n)\  = \ S</annotation></semantics></math></p>
+<h5 id="ellenörzés">Ellenörzés</h5>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>V</mi><mi>e</mi><mi>r</mi></mrow><mrow><mi>P</mi><mi>K</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>T</mi><mi>r</mi><mi>u</mi><mi>e</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><msup><mi>S</mi><mi>e</mi></msup><mspace width="0.222em"></mspace><mo>≡</mo><mi>m</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>o</mi><mi>d</mi><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>F</mi><mi>a</mi><mi>l</mi><mi>s</mi><mi>e</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>e</mi><mi>g</mi><mi>y</mi><mi>é</mi><mi>b</mi><mi>k</mi><mi>é</mi><mi>n</mi><mi>t</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace></mtd></mtr></mtable></mrow><mspace width="0.222em"></mspace></mrow><annotation encoding="application/x-tex">{Ver}_{PK}(m,\ S) = \ \left\{ \begin{array}{r}
+True\ \ \ \ \ S^{e}\  \equiv m\ (mod\ n) \\
+False\ \ \ \ egyébként\ \ \ \ \ \ \ \ \ \ \ 
+\end{array} \right.\ </annotation></semantics></math></p>
+<h4 id="használt-algoritmusok">Használt algoritmusok</h4>
+<ul>
+<li><p>Prímek generálása – Miller-Rabin prímteszt</p></li>
+<li><p>e, d vizsgálata – Kibővített euklideszi algoritmus</p></li>
+<li><p>Titkosítás, Aláírás ellenörzése – Gyorshatványozás</p></li>
+<li><p>Visszafejtés, Aláírás – Kínai maradéktétel</p></li>
+</ul>
+<h4 id="rsa-biztonsága">RSA biztonsága</h4>
+<p>Prímfaktorizáció NP nehéz problémára (még nem tudunk racionális idejűt).</p>
+<p>RSA modulus mérete – 1024 bit technikailag jó, de 2048, 4096 az ideális.</p>
+<p>Ezek az algoritmusok nem teljesen biztonságosak, egyszerűsített verziók!</p>
+<h2 id="kártékony-programok-osztályozása">Kártékony programok osztályozása</h2>
+<h3 id="terjedés-módja-szerint">Terjedés módja szerint</h3>
+<h4 id="vírus-fertőzött-file-futtatása">Vírus – fertőzött file futtatása</h4>
+<p>Végrehajtható programokat, vagy dokumentumokat fertőz meg</p>
+<p>Megfertőzhet alkalmazásokat, rendszerfájlokat, bootnál futtatott programkódot</p>
+<p>Gyakoriak script kódok – MS Office, Adobe PDF</p>
+<p>Vírus a kód lefuttatásával valami kárt okoz</p>
+<h5 id="részei">Részei</h5>
+<h6 id="fertőző-mechanizmus-infection-vector">Fertőző mechanizmus / Infection vector</h6>
+<p>Hogyan terjed, sokszorosodik a vírus</p>
+<h6 id="büntető-rutin">Büntető rutin</h6>
+<p>Kárt okozó tevékenység</p>
+<h6 id="indíték">Indíték</h6>
+<p>Esemény, feltétel mely meghatározza mikor aktiválódik a büntető rutin – Logikai bomba</p>
+<h5 id="vírusok-célpont-szerinti-csoportosítása">Vírusok célpont szerinti csoportosítása</h5>
+<h6 id="boot-vírusok">Boot vírusok</h6>
+<p>Háttértár boot szektorába ágyazódik be, OS előtt aktiválódik, összes többi háttértárat megfertőzi</p>
+<h6 id="alkalmazásvírusok">Alkalmazásvírusok</h6>
+<p>Append és replace vírusok, betöltődnek a memóriába, megfertőzik a többi futó programot</p>
+<h6 id="macrovírus">Macrovírus</h6>
+<p>Makrókat támogató dokumentumszerkesztőket támadnak meg, terjedéshez elég csak megnyitni egy fertőzött állományt. Ide tartoznak a levelező vírusok</p>
+<h6 id="összetett-vírus">Összetett vírus</h6>
+<p>Összetett</p>
+<h6 id="rootkitek">Rootkitek</h6>
+<p>Eszköz, melyet root jogosultság megszerzése után használ</p>
+<h5 id="vírusok-rejtőzködési-stratégia-alapján">Vírusok rejtőzködési stratégia alapján</h5>
+<h6 id="titkosított-vírus">Titkosított vírus</h6>
+<p>Titkosítja tartalmát</p>
+<h6 id="lopakodó-vírus">Lopakodó vírus</h6>
+<p>Memóriában maradva cselezi ki az OS-t és antivírust, innen változtathat OS jellemzőin, könyvtárstruktúráján</p>
+<h6 id="polimorf-vírus">Polimorf vírus</h6>
+<p>Fertőzési ciklusonként változtatják megjelenési formájukat – nehéz felismerni</p>
+<h6 id="metamorfózisra-képes-vírusok">Metamorfózisra képes vírusok</h6>
+<p>Minden alkalommal teljesen felülírják magukat, kinézetüket</p>
+<h4 id="féreg-sebezhetőségek-kihasználása">Féreg – Sebezhetőségek kihasználása</h4>
+<p>Kliens / szerver oldali sérülékenységek kiaknázására</p>
+<p>Használhatnak hálózati kapcsolatot, hardver médiát, emailt, macrot/script kódot.</p>
+<p>Önsokszorosítóak, nem kell gazdaprogram</p>
+<p>Megpróbál valamilyen hozzáférést találni, melyen keresztül terjed, önmaga lemásolásával, végrehajtásával a távoli rendszerre</p>
+<h5 id="hálózati-cím-keresési-stratégiák-tovább-fertőzéshez">Hálózati cím keresési stratégiák tovább fertőzéshez</h5>
+<h6 id="véletlen">Véletlen</h6>
+<p>Fertőzött hostok véletlen IP-t használnak – hatalmas internetforgalom</p>
+<h6 id="hit-lista">Hit-lista </h6>
+<p>Összegyűjti sebezhető gépek listáját, megfertőzött gépek ezután bekapcsolódnak, rövid idejű próbálgatás, nehéz észrevenni.</p>
+<h6 id="topológia">Topológia</h6>
+<p>Fertőzött gép infó alapján találja a következő hostokat</p>
+<h6 id="helyi-célhálózat">Helyi célhálózat</h6>
+<p>Tűzfal mögötti host próbál további tűzfal mögött hostokat megfertőzni, alhálózat címstruktúrájával</p>
+<h5 id="modern-féreg-jellemzői">Modern féreg jellemzői</h5>
+<h6 id="multiplatform">Multiplatform</h6>
+<p>Többféle platform, többféle macro / script kód</p>
+<h6 id="multi-kihasználás">Multi kihasználás</h6>
+<p>Többféle behatolás mód – Webszerver, böngésző, email, stb</p>
+<h6 id="ultragyors-terjedés">Ultragyors terjedés</h6>
+<p>Hehe</p>
+<h6 id="polimorf-metamorf">Polimorf / metamorf</h6>
+<p>Feljebb írtam</p>
+<h6 id="szállítási-eszközei">Szállítási eszközei</h6>
+<p>Ideális többféle büntető rutin terjesztésére – DDOS, rootkit</p>
+<h6 id="nulladik-napi-támadás">Nulladik napi támadás</h6>
+<p>Olyan ismeretlen sebezhetőségeket próbálnak meg kiaknázni, melyet a többség csak a végrehajtás után ismer meg</p>
+<h5 id="drive-by-downloads">Drive-by-downloads</h5>
+<p>Böngésző sebezhetőségének kihasználása – Felhasználó tudta nélkül letöltenek, installálnak kártékony programot weboldalak</p>
+<h5 id="kliens-oldali-sebezhetőség">Kliens oldali sebezhetőség</h5>
+<h6 id="malvertising">Malvertising</h6>
+<p>Különböző bugok: email, PDF olvasó</p>
+<h6 id="clickjacking">Clickjacking</h6>
+<p>átlátszó rétegek, akár keylogger</p>
+<h4 id="social-engineering-pszichológiai-támadás">Social engineering / pszichológiai támadás</h4>
+<h5 id="spam-emailek">Spam emailek</h5>
+<p>Felhasználó aktív részvétele szükséges</p>
+<p>Phishing</p>
+<h5 id="trójai">Trójai</h5>
+<p>Backdoor</p>
+<h3 id="büntető-rutin-szerint-rendszer-károsítása">Büntető rutin szerint – Rendszer károsítása</h3>
+<p>Tevékenység, mely végrehajtódik fertőzött rendszeren</p>
+<p>Nem mindegyik kártevőnek van</p>
+<h4 id="adatok-megsemmisítése">Adatok megsemmisítése</h4>
+<ul>
+<li><p>1988 – Csernobil vírus</p></li>
+<li><p>2001 – mass-email féreg</p></li>
+</ul>
+<h4 id="ransomware">Ransomware</h4>
+<p>Lezárja a felhasználó fájljait, blokkolja a hozzáférést – váltságdíj</p>
+<h5 id="fajtái">Fajtái</h5>
+<h6 id="titkosító">Titkosító</h6>
+<p>Fájlokat titkosít</p>
+<h6 id="nemtitkosító">Nemtitkosító</h6>
+<p>Egész rendszert lemásolja, megkeres illegális fájlokat, fenyeget</p>
+<h6 id="böngészőlezáró">Böngészőlezáró</h6>
+<p>JS script blokkolja a böngészőket</p>
+<h3 id="büntető-rutin-szerint-támadó-ügynök-xddddd">Büntető rutin szerint – támadó ügynök (xddddd)</h3>
+<p>A kártékony kód módosítja a rendszert úgy, hogy a támadó irányítása alá vehesse, használhassa erőforrásait.</p>
+<p>Eket a gépeket zombie gépeknek nevezzük, zombie gépek hálózata botnet.</p>
+<p>A rendszer integritását, rendelkezésre állását támadják</p>
+<h4 id="zombiek-használata">Zombiek használata</h4>
+<ul>
+<li><p>DDOS</p></li>
+<li><p>Spam</p></li>
+<li><p>Forgalomfigyelés</p></li>
+<li><p>Keylogging</p></li>
+<li><p>Malware terjedés</p></li>
+<li><p>Adware</p></li>
+<li><p>Crypto bányászat</p></li>
+<li><p>Online szavazások, játékok manipulálása</p></li>
+</ul>
+<h3 id="büntető-rutin-szerint-információszerzés">Büntető rutin szerint – információszerzés</h3>
+<p>Fertőzött gépeken tárolt adatok összegyűjtése</p>
+<p>Adatok bizalmasságának támadása</p>
+<h4 id="kategóriák">Kategóriák</h4>
+<ul>
+<li><p>Credentials, Keylogging, spyware</p></li>
+<li><p>Adathalászat, megszemélyesítés</p></li>
+</ul>
+<p><img decoding="async" src="./media/image89.png" style="width:2in;height:1.36577in" alt=""></p>
+<ul>
+<li><p>Felderítés</p></li>
+<li><p>Célzott adathalászat – kevés embernek testreszabott levél (Social engineering)</p></li>
+</ul>
+<h3 id="büntető-rutin-szerint-lopakodás">Büntető rutin szerint – lopakodás</h3>
+<p>Kártékony programok azon rutinja, melyekkel elrejtik jelenlétüket és hozzáférésüket – rendszer integritását támadja.</p>
+<h4 id="hátsóajtó-még-egy-tükörfordítás-és-megölöm-magam">Hátsóajtó (még egy tükörfordítás és megölöm magam)</h4>
+<p>Program titkos belépési pontja, ennek ismeretében be lehet lépni a biztonsági hitelesítés megkerülésével.</p>
+<p>Programozók tesztelésre használhatják.</p>
+<h4 id="rootkit">Rootkit</h4>
+<p>Programcsomag telepítés után fedett hozzáférést biztosít, tart fenn a már fertőzött gépen root jogosultsággal – rootkit elrejti hogy bármit is csinálna.</p>
+<h5 id="perzisztens">Perzisztens</h5>
+<p>Registryben tárolja magát</p>
+<h5 id="memória-alapú">Memória alapú</h5>
+<p>Nincs perzisztens kód, restart megöli, nehéz detektálni</p>
+<h5 id="user-kernel-módú">User / kernel módú</h5>
+<p>Ennek módosításával rejti el magát</p>
+<h2 id="fizikai-védelem">Fizikai védelem</h2>
+<p>A fizikai védelem feladata a fizikai erőforrások, infrastruktúra védelme. Védelmi intézkedés lehet preventív és detektív.</p>
+<h3 id="fizikai-infrastruktúra">Fizikai infrastruktúra</h3>
+<ul>
+<li><p>Informatikai rendszer</p></li>
+<li><p>Kiszolgáló rendszerek</p></li>
+<li><p>Épületek</p></li>
+<li><p>Személyzet</p></li>
+</ul>
+<h3 id="fenyegetés-kategóriái"><img decoding="async" src="./media/image90.png" style="width:0.29583in;height:0.29653in" alt="">Fenyegetés kategóriái</h3>
+<ul>
+<li><p>Környezeti, természeti csapás – Árvíz, , földrengés</p></li>
+<li><p>Technikai fenyegetés – Feszültséghiány, túlfeszültség, elektromágneses interferencia</p></li>
+<li><p>Emberi fenyegetés – Jogosulatlan hozzáférés, lopás</p></li>
+</ul>
+<h3 id="preventív-kontroll">Preventív kontroll</h3>
+<ul>
+<li><p>Felhő használata, legyen backup</p></li>
+<li><p>Legyenek tűz, víz, por érzékelők</p></li>
+<li><p>Uninterrupted power supply - USP</p></li>
+</ul>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-8-1/">← Előző<br><small>I-8.1 Statisztikai minta, becslések</small></a><a class="next" href="../ii-1/">Következő →<br><small>II-1 Adatbázisok</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

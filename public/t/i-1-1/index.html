@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-1.1 Valószínűségi eloszlások – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-1-1">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-1.1</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#diszkrét-valószínűségi-eloszlás">Diszkrét valószínűségi eloszlás</a></li><li class="lvl3"><a href="#valószínűségi-mező-véges">Valószínűségi mező – véges</a></li><li class="lvl3"><a href="#diszkrét-valószínűségi-változó">Diszkrét valószínűségi változó</a></li><li class="lvl3"><a href="#eloszlásfüggvény">Eloszlásfüggvény</a></li><li class="lvl2"><a href="#folytonos-valószínűségi-eloszlás">Folytonos valószínűségi eloszlás</a></li><li class="lvl3"><a href="#tetszőleges-valószínűségi-változók">Tetszőleges valószínűségi változók</a></li><li class="lvl3"><a href="#abszolút-folytonos-eloszlás">Abszolút folytonos eloszlás</a></li><li class="lvl2"><a href="#binomiális-eloszlás">Binomiális eloszlás</a></li><li class="lvl2"><a href="#normális-eloszlás">Normális eloszlás</a></li><li class="lvl3"><a href="#tulajdonságok">Tulajdonságok</a></li><li class="lvl3"><a href="#használat">Használat</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-1.1 Valószínűségi eloszlások</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">1.1</h1>
+<p>Diszkrét és folytonos valószínűségi eloszlás fogalma</p>
+<p>Nevezetes eloszlások: binomiális, Poisson, egyenletes, exponenciális, normális</p>
+<h2 id="diszkrét-valószínűségi-eloszlás">Diszkrét valószínűségi eloszlás</h2>
+<p>Olyan valószínűségi eloszlás, melyben a valószínűségi változók csak véges számú értéket vehetnek fel, azaz diszkrétek.</p>
+<p>A valószínűségek összege mindig 1.</p>
+<h3 id="valószínűségi-mező-véges">Valószínűségi mező – véges</h3>
+<p>Ω : Mintatér – Összes kimenetel</p>
+<p>A : Ω bizonyos részhalmaza, a megtörtént események / eseményalgebra</p>
+<p>P : Valószínűség</p>
+<p>Véges eloszlás esetén megfeleltetés van diszkrét eloszlások és megszámlálható valószínűségi mezők közt.</p>
+<h3 id="diszkrét-valószínűségi-változó">Diszkrét valószínűségi változó</h3>
+<p>Egy (Ω, A, P) valószínűségi mezőben, ahol <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>:</mo><mspace width="0.222em"></mspace><mi mathvariant="normal">Ω</mi><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">X:\ \mathrm{\Omega} \rightarrow R</annotation></semantics></math>, ha X értékkészlete megszámlálható és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">{</mo><mi>ω</mi><mspace width="0.222em"></mspace><mo>:</mo><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mo stretchy="true" form="postfix">}</mo></mrow><mo>∈</mo><mi>A</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mo>∀</mo><mspace width="0.222em"></mspace><mi>x</mi><mo>∈</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">\left\{ \omega\ :X(\omega) = x \right\} \in A\ \ \ \ \ \forall\ x \in R</annotation></semantics></math> , <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>−</mo><mi>e</mi><mi>l</mi><mi>e</mi><mi>m</mi><mi>i</mi><mspace width="0.222em"></mspace><mi>e</mi><mi>s</mi><mi>e</mi><mi>m</mi><mi>é</mi><mi>n</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\omega - elemi\ esemény</annotation></semantics></math></p>
+<p>Nincs sűrűségfüggvénye.</p>
+<p>Várható érték: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mspace width="0.222em"></mspace><mi>e</mi><mi>s</mi><mi>e</mi><mi>t</mi><mi>é</mi><mi>n</mi><mspace width="0.222em"></mspace><mover><mo>⇒</mo><mspace width="0.222em"></mspace></mover><mspace width="0.222em"></mspace><mi>E</mi><mi>X</mi><mo>=</mo><mspace width="0.222em"></mspace><msubsup><mo>∑</mo><mi>i</mi><mi>∞</mi></msubsup><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>•</mo><mspace width="0.222em"></mspace><msub><mi>P</mi><mi>i</mi></msub></mrow></mrow><annotation encoding="application/x-tex">X\ esetén\ \overset{\ }{\Rightarrow}\ EX = \ \sum_{i}^{\infty}{x_{i} \bullet \ P_{i}}</annotation></semantics></math></p>
+<p>Szórás: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>a</mi><mi>r</mi><mspace width="0.222em"></mspace><mi>X</mi><mo>=</mo><mi>E</mi><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><mspace width="0.222em"></mspace><msup><mi>E</mi><mn>2</mn></msup><mi>X</mi><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>−</mo><mspace width="0.222em"></mspace><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Var\ X = EX^{2} - \ E^{2}X = E(X - \ m^{2})</annotation></semantics></math></p>
+<h3 id="eloszlásfüggvény">Eloszlásfüggvény</h3>
+<h4 id="eloszlásfüggvénye-egy-x-tetszőleges-változónak">Eloszlásfüggvénye egy X tetszőleges változónak</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">{</mo><mi>ω</mi><mspace width="0.222em"></mspace><mo>:</mo><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>t</mi><mo stretchy="true" form="postfix">}</mo></mrow><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>t</mi><mo>∈</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">F(t) = P\left\{ \omega\ :X(\omega) &lt; t \right\}\ \ \ \ t \in R</annotation></semantics></math></p>
+<p>Minden tetszőleges változónak van.</p>
+<h4 id="valós-függvény">Valós függvény</h4>
+<p>Diszkrét változónak</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>&lt;</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><munderover><mo>∑</mo><mrow><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mo>:</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo>&lt;</mo><mi>t</mi><mo stretchy="false" form="postfix">}</mo></mrow><mrow></mrow></munderover><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo>=</mo><mspace width="0.222em"></mspace><munderover><mo>∑</mo><mrow><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mspace width="0.222em"></mspace><mo>:</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo>&lt;</mo><mi>t</mi><mo stretchy="false" form="postfix">}</mo></mrow><mrow></mrow></munderover><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">F(t) = P(X &lt; t) = \ \sum_{\{ i\ \ :\ x_{i} &lt; t\}}^{}{P(X = \ x_{i})} = \ \sum_{\{ i\ :\ x_{i} &lt; t\}}^{}P_{i}</annotation></semantics></math></p>
+<h5 id="tulajdonságai">Tulajdonságai</h5>
+<p>Monoton növekvő<br />
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.222em"></mspace><mi>∞</mi></mrow></munder><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mspace width="0.222em"></mspace><mo>,</mo><mspace width="0.222em"></mspace><munder><mo>lim</mo><mrow><mi>t</mi><mo>→</mo><mspace width="0.222em"></mspace><mo>−</mo><mi>∞</mi></mrow></munder><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><mspace width="0.222em"></mspace></mrow><annotation encoding="application/x-tex">\lim_{t \rightarrow \ \infty}{F(t) = 1}\ ,\ \lim_{t \rightarrow \  - \infty}{F(t) = 0}\ </annotation></semantics></math></p>
+<p>Balról folytonos</p>
+<h2 id="folytonos-valószínűségi-eloszlás">Folytonos valószínűségi eloszlás</h2>
+<p>Olyan valószínűségi eloszlás, melyben a valószínűség változók végtelen számú értéket vehetnek fel, azaz megszámlálhatatlanak.</p>
+<h3 id="tetszőleges-valószínűségi-változók">Tetszőleges valószínűségi változók</h3>
+<p>Technikailag lehet diszkrét is.</p>
+<p>{Ω, A, P} esetén, ahol <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>:</mo><mspace width="0.222em"></mspace><mi mathvariant="normal">Ω</mi><mo>→</mo><mi>R</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>é</mi><mi>s</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mi>ω</mi><mspace width="0.222em"></mspace><mo>:</mo><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>t</mi><mo stretchy="true" form="postfix">}</mo></mrow><mo>∈</mo><mi>A</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mo>∀</mo><mspace width="0.222em"></mspace><mi>t</mi></mrow><annotation encoding="application/x-tex">X:\ \mathrm{\Omega} \rightarrow R\ \ és\ \ \left\{ \omega\ :X(\omega) &lt; t \right\} \in A\ \ \ \ \ \forall\ t</annotation></semantics></math></p>
+<p>X-et tetszőleges valségi változónak nevezzük.</p>
+<h3 id="abszolút-folytonos-eloszlás">Abszolút folytonos eloszlás</h3>
+<p>Legyen F eloszlásfüggvénye X valószínűségi változónak. Ekkor X eloszlása abszolút folytonos, ha létezik az f: R→R függvény, ahol <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>t</mi></msubsup><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi></mrow><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mo>∀</mo><mi>t</mi><mo>∈</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">F(t) = \ \int_{- \infty}^{t}{f(x)dx}\ \ \forall t \in R</annotation></semantics></math> esetén.</p>
+<p>Diszkrét valószínűségi változónak nincs sűrűségfüggvénye.</p>
+<h5 id="sűrűségfüggvény-tulajdonságai">Sűrűségfüggvény tulajdonságai</h5>
+<p>f(x) ≥ 0 majdnem minden x-re</p>
+<p>f Borel mérhető</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\int_{- \infty}^{\infty}{f(x)dx} = 1</annotation></semantics></math></p>
+<h2 id="binomiális-eloszlás">Binomiális eloszlás</h2>
+<p>Egymástól független eseményekből álló kísérlet (visszatevéses mintavétel).</p>
+<p>Egy diszkrét valószínűségi eloszlás, melyet véletlen kísérletek sorozatának elemzésére használunk, ahol a kimenetel siker / kudarc.</p>
+<p>[st*tisztika képek]</p>
+<h2 id="normális-eloszlás">Normális eloszlás</h2>
+<p>Más néven Gauss eloszlás.</p>
+<h3 id="tulajdonságok">Tulajdonságok</h3>
+<p>Szimmetrikus.</p>
+<p>Sok független azonos eloszlású random változó összege elég összeadása esetén normális eloszlás lesz.</p>
+<p>[szintúgy képek]</p>
+<h3 id="használat">Használat</h3>
+<p>Statisztika egyik alapköve</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><span class="prev"></span><a class="next" href="../i-1-2/">Következő →<br><small>I-1.2 Adatszerkezetek</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

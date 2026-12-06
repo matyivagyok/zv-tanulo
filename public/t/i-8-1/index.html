@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-8.1 Statisztikai minta, becslések – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-8-1">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-8.1</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#statisztikai-minta">Statisztikai minta</a></li><li class="lvl3"><a href="#röviden">Röviden</a></li><li class="lvl3"><a href="#notes">Notes</a></li><li class="lvl3"><a href="#átlag-empirikus-közép">Átlag-Empirikus közép</a></li><li class="lvl3"><a href="#empirikus-szórásnégyzet">Empirikus szórásnégyzet</a></li><li class="lvl2"><a href="#statisztikai-becslések">Statisztikai becslések</a></li><li class="lvl3"><a href="#torzítatlan-becslés">Torzítatlan becslés</a></li><li class="lvl3"><a href="#erősen-konzisztens-becslés">(Erősen) Konzisztens becslés</a></li><li class="lvl3"><a href="#maximum-likelihood-becslés">Maximum-likelihood-becslés</a></li><li class="lvl2"><a href="#u-próba">U-próba</a></li><li class="lvl3"><a href="#döntési-eljárás">Döntési eljárás</a></li><li class="lvl3"><a href="#magyarul">Magyarul</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-8.1 Statisztikai minta, becslések</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">8.1</h1>
+<p>Statisztikai minta és becslések</p>
+<p>Átlag, szórás</p>
+<p>Konfidenciaintervallumok</p>
+<p>U-próba</p>
+<h2 id="statisztikai-minta">Statisztikai minta</h2>
+<p>Matematikai statisztika szemléletmódja szerint a megfigyelhető mennyiség valószínűségi változó az <strong>X</strong>.</p>
+<p>X-et megfigyeljük n-szer egymástól függetlenül. Ezen megfigyelések x<sub>1</sub>, x<sub>2</sub>, ... , x<sub>n</sub> , ezeket a megfigyelési eredményeket mintának nevezzük.</p>
+<h3 id="röviden">Röviden</h3>
+<p>Az x<sub>1</sub>, x<sub>2</sub>, ... , x<sub>n</sub> független azonos eloszlású valószínűségi változókat mintának nevezzük. Rögzített W ∈ Ω esetén x<sub>1</sub> = X<sub>1</sub>(W), x<sub>2</sub> = X<sub>2</sub>(W), ... , x<sub>n</sub> = X<sub>n</sub>(W) szám n minta realizációnak nevezzük.</p>
+<h3 id="notes">Notes</h3>
+<p>Gyakorlatban mindig minta realizációkat figyelünk meg, ezek megfigyeléssorozatként különböznek. A minta elméleti fogalma az összes lehetséges realizációt jelenti.</p>
+<p>Ha X egy valségi változó, akkor X-re vett minta adott X-el azonos eloszlású, független X<sub>1</sub>, X<sub>2</sub>, ..., X<sub>n</sub> valségi változókat értjük.</p>
+<p>Többdimenziós statisztikai analízisben az X<sub>1</sub>, ... X<sub>n</sub> valségi változók többdimenziósak, míg az idősorok (?xd) analízisében a függetlenség és azonos eloszlás nem teljesül.</p>
+<h3 id="átlag-empirikus-közép">Átlag-Empirikus közép</h3>
+<p>Legyen X<sub>1</sub>, ... , X<sub>n</sub> minta X-re, Az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>•</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\overline{X} = \ \frac{1}{n} \bullet (x_{1} + x_{2} + \ldots + x_{n})</annotation></semantics></math> valségi változót empirikus középnek, azaz minta átlagnak nevezzük.</p>
+<p>Tegyük fel X-nek létezik várható értéke: m = EX</p>
+<p>Amennyiben m nem ismert, úgy a minta alapjának meghatározható <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{X}</annotation></semantics></math> segitségével következtethetünk m-re</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{X}</annotation></semantics></math> várható értéke: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>•</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></msubsup><mrow><mi>E</mi><msub><mi>X</mi><mi>i</mi></msub></mrow><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">E\overline{X} = \frac{1}{n} \bullet \sum_{i = 0}^{n}{EX_{i}} = m</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{X}</annotation></semantics></math> szórásnégyzete: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mi>X</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>•</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></msubsup><mrow><msup><mi>D</mi><mn>2</mn></msup><msub><mi>X</mi><mi>i</mi></msub></mrow><mo>=</mo><mspace width="0.222em"></mspace><mfrac><msup><mi>φ</mi><mn>2</mn></msup><mi>n</mi></mfrac><mspace width="0.222em"></mspace><mo>,</mo><mspace width="0.222em"></mspace><mi>a</mi><mi>h</mi><mi>o</mi><mi>l</mi><mspace width="0.222em"></mspace><mi>φ</mi><mspace width="0.222em"></mspace><mi>a</mi><mi>z</mi><mspace width="0.222em"></mspace><mi>e</mi><mi>l</mi><mi>m</mi><mi>é</mi><mi>l</mi><mi>e</mi><mi>t</mi><mi>i</mi><mspace width="0.222em"></mspace><mi>s</mi><mi>z</mi><mi>ó</mi><mi>r</mi><mi>á</mi><mi>s</mi><mi>n</mi><mi>é</mi><mi>g</mi><mi>y</mi><mi>z</mi><mi>e</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">D^{2}X = \frac{1}{n} \bullet \sum_{i = 0}^{n}{D^{2}X_{i}} = \ \frac{\varphi^{2}}{n}\ ,\ ahol\ \varphi\ az\ elméleti\ szórásnégyzet</annotation></semantics></math></p>
+<h3 id="empirikus-szórásnégyzet">Empirikus szórásnégyzet</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mi>n</mi><mrow><mo>*</mo><mspace width="0.222em"></mspace><mn>2</mn></mrow></msubsup><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S_{n}^{*\ 2} = \frac{1}{n}\sum_{i = 0}^{n}\left( X_{i} - \overline{X} \right)^{2}</annotation></semantics></math> mennyiségét empirikus szórásnégyzetnek hívjuk, ami alapján következtethetünk X elméleti szórásnégyzetére</p>
+<h4 id="korrigált-empirikus-szórásnégyzet">Korrigált empirikus szórásnégyzet</h4>
+<p>Alkalmasabb az elméleti szórásnégyzet közelítésére</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mi>n</mi><mrow><mo>*</mo><mspace width="0.222em"></mspace><mn>2</mn></mrow></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S_{n}^{*\ 2} = \frac{1}{n - 1}\sum_{i = 0}^{n}\left( X_{i} - \overline{X} \right)^{2}</annotation></semantics></math></p>
+<h4 id="steiner-formula">Steiner formula</h4>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>S</mi><mi>n</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">S_{n}^{2}</annotation></semantics></math> numerikus kiszámolására és elméleti vizsgálatra alkalmas a Steiner-formula</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msubsup><mi>S</mi><mi>n</mi><mn>2</mn></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mi>n</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">nS_{n}^{2} = \sum_{i = 0}^{n}{\left( x_{i} - a \right)^{2} - n\left( \overline{X} - a \right)^{2}}</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>S</mi><mi>n</mi><mrow><mo>*</mo><mspace width="0.222em"></mspace><mn>2</mn></mrow></msubsup><annotation encoding="application/x-tex">S_{n}^{*\ 2}</annotation></semantics></math> várható értékét a Stainer formulában a = m-ét írva kiszámolhatjuk</p>
+<h2 id="statisztikai-becslések">Statisztikai becslések</h2>
+<h3 id="torzítatlan-becslés">Torzítatlan becslés</h3>
+<p>A becslés a becsült paraméter körül ingadozik</p>
+<p>T statisztikát t paraméter torzítatlan becslésének nevezzük, ha ET = t</p>
+<h3 id="erősen-konzisztens-becslés">(Erősen) Konzisztens becslés</h3>
+<p>T<sub>n</sub> sorozatot t paraméter konzisztens becslésének nevezzük, ha sztochasztikusan T → t</p>
+<p><img decoding="async" src="./media/image82.png" style="width:4.16188in;height:2.424in" alt=""></p>
+<h3 id="maximum-likelihood-becslés">Maximum-likelihood-becslés</h3>
+<p><img decoding="async" src="./media/image83.png" style="width:5.54783in;height:3.16694in" alt=""></p>
+<p><img decoding="async" src="./media/image84.png" style="width:5.54724in;height:1.23163in" alt=""></p>
+<h2 id="u-próba">U-próba</h2>
+<p>Az U-próba egy paraméteres próba, melyet statisztikai hipotézisekben alkalmazunk. Az U-próba a legegyszerűbb.</p>
+<p><img decoding="async" src="./media/image85.png" style="width:2.112in;height:1.54323in" alt=""></p>
+<p>Legyen X<sub>1</sub>, ... , X<sub>n</sub> minta standard normális – N(0,1) eloszlásból. Tegyük fel, hogy φ<sup>2</sup> , azaz a szórásnégyzet ismert. Az m várható értéke az előírás m<sub>0</sub>, tehát:</p>
+<p>H<sub>0</sub>: m = m<sub>0</sub> nullhipotézist kell vizsgálnunk, az ellenhipotézissel szemben</p>
+<p>H<sub>1</sub>: m ≠ m<sub>0</sub></p>
+<p>H<sub>0</sub> fennálló hipotézis esetén</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mfrac><mrow><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo>−</mo><msub><mi>m</mi><mn>0</mn></msub></mrow><mi>φ</mi></mfrac><mspace width="0.222em"></mspace><mo>•</mo><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">u = \frac{\overline{X} - m_{0}}{\varphi}\  \bullet \sqrt{n}</annotation></semantics></math> statisztika standard normális eloszlású</p>
+<p>Tehát, ha H<sub>0</sub> igaz, a haranggörbe miatt u nagy valószínűséggel beleesik egy [-u<sub>α/2</sub> , u<sub>α/2</sub>] intervallumba. Ha H<sub>0</sub> nem igaz, akkor H<sub>1</sub> teljesül.</p>
+<h3 id="döntési-eljárás">Döntési eljárás</h3>
+<p>Az adott α értékben meghatározzuk azt az u<sub>α/s</sub> értéket, melyre</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mrow><mo>−</mo><mi>u</mi></mrow><mfrac><mi>α</mi><mn>2</mn></mfrac></msub><mspace width="0.222em"></mspace><mo>≤</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>u</mi><mfrac><mi>α</mi><mn>2</mn></mfrac></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><mi>α</mi><mspace width="0.222em"></mspace></mrow><annotation encoding="application/x-tex">P\left( {- u}_{\frac{\alpha}{2}}\  \leq N(0,1) \leq u_{\frac{\alpha}{2}} \right) = \ \alpha\ </annotation></semantics></math></p>
+<p>Ha u ∉ [-u<sub>α/2</sub> , u<sub>α/2</sub>] , akkor H<sub>0</sub>-t 1-α szinten, azaz (1-α) * 100% szignifikancia szinten elvetjük.</p>
+<p><img decoding="async" src="./media/image86.png" style="width:4.91643in;height:3.20342in" alt=""></p>
+<h3 id="magyarul">Magyarul</h3>
+<ol type="1">
+<li><p>Felállítunk egy hipotézist</p></li>
+<li><p>Kiszámoljuk a próbastatisztikát, a szórás adott</p></li>
+<li><p>Meghatározzuk az elfogadó és kritikus tartományt</p></li>
+<li><p>Ha eleme az elfogadó tartománynak a próbastatisztika, elfogadjuk adott szignifikancia szintű biztossággal a nullhipotézist.</p></li>
+</ol>
+<h4 id="megjegyzés">Megjegyzés</h4>
+<p>t-próba ugyanaz, csak nincs megadva szórás, ezért az korrigált empirikus szórásnézgyzetet kell kiszámolnunk és használnunk.</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-7-2/">← Előző<br><small>I-7.2 Turing-gépek, eldönthetőség</small></a><a class="next" href="../i-8-2/">Következő →<br><small>I-8.2 Informatikai biztonság</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

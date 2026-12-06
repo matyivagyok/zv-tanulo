@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-7.2 Turing-gépek, eldönthetőség – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-7-2">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-7.2</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#turing-gépek">Turing gépek</a></li><li class="lvl3"><a href="#naivan">Naivan</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl3"><a href="#konfiguráció">Konfiguráció</a></li><li class="lvl3"><a href="#elfogadás">Elfogadás</a></li><li class="lvl3"><a href="#példa">Példa</a></li><li class="lvl3"><a href="#többszalagos-turing-gépek">Többszalagos turing gépek</a></li><li class="lvl3"><a href="#nemdeterminisztikus-turing-gépek">Nemdeterminisztikus Turing gépek</a></li><li class="lvl3"><a href="#univerzális-turing-gép">Univerzális Turing gép</a></li><li class="lvl2"><a href="#nevezetes-nyelvosztályok">Nevezetes nyelvosztályok</a></li><li class="lvl3"><a href="#reguláris-nyelvek-6.-tétel">Reguláris nyelvek (6. tétel)</a></li><li class="lvl3"><a href="#környezetfüggetlen-nyelvek-6.-tétel">Környezetfüggetlen nyelvek (6. tétel)</a></li><li class="lvl3"><a href="#rekurzív-nyelvek">Rekurzív nyelvek</a></li><li class="lvl3"><a href="#rekurzívan-felsorolható-nyelvek">Rekurzívan felsorolható nyelvek</a></li><li class="lvl2"><a href="#chomsky-hierarchia">Chomsky-hierarchia</a></li><li class="lvl2"><a href="#algoritmus-eldönthetőség-eldönthetetlen-problémák">Algoritmus eldönthetőség, eldönthetetlen problémák</a></li><li class="lvl3"><a href="#eldöntési-problémák">Eldöntési problémák</a></li><li class="lvl3"><a href="#eldönthetetlen-problémák">Eldönthetetlen problémák</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-7.2 Turing-gépek, eldönthetőség</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">7.2 </h1>
+<p>Turing gépek, algoritmus eldönthetősége, eldönthetetlen problémák</p>
+<p>Rekurzív és rekurzívan felsorolható nyelvek</p>
+<p>Generatív grammatikák, nevezetes nyelvosztályok</p>
+<p>Chomsky-hierarchia</p>
+<h2 id="turing-gépek">Turing gépek</h2>
+<p>A Turing gép egy általános célú, programozható, matematikailag precíz számítási modell.</p>
+<h3 id="naivan">Naivan</h3>
+<p>Egy gép, melynek alapja egy végtelen hosszú szalag, ami felett balra-jobbra mozoghat egy író-olvasó fej, speciális állapota az elfogadás.</p>
+<h3 id="formálisan">Formálisan</h3>
+<p>T = (Q, ∑, Ѓ, q<sub>0</sub>, δ), ahol</p>
+<p>Q – Véges állapothalmaz</p>
+<p>∑ – Bemeneti ábécé</p>
+<p>Ѓ – Szalagábécé (∑ ⊆ Ѓ)</p>
+<p><img decoding="async" src="./media/image76.png" style="width:1.84792in;height:0.27778in" alt="">q<sub>0</sub> – Kezdőállapot (q<sub>0</sub> ∈ Q)</p>
+<p>δ – Q x (Ѓ ⋃ {∆ }) → (Q ⋃ ) ????</p>
+<h3 id="konfiguráció">Konfiguráció</h3>
+<p>Az állapot, a szalag tartalma, fej helye</p>
+<h3 id="elfogadás">Elfogadás</h3>
+<p>T turing gép elfogadja W ∈ ∑* szót, ha van olyan c<sub>1</sub>, c<sub>2</sub>, ... , c<sub>k</sub> konfiguráció sorozat, hogy</p>
+<ul>
+<li><p>c<sub>1</sub> = q<sub>0</sub> ∆ W – Első olvasott dolog mindig ∆</p></li>
+<li><p>c<sub>i</sub> → c<sub>i+1</sub></p></li>
+<li><p>c<sub>k</sub> elfogadó konfiguráció, azaz c<sub>k</sub> = (u, qcc, v) u, v ∈ ∑*</p></li>
+</ul>
+<p>L(T) az elfogadott szavakból álló nyelv.</p>
+<p>Ha Turing gép nem fogad el egy bemenetre írt szót, akkor</p>
+<ul>
+<li><p>Nem elfogadó állapotban áll meg</p></li>
+<li><p>Egyáltalán nem áll meg – végtelen ciklus</p></li>
+</ul>
+<h3 id="példa">Példa</h3>
+<p><img decoding="async" src="./media/image77.png" style="width:5.88624in;height:3.47965in" alt=""></p>
+<h3 id="többszalagos-turing-gépek">Többszalagos turing gépek</h3>
+<p>Léteznek Turing gépek <strong>k</strong> szalaggal, külön író/olvasó fej mindnek.</p>
+<p>Két szó ekvivalenciájának megállapítására kifejezetten praktikus</p>
+<h4 id="tétel"><img decoding="async" src="./media/image78.png" style="width:2.64583in;height:0.92708in" alt="">Tétel</h4>
+<p>Minden <strong>k</strong> szalagos T<sub>1</sub> Turing gépben létezik olyan <strong>1</strong> szalagos T<sub>2</sub> Turing gép, hogy L(T<sub>1</sub>) = L(T<sub>2</sub>)</p>
+<h3 id="nemdeterminisztikus-turing-gépek">Nemdeterminisztikus Turing gépek</h3>
+<p>Létezik</p>
+<h4 id="tétel-1">Tétel</h4>
+<p>Minden nemdeterminisztikus turing gép átalakítható determinisztikussá, úgy hogy ne változzon a nyelv amit elfogad.</p>
+<h3 id="univerzális-turing-gép">Univerzális Turing gép</h3>
+<p>Egy olyan Turing gép, mely tetszőleges másik Turing gép működését képes szimulálni.</p>
+<h2 id="nevezetes-nyelvosztályok">Nevezetes nyelvosztályok</h2>
+<h3 id="reguláris-nyelvek-6.-tétel"><img decoding="async" src="./media/image79.png" style="width:3.73542in;height:2.2875in" alt="">Reguláris nyelvek (6. tétel)</h3>
+<p>Olyan nyelvek, melyek véges automatával elfogadhatóak</p>
+<h3 id="környezetfüggetlen-nyelvek-6.-tétel">Környezetfüggetlen nyelvek (6. tétel)</h3>
+<p>Olyan nyelvek, melyek veremautomatákkal elfogadhatóak</p>
+<h3 id="rekurzív-nyelvek">Rekurzív nyelvek</h3>
+<p>Egy L nyelv rekurzív, ha van olyan Turing gép, ami minden bemeneten megáll, ha a W ∈ L szavakra elfogadó állapotban áll meg, a W ∉ L szavakban nem elfogadó állapotban áll meg. Ha van ilyen Turing gép, akkor T eldönti L-t.</p>
+<h3 id="rekurzívan-felsorolható-nyelvek">Rekurzívan felsorolható nyelvek</h3>
+<p>Egy L nyelv rekurzívan felsorolható, ha van olyan Turing gép, ami minden W ∈ L szó bemeneten elfogadó állapotban áll meg. A W ∉ L szavakban vagy nem elfogadó állapotban áll meg, vagy egyáltalán nem áll meg.</p>
+<p>Ha L = L(T) igaz egy Turing gépre, azaz T elfogadja L-et.</p>
+<h4 id="különbség-rekurzív-és-rekurzívan-felsorolható-közt">Különbség rekurzív és rekurzívan felsorolható közt</h4>
+<p>Rekurzív mindig fixen megmondja elfogadjuk-e a szót, míg a rekurzívan felsorolható nem biztosan, mert nem tudjuk megmondani egy ciklus végtelen, vagy csak nagyon sokáig tart.</p>
+<h2 id="chomsky-hierarchia"><img decoding="async" src="./media/image80.png" style="width:3.11944in;height:2.08681in" alt="">Chomsky-hierarchia</h2>
+<p>REG – Reguláris</p>
+<p>CF – Környezetfüggetlen</p>
+<p>CS – Környezetfüggő</p>
+<p>RE – Rekurzívan felsorolható</p>
+<p><img decoding="async" src="./media/image81.png" style="width:4.475in;height:1.47153in" alt=""></p>
+<h2 id="algoritmus-eldönthetőség-eldönthetetlen-problémák">Algoritmus eldönthetőség, eldönthetetlen problémák</h2>
+<h3 id="eldöntési-problémák">Eldöntési problémák</h3>
+<p>Amikre igen-nem válasz adható</p>
+<h4 id="példa-1">Példa</h4>
+<p>Ha van egy algoritmus, ami megoldja (N, M)-et, akkor (N, M) algoritmikusan megoldható és eldönthető</p>
+<p>(N, M, Páros), (N, Prím) → Eldönthető</p>
+<h4 id="turing-gép-elfogadása">Turing gép elfogadása</h4>
+<p>Egy Turing gép elfogadja M halmazt, ha</p>
+<ul>
+<li><p>n ∈ M bementre elfogadó állapotban áll meg</p></li>
+<li><p>n ∈ M bemenetre nem elfogadó állapotban áll meg, VAGY végtelen ideig dolgozik.</p></li>
+</ul>
+<p>Chomsky-tézis alapján az algoritmikusan megoldható feladatok pontosan azok, melyek Turing géppel eldönthetőek, azaz a hozzájuk tartozó nyelv rekurzív.</p>
+<h3 id="eldönthetetlen-problémák">Eldönthetetlen problémák</h3>
+<p>Nem lehetséges ellenőrizni programok helyességét, mi esetünkben, hogy megáll-e adott bemeneten.</p>
+<p>Ezáltal problémák, melyek nyelve rekurzívan felsorolható, azok nem eldönthetőek, mert nem tudjuk eldönteni végtelen ciklusban vannak, vagy csak sokáig tartanak.</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-7-1/">← Előző<br><small>I-7.1 Lineáris egyenletrendszerek</small></a><a class="next" href="../i-8-1/">Következő →<br><small>I-8.1 Statisztikai minta, becslések</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

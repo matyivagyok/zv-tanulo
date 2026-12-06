@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-7.1 Lineáris egyenletrendszerek – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-7-1">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-7.1</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#lineáris-egyenletrendszer-fogalma">Lineáris egyenletrendszer fogalma</a></li><li class="lvl3"><a href="#mátrix-alapú">Mátrix alapú</a></li><li class="lvl3"><a href="#egyenletrendszer-megoldhatósága">Egyenletrendszer megoldhatósága</a></li><li class="lvl3"><a href="#lineáris-egyenletrendszer-megoldáshalmaza">Lineáris egyenletrendszer megoldáshalmaza</a></li><li class="lvl3"><a href="#homogén-lineáris-egyenletrendszer-megoldásai">Homogén lineáris egyenletrendszer megoldásai</a></li><li class="lvl3"><a href="#inhomogén-lineáris-egyenletrendszer-megoldásai">Inhomogén lineáris egyenletrendszer megoldásai</a></li><li class="lvl3"><a href="#egyenletrendszer-megoldása-gauss-al">Egyenletrendszer megoldása Gauss-al</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-7.1 Lineáris egyenletrendszerek</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">7.1</h1>
+<p>Lineáris egyenletrendszer fogalma, megoldása Gauss eliminációval</p>
+<h2 id="lineáris-egyenletrendszer-fogalma">Lineáris egyenletrendszer fogalma</h2>
+<p><img decoding="async" src="./media/image73.png" style="width:4.93422in;height:2.83228in" alt=""></p>
+<h3 id="mátrix-alapú">Mátrix alapú</h3>
+<p><img decoding="async" src="./media/image74.png" style="width:4.99078in;height:3.42537in" alt=""></p>
+<h3 id="egyenletrendszer-megoldhatósága">Egyenletrendszer megoldhatósága</h3>
+<p>Egy lineáris egyenletrendszer megoldható, ha van megoldása (xd), azaz létezik olyan x vektor, hogy Ax = b fennáll.</p>
+<ul>
+<li><p>Ha pontosan 1 megoldása van, akkor határozott</p></li>
+<li><p>Ha több megoldása van, akkor határozatlan</p></li>
+</ul>
+<p>Ha nem létezik, nincs megoldása, akkor ellentmondás</p>
+<h4 id="kicsit-kifejtve">Kicsit kifejtve</h4>
+<p>Lineáris egyenletrendszer pontosan akkor oldható meg, ha <strong>b</strong> vektor előállítható az <strong>A</strong> mátrix oszlopvektorainak lineáris kombinációjaként, azaz <strong>b</strong> vektor benne van az <strong>A</strong> oszlopvektorai által felfeszített térben.</p>
+<p>Ha <strong>b</strong> egyértelműen állítható elő – ha <strong>A</strong> oszlopvektorai lineárisan függetlenek – akkor pontosan 1 megoldása van.</p>
+<p>Ha <strong>b</strong> előállítása nem egyértelmű – oszlopvektorai lineárisan függőek – akkor több megoldás van.</p>
+<h4 id="rang">Rang</h4>
+<p>Egy mátrix rangja alatt a mátrix sorai (vagy oszlopai) mint vektorok által alkotott vektorrendszer rangját értjük (A lineárisan független oszlopok száma)</p>
+<h4 id="tétel-rangkritérium">Tétel – rangkritérium</h4>
+<p>Egy lináris egyenletrendszer pontosan akkor oldható meg, ha Rang(A) = Rang(A | b)</p>
+<p>Ha a rang megegyezik az ismeretlenek számával, akkor határozott, ha kevesebb mint az ismeretlenek száma, akkor határozatlan</p>
+<h3 id="lineáris-egyenletrendszer-megoldáshalmaza">Lineáris egyenletrendszer megoldáshalmaza</h3>
+<h4 id="definició">Definició</h4>
+<p>Lineáris egyenletrendszer <strong>homogén</strong>, ha b = 0, azaz ekkor mátrixos alakja Ax = 0. Egyébként a lineáris egyenletrendszer inhomogén.</p>
+<p>Ha homogén, a nullvektor mindig megoldása, azt nevezzük triviális megoldásnak.</p>
+<p>Egy homogén lineáris egyenletrendszernek pontosan akkor van triviálistól különböző megoldása, ha A mátrix oszlopvektorai <strong>lineárisan függőek</strong>.</p>
+<h3 id="homogén-lineáris-egyenletrendszer-megoldásai">Homogén lineáris egyenletrendszer megoldásai</h3>
+<p>Egy valós együtthatós homogén lineáris egyenletrendszer összes megoldása alteret alkot</p>
+<p>R<sup>n</sup>-ben, melynek dimenziója n - rang(A). Ezt az alteret megoldástérnek nevezzük.</p>
+<h3 id="inhomogén-lineáris-egyenletrendszer-megoldásai">Inhomogén lineáris egyenletrendszer megoldásai</h3>
+<p>Ha Ax = b megoldható, akkor megoldásai x* + y alakúak, ahol</p>
+<ul>
+<li><p>x* a lineáris egyenletrendszer egy rögzített megoldása</p></li>
+<li><p>y a megfelelő homogén lineáris egyenletrendszer (Ax = 0) egy tetszőleges megoldása</p></li>
+</ul>
+<h3 id="egyenletrendszer-megoldása-gauss-al">Egyenletrendszer megoldása Gauss-al</h3>
+<h4 id="ekvivalens-átalakítások-nem-változtatják-meg-a-megoldáshalmazt">Ekvivalens átalakítások nem változtatják meg a megoldáshalmazt</h4>
+<ul>
+<li><p>Egyenlet szorzása λ ≠ 0 skalárral</p></li>
+<li><p>Egy egyenlethez hozzáadni egy másik egyenlet λ-szorosát</p></li>
+<li><p>Egyenletek sorrendjének megváltoztatása</p></li>
+<li><p>Elhagyni olyan egyenletet, amely egy másik egyenlet λ-szorosa</p></li>
+<li><p>Ismeretlenek felcserélése együtthatóikkal együtt, minden egyenletben – Alapmátrixban oszlopcsere</p></li>
+</ul>
+<h4 id="megoldás">Megoldás</h4>
+<p>Ezekkel az átalakítások segitségével az egyenletrendszer kibővített mátrixában a főátló alatti elemeket kinullázzuk, ahonnan visszahelyettesítéssel adódnak a megoldások</p>
+<ul>
+<li><p>Ha van olyan sor, ahol 0 ... 0 | ≠ 0 → egyenlet ellentmondásos</p></li>
+<li><p>Ha az eljárás végén <strong>n</strong> nem azonos 0 sor marad, akkor az egyenletrendszer határozott, ha kevesebb, akkor határozatlan</p></li>
+</ul>
+<p><img decoding="async" src="./media/image75.png" style="width:6.26806in;height:1.51389in" alt=""></p>
+<h4 id="mátrix-inverzének-kapcsolata-a-gauss-eliminációval">Mátrix inverzének kapcsolata a Gauss-eliminációval</h4>
+<h5 id="egyenletrendszerek-szimultán-megoldása">Egyenletrendszerek szimultán megoldása</h5>
+<p>Ha az Ax = b és Ax = c egyenletrendszereket akarjuk megoldani, akkor az eliminációt elvégezhetjük szimultán módon, az (A | b c) mátrixból indulva</p>
+<h5 id="mátrix-inverze-gauss-eliminációval">Mátrix inverze Gauss-eliminációval</h5>
+<p>Legyen A ∈ R<sup>n x n</sup> egy invertálható mátrix, jelölje X inverzét. Az inverz meghatározása <strong>n</strong> darab lineáris egyenletrendszer megoldását jelenti</p>
+<p>(A | E) → ... → (E | X)</p>
+<h4 id="gauss-elimináció-műveletigénye">Gauss-elimináció műveletigénye</h4>
+<p><strong>A</strong> mátrix átalakításához <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mi>n</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{n^{3}}{3} + O(n^{2})</annotation></semantics></math></p>
+<p><strong>b</strong> vektor átalakítása és visszahelyettesítése <strong>n<sup>2</sup></strong></p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-6-2/">← Előző<br><small>I-6.2 Automaták, formális nyelvek</small></a><a class="next" href="../i-7-2/">Következő →<br><small>I-7.2 Turing-gépek, eldönthetőség</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

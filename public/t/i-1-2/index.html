@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-1.2 Adatszerkezetek – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="i-1-2">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-1.2</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#absztrakció">Absztrakció</a></li><li class="lvl3"><a href="#absztrakt-adatszerkezetek">Absztrakt adatszerkezetek</a></li><li class="lvl2"><a href="#szükséges-alapfogalmak">Szükséges alapfogalmak</a></li><li class="lvl3"><a href="#adatszerkezetek-részei">Adatszerkezetek részei</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl3"><a href="#adatszerkezetek-osztályozása">Adatszerkezetek osztályozása</a></li><li class="lvl2"><a href="#elemi-adatszerkezetek">Elemi adatszerkezetek</a></li><li class="lvl3"><a href="#listaa-diagram-of-a-number-description-automatically-generated">Lista</a></li><li class="lvl3"><a href="#verem">Verem</a></li><li class="lvl3"><a href="#sor">Sor</a></li><li class="lvl3"><a href="#halmaz-multihalmaz">Halmaz / Multihalmaz</a></li><li class="lvl3"><a href="#multihalmaz">Multihalmaz</a></li><li class="lvl3"><a href="#fák">Fák</a></li><li class="lvl3"><a href="#fa-bejárás-bináris">Fa bejárás – Bináris</a></li><li class="lvl3"><a href="#keresőfák">Keresőfák</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-1.2 Adatszerkezetek</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">1.2</h1>
+<p>Adatszerkezetekkel kapcsolatos alapfogalmak</p>
+<p>Absztrakció, absztrakt adatszerkezetek.</p>
+<p>Elemi adatszerkezetek: lista, verem, sor, halmaz, multihalmaz, tömb</p>
+<p>Fák ábrázolása, bejárások, keresés, beszúrás, törlés</p>
+<h2 id="absztrakció">Absztrakció</h2>
+<p>Nyelvfüggő és implementációs részletek elrejtése azzal, hogy egy logikai modellel ábrázoljuk általánosan, elhagyva lényegtelen részleteket.</p>
+<h3 id="absztrakt-adatszerkezetek">Absztrakt adatszerkezetek</h3>
+<p>Az adatelemek és köztük lévő kapcsolatok logikai modellje, mely független az adattárolás fizikai megvalósításától.</p>
+<h2 id="szükséges-alapfogalmak">Szükséges alapfogalmak</h2>
+<h3 id="adatszerkezetek-részei">Adatszerkezetek részei</h3>
+<ul>
+<li><p>Adatelemek</p></li>
+<li><p>Műveletek</p></li>
+<li><p>Kapcsolatok</p></li>
+<li><p>Reprezentáció</p></li>
+</ul>
+<h3 id="műveletek">Műveletek</h3>
+<ul>
+<li><p>Létrehozás</p></li>
+<li><p>Módosítás</p>
+<ul>
+<li><p>Elem hozzáadása / csere / törlés</p></li>
+</ul></li>
+<li><p>Opcionálisan</p>
+<ul>
+<li><p>Rendezés, keresés, bejárás</p></li>
+</ul></li>
+</ul>
+<h3 id="adatszerkezetek-osztályozása">Adatszerkezetek osztályozása</h3>
+<h4 id="elemtípus-alapján">Elemtípus alapján</h4>
+<ul>
+<li><p>Homogén – Azonos típusú elemek</p></li>
+<li><p>Heterogén – Különböző típusú elemek (is)</p></li>
+</ul>
+<h4 id="elemszám-alapján">Elemszám alapján</h4>
+<ul>
+<li><p>Dinamikus – Elemszám változhat</p></li>
+<li><p>Statikus – Elemszám fix, előre definiált</p></li>
+</ul>
+<h4 id="elemek-közötti-kapcsolat-alapján">Elemek közötti kapcsolat alapján</h4>
+<h5 id="struktúra-nélküli">Struktúra nélküli</h5>
+<p>Nem tárolnak explicit kapcsolatot elemeik között</p>
+<h5 id="asszociatív">Asszociatív</h5>
+<p>Kulcs-érték párokat tárolnak, kulcsok egyedi ID, érték tetszőleges</p>
+<h5 id="szekvenciális">Szekvenciális</h5>
+<p>Elemek egymást követik, adott sorrendben vannak, lineáris</p>
+<h5 id="hierarchikus">Hierarchikus</h5>
+<p>Elemek szülő-gyermek kapcsolatban állnak</p>
+<h5 id="hálós">Hálós</h5>
+<p>Nem rendezett, nem hierarchikus, gráf szerű kapcsolat</p>
+<h4 id="reprezentáció">Reprezentáció</h4>
+<p>Memóriában való „elhelyezkedés”, RAM-ból elérés konstans idejú, szóval whatever</p>
+<h5 id="folytonos">Folytonos</h5>
+<p>Memóriában egymást követően vannak az elemek, vektor szerű</p>
+<h5 id="szétszórt">Szétszórt</h5>
+<p>Memóriában random helyeken vannak az elemek, láncoltak</p>
+<h2 id="elemi-adatszerkezetek">Elemi adatszerkezetek</h2>
+<h3 id="listaa-diagram-of-a-number-description-automatically-generated">Lista<img decoding="async" src="./media/image1.png" style="width:6.26806in;height:0.94236in" alt="A diagram of a number Description automatically generated" /></h3>
+<h4 id="tulajdonságok">Tulajdonságok</h4>
+<ul>
+<li><p>Homogén</p></li>
+<li><p>Dinamikus</p></li>
+<li><p>Szekvenciális</p></li>
+<li><p>Szétszórt</p></li>
+</ul>
+<h4 id="minden-elérésnek-van">Minden elérésnek van </h4>
+<ul>
+<li><p>Érték</p></li>
+<li><p>Mutató</p></li>
+</ul>
+<h4 id="műveletek-1">Műveletek</h4>
+<h5 id="keresés-elem-elérése-searchl-k">Keresés / elem elérése – Search(L, k)</h5>
+<p>Lineáris kereséssel megkeresi <em><strong>L</strong></em> listában <em><strong>k</strong></em> első előfordulását, ha nem talál return NIL</p>
+<h5 id="beszúrás-insertl-k">Beszúrás – Insert(L, k)</h5>
+<p><em><strong>k</strong></em> elemet beszúrja az első helyre, a pointereket megváltoztatja</p>
+<h5 id="törlés-deletel-k">Törlés – Delete(L, k)</h5>
+<p>Megkeresi <em><strong>k</strong></em> elemet, pointereket igazítja</p>
+<h3 id="verem">Verem</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 4%" />
+<col style="width: 0%" />
+<col style="width: 6%" />
+<col style="width: 7%" />
+<col style="width: 4%" />
+<col style="width: 2%" />
+<col style="width: 6%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>1</th>
+<th>2</th>
+<th colspan="2">3</th>
+<th>4</th>
+<th>5</th>
+<th colspan="2">6</th>
+<th>7</th>
+<th rowspan="4">Push után a verem teteje S[4]</th>
+</tr>
+<tr class="odd">
+<th><em>S</em></th>
+<th>15</th>
+<th>6</th>
+<th colspan="2">2</th>
+<th>9</th>
+<th></th>
+<th colspan="2"></th>
+<th></th>
+</tr>
+<tr class="header">
+<th colspan="5"></th>
+<th>↑</th>
+<th colspan="4"></th>
+</tr>
+<tr class="odd">
+<th colspan="2"></th>
+<th colspan="6"><em>S.top</em> = 4</th>
+<th colspan="2"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td>1</td>
+<td>2</td>
+<td colspan="2">3</td>
+<td>4</td>
+<td>5</td>
+<td colspan="2">6</td>
+<td>7</td>
+<td rowspan="4">Push után a verem teteje S[6]</td>
+</tr>
+<tr class="even">
+<td><em>S</em></td>
+<td>15</td>
+<td>6</td>
+<td colspan="2">2</td>
+<td>9</td>
+<td>17</td>
+<td colspan="2">3</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="7"></td>
+<td colspan="2">↑</td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="6"></td>
+<td colspan="4"><em>S.top</em> = 6</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>1</td>
+<td>2</td>
+<td colspan="2">3</td>
+<td>4</td>
+<td>5</td>
+<td colspan="2">6</td>
+<td>7</td>
+<td rowspan="4">Pop után a verem teteje S[5]</td>
+</tr>
+<tr class="even">
+<td><em>S</em></td>
+<td>15</td>
+<td>6</td>
+<td colspan="2">2</td>
+<td>9</td>
+<td>17</td>
+<td colspan="2">3</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="6"></td>
+<td>↑</td>
+<td colspan="3"></td>
+</tr>
+<tr class="even">
+<td colspan="4"></td>
+<td colspan="5"><em>S.top</em> = 5</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="tulajdonságok-1">Tulajdonságok</h4>
+<ul>
+<li><p>Homogén</p></li>
+<li><p>Dinamikus</p></li>
+<li><p>Szekvenciális</p></li>
+<li><p>Folytonos</p></li>
+<li><p>LIFO – Last in first out (mindig a legutóljára hozzáadott elemet adja vissza)</p></li>
+</ul>
+<h4 id="műveletek-2">Műveletek</h4>
+<h5 id="beszúrás-pushs-x">Beszúrás – Push(S, x)</h5>
+<p>Hozzáadjuk az <em><strong>x</strong></em> elemet az <em><strong>S</strong></em> veremhez, ami a verem tetejére kerül, ő az S.top</p>
+<h5 id="törlés-elem-elérése-pops">Törlés / elem elérése – Pop(S)</h5>
+<p>Verem tetején levő elemet kitöröljük, csak így tudunk elérni elemet (visszarakjuk Push-al)</p>
+<h3 id="sor">Sor</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 4%" />
+<col style="width: 1%" />
+<col style="width: 6%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 2%" />
+<col style="width: 4%" />
+<col style="width: 8%" />
+<col style="width: 2%" />
+<col style="width: 5%" />
+<col style="width: 9%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th colspan="2">5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th colspan="2">9</th>
+<th>10</th>
+<th colspan="2">11</th>
+<th>12</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>Q</em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td colspan="2"></td>
+<td></td>
+<td>15</td>
+<td>6</td>
+<td colspan="2">9</td>
+<td>8</td>
+<td colspan="2">4</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="8"></td>
+<td>↑</td>
+<td colspan="6"></td>
+<td>↑</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="6"></td>
+<td colspan="5"><em>Q.head</em> = 7</td>
+<td colspan="3"></td>
+<td colspan="3"><em>Q.tail</em> = 12</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="tulajdonságok-2">Tulajdonságok</h4>
+<ul>
+<li><p>Homogén</p></li>
+<li><p>Dinamikus</p></li>
+<li><p>Szekvenciális</p></li>
+<li><p>Folytonos</p></li>
+<li><p>FIFO, azaz First in first out adattípus – Mindig a sorba leghamarabb hozzáadott elemet adja vissza</p>
+<ul>
+<li><p>Fej – legrégebbi elem</p></li>
+<li><p>Farok – lejújabb elem</p></li>
+</ul></li>
+</ul>
+<h4 id="műveletek-3">Műveletek</h4>
+<h5 id="beszúrás-enqueueqx">Beszúrás – Enqueue(Q,x)</h5>
+<p><em><strong>x</strong></em> elem beszúrása a sor végére, ő lesz a farok</p>
+<h5 id="törlés-elem-elérése-dequeueq">Törlés / elem elérése – Dequeue(Q)</h5>
+<p>Sor elején lévő elemet (fej) törli, így érjük el az elemet (visszarakjuk Enqueue-val)</p>
+<h4 id="típusok">Típusok</h4>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 0%" />
+<col style="width: 2%" />
+<col style="width: 4%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 4%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 3%" />
+<col style="width: 3%" />
+<col style="width: 1%" />
+<col style="width: 6%" />
+<col style="width: 5%" />
+<col style="width: 2%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th colspan="3">1</th>
+<th>2</th>
+<th>3</th>
+<th colspan="2">4</th>
+<th colspan="3">5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th colspan="2">9</th>
+<th colspan="2">10</th>
+<th colspan="2">11</th>
+<th>12</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>Q</em></td>
+<td colspan="3"></td>
+<td></td>
+<td></td>
+<td colspan="2"></td>
+<td colspan="3"></td>
+<td></td>
+<td>15</td>
+<td>6</td>
+<td colspan="2">9</td>
+<td colspan="2">8</td>
+<td colspan="2">4</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="12"></td>
+<td>↑</td>
+<td colspan="7"></td>
+<td>↑</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="9"></td>
+<td colspan="6"><em>Q.head</em> = 7</td>
+<td colspan="2"></td>
+<td colspan="5"><em>Q.tail</em> = 12</td>
+</tr>
+<tr class="even">
+<td colspan="22"></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td colspan="3">1</td>
+<td>2</td>
+<td>3</td>
+<td colspan="2">4</td>
+<td colspan="3">5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td colspan="2">9</td>
+<td colspan="2">10</td>
+<td colspan="2">11</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><em>Q</em></td>
+<td colspan="3">3</td>
+<td>5</td>
+<td></td>
+<td colspan="2"></td>
+<td colspan="3"></td>
+<td></td>
+<td>15</td>
+<td>6</td>
+<td colspan="2">9</td>
+<td colspan="2">8</td>
+<td colspan="2">4</td>
+<td>17</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="5"></td>
+<td>↑</td>
+<td colspan="6"></td>
+<td>↑</td>
+<td colspan="8"></td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="3"></td>
+<td colspan="4"><em>Q.tail</em> = 3</td>
+<td colspan="4"></td>
+<td colspan="3"><em>Q.head</em> = 7</td>
+<td colspan="7"></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="21"></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td colspan="3">1</td>
+<td>2</td>
+<td>3</td>
+<td colspan="2">4</td>
+<td colspan="3">5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td colspan="2">9</td>
+<td colspan="2">10</td>
+<td colspan="2">11</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><em>Q</em></td>
+<td colspan="3">3</td>
+<td>5</td>
+<td></td>
+<td colspan="2"></td>
+<td colspan="3"></td>
+<td></td>
+<td>15</td>
+<td>6</td>
+<td colspan="2">9</td>
+<td colspan="2">8</td>
+<td colspan="2">4</td>
+<td>17</td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="5"></td>
+<td>↑</td>
+<td colspan="6"></td>
+<td colspan="5">↑</td>
+<td colspan="4"></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="2"></td>
+<td colspan="5"><em>Q.tail</em> = 3</td>
+<td colspan="3"></td>
+<td colspan="9"><em>Q.head</em> = 8</td>
+<td colspan="2"></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="naív">Naív </h5>
+<p>Vektorban tároljuk, minden elem fix helyen.</p>
+<p>Magas memória igény, nem hatékony</p>
+<h5 id="sétáló-sor">Sétáló sor</h5>
+<p>Vektorokban, elemek hozzáadásakor, törlésekor mozgatjuk az elemeket</p>
+<p>Kisebb memóriaigény, de még nem ideális.</p>
+<h5 id="ciklikus-sor">Ciklikus sor</h5>
+<p>Vektorban ciklikus módon mozgatjuk az elemeket.</p>
+<h3 id="halmaz-multihalmaz">Halmaz / Multihalmaz</h3>
+<h4 id="tulajdonságok-3">Tulajdonságok</h4>
+<ul>
+<li><p>Homogén</p></li>
+<li><p>Dinamikus</p></li>
+<li><p>Struktúra nélküli</p></li>
+<li><p>Folytonos</p></li>
+</ul>
+<p>Egymástól megkülönböztethető elemekből áll.<br />
+Ha meg van adva milyen elemeink lehetnek, nagyon hatékony a tárolás.</p>
+<p>Természetes számok 0 - 9, A = { 0, 3, 4, 5, 6, 8 } - 10 bit elég</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>1</th>
+<th>0</th>
+<th>0</th>
+<th>1</th>
+<th>1</th>
+<th>1</th>
+<th>1</th>
+<th>0</th>
+<th>1</th>
+<th>0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="halmazműveletek">Halmazműveletek</h4>
+<h5 id="únió">Únió</h5>
+<p>Bitenkénti logikai VAGY – A V B</p>
+<h5 id="metszet">Metszet</h5>
+<p>Bitenkénti logikai ÉS – A ∧ B</p>
+<h5 id="különbség">Különbség</h5>
+<p>Bitenkénti A ÉS nem B – A ∧ ¬B</p>
+<h4 id="műveletek-4">Műveletek</h4>
+<h5 id="beszúrás">Beszúrás</h5>
+<p>Únió egyelemű halmazzal</p>
+<h5 id="törlés">Törlés</h5>
+<p>Különbség egyelemű halmazzal</p>
+<h3 id="multihalmaz">Multihalmaz</h3>
+<p>Olyan halmaz, melyben az elemek többször előfordulhatnak. Ezesetben nem binárisan reprezentáljuk, hogy benne van-e az adott elem, hanem megadjuk hány alkalommal fordul elő.</p>
+<h4 id="tömb">Tömb</h4>
+<h5 id="tulajdonságok-4">Tulajdonságok</h5>
+<ul>
+<li><p>Homogén</p></li>
+<li><p>Statikus</p></li>
+<li><p>Asszociatív</p></li>
+<li><p>Folytonos</p></li>
+</ul>
+<p>Egy előre meghatározott, konstans elemszámú adattípus, minden elemet egyértelműen azonosít egy egész számokból álló véges sorozat – Index</p>
+<h5 id="vektor">Vektor</h5>
+<p>Egy egydimenziós tömböt vektornak hívunk, az elem tömbön belüli helyzete index alapján azonosítható.</p>
+<h5 id="mátrix">Mátrix</h5>
+<p>Kétdimenziós tömböt mátrixnak hívunk, minden elemet 2 index azonosít.<br />
+Mátrix reprezentációja lehet sor/oszlopfolytonos.<br />
+Mindkét esetben megmarad a közvetlen hozzáférés.</p>
+<p><img decoding="async" src="./media/image2.png" style="width:2.97661in;height:1.67826in" alt="A white paper with black numbers and a black text Description automatically generated with medium confidence" /> <img decoding="async" src="./media/image3.png" style="width:2.94783in;height:1.67869in" alt="A white sheet with black numbers and a black text Description automatically generated with medium confidence" /></p>
+<p><em>Sorfolytonos mátrix reprezentáció Oszlopfolytonos mátrix reprezentáció</em></p>
+<h5 id="ritka-mátrix">Ritka mátrix</h5>
+<p>Olyan mátrix, melyben az elemek nagyrészének értéke 0. Ezek tárolása hagyományosan felesleges memóriahasználat.<br />
+Ehelyett nem-0 értékek pozicióját tároljuk el, az egész mátrix helyett.<br />
+Elveszlik a közvetlen hozzáférés az elemekhez.</p>
+<p>Legyen M az alábbi ritka mátrix:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>3</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>11</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>9</strong></td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>0</td>
+<td><strong>5</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>25</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ekkor az M ritka mátrix 3 soros reprezentációja:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>sor</th>
+<th>1</th>
+<th>2</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>oszlop</td>
+<td>4</td>
+<td>7</td>
+<td>13</td>
+<td>2</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>érték</td>
+<td>3</td>
+<td>11</td>
+<td>9</td>
+<td>5</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fák">Fák</h3>
+<p>Csúcsok halmaza és csúcsokat összekötő élek halmazából áll</p>
+<h4 id="tulajdonságok-5">Tulajdonságok</h4>
+<ul>
+<li><p>Homogén</p></li>
+<li><p>Dinamikus</p></li>
+<li><p>Hierarchikus</p></li>
+<li><p>Folytonos VAGY szétszórt</p></li>
+</ul>
+<p>Bármely csúcsa közt pontosan 1 út vezet. Létezik <strong>gyökér</strong> csúcs<br />
+Folytonos reprezentáció – Hierarchikus lista</p>
+<p><img decoding="async" src="./media/image4.png" style="width:3.00833in;height:2.74861in" alt="A diagram of a tree Description automatically generated" />(1 (2 (3) (4 (5) (6) (7) (8)))(9)(10(11)))</p>
+<p>[</p>
+<p>1 [</p>
+<p>2 [</p>
+<p>3,</p>
+<p>4 [</p>
+<p>5,</p>
+<p>6,</p>
+<p>7,</p>
+<p>8</p>
+<p>]</p>
+<p>]</p>
+<p>9,</p>
+<p>10 [</p>
+<p>11</p>
+<p>]</p>
+<p>]</p>
+<p>]</p>
+<h3 id="fa-bejárás-bináris">Fa bejárás – Bináris</h3>
+<p>Olyan eljárás, mely során a fa minden csúcsát pontosan egyszer látogatjuk. Különböző algoritmusokat látogatási sorrend alapján különböztetjük meg.</p>
+<h4 id="bejárások">Bejárások</h4>
+<ul>
+<li><p>Preorder: Eval – Left – Right</p></li>
+<li><p>Inorder: Left – Eval – Right</p></li>
+<li><p>Postorder: Left – Right – Eval</p></li>
+</ul>
+<p><img decoding="async" src="./media/image5.png" style="width:0.98019in;height:2.02362in" alt=""><strong>Preorder</strong>: 1, 2, 3, 4, 5, 6, 7, 8, 9</p>
+<p><strong>Inorder</strong>: 2, 1, 5, 4, 7, 6, 8, 3, 9</p>
+<p><strong>Postorder</strong>: 2, 5, 7, 8, 6, 4, 9, 3, 1</p>
+<p>A bejárás nem tekinthető <strong>folytonos reprezentációnak</strong> mivel nem egyértelmű.</p>
+<h4 id="kifejezésfa">Kifejezésfa</h4>
+<p><img decoding="async" src="./media/image6.png" style="width:0.96736in;height:2.00833in" alt="A screenshot of a computer Description automatically generated" />Minden csúcs műveleti jel/szám. Csak az infix nem egyértelmű</p>
+<p><strong>Prefix</strong>: + 5 / * 2 – 7 4 3</p>
+<p><strong>Infix</strong>: 5 + 2 * 7 – 4 / 3</p>
+<p><strong>Postfix</strong>: 5 2 7 4 – * 3 / +</p>
+<p>Kifejezésfa esetén mind a prefix, mind pedig a postfix bejárás egyértelmű.</p>
+<h3 id="keresőfák">Keresőfák</h3>
+<h4 id="bináris-keresőfa">Bináris keresőfa</h4>
+<p>Olyan bináris fa, melyben számok vannak, minden csúcsra igaz, hogy balra tőle kisebb, jobbra tőle nagyobb szám van.</p>
+<h5 id="műveletek-5">Műveletek</h5>
+<h6 id="keresés">Keresés</h6>
+<p>Ha a keresett szám kisebb mint a csúcs - balra, ha nagyobb - jobbra</p>
+<h6 id="beszúrás-1">Beszúrás</h6>
+<p>Ha a csúcsnál kisebb a beszúrandó szám balra, ha nagyobb jobbra, amíg nem találunk egy gyerek nélküli csúcsot</p>
+<h6 id="törlés-1">Törlés</h6>
+<p>Ha nincs gyerek – töröljük</p>
+<p>Ha 1 gyereke van, a gyerek a helyére kerül</p>
+<p>Ha 2 gyereke van, a bal részfa legnagyobb eleme kerül a helyére</p>
+<p>Bináris keresőfa kiegyensúlyozatlan fák esetén nem hatékony</p>
+<p><img decoding="async" src="./media/image7.png" style="width:5.51247in;height:2.48324in" alt="A diagram of a tree Description automatically generated" /></p>
+<h4 id="kiegyensúlyozott-keresőfa">Kiegyensúlyozott keresőfa</h4>
+<p><img decoding="async" src="./media/image8.png" style="width:2.97569in;height:1.91944in" alt="A diagram of a network Description automatically generated" />Olyan fa, melyben bármely csúcs esetén a baloldali és jobboldali részfa magassága közötti különbség 1.</p>
+<p>Kiegyensúlyozott bináris keresőfa esetén a keresés, beszúrás és törlés művelet is logaritmus időben (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ỽ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Ỽ(\log_{2}n)</annotation></semantics></math>) megvalósítható.</p>
+<p>Elem hozzáadása / törlése elronthatja a kiegyensúlyozottságot.</p>
+<h5 id="avl-fa-önkielégítő-fa-bináris-keresőfa">AVL fa – Önkielégítő fa (bináris keresőfa)</h5>
+<p>Folytonos vagy láncolt reprezentáció, elemek elérése marad.</p>
+<p>Minden csúcshoz tartozik egy szám, ami a jobboldali és baloldali részfa magasságának a különbsége – Egyensúly fontos</p>
+<p>Elem hozzáadása, vagy törlése után újraszámoljuk az egyensúlyfaktort, ha kilép a [-1,0,1] intervallumból, akkor forgatni kell a fát.</p>
+<p><img decoding="async" src="./media/image9.png" style="width:5.63401in;height:4.21895in" alt="A diagram of a right case Description automatically generated with medium confidence" /></p>
+<h4 id="piros-fekete-fák-bináris-keresőfa">Piros-Fekete fák (Bináris keresőfa)</h4>
+<p>Minden csúcshoz plusz 1 bit információt rendel – szín</p>
+<p>Beszúrás és törlés után potenciális kiegyensúlyozás</p>
+<h5 id="tulajdonságok-6">Tulajdonságok</h5>
+<ol type="1">
+<li><p>Minden csúcs piros vagy fekete</p></li>
+<li><p>A gyökér csúcs mindig fekete</p></li>
+<li><p>Minden NIL (null) levél fekete</p></li>
+<li><p>Minden piros csúcsnak mindkét gyereke fekete</p></li>
+<li><p>Minden csúcsra igaz, hogy az alatta levő levelehez vezető utakon ugyanannyi fekete csúcs található</p></li>
+</ol>
+<h5 id="lemma">Lemma </h5>
+<p>n közbenső csúccsal rendelkező piros-fekete fa maximális magassága <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>•</mo><mspace width="0.222em"></mspace><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2 \bullet \ \log_{2}{(n + 1)}</annotation></semantics></math></p>
+<p>Néha kiegyensúlyozott, de elem törlésekor / beszúráskor átszínezésre és forgatásra van szükség</p>
+<h5 id="beszúrás-2">Beszúrás</h5>
+<p>Mindig piros csúcsot szúrunk be, a 2. és 4. tulajdonság sérülhet, 1, 3 és 5 nem.</p>
+<ol type="I">
+<li><p>Ha gyökér piros, átszínezzük</p></li>
+<li><p>Ha nem teljesül, hogy minden piros csúcsnak két fekete gyerek, az problémás csúcs</p></li>
+<li><p>Ha két nagybácsikája:</p>
+<ol type="a">
+<li><p>piros</p></li>
+<li><p>fekete és háromszögünk van</p></li>
+<li><p>fekete és egyenesünk van</p></li>
+</ol></li>
+</ol>
+<p><img decoding="async" src="./media/image10.png" style="width:4.81189in;height:3.11285in" alt=""></p>
+<h4 id="b-fa-nem-bináris-keresőfa">B-fa (Nem bináris keresőfa!)</h4>
+<p>Olyan keresőfák, melyek merevlemezes háttértárban történő adatok kezelésére alakítottak ki (nem HDD-n is jók).</p>
+<p>Nem bináris fák, lapozások minimalizálása a cél – lehető legkevesebb művelet.</p>
+<p>B-fa magasságát az határozza meg, hogy hányszor nyúl a háttértárhoz.</p>
+<h5 id="tulajdonságok-7">Tulajdonságok</h5>
+<ul>
+<li><p>Minden fának van foka (t), melyet mi adunk meg</p></li>
+<li><p>Minden csúcsnak gyökér kivételével t-1 értéke van</p></li>
+<li><p>Minden csúcsnak 2t-1 értéke van</p></li>
+<li><p>Minden csúcsnak levelet kivéve pontosan Kulcs+1 gyereke van, ahol a kulcsa a csúcsban levő elemek száma</p></li>
+<li><p>Minden levél ugyanazon a szinten</p></li>
+</ul>
+<h5 id="elágazási-tényező">Elágazási tényező</h5>
+<p>Csúcsok gyerekeinek a száma [50 * 2000]</p>
+<p>Minél nagyobb, annál alacsonyabb – Háttértárban történő olvasás száma csökken</p>
+<h5 id="b-fa-magassága">B-fa magassága</h5>
+<p>Bármely n kulcsot tartalmazó <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>t</mi><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><mi>n</mi><mspace width="0.222em"></mspace></mrow><annotation encoding="application/x-tex">(n\  \geq \ 1),\ t\  \geq \ n\ </annotation></semantics></math> minimális fokszámú B-fa magassága</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><msub><mo>log</mo><mi>t</mi></msub><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">h\  \leq \ \log_{t}\frac{n + 1}{2}</annotation></semantics></math></p>
+<p><img decoding="async" src="./media/image11.png" style="width:5.14288in;height:1.79084in" alt=""></p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-1-1/">← Előző<br><small>I-1.1 Valószínűségi eloszlások</small></a><a class="next" href="../i-2-1/">Következő →<br><small>I-2.1 Valószínűség, kombinatorika, Bayes</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

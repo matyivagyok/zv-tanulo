@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>II-4 Operációs rendszerek – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+</head>
+<body data-page="tetel" data-slug="ii-4">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">II-4</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#operációs-rendszerek-fogalma">Operációs rendszerek fogalma</a></li><li class="lvl3"><a href="#számitógépes-rendszer-felépítése">Számitógépes rendszer felépítése</a></li><li class="lvl2"><a href="#operációs-rendszer-felépítése">Operációs rendszer felépítése</a></li><li class="lvl3"><a href="#különböző-operációs-rendszer-felépítések">Különböző operációs rendszer felépítések</a></li><li class="lvl2"><a href="#operációs-rendszerek-osztályozása">Operációs rendszerek osztályozása</a></li><li class="lvl2"><a href="#fájlok">Fájlok</a></li><li class="lvl3"><a href="#fájlrendszer">Fájlrendszer</a></li><li class="lvl2"><a href="#speciális-fájlok-unix-alatt">Speciális fájlok Unix alatt</a></li><li class="lvl2"><a href="#folyamatkezelés">Folyamatkezelés</a></li><li class="lvl2"><a href="#jelzések-szignálok">Jelzések / szignálok</a></li><li class="lvl3"><a href="#kill">kill</a></li><li class="lvl2"><a href="#ütemezett-végrehajtás">Ütemezett végrehajtás</a></li><li class="lvl3"><a href="#cpu-ütemezés">CPU ütemezés</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">II. rész</p>
+      <h1 class="tetel-title">II-4 Operációs rendszerek</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">4.</h1>
+<p>Operációs rendszerek fogalma, felépítése, osztályozások</p>
+<p>Fájlok, fájlrendszerek</p>
+<p>Speciális fájlok UNIX alatt</p>
+<p>Átirányítás, csővezeték(behugyozok), folyamatkezelés</p>
+<p>Jelzések, szignálok, ütemezett végrehajtás</p>
+<h2 id="operációs-rendszerek-fogalma">Operációs rendszerek fogalma</h2>
+<p>Nincsen univerzálisan elfogadott definíció, de a könyv alapján:</p>
+<p><em>Egy szoftver, amely a számitógép hardverét és szoftverét kezeli, absztrakciót nyújt a hardverről a felhasználói programok számára és közvetítőként szolgál a felhasználó és a számitógép között.</em></p>
+<p><strong>Röviden</strong>: Egy szoftver, mely közvetítő a felhasználó és a számitógép hardver közt. Más szemszögből az OS erőforráskezelő és irányító program.</p>
+<h4 id="feladatai-szolgáltatásai">Feladatai / szolgáltatásai</h4>
+<ul>
+<li><p>Folyamat kezelés</p></li>
+<li><p>Memória kezelés</p></li>
+<li><p>Tárhelykezelés</p></li>
+<li><p>I/O rendszer kezelés</p></li>
+<li><p>Fájlkezelés</p></li>
+<li><p>Security</p></li>
+</ul>
+<h3 id="számitógépes-rendszer-felépítése">Számitógépes rendszer felépítése</h3>
+<p><img decoding="async" src="./media/image112.png" style="width:3.37014in;height:1.36806in" alt=""> <img decoding="async" src="./media/image113.png" style="width:2.81667in;height:1.13542in" alt=""></p>
+<p>Felhasználókat nem érdekli az <em><strong>erőforráskezelés</strong></em>, hanem a <em><strong>teljesítmény</strong></em> és <em><strong>felhasználóbarátság</strong></em>. – Az <em><strong>OS</strong></em> dolga, hogy az absztrakciót megtegye.</p>
+<h2 id="operációs-rendszer-felépítése">Operációs rendszer felépítése</h2>
+<p>Alapvetően egy hierarchikus szerkezet, amely rétegekből áll, melyek egymással együttműködve biztosítják a számitógép hatékony működését. Három rétegre bonthatjuk.</p>
+<p><img decoding="async" src="./media/image114.png" style="width:4.06956in;height:2.04607in" alt=""></p>
+<h4 id="kernel">Kernel</h4>
+<p>OS központi eleme, közvetlen a hardverrel kommunikál, folyamatok ütemezéséért, fájlrendszer kezeléséért, I/O-ért, és memória kezelésért felelős.</p>
+<p>Mindig fut, bootstrap program tölti be.</p>
+<h4 id="eszközillesztők">Eszközillesztők</h4>
+<p>Szoftvermodulok, melyek hardvereszközökkel való interakciót biztosítják <em><strong>kernel</strong></em> és <em><strong>UI</strong></em> között.</p>
+<h4 id="ui-felhasználói-felület">UI – Felhasználói felület</h4>
+<p>Felhasználói interakció és alkalmazások kezelése.</p>
+<h3 id="különböző-operációs-rendszer-felépítések">Különböző operációs rendszer felépítések</h3>
+<h4 id="egyszerű-dos">Egyszerű – DOS</h4>
+<ul>
+<li><p>Kezdeti oprendszerek, nincsenek rendszerhívások, közvetlen elérés – MS-DOS</p></li>
+<li><p>Egyidejűleg egyetlen folyamat</p></li>
+<li><p>Minden egybe</p></li>
+</ul>
+<h4 id="nem-egyszerű-xd-unix">Nem egyszerű (xd) – UNIX </h4>
+<ul>
+<li><p>Van réteg a rendszerhívásoknak, két külön interface</p></li>
+<li><p>Monolitikus kernel</p></li>
+</ul>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 31%" />
+<col style="width: 31%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th colspan="3">(the users)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td colspan="3">shells and commands<br />
+compilers and interpreters<br />
+system libraries</td>
+</tr>
+<tr class="even">
+<td rowspan="3"><blockquote>
+<p><strong>kernel</strong></p>
+</blockquote></td>
+<td colspan="3">system-call interface to the kernel</td>
+</tr>
+<tr class="odd">
+<td>signals terminal<br />
+handling<br />
+character I/O system<br />
+terminal drivers</td>
+<td>file system<br />
+swapping block I/O<br />
+system<br />
+disk and tape drivers</td>
+<td>CPU scheduling<br />
+page replacement<br />
+demand paging<br />
+virtual memory</td>
+</tr>
+<tr class="even">
+<td colspan="3">kernel interface to the hardware</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>terminal controllers<br />
+terminals</td>
+<td>device controllers<br />
+disks and tapes</td>
+<td>memory controllers<br />
+physical memory</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="rétegezett-architektúra">Rétegezett architektúra</h4>
+<ul>
+<li><p>n darab rétegből áll (User-, vezérlő-, hardver réteg)</p></li>
+<li><p>Separation of concerns – Feladatok elkülönítése</p></li>
+<li><p>Minden réteg feladata más, csak sajátjával foglalkozik, illetve csak az eggyel alatta lévő réteggel kommunikál.</p></li>
+</ul>
+<p><img decoding="async" src="./media/image115.png" style="width:2.84348in;height:2.84348in" alt=""></p>
+<h4 id="mikrokernel-architektúra">Mikrokernel architektúra</h4>
+<ul>
+<li><p>Minél kevesebb dolog kernel módban, kiszervezzük mint egy microservice-t</p></li>
+<li><p>Könnyű új funkcionalitás hozzáadása, szolgáltatásként kezeljük</p></li>
+<li><p>Böngészőkhöz hasonló – bővítmények</p></li>
+<li><p>Ilyen pl. a MacOS</p></li>
+</ul>
+<h4 id="moduláris">Moduláris</h4>
+<ul>
+<li><p>Moduláris méret, betölthető kernel modulok – „Monolitikus moduláris”</p></li>
+<li><p>Önálló modulok interfészeken keresztül kommunikálnak</p></li>
+<li><p>On demand betölthetőek</p></li>
+<li><p>Karácsonyfa Bandi (??? xd)</p></li>
+</ul>
+<h4 id="hybrid-rendszerek">Hybrid rendszerek</h4>
+<ul>
+<li><p><img decoding="async" src="./media/image116.jpeg" style="width:0.8in;height:0.53819in" alt="">Hybridek –</p></li>
+<li><p>Windows</p></li>
+</ul>
+<h2 id="operációs-rendszerek-osztályozása">Operációs rendszerek osztályozása</h2>
+<h4 id="felhasználók-száma-szerint">Felhasználók száma szerint</h4>
+<ul>
+<li><p>Egy felhasználós – DOS</p></li>
+<li><p>Több felhasználós – Linux, Windows</p></li>
+</ul>
+<h4 id="hardver-méret-szerint">Hardver méret szerint </h4>
+<ul>
+<li><p>Mikrogépes – Windows, Linux</p></li>
+<li><p>Kisgépes – Unix</p></li>
+<li><p>Nagygépes – Main frame</p></li>
+</ul>
+<h4 id="processzorkezelés-szerint">Processzorkezelés szerint</h4>
+<ul>
+<li><p>Egyfeladatos – DOS</p></li>
+<li><p>Többfeladatos – Unix</p></li>
+</ul>
+<h4 id="cél-szerint">Cél szerint </h4>
+<ul>
+<li><p>Általános célú</p></li>
+<li><p>Speciális</p></li>
+</ul>
+<h4 id="felépítés-szerint">Felépítés szerint</h4>
+<ul>
+<li><p>Monolitikus</p></li>
+<li><p>Rétegezett architektúra</p></li>
+<li><p>Microkernel architektúra</p></li>
+<li><p>Moduláris</p></li>
+<li><p>Hybrid</p></li>
+</ul>
+<h4 id="felhasználói-felület-szerint">Felhasználói felület szerint</h4>
+<ul>
+<li><p>Szöveges – DOS</p></li>
+<li><p>Grafikus – Windows</p></li>
+</ul>
+<h4 id="jogállás-szerint">Jogállás szerint</h4>
+<ul>
+<li><p>Nyílt forráskódú – Linux</p></li>
+<li><p>Zárt forráskódú / kereskedelmi</p></li>
+</ul>
+<h2 id="fájlok">Fájlok</h2>
+<p>Folytonos logikai címtér az OS szempontjából</p>
+<p>Lehet adat, bármilyen program, vagy bármi más</p>
+<h4 id="section-1"></h4>
+<h4 id="fájl-attribútumai">Fájl attribútumai</h4>
+<ul>
+<li><p>Név – emberileg olvasható</p></li>
+<li><p>Hely / location – Hol a disken</p></li>
+<li><p>Méret</p></li>
+<li><p>ID – rendszer által kiosztott</p></li>
+<li><p>Típus – Nem minden rendszernek kell</p></li>
+<li><p>Védelem / jogosultság</p></li>
+</ul>
+<h4 id="fájl-műveletek">Fájl műveletek</h4>
+<ul>
+<li><p>Létrehozás / törlés</p></li>
+<li><p>Írás / olvasás</p></li>
+<li><p>Truncate / csonkolás</p></li>
+<li><p>Open / Close</p></li>
+<li><p>Fájlon belüli pozicionálás / Seek</p></li>
+</ul>
+<h4 id="fájtípusok">Fájtípusok</h4>
+<ul>
+<li><p><strong>executable</strong> – exe, com, bin</p></li>
+<li><p><strong>object</strong> – obj, o</p></li>
+<li><p><strong>source</strong> <strong>code</strong> – c, cpp, java, perl</p></li>
+<li><p><strong>batch</strong> – bat, sh</p></li>
+<li><p><strong>markup</strong> – xml, html, tex</p></li>
+<li><p><strong>word</strong> <strong>processor</strong> – xml, rtf, docx</p></li>
+<li><p><strong>library</strong> – lib, a, so, dll</p></li>
+<li><p><strong>print</strong> <strong>or</strong> <strong>view</strong> – gif, pdf, jpg</p></li>
+<li><p><strong>archive</strong> – rar, zip, tar</p></li>
+<li><p><strong>multimedia</strong> – mpeg, mov, mp4, mp3, avi</p></li>
+</ul>
+<h3 id="fájlrendszer">Fájlrendszer</h3>
+<p>Fájlok tárolására és rendszerezésére kialakított struktúra egy háttértároló eszközön. Fájl azonosítása alapján történik fájlrendszeren belül.</p>
+<h5 id="precízebben">Precízebben</h5>
+<p>Absztrakt adattípusok halmaza, amelyeket adatok tárolására, hierarchikus rendezésére, kezelésére, megtalálására, navigálására, hozzáférésére és visszakérdezésére valósítottak meg.</p>
+<p>A fájlrendszerek háttértárakon fix méretű blokkokkal dolgoznak, melyeket szektoroknak hívunk. A fájlrendszer feladata, hogy ezeket a szektorokat fájlokká, valamint katalógusokká szervezze össze, és nyilvántartsa melyik szektor mely fájlhoz tartozik.</p>
+<p>FAT32 – File Allocation Table</p>
+<p>NTFS – New Technology File System</p>
+<h2 id="speciális-fájlok-unix-alatt">Speciális fájlok Unix alatt</h2>
+<h4 id="link">Link</h4>
+<p>Egy fájl, megy egy másik fájlra hivatkozik, lehet <strong>hard</strong> (csak fájlrendszeren belül) / <strong>soft</strong> (bármire, bárhol, ha töröljük már nem működik)</p>
+<h4 id="nevesített-csővezeték">Nevesített csővezeték</h4>
+<p>Egy fájl, mely folyamatok közötti kommunikációra ad lehetőséget, olyan módon, hogy egyik alkalmazás kimenetét a másik bemenetére köti.</p>
+<h4 id="socket">Socket</h4>
+<p>Nevesített csővezeték, hálózatos környezetben szerver-kliens kommunikáció során használt.</p>
+<h4 id="eszköz">Eszköz</h4>
+<p>Egy hardver elemeit reprezentálják a fájlrendszerben.</p>
+<h4 id="devnull">/dev/null</h4>
+<p>Minden adatot elnyel, nincs kimenet</p>
+<h4 id="devrandom">/dev/random</h4>
+<p>Változó hosszúságú, véletlenszerűen generált karaktersorozatot állít elő</p>
+<h4 id="átirányítás">Átirányítás</h4>
+<p>A <strong>stdin</strong> (standard in), <strong>stdout</strong> (standard out), <strong>stderr</strong> (standard error) kimenetek átriányítása.</p>
+<p>Minden elindított folyamathoz ez a három alapértelmezett eszköz kerül hozzárendelésre.</p>
+<p>Alapesetben <strong>stdin</strong> a billentyűzet, <strong>stdout</strong> és <strong>stderr</strong> a képernyő.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 81%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>&lt; állomány</th>
+<th>stdin irányítása (a megadott állományból olvas)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>&gt; állomány</td>
+<td>stdout irányítása (a megadott fájlba ír, létező állomány esetén annak tartalmának felülírásával)</td>
+</tr>
+<tr class="even">
+<td>&gt;&gt; állomány</td>
+<td>stdout irányítása (a megadott fájlba ír, létező állomány esetén annak végéhez való hozzáfűzéssel – append)</td>
+</tr>
+<tr class="odd">
+<td>2&gt; állomány</td>
+<td>stderr irányítása (a megadott fájlba írja a hibaüzenetet)</td>
+</tr>
+<tr class="even">
+<td>&amp;&gt; állomány</td>
+<td>stdout és stderr átirányítása ugyanabba a fájlba</td>
+</tr>
+<tr class="odd">
+<td>2&gt;&amp;1 állomány</td>
+<td>stderr-t ugyanoda irányítja, ahova az stdout irányítva lett</td>
+</tr>
+<tr class="even">
+<td>1&gt;&amp;2 állomány</td>
+<td>stdout-ot ugyanoda irányítja, ahova az stderr irányítva lett</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="csővezeték-névtelen">Csővezeték – névtelen</h4>
+<p>Egy folyamat kimenetét egy másik folyamat bemenetére kötjük, lehet láncolni őket</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>dir | sort</th>
+<th>a dir kimenetének rendezése</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>dir | sort &gt; \temp\lista.txt</td>
+<td>a dir kimenetének rendezése, kimenetének lista.txt-be átirányítása</td>
+</tr>
+<tr class="even">
+<td>dir | sort | more</td>
+<td>a dir kimenetének rendezése, majd képernyőnkénti megjelenítése a more által</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="folyamatkezelés">Folyamatkezelés</h2>
+<p>Folyamatok jól definiált hierarchiát alkotnak, minden folyamatnak pontosan egy szülője van, gyermeke lehet több. A legfelső folyamat az <strong>init</strong> folyamat, ami a rendszer inditásakor jön létre, minden felhasználói folyamatnak ő a szülője – <strong>PID = 1</strong></p>
+<p>Ha egy folyamat befejeztekor / terminálásakor még léteznek aktív gyermek folyamatai, azok árvákká válnak, az <strong>init</strong> alá kerülnek, aki megszünteti őket.</p>
+<p>Alapvetően szekvenciálisan hajtódnak végre a folyamatok, futhatnak előtérben vagy háttérben.</p>
+<p>Ha egy folyamat leállított, de még nem tűnt el a rendszerből, akkor <strong>zombie</strong> folyamat.</p>
+<h4 id="folyamat">Folyamat</h4>
+<h5 id="process-jobs">Process / jobs</h5>
+<p>Egy végrehajtásban lévő program.</p>
+<h5 id="részei">Részei </h5>
+<ul>
+<li><p>Programkód / utasítások</p></li>
+<li><p>Utasításszámláló</p></li>
+<li><p>3 féle memóriaterület</p>
+<ul>
+<li><p>Adatszegmens</p></li>
+<li><p>Stack</p></li>
+<li><p>Heap</p></li>
+</ul></li>
+</ul>
+<p>Egy program mely a háttértáron van <strong>passzív</strong>, amikor végrehajtásban, akkor <strong>aktív</strong> (Folyamat).</p>
+<p>Egy program több folyamat lehet.</p>
+<h5 id="folyamat-lehetséges-állapotai">Folyamat lehetséges állapotai</h5>
+<ul>
+<li><p>Létrejövés</p></li>
+<li><p>Futó</p></li>
+<li><p>Várakozó</p></li>
+<li><p>Készen álló</p></li>
+<li><p>Terminált</p></li>
+</ul>
+<h5 id="pcb-processor-control-block-vagy-task-control-block">PCB – Processor Control Block (vagy Task Control Block)</h5>
+<p>Információk, mely minden folyamatról megjelennek</p>
+<h2 id="jelzések-szignálok">Jelzések / szignálok</h2>
+<p>A folyamatok vezérlését a Linux szignálok küldésével végzi.</p>
+<p>Kb 60db szignál létezik (Ctrl + Z = Stop)</p>
+<p>Háttérben futó folyamatokat a kill paranccsal terminálhatjuk</p>
+<h3 id="kill">kill</h3>
+<p>Nem csak folyamatok terminálására használható, tetszőleges szignált küldhetünk bármely folyamatnak PID alapján.</p>
+<h2 id="ütemezett-végrehajtás">Ütemezett végrehajtás </h2>
+<h3 id="cpu-ütemezés">CPU ütemezés</h3>
+<p>Programok szekvenciálisan hajtódnak végre és nem szeretnénk felesleges I/O és gépidő pazarlást – <strong>Multitasking</strong></p>
+<p>Csak multiprogramozottsággal érhető el optimális CPU kihasználtság – Ez is egy kompromisszum, folyamatok közti váltás.</p>
+<h5 id="lehet">Lehet</h5>
+<ul>
+<li><p>Homogén</p></li>
+<li><p>asymmetric multiprocessing – Master és Slave CPU-k</p></li>
+<li><p>Symmetric Multiprocessing (SMP) – Egyenrangú CPU-k</p></li>
+</ul>
+<h4 id="folyamat-négy-állapota">Folyamat négy állapota</h4>
+<ul>
+<li><p>Waiting</p></li>
+<li><p>Running</p></li>
+<li><p>Ready to run</p></li>
+<li><p>Terminated</p></li>
+</ul>
+<h4 id="ütemezés">Ütemezés</h4>
+<p>Nagyrészt rövidtávú ütemezésről beszélünk</p>
+<h5 id="mit-tehet-az-ütemező">Mit tehet az ütemező</h5>
+<ul>
+<li><p>Futó állapotból várakozóba kapcsolás</p></li>
+<li><p>Futó állapotból futásra kész állapotba kapcsolás</p></li>
+<li><p>Várakozóból készenlétibe kapcsolás</p></li>
+<li><p>Terminálás</p></li>
+</ul>
+<p>Létezik preemtív (Minden modern ütemező) és nem preemtív ütemező.</p>
+<p>Kell valami, ami elvégzi két folyamat közti váltást, a context switchet.</p>
+<h4 id="dispatcher">Dispatcher</h4>
+<p>Elvégezni a kontextus váltást, user-mode váltást, megfelelő helyre visszaugrást</p>
+<h4 id="ütemezés-szempontjai">Ütemezés szempontjai</h4>
+<h5 id="cpu-utilization-max">CPU Utilization (Max)</h5>
+<p>Keep the CPU as busy as possible</p>
+<h5 id="throughput-max">Throughput (Max)</h5>
+<p>Number of processes that complete their execution per time unit</p>
+<h5 id="turnaround-time-min">Turnaround time (Min)</h5>
+<p>Amount of time to execute a particular process</p>
+<h5 id="waiting-time-min">Waiting time (Min)</h5>
+<p>Amount of time a process has been waiting in the ready queue</p>
+<h5 id="response-time-min">Response time (Min)</h5>
+<p>Amount of time it takes from when a request was submitted until the first response is produced, not output (for time-sharing environment)</p>
+<h4 id="ütemező-típusok">Ütemező típusok</h4>
+<h5 id="first-come-first-served-fcfs-not-good">First come, first served – FCFS (Not good)</h5>
+<p>Beérkezési sorrendben, szekvenciálisan – Konvoj effektus, magas várakozási idő</p>
+<h5 id="shortest-job-first-not-bad">Shortest job first (Not bad)</h5>
+<p>Legkevesebb időt igénybe vevő feladatok elősször, CPU burst becsülgetésnél</p>
+<p>Elég jó, minimális várakozási idő – Preemtív változat kifejezetten jó</p>
+<h5 id="priority-scheduling-jó-lehet">Priority scheduling (Jó lehet)</h5>
+<p>Prioritás alapú, magas előre, alacsony hátra</p>
+<p>Starvation – Alacsony prio soha nem végződik el – Aging, idővel nő a prio</p>
+<h5 id="round-robin-he-is-him">Round – Robin (he is HIM)</h5>
+<ul>
+<li><p>Minden folyamat egy kis egységnyi CPU időt kap (time quantum q), általában 10-100ms. Miután ez az idő letelik, a ready queue végére kerül.</p></li>
+<li><p>Ha n folyamat van a ready queue-ban és a time quantum q, akkor minden folyamat egyszerre legfeljebb q időegységnyi darabokban kapja meg a CPU 1/n részét.</p></li>
+<li><p>Az ütemező minden quantumot megszakít a következő folyamat ütemezéséhez.</p></li>
+<li><p>Teljesítmény</p>
+<ul>
+<li><p>q large – FIFO</p></li>
+<li><p>q small – q-nak nagynak kell lennie a kontextusváltáshoz képest, különben túl nagy a terhelés</p></li>
+</ul></li>
+<li><p>1ms a multitasking ára, a quantum mint időablak is jó.</p></li>
+</ul>
+<h5 id="multilevel-queue-scheduling">Multilevel Queue Scheduling</h5>
+<p>Folyamat mozoghat különbözú queue-k között</p>
+<h5 id="multiple-processor-scheduling">Multiple Processor Scheduling</h5>
+<p>Ütemezés sokkal komplexebb, CPU-k közötti mozgatás költséges</p>
+<p class="heading" id="processzor-affinitás">Processzor affinitás</p>
+<p>Mennyire ragaszkodjon egy folyamat a processzorhoz amin fut</p>
+<h4 id="load-balancing">Load balancing</h4>
+<p>Feladatok elosztása CPU-k között</p>
+<p>Push-Pull migration</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../ii-3/">← Előző<br><small>II-3 Objektumorientált paradigma</small></a><a class="next" href="../ii-5/">Következő →<br><small>II-5 Verziókezelés, tesztelés, tervezési elvek</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Word tételek -> statikus weboldal.
+
+A content/tetelek/*.docx fájlokból pandoc-kal HTML-t készít (képletek MathML-ként,
+képek változatlanul), és legenerálja a public/ mappába:
+  - public/index.html            tétellista
+  - public/t/<slug>/index.html   egy-egy tétel oldala
+  - public/t/<slug>/media/...    a tétel képei
+  - public/assets/tetelek.json   tétellista adatai a JS-nek
+
+A szöveg nem változik: csak a pandoc kimenetét csomagoljuk oldalsablonba.
+Futtatás:  python3 scripts/build_content.py   (kell hozzá: pandoc)
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "content" / "tetelek"
+OUT = ROOT / "public"
+INDEX_MD = SRC / "00_Tételjegyzék.md"
+
+ASSET_VER = "4"  # növeld, ha a CSS/JS változik (cache-törés)
+
+PARTS = {"I": "I. rész", "II": "II. rész"}
+
+
+def slugify(code: str) -> str:
+    s = unicodedata.normalize("NFKD", code).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def parse_index_md() -> dict[str, list[str]]:
+    """Tételkód -> tételpontok listája a 00_Tételjegyzék.md-ből."""
+    points: dict[str, list[str]] = {}
+    cur = None
+    for line in INDEX_MD.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^### (\S+) ", line)
+        if m:
+            cur = m.group(1)
+            points[cur] = []
+            continue
+        if line.startswith("## "):
+            cur = None
+            continue
+        if cur and line.startswith("- "):
+            points[cur].append(line[2:].strip())
+    return points
+
+
+def sort_key(code: str):
+    part, num = code.split("-", 1)
+    return (len(part), [int(x) for x in num.split(".")])
+
+
+def convert(docx: Path, outdir: Path) -> str:
+    if outdir.exists():
+        shutil.rmtree(outdir)
+    outdir.mkdir(parents=True)
+    res = subprocess.run(
+        ["pandoc", str(docx), "-f", "docx", "-t", "html5", "--mathml",
+         "--extract-media=.", "--wrap=none"],
+        cwd=outdir, check=True, capture_output=True, text=True,
+    )
+    body = res.stdout
+    # képek: nem lusta betöltés, hogy az olvasási pozíció visszaállításakor ne ugráljon az oldal;
+    # alt szöveg nélkül is legyen alt attribútum
+    body = re.sub(r"<img (?![^>]*decoding=)", '<img decoding="async" ', body)
+    body = re.sub(r"<img((?:(?!alt=)[^>])*?)\s*/?>", r'<img\1 alt="">', body)
+    # táblázatok vízszintesen görgethetők legyenek mobilon
+    body = body.replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
+    return body
+
+
+def build_toc(body: str) -> list[tuple[int, str, str]]:
+    toc = []
+    for m in re.finditer(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', body, re.S):
+        text = re.sub(r"<[^>]+>", "", m.group(3)).strip()
+        if not html.unescape(text).strip():
+            continue  # üres címsor (pandoc néha ilyet ad) ne kerüljön a tartalomjegyzékbe
+        toc.append((int(m.group(1)), m.group(2), html.unescape(text)))
+    return toc
+
+
+def page(title: str, body: str, *, root: str, extra_head: str = "", body_attrs: str = "") -> str:
+    return f"""<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="{root}assets/style.css?v={ASSET_VER}">
+{extra_head}</head>
+<body{body_attrs}>
+{body}
+<script src="{root}assets/app.js?v={ASSET_VER}"></script>
+</body>
+</html>
+"""
+
+
+def main() -> int:
+    if not shutil.which("pandoc"):
+        print("Hiba: a pandoc nincs telepítve.", file=sys.stderr)
+        return 1
+    points = parse_index_md()
+    docs = sorted(SRC.glob("*.docx"), key=lambda p: sort_key(p.stem.split(" ", 1)[0]))
+    tetelek = []
+    for docx in docs:
+        code, name = docx.stem.split(" ", 1)
+        part = code.split("-", 1)[0]
+        tetelek.append({
+            "code": code, "name": name, "slug": slugify(code), "part": part,
+            "points": points.get(code, []), "src": docx,
+        })
+
+    tdir = OUT / "t"
+    if tdir.exists():
+        shutil.rmtree(tdir)
+
+    for i, t in enumerate(tetelek):
+        outdir = tdir / t["slug"]
+        body = convert(t["src"], outdir)
+        toc = build_toc(body)
+        prev_t = tetelek[i - 1] if i > 0 else None
+        next_t = tetelek[i + 1] if i + 1 < len(tetelek) else None
+
+        toc_html = "".join(
+            f'<li class="lvl{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in toc
+        )
+
+        def nav_link(x, label, cls):
+            if not x:
+                return f'<span class="{cls}"></span>'
+            return (f'<a class="{cls}" href="../{x["slug"]}/">{label}<br>'
+                    f'<small>{html.escape(x["code"])} {html.escape(x["name"])}</small></a>')
+
+        content = f"""
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">{html.escape(t["code"])}</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul>{toc_html}</ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">{PARTS[t["part"]]}</p>
+      <h1 class="tetel-title">{html.escape(t["code"])} {html.escape(t["name"])}</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+{body}
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager">{nav_link(prev_t, "← Előző", "prev")}{nav_link(next_t, "Következő →", "next")}</nav>
+  </main>
+</div>
+"""
+        (outdir / "index.html").write_text(
+            page(f'{t["code"]} {t["name"]} – ZV tanuló', content, root="../../",
+                 body_attrs=f' data-page="tetel" data-slug="{t["slug"]}"'),
+            encoding="utf-8",
+        )
+        print(f"  {t['code']:8} -> t/{t['slug']}/  ({len(toc)} fejezet)")
+
+    data = [{k: t[k] for k in ("code", "name", "slug", "part", "points")} for t in tetelek]
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    (OUT / "assets" / "tetelek.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # tétellista: JS nélkül is használható alap lista, a JS kiegészíti állapottal
+    sections = []
+    for part, label in PARTS.items():
+        items = []
+        for t in (x for x in tetelek if x["part"] == part):
+            pts = "".join(f"<li>{html.escape(p)}</li>" for p in t["points"])
+            items.append(f"""<li class="item" data-slug="{t["slug"]}">
+  <a class="item-link" href="t/{t["slug"]}/"><span class="code">{html.escape(t["code"])}</span> <span class="name">{html.escape(t["name"])}</span></a>
+  <div class="item-meta" data-meta></div>
+  <details class="points"><summary>Tételpontok</summary><ul>{pts}</ul></details>
+</li>""")
+            if part == "I" and t["code"] == "I-5.2":
+                items.append('<li class="item missing"><span class="code">I-6.1</span> <span class="name">Nincs a jegyzetben</span></li>')
+        sections.append(f'<section class="part-sec"><h2>{label}</h2><ul class="list">{"".join(items)}</ul></section>')
+
+    index_body = f"""
+<header class="hero">
+  <h1>Záróvizsga tételek</h1>
+  <p class="sub">{len(tetelek)} tétel · a haladásod ebben a böngészőben mentődik</p>
+</header>
+<main class="home-main">
+  <section class="dash" id="dash">
+    <div class="stats" id="stats"></div>
+    <div class="actions">
+      <a class="btn big" id="continue" hidden href="#">Folytatás</a>
+      <button class="btn big primary" id="pick" type="button">Mit vegyek át most?</button>
+    </div>
+    <p class="pick-result" id="pick-result" hidden></p>
+  </section>
+  <div class="filters" role="group" aria-label="Szűrés">
+    <button type="button" class="chip active" data-filter="all">Mind</button>
+    <button type="button" class="chip" data-filter="new">Nem olvastam</button>
+    <button type="button" class="chip" data-filter="read">Olvastam</button>
+    <button type="button" class="chip" data-filter="known">Tudom</button>
+  </div>
+  {"".join(sections)}
+  <section class="sync" id="sync">
+    <h2>Szinkron több eszköz között</h2>
+    <p>Válassz egy saját kódot (legalább 8 karakter, pl. <code>matyi-zv-2026</code>), és add meg ugyanazt minden eszközön. A haladásod a kód alatt mentődik a szerverre. Aki tudja a kódot, látja és módosíthatja a haladásodat, ezért ne legyen könnyen kitalálható.</p>
+    <form id="sync-form" class="sync-form">
+      <input id="sync-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="8" maxlength="100" placeholder="szinkronkód">
+      <button class="btn primary" type="submit" id="sync-save">Bekapcsolás</button>
+      <button class="btn ghost" type="button" id="sync-off" hidden>Kikapcsolás</button>
+    </form>
+    <p class="sync-status" id="sync-status"></p>
+  </section>
+</main>
+<footer class="foot">
+  <button type="button" class="linkbtn" id="export">Haladás mentése fájlba</button> ·
+  <label class="linkbtn">Visszatöltés fájlból<input type="file" id="import" accept="application/json" hidden></label> ·
+  <button type="button" class="linkbtn" id="reset">Haladás törlése</button>
+</footer>
+"""
+    (OUT / "index.html").write_text(
+        page("ZV tanuló – Záróvizsga tételek", index_body, root="", body_attrs=' data-page="home"'),
+        encoding="utf-8",
+    )
+    print(f"Kész: {len(tetelek)} tétel.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
