@@ -1,0 +1,407 @@
+/* ZV tanuló – haladás követése (localStorage + opcionális szinkron) */
+(() => {
+  "use strict";
+
+  const LS_STATE = "zv.state.v1";
+  const LS_SYNC = "zv.sync.code";
+  const STATUS = { new: "Nem olvastam", read: "Olvastam", known: "Tudom" };
+  const root = document.body.dataset.page === "tetel" ? "../../" : "";
+
+  // ---------------- állapot ----------------
+  // state = { v:1, items: { slug: { status, reviews, lastReview, t, pos:{i,o,pct}, posAt } }, last: { slug, at } }
+  function emptyState() { return { v: 1, items: {}, last: null }; }
+
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(LS_STATE));
+      if (s && s.v === 1 && s.items) return s;
+    } catch (e) { /* sérült adat: újrakezdjük */ }
+    return emptyState();
+  }
+  let state = load();
+
+  function save({ sync = true } = {}) {
+    localStorage.setItem(LS_STATE, JSON.stringify(state));
+    if (sync) scheduleSync();
+  }
+
+  function item(slug) {
+    return state.items[slug] || { status: "new", reviews: 0, lastReview: 0, t: 0, pos: null, posAt: 0 };
+  }
+  function setItem(slug, patch) {
+    state.items[slug] = Object.assign({}, item(slug), patch);
+  }
+  function setProgress(slug, patch) {
+    setItem(slug, Object.assign({}, patch, { t: Date.now() }));
+    save();
+  }
+
+  // Két állapot összefésülése: tételenként a frissebb haladás és a frissebb olvasási pozíció nyer.
+  // (Ugyanez a logika fut a szerveren is: functions/api/sync/[code].js)
+  function merge(a, b) {
+    const out = emptyState();
+    const slugs = new Set([...Object.keys(a.items || {}), ...Object.keys(b.items || {})]);
+    for (const s of slugs) {
+      const x = (a.items || {})[s], y = (b.items || {})[s];
+      if (!x || !y) { out.items[s] = Object.assign({}, x || y); continue; }
+      const prog = (y.t || 0) > (x.t || 0) ? y : x;
+      const pos = (y.posAt || 0) > (x.posAt || 0) ? y : x;
+      out.items[s] = {
+        status: prog.status, reviews: prog.reviews, lastReview: prog.lastReview, t: prog.t,
+        pos: pos.pos, posAt: pos.posAt,
+      };
+    }
+    const la = a.last, lb = b.last;
+    out.last = !la ? lb || null : !lb ? la : (lb.at > la.at ? lb : la);
+    return out;
+  }
+
+  // ---------------- segédek ----------------
+  function relTime(ts) {
+    if (!ts) return "";
+    const d = (Date.now() - ts) / 1000;
+    if (d < 60) return "épp most";
+    if (d < 3600) return Math.floor(d / 60) + " perce";
+    if (d < 86400) return Math.floor(d / 3600) + " órája";
+    const days = Math.floor(d / 86400);
+    return days === 1 ? "tegnap" : days + " napja";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  let toastTimer;
+  function toast(msg) {
+    let el = document.querySelector(".toast");
+    if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+  let tetelekCache;
+  async function tetelek() {
+    if (!tetelekCache) tetelekCache = fetch(root + "assets/tetelek.json").then((r) => r.json());
+    return tetelekCache;
+  }
+
+  // ---------------- szinkron ----------------
+  const syncCode = () => localStorage.getItem(LS_SYNC) || "";
+  let syncTimer, syncing = false, syncAgain = false;
+  const syncListeners = [];
+
+  function scheduleSync(delay = 1500) {
+    if (!syncCode()) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(doSync, delay);
+  }
+
+  async function doSync() {
+    const code = syncCode();
+    if (!code) return;
+    if (syncing) { syncAgain = true; return; }
+    syncing = true;
+    try {
+      const res = await fetch(root + "api/sync/" + encodeURIComponent(code), {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(state),
+      });
+      if (!res.ok) throw new Error((await res.text()) || "HTTP " + res.status);
+      const remote = await res.json();
+      state = merge(state, remote);
+      save({ sync: false });
+      localStorage.setItem("zv.sync.at", String(Date.now()));
+      syncListeners.forEach((f) => f(null));
+    } catch (e) {
+      syncListeners.forEach((f) => f(e));
+    } finally {
+      syncing = false;
+      if (syncAgain) { syncAgain = false; scheduleSync(300); }
+    }
+  }
+
+  // oldal elhagyásakor a függő változásokat azonnal küldjük
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && syncCode() && syncTimer) {
+      clearTimeout(syncTimer);
+      syncTimer = null;
+      try {
+        navigator.sendBeacon(root + "api/sync/" + encodeURIComponent(syncCode()),
+          new Blob([JSON.stringify(state)], { type: "application/json" }));
+      } catch (e) { /* nem baj */ }
+    } else if (document.visibilityState === "visible") {
+      scheduleSync(200);
+    }
+  });
+
+  // ---------------- tétel panel (állapot gombok + ismétlés) ----------------
+  function renderPanels(slug, onChange) {
+    const it = item(slug);
+    const html =
+      Object.entries(STATUS).map(([k, label]) =>
+        `<button type="button" class="btn s-${k}" data-status="${k}" aria-pressed="${it.status === k}">${label}</button>`).join("") +
+      `<span class="sep"></span>` +
+      `<button type="button" class="btn" data-review>＋ Átismételtem</button>` +
+      `<span class="reviews">${it.reviews ? `${it.reviews}× ismételve, utoljára ${relTime(it.lastReview)}` : "Még nem ismételted"}</span>`;
+    document.querySelectorAll("[data-tetel-panel]").forEach((p) => {
+      p.innerHTML = html;
+      p.onclick = (ev) => {
+        const b = ev.target.closest("button");
+        if (!b) return;
+        if (b.dataset.status) {
+          setProgress(slug, { status: b.dataset.status });
+          toast("Állapot: " + STATUS[b.dataset.status]);
+        } else if ("review" in b.dataset) {
+          const cur = item(slug);
+          setProgress(slug, {
+            reviews: (cur.reviews || 0) + 1, lastReview: Date.now(),
+            status: cur.status === "new" ? "read" : cur.status,
+          });
+          toast("Ismétlés rögzítve");
+        }
+        renderPanels(slug, onChange);
+        onChange && onChange();
+      };
+    });
+  }
+
+  // ---------------- tétel oldal ----------------
+  function initTetel() {
+    const slug = document.body.dataset.slug;
+    const content = document.getElementById("content");
+    const blocks = () => content.children;
+    renderPanels(slug);
+    syncListeners.push(() => renderPanels(slug));
+
+    state.last = { slug, at: Date.now() };
+    save({ sync: false });
+
+    // tartalomjegyzék mobilon
+    const toc = document.getElementById("toc");
+    const tocBtn = document.querySelector(".toc-toggle");
+    tocBtn.addEventListener("click", () => {
+      const open = toc.classList.toggle("open");
+      tocBtn.setAttribute("aria-expanded", String(open));
+    });
+    toc.addEventListener("click", (e) => {
+      if (e.target.closest("a")) { toc.classList.remove("open"); tocBtn.setAttribute("aria-expanded", "false"); }
+    });
+
+    // olvasási pozíció: az első látható blokk indexe + eltolás
+    const TOP = 60;
+    function currentPos() {
+      const bs = blocks();
+      let i = 0;
+      for (; i < bs.length; i++) {
+        const r = bs[i].getBoundingClientRect();
+        if (r.bottom > TOP) break;
+      }
+      if (i >= bs.length) i = bs.length - 1;
+      const r = bs[i] ? bs[i].getBoundingClientRect() : { top: 0 };
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.round((scrollY / max) * 100)) : 100;
+      return { i, o: Math.round(TOP - r.top), pct };
+    }
+    function restore(pos) {
+      const b = blocks()[pos.i];
+      if (!b) return;
+      const y = b.getBoundingClientRect().top + scrollY - TOP + (pos.o || 0);
+      scrollTo({ top: Math.max(0, y), behavior: "instant" });
+    }
+
+    const bar = document.getElementById("readbar");
+    const tocLinks = [...toc.querySelectorAll("a")];
+    const heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    let posTimer, ready = false, autoMarked = false;
+
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const pct = max > 0 ? Math.min(100, (scrollY / max) * 100) : 100;
+      bar.style.width = pct + "%";
+      // aktuális fejezet kiemelése
+      let cur = null;
+      for (const h of heads) { if (h.getBoundingClientRect().top <= TOP + 10) cur = h; else break; }
+      tocLinks.forEach((a) => a.classList.toggle("current", cur && a.hash === "#" + encodeURIComponent(cur.id) || cur && a.hash === "#" + cur.id));
+      if (!ready) return;
+      clearTimeout(posTimer);
+      posTimer = setTimeout(() => {
+        const p = currentPos();
+        setItem(slug, { pos: p, posAt: Date.now() });
+        state.last = { slug, at: Date.now() };
+        if (p.pct >= 97 && item(slug).status === "new" && !autoMarked) {
+          autoMarked = true;
+          setItem(slug, { status: "read", t: Date.now() });
+          renderPanels(slug);
+          toast("A végére értél – „Olvastam”-ra állítva");
+        }
+        save();
+      }, 400);
+    }
+    addEventListener("scroll", onScroll, { passive: true });
+
+    const saved = item(slug).pos;
+    const wantsResume = new URLSearchParams(location.search).has("folytat");
+    const start = () => {
+      if (saved && saved.pct > 2 && !location.hash) {
+        if (wantsResume) {
+          restore(saved);
+        } else {
+          const box = document.getElementById("resume");
+          box.hidden = false;
+          box.querySelector("span").textContent = `Legutóbb itt tartottál (${saved.pct}%).`;
+          document.getElementById("resume-btn").onclick = () => { box.hidden = true; restore(saved); };
+          document.getElementById("resume-x").onclick = () => { box.hidden = true; };
+        }
+      }
+      if (wantsResume) history.replaceState(null, "", location.pathname + location.hash);
+      setTimeout(() => { ready = true; onScroll(); }, 300);
+    };
+    if (document.readyState === "complete") start(); else addEventListener("load", start);
+  }
+
+  // ---------------- főoldal ----------------
+  function pickNext(list) {
+    const withState = list.map((t) => ({ t, s: item(t.slug) }));
+    let pool = withState.filter((x) => x.s.status !== "known");
+    if (!pool.length) pool = withState;
+    pool.sort((a, b) => (a.s.reviews || 0) - (b.s.reviews || 0) || (a.s.lastReview || 0) - (b.s.lastReview || 0));
+    const best = pool[0];
+    const ties = pool.filter((x) => (x.s.reviews || 0) === (best.s.reviews || 0) && (x.s.lastReview || 0) === (best.s.lastReview || 0));
+    return ties[Math.floor(Math.random() * ties.length)];
+  }
+
+  async function initHome() {
+    const list = await tetelek();
+    const bySlug = Object.fromEntries(list.map((t) => [t.slug, t]));
+    let filter = "all";
+
+    function render() {
+      const counts = { new: 0, read: 0, known: 0 };
+      let totalReviews = 0;
+      document.querySelectorAll(".item[data-slug]").forEach((li) => {
+        const it = item(li.dataset.slug);
+        counts[it.status] = (counts[it.status] || 0) + 1;
+        totalReviews += it.reviews || 0;
+        li.dataset.status = it.status;
+        li.classList.toggle("hidden", filter !== "all" && it.status !== filter);
+        const parts = [`<span class="st ${it.status}">${STATUS[it.status]}</span>`];
+        if (it.reviews) parts.push(`${it.reviews}× ismételve (${relTime(it.lastReview)})`);
+        if (it.pos && it.pos.pct > 2 && it.pos.pct < 97) parts.push(`${it.pos.pct}%-nál tartasz`);
+        li.querySelector("[data-meta]").innerHTML = parts.join(" · ");
+      });
+      document.querySelectorAll(".item.missing").forEach((li) => li.classList.toggle("hidden", filter !== "all"));
+      const n = list.length;
+      document.getElementById("stats").innerHTML =
+        `<div class="stat new"><b>${counts.new}</b><span>nem olvastam</span></div>` +
+        `<div class="stat read"><b>${counts.read}</b><span>olvastam</span></div>` +
+        `<div class="stat known"><b>${counts.known}</b><span>tudom</span></div>` +
+        `<div class="stat"><b>${totalReviews}</b><span>ismétlés összesen</span></div>` +
+        `<div class="bar" style="flex-basis:100%"><i class="b-known" style="width:${(counts.known / n) * 100}%"></i><i class="b-read" style="width:${(counts.read / n) * 100}%"></i></div>`;
+      const cont = document.getElementById("continue");
+      const last = state.last && bySlug[state.last.slug];
+      if (last) {
+        cont.hidden = false;
+        cont.href = `t/${last.slug}/?folytat`;
+        cont.textContent = `Folytatás: ${last.code} ${last.name}`;
+      } else cont.hidden = true;
+    }
+
+    document.querySelector(".filters").addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      filter = b.dataset.filter;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === b));
+      render();
+    });
+
+    const out = document.getElementById("pick-result");
+    document.getElementById("pick").addEventListener("click", () => {
+      const p = pickNext(list);
+      const s = p.s;
+      const why = s.status === "new" && !s.reviews ? "még nem olvastad"
+        : !s.reviews ? "olvastad, de még nem ismételted"
+        : `${s.reviews}× ismételted, utoljára ${relTime(s.lastReview)}`;
+      out.hidden = false;
+      out.innerHTML = `Javaslat: <a href="t/${p.t.slug}/"><b>${esc(p.t.code)} ${esc(p.t.name)}</b></a> <span style="color:var(--muted)">(${why})</span>`;
+    });
+
+    // szinkron űrlap
+    const form = document.getElementById("sync-form");
+    const input = document.getElementById("sync-code");
+    const status = document.getElementById("sync-status");
+    const offBtn = document.getElementById("sync-off");
+    const saveBtn = document.getElementById("sync-save");
+    function syncUI(err) {
+      const code = syncCode();
+      input.value = code;
+      input.disabled = !!code;
+      offBtn.hidden = !code;
+      saveBtn.hidden = !!code;
+      status.classList.toggle("err", !!err);
+      if (err) status.textContent = "Szinkron hiba: " + err.message;
+      else if (code) {
+        const at = +localStorage.getItem("zv.sync.at") || 0;
+        status.textContent = at ? `Szinkron bekapcsolva · utoljára ${relTime(at)}` : "Szinkron bekapcsolva";
+      } else status.textContent = "";
+    }
+    syncListeners.push((err) => { syncUI(err); if (!err) render(); });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = input.value.trim();
+      if (code.length < 8) { status.classList.add("err"); status.textContent = "Legalább 8 karakter legyen."; return; }
+      localStorage.setItem(LS_SYNC, code);
+      status.classList.remove("err");
+      status.textContent = "Szinkronizálás…";
+      input.disabled = true;
+      doSync();
+    });
+    offBtn.addEventListener("click", () => {
+      localStorage.removeItem(LS_SYNC);
+      localStorage.removeItem("zv.sync.at");
+      syncUI();
+      toast("Szinkron kikapcsolva (a haladás itt megmarad)");
+    });
+
+    // mentés / visszatöltés / törlés
+    document.getElementById("export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `zv-haladas-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    document.getElementById("import").addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const s = JSON.parse(await f.text());
+        if (!s || s.v !== 1 || !s.items) throw new Error();
+        state = merge(state, s);
+        save();
+        render();
+        toast("Haladás visszatöltve");
+      } catch (err) { toast("Nem sikerült beolvasni a fájlt"); }
+      e.target.value = "";
+    });
+    document.getElementById("reset").addEventListener("click", () => {
+      if (!confirm("Biztosan törlöd a haladást ezen az eszközön? (A szerveren tárolt szinkron adat megmarad.)")) return;
+      localStorage.removeItem(LS_SYNC);
+      localStorage.removeItem("zv.sync.at");
+      state = emptyState();
+      save({ sync: false });
+      syncUI();
+      render();
+    });
+
+    syncUI();
+    render();
+    // relatív idők frissítése
+    setInterval(render, 60000);
+  }
+
+  // ---------------- indulás ----------------
+  if (document.body.dataset.page === "tetel") initTetel();
+  else if (document.body.dataset.page === "home") initHome();
+  scheduleSync(100);
+})();

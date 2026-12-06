@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-2.1 Valószínűség, kombinatorika, Bayes – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=3">
+</head>
+<body data-page="tetel" data-slug="i-2-1">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-2.1</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#valószínűség-fogalma">Valószínűség fogalma</a></li><li class="lvl3"><a href="#valószínűségi-mező">Valószínűségi mező</a></li><li class="lvl3"><a href="#valószínűség-axiómái-következményeik">Valószínűség axiómái / következményeik</a></li><li class="lvl2"><a href="#kombinatorikus-módszerek">Kombinatorikus módszerek</a></li><li class="lvl3"><a href="#permutáció">Permutáció</a></li><li class="lvl3"><a href="#variáció">Variáció</a></li><li class="lvl3"><a href="#kombináció">Kombináció</a></li><li class="lvl3"><a href="#binomiális-tétel">Binomiális tétel</a></li><li class="lvl2"><a href="#feltételes-valószínűség">Feltételes valószínűség</a></li><li class="lvl3"><a href="#teljes-eseményrendszer">Teljes eseményrendszer</a></li><li class="lvl2"><a href="#bayes-formula">Bayes formula</a></li><li class="lvl3"><a href="#bayes-tétel">Bayes-tétel</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-2.1 Valószínűség, kombinatorika, Bayes</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">2.1</h1>
+<p>Valószínűség fogalma, kiszámításának kombinatorikus módszerei<br />
+Permutációk, variációk, kombinációk</p>
+<p>Feltételes valószínűség, függetlenség</p>
+<p>Bayes formula</p>
+<h2 id="valószínűség-fogalma">Valószínűség fogalma</h2>
+<p>Egy esemény bekövetkezésének esélye [0,1] intervallum értéke.</p>
+<p>Valószínűségszámítás tárgya a véletlen tömegjelenségek vizsgálata</p>
+<p>Kísérlet eredménye nem predeterminált, eredménye egy elemi esemény</p>
+<p>Klasszikus valószínűség esetén a valószínűséget az összes lehetséges eset és a kedvező esetek számából kapjuk meg.</p>
+<h3 id="valószínűségi-mező">Valószínűségi mező</h3>
+<p>Ω – Mintatér</p>
+<p>A – Ω bizonyos részhalmaza, az események / eseményalgebra</p>
+<p>K – véletlen tömegjelenség</p>
+<p>ω – K egy adott kimenetele, elemi esemény</p>
+<p>P – Valószínűség</p>
+<h3 id="valószínűség-axiómái-következményeik">Valószínűség axiómái / következményeik</h3>
+<p>Minden esemény valószínűsége <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.222em"></mspace><mo>≤</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\  \leq P(A) \leq 1</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo>∪</mo><msub><mrow><mspace width="0.222em"></mspace><mi>A</mi></mrow><mn>2</mn></msub><mo>∪</mo><msub><mi>A</mi><mn>3</mn></msub><mi>…</mi><mo>∪</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>…</mi><mo>+</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P\left( A_{1} \cup {\ A}_{2} \cup A_{3}\ldots \cup A_{n} \right) = P\left( A_{1} \right) + P\left( A_{2} \right) + \ldots + \ P(A_{n})</annotation></semantics></math> , ha páronként kizáróak</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P(\mathrm{\Omega}) = 1</annotation></semantics></math></p>
+<h2 id="kombinatorikus-módszerek">Kombinatorikus módszerek</h2>
+<h3 id="permutáció">Permutáció</h3>
+<p>Ha A egy halmaz <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∈</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">n \in N</annotation></semantics></math> különböző elemmel, A egy permutációján egy az { 1, 2, ... , n } halmaz és A közötti bijektív leképezést értjük, azaz A elemeinek sorrendben való felsorolását.</p>
+<h4 id="összes-permutáció-száma">Összes permutáció száma</h4>
+<p>A halmaz összes permutációjának a száma n különböző elem esetén <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">P_{n} = n!</annotation></semantics></math></p>
+<h4 id="ismétléses-permutáció">Ismétléses permutáció</h4>
+<p>Ha n elemünk van k különböző fajtából, az első fajtával l<sub>1</sub>, a másodikkal l<sub>2</sub>, ...<br />
+( l<sub>1</sub> + l<sub>2</sub> + ... + l<sub>n</sub> = l<sub>k</sub> = n ), akkor n elem lehetséges sorrendjeinek száma:</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>n</mi><mi>i</mi></msubsup><msub><mi>l</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>l</mi><mi>k</mi></msub><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><mrow><msub><mi>l</mi><mn>1</mn></msub><mi>!</mi><mspace width="0.222em"></mspace><mo>•</mo><mspace width="0.222em"></mspace><mi>…</mi><mspace width="0.222em"></mspace><mo>•</mo><mspace width="0.222em"></mspace><msub><mi>l</mi><mrow><mi>k</mi><mi>!</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">P_{n}^{i}l_{1},\ldots,l_{k} = \ \frac{n!}{l_{1}!\  \bullet \ \ldots\  \bullet \ l_{k!}}</annotation></semantics></math></p>
+<h3 id="variáció">Variáció</h3>
+<p>Egy n elemű halmaz k-ad osztályú ismétlés nélküli variációi alatt a halmaz elemeiből kiválasztott k hosszúságú sorozatot értjük. Azaz, kiválasztás és sorbarendezés (olyan kiválasztás, ahol számít a sorrend).</p>
+<h4 id="összes-variáció-száma">Összes variáció száma</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>n</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow></mfrac><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>n</mi><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">V_{n,\ k} = \frac{n!}{(n - k)!}\ \ \ n \geq k</annotation></semantics></math></p>
+<h4 id="ismétléses-variáció">Ismétléses variáció</h4>
+<p>Egy n elemű, k-ad osztályú ismétléses variációi alatt a halmaz elemeiből visszatevéssel kiválasztott k hosszúságú sorozatát értjük.</p>
+<p>Kiválasztás, sorbarendezés mivel visszatevéses, lehet n &lt; k</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>V</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow><mi>i</mi></msubsup><mo>=</mo><msup><mi>n</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">V_{n,k}^{i} = n^{k}</annotation></semantics></math></p>
+<h3 id="kombináció">Kombináció</h3>
+<p>Egy n elemű halmaz k elemű részhalmazait a halmaz k-ad osztályú ismétlés nélküli kombinációinak nevezzük.</p>
+<p>Kiválasztási sorrend nem számít.</p>
+<h4 id="összes-kombináció-száma">Összes kombináció száma</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><mrow><mi>k</mi><mi>!</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow></mfrac><mo>=</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>n</mi><mspace width="0.222em"></mspace><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">C_{n,k} = \ \frac{n!}{k!(n - k)!} = \ \binom{n}{k}\ \ \ \ n\  \geq k</annotation></semantics></math></p>
+<h4 id="ismétléses-kombináció">Ismétléses kombináció</h4>
+<p>Ha egy n elemű halmaz elemeiből úgy képzünk k elemű halmazt, hogy egy elemet többször is választhatunk (visszatevéses), akkor az n elemű halmaz k-ad osztályú ismétléses kombinációjáról beszélünk.</p>
+<h5 id="számuk">Számuk</h5>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>C</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow><mi>i</mi></msubsup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>n</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">C_{n,k}^{i} = \binom{n + k - 1}{k}\ \ \ \ n &lt; k</annotation></semantics></math> lehetséges, mert visszatevéses</p>
+<h4 id="tétel">Tétel</h4>
+<p>Legyen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><mi>n</mi><mo>∈</mo><mi>N</mi><mspace width="0.222em"></mspace><mo>∪</mo><mrow><mo stretchy="true" form="prefix">{</mo><mn>0</mn><mo stretchy="true" form="postfix">}</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>n</mi><mo>≥</mo><mi>k</mi><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>a</mi><mi>k</mi><mi>k</mi><mi>o</mi><mi>r</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k,n \in N\  \cup \left\{ 0 \right\},\ n \geq k,\ \ akkor\ \binom{n}{k} = \ \binom{n}{n - k}</annotation></semantics></math></p>
+<h3 id="binomiális-tétel">Binomiális tétel</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mo>=</mo><mspace width="0.222em"></mspace><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mi>k</mi></msup><mo>•</mo><mspace width="0.222em"></mspace><msup><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">{(x + y)}^{n} = \ \sum_{k = 0}^{n}\binom{n}{k}x^{k} \bullet \ y^{n - k}</annotation></semantics></math></p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="5"></th>
+<th>1</th>
+<th colspan="5"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="4"></td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td colspan="4"></td>
+</tr>
+<tr class="even">
+<td colspan="3"></td>
+<td>1</td>
+<td></td>
+<td>2</td>
+<td></td>
+<td>1</td>
+<td colspan="3"></td>
+</tr>
+<tr class="odd">
+<td colspan="2"></td>
+<td>1</td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>1</td>
+<td colspan="2"></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td></td>
+<td>6</td>
+<td></td>
+<td>4</td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td>5</td>
+<td></td>
+<td>10</td>
+<td></td>
+<td>10</td>
+<td></td>
+<td>5</td>
+<td></td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="feltételes-valószínűség">Feltételes valószínűség</h2>
+<p>Tekintsünk (Ω, A, P) valószínűségi mezőt egy B esemény (B ∈ A, P(B) &gt; 0)</p>
+<p>A esemény feltételes valószínűsége B feltétel bekövetkezése esetén</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="infix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P\left( A \middle| B \right) = \ \frac{P(AB)}{P(B)}\ \ \ P(B) &gt; 0</annotation></semantics></math></p>
+<h3 id="teljes-eseményrendszer">Teljes eseményrendszer </h3>
+<p>Azt mondjuk, hogy az A<sub>1</sub>, A<sub>2</sub>, ... , A<sub>n</sub> ∈ A események teljes eseményrendszert alkotnak, ha pozitív valószínűségűek, az eseménytér egy diszjunkt felbontását alkotják, azaz egymást páronként kizárják és összegük a teljes eseménytér.</p>
+<h4 id="teljes-valószínűség-tétele">Teljes valószínűség tétele</h4>
+<p>Legyen (Ω, A, P) valószínűségi mező és tekintsük az A<sub>1</sub>, A<sub>2</sub>, ... , A<sub>n</sub> ∈ A teljes eseményrendszert. Ekkor tetszőleges B esemény valószínűsége:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.222em"></mspace><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>•</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mspace width="0.222em"></mspace><mover><mo>⇒</mo><mrow></mrow></mover><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.222em"></mspace><msub><mi>A</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>•</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.222em"></mspace><msub><mi>A</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>•</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(B) = \ \sum_{i = 0}^{n}{P(B\ |\ A_{i})\  \bullet \ P(A_{i})}\ \overset{}{\Rightarrow}\ P(B) = P(B\ |\ A_{1})\  \bullet \ P\left( A_{1} \right) + P(B\ |\ A_{2})\  \bullet \ P(A_{2})</annotation></semantics></math></p>
+<h4 id="függetlenség">Függetlenség</h4>
+<p>Tekintsük A és B eseményeket, ahol P(B) &gt; 0.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.222em"></mspace><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(A) = P(A\ |\ B) = \ \frac{P(AB)}{P(B)}</annotation></semantics></math></p>
+<p>Azt mondjuk A és B események függetlenek, ha</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(AB) = P(A) \bullet P(B)</annotation></semantics></math></p>
+<p>A lehetetlen és biztos esemény mindentől független.</p>
+<h4 id="páros-teljes-függetlenség">Páros / Teljes függetlenség</h4>
+<p>Az A<strong><sub>1</sub></strong>, A<strong><sub>2</sub></strong>, ... események <em><strong>páronként függetlenek</strong></em>, ha közülök bármelyik kettő független.</p>
+<p>Az A<strong><sub>1</sub></strong>, A<strong><sub>2</sub></strong>, ... események <em><strong>teljesen függetlenek</strong></em>, ha tetszőleges i<strong><sub>1</sub></strong>, i<strong><sub>2</sub></strong>, ... , i<strong><sub>k</sub></strong> esetén függetlenek.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><msub><mi>i</mi><mn>1</mn></msub></msub><mo>•</mo><msub><mi>A</mi><msub><mi>i</mi><mn>2</mn></msub></msub><mo>•</mo><mi>…</mi><mspace width="0.222em"></mspace><mo>•</mo><msub><mi>A</mi><msub><mi>i</mi><mi>k</mi></msub></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><msub><mi>i</mi><mn>1</mn></msub></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><msub><mi>i</mi><mn>2</mn></msub></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>…</mi><mspace width="0.222em"></mspace><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><msub><mi>i</mi><mi>k</mi></msub></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P\left( A_{i_{1}} \bullet A_{i_{2}} \bullet \ldots\  \bullet A_{i_{k}} \right) = P\left( A_{i_{1}} \right) \bullet P\left( A_{i_{2}} \right) \bullet \ldots\  \bullet P(A_{i_{k}})</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>l</mi><mo>:</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Pl:\ P(AB) = \ P(A) \bullet P(B),\ \ P(AC) = P(A) \bullet P(C),\ \ P(ABC) = P(A) \bullet P(B) \bullet P(C)</annotation></semantics></math></p>
+<h2 id="bayes-formula">Bayes formula</h2>
+<p>Legyen (Ω, A, P) valószínűségi mező, A és B tetszőleges pozitív valószínűségű események esetén:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="infix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.222em"></mspace><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">P\left( A \middle| B \right) = \ \frac{P(A) \bullet P(B\ |\ A)}{P(B)}</annotation></semantics></math></p>
+<h3 id="bayes-tétel">Bayes-tétel</h3>
+<p>A<sub>1</sub>, A<sub>2</sub>, ... , A<sub>n</sub> ∈ A teljes eseményrendszert és B (P(B) &gt; 0) esemény esetén</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="true" form="infix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.222em"></mspace><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><munderover><mo>∑</mo><mi>i</mi><mrow></mrow></munderover><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>•</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">P\left( A_{j} \middle| B \right) = \ \frac{P\left( B\ |\ A_{j} \right) \bullet P(A_{j})}{\sum_{i}^{}{P(B|A_{i}) \bullet P(A_{i})}}</annotation></semantics></math></p>
+<p>Teljes valószínűség tétele és Bayes-tétel közösen használt.</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-1-2/">← Előző<br><small>I-1.2 Adatszerkezetek</small></a><a class="next" href="../i-2-2/">Következő →<br><small>I-2.2 Lépésszám, keresések, hash, gráfbejárás</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=3"></script>
+</body>
+</html>

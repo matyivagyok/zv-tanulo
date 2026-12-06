@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-3.1 Szélsőérték, függvényvizsgálat – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=3">
+</head>
+<body data-page="tetel" data-slug="i-3-1">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-3.1</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#függvény-szélsőértéke">Függvény szélsőértéke</a></li><li class="lvl3"><a href="#definició">Definició</a></li><li class="lvl3"><a href="#tételek">Tételek</a></li><li class="lvl3"><a href="#függvényvizsgálat">Függvényvizsgálat</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-3.1 Szélsőérték, függvényvizsgálat</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">3.1</h1>
+<p>Függvények szélsőértéke</p>
+<p>Függvényvizsgálat</p>
+<p>Legkisebb négyzetek módszere</p>
+<h2 id="függvény-szélsőértéke">Függvény szélsőértéke</h2>
+<h3 id="definició">Definició</h3>
+<p>Naiv definició alapján a függvény minimum vagy maximum értékét felvevő pontja adott intervallumon belül. Amennyiben az intervallum nem az egész értelmezési tartomány, lokális szélsőértékről beszélünk.</p>
+<h3 id="tételek">Tételek</h3>
+<ol type="1">
+<li><p>Legyen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>⊃</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">D \supset R</annotation></semantics></math> nemüres, nyílt halmaz, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>D</mi><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">f:D \rightarrow R</annotation></semantics></math> függvény. Ha az f függvénynek az x<sub>0</sub><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∈</mo><annotation encoding="application/x-tex">\in</annotation></semantics></math> D pontban szélsőértéke van és az f függvény differenciálható ebben a pontban, akkor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>’</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f’\left( x_{0} \right) = 0</annotation></semantics></math><br />
+<em><strong>Magyarul</strong></em>: Ha f egy nem üres valós számokat valós számokra leképező függvény, x<sub>0</sub> akkor szélsőérték, ha a deriváltja 0, akkor a meredekség 0.</p></li>
+<li><p>Legyen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo><mspace width="0.222em"></mspace><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">f:\rbrack a,b\lbrack\  \rightarrow R</annotation></semantics></math> differenciálható függvény, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>∈</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">x_{0} \in \ \ \rbrack a,b\lbrack</annotation></semantics></math><br />
+Ha van olyan ε &gt; 0, hogy ] x<sub>0</sub> – ε, x<sub>0</sub> + ε [ ⊂ ] a, b [ és<br />
+• Ha x ∈ ] x<sub>0</sub> – ε, x<sub>0</sub> [ esetén f’(x) ≥ 0 , ha pedig x ∈ ] x<sub>0</sub>, x<sub>0</sub> + ε [ , akkor f’(x) ≤ 0 teljesül, akkor az x<sub>0</sub> pont az f függvénynek lokális maximumhelye.<br />
+• Ha x ∈ ] x<sub>0</sub> – ε, x<sub>0</sub> [ esetén f’(x) ≤ 0 , ha pedig x ∈ ] x<sub>0</sub>, x<sub>0</sub> + ε [ , akkor f’(x) ≥ 0 teljesül, akkor az x<sub>0</sub> pont az f függvénynek lokális minimumhelye.<br />
+<em><strong>Magyarul:</strong></em><br />
+Ha van egy f függvény, ami az ] a, b [ nyílt intervallumot a valós számokra képezi le és differenciálható, akkor van egy olyan ] a, b [ intervallumon lévő x<sub>0</sub> ,amihez egy pozitív epszilont adva az intervallumon belül maradunk.<br />
+Ha x<sub>0</sub>-ból kivonva epszilont a meredekség pozitív, hozzáadva pedig negatív – Lokális maximum.<br />
+Ha x<sub>0</sub>-ból kivonva epszilont a meredekség negatív, hozzáadva pedig pozitív – Lokális minimum.<br />
+<em><strong>Még magyarabbul:</strong></em><br />
+Ha x<sub>0</sub> előtt felfelé megy, utána lefelé jön – Lokális maximum<br />
+Ha x<sub>0</sub> előtt lefelé jön, utána felfelé megy – Lokális minimum</p></li>
+<li><p>Legyen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mspace width="0.222em"></mspace><mo>∈</mo><mspace width="0.222em"></mspace><mi>N</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>n</mi><mo>≥</mo><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>f</mi><mo>:</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo stretchy="false" form="prefix">[</mo><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mi>R</mi></mrow><annotation encoding="application/x-tex">n\  \in \ N,\ n \geq 2,\ f:\ \rbrack a,\ b\lbrack\  \rightarrow \ R</annotation></semantics></math> egy olyan függvény, mely az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>∈</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">x_{0} \in \ \ \rbrack a,b\lbrack</annotation></semantics></math> pontban n-szer differenciálható.<br />
+Tegyük fel, hogy:<br />
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mi>′</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>f</mi><mi>″</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>…</mi><mo>=</mo><msup><mi>f</mi><mrow><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="0.222em"></mspace><mi>é</mi><mi>s</mi><mspace width="0.222em"></mspace><msup><mi>f</mi><mrow><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≠</mo><mn>0</mn><mspace width="0.222em"></mspace></mrow><annotation encoding="application/x-tex">f^{&#39;}\left( x_{0} \right) = f^{&#39;&#39;}\left( x_{0} \right) = \ldots = f^{&#39;&#39;(n - 1)}\left( x_{0} \right) = 0\ és\ f^{&#39;(n)}\left( x_{0} \right)\  \neq 0\ 
+</annotation></semantics></math>Ekkor<br />
+• Ha n páratlan, akkor az x<sub>0</sub> pont nem lokális szélsőérték<br />
+• Ha n páros<br />
+- <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mrow><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn><mspace width="0.222em"></mspace></mrow><annotation encoding="application/x-tex">f^{&#39;(n)}\left( x_{0} \right) &gt; 0\ </annotation></semantics></math>lokális minimum<br />
+- <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mrow><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f^{&#39;(n)}\left( x_{0} \right) &lt; 0</annotation></semantics></math> lokális maximum</p></li>
+</ol>
+<h3 id="függvényvizsgálat">Függvényvizsgálat</h3>
+<h4 id="értelmezési-tartomány">Értelmezési tartomány</h4>
+<p>A függvényt hol értelmezzük</p>
+<p>Pl.: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mn>1</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)\  = \ \frac{1}{x - 1}</annotation></semantics></math> esetén x = 1-ben nem értelmezhetjük</p>
+<h4 id="értékkészlet">Értékkészlet</h4>
+<p>Ahol értelmezzük a függvényt, ott milyen értéket vehet fel</p>
+<h4 id="paritás-periodikusság">Paritás, Periodikusság</h4>
+<p>Függvény paritását tekintve lehet páros vagy páratlan</p>
+<p>Egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>R</mi><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">f:R \rightarrow R</annotation></semantics></math> függvény páros, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)\  = \ f( - x)</annotation></semantics></math></p>
+<p>Egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>R</mi><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">f:R \rightarrow R</annotation></semantics></math> függvény páratlan, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mspace width="0.222em"></mspace><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x) = \  - f(x)</annotation></semantics></math></p>
+<p>Van olyan is, hogy egyik sem</p>
+<p><img decoding="async" src="./media/image27.png" style="width:1.44in;height:0.84148in" alt=""></p>
+<h5 id="periodikusság-vizsgálata">Periodikusság vizsgálata</h5>
+<p><img decoding="async" src="./media/image28.png" style="width:0.9807in;height:1.112in" alt=""></p>
+<h4 id="zérushelyek-megállapítása">Zérushelyek megállapítása</h4>
+<p>Mely helyen 0 a függvény értéke: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x)\  = \ 0</annotation></semantics></math></p>
+<h4 id="értékkészlet-azaz-részhalmazai-ahol-f-előjele-állandó">Értékkészlet, azaz részhalmazai ahol f előjele állandó</h4>
+<p>Nagy kérdés, hogy a zérushely előtt és után milyen előjelű a gané</p>
+<h4 id="függvény-határértékeinek-megállapítása-a-határpontokban">Függvény határértékeinek megállapítása a határpontokban</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>−</mo><mi>∞</mi></mrow></munder><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace></mrow><mspace width="0.222em"></mspace><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mi>∞</mi></mrow></munder><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">\lim_{x \rightarrow - \infty}{f(x)\ \ \ \ \ \ \ \ \ \ \ \ }\ \lim_{x \rightarrow + \infty}{f(x)}</annotation></semantics></math></p>
+<h4 id="monotonitás-megállapítása-különböző-intervallumokon">Monotonitás megállapítása (különböző intervallumokon)</h4>
+<p>Azt mondjuk, hogy az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mi>R</mi></mrow><annotation encoding="application/x-tex">f:\rbrack a,b\lbrack\  \rightarrow \ R</annotation></semantics></math> függvény az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">\rbrack a,b\lbrack</annotation></semantics></math> intervallumon <strong>monoton növekvő</strong>, ha minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>x</mi><mo>≤</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y \in \ \rbrack a,b\lbrack\ \ x \leq y</annotation></semantics></math> esetén <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x) \leq f(y)</annotation></semantics></math></p>
+<p>Azt mondjuk, hogy az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mi>R</mi></mrow><annotation encoding="application/x-tex">f:\rbrack a,b\lbrack\  \rightarrow \ R</annotation></semantics></math> függvény az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">\rbrack a,b\lbrack</annotation></semantics></math> intervallumon <strong>monoton csökkenő</strong>, ha minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>x</mi><mo>≤</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y \in \ \rbrack a,b\lbrack\ \ x \leq y</annotation></semantics></math> esetén <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x) \geq f(y)</annotation></semantics></math></p>
+<p>Ha a fentiekben ≤,≥ helyett &lt;,&gt; van, akkor <strong>szigorúan</strong> monoton csökkenés és növekvés.</p>
+<p>Legyen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mi>R</mi><mspace width="0.222em"></mspace></mrow><annotation encoding="application/x-tex">f:\rbrack a,b\lbrack\  \rightarrow \ R\ </annotation></semantics></math>egy differenciálható ]a,b[ intervallumon, akkor ekvivalensek:</p>
+<ul>
+<li><p>f függvény monoton növekvő</p></li>
+<li><p>bármyely x ∈ ]a,b[ esetén f’(x) ≥ 0</p></li>
+<li><p>f függvény szigorú monoton nő</p></li>
+<li><p>minden x ∈ ]a,b[ esetén f’(x)&gt;0</p></li>
+</ul>
+<p>Legyen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">[</mo><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mi>R</mi></mrow><annotation encoding="application/x-tex">f:\rbrack a,b\lbrack\  \rightarrow \ R</annotation></semantics></math> egy differenciálható ]a, b[ intervallumon, akkor ekvivalensek:</p>
+<ul>
+<li><p>f függvény monoton csökkenő</p></li>
+<li><p>bármely x ∈ ]a, b[ esetén f’(x) ≤ 0</p></li>
+<li><p>f függvény szigorú monoton csökken</p></li>
+<li><p>minden x ∈ ]a, b[ esetén f’(x) &lt; 0</p></li>
+</ul>
+<p>Tehát egy intervallumon egy függvény monoton nő, a deriváltja nemnegatív az intervallum minden pontján, ha pedig csökken, nem pozitív (negatív számok +0)</p>
+<p>Megoldjuk az alábbi egyelőtlenséget: f’(x) ≥ 0</p>
+<h4 id="szakadási-helyek-megállapítása">Szakadási helyek megállapítása</h4>
+<p>Ha valahol nincs értelmezve, ott a függvény megszakad – Nem folytonos + előtte utána monotonitás</p>
+<h4 id="függvény-differenciálhányados-függvényeinek-megállapítása">Függvény differenciálhányados függvényeinek megállapítása</h4>
+<p>f’(x), f’’(x), f’<sup>(n)</sup></p>
+<h4 id="szélsőérték-megállapítása">Szélsőérték megállapítása</h4>
+<p>Megnézzük hol f’(x) = 0, ez még nem elég, a második derivált alapján tudjuk biztosan, ha</p>
+<ul>
+<li><p>f’(x) = 0 és f’’(x) &gt; 0 – Lokális minimum</p></li>
+<li><p>f’(x) = 0 és f’’(x) &lt; 0 – Lokális maximum</p></li>
+</ul>
+<h4 id="df-azon-részhalmazainak-megállapítása-ahol-konvexkonkáv">Df azon részhalmazainak megállapítása, ahol konvex/konkáv</h4>
+<p>Legyen f : ]a,b[ → R differenciálható függvény, ekkor</p>
+<ul>
+<li><p>f pontosan akkor konvex, ha f’ monoton növekedő ]a, b[ intervallumon</p></li>
+<li><p>f pontosan akkor konkáv, ha f’ monoton csökkenő ]a, b[ intervallumon</p></li>
+</ul>
+<p>Legyen f : ]a,b[ → R egy kétszer differenciálható függvény, ekkor</p>
+<ul>
+<li><p>f pontosan akkor konvex, ha f’’(x) ≥ 0 minden ]a, b[ esetén</p></li>
+<li><p>f pontosan akkor konkáv, ha f’’(x) ≤ 0 minden ]a, b[ esetén</p></li>
+</ul>
+<p><img decoding="async" src="./media/image29.png" style="width:3.024in;height:1.70431in" alt=""></p>
+<h5 id="inflexiós-pont">Inflexiós pont</h5>
+<p>Olyan pont, ahol a függvény konvexitása megváltozik. Csak szélsőérték helyek lehetnek inflexiós pontok.</p>
+<p>Legyen D ⊃ R nemüres, nyílt halmaz, x<sub>0</sub> ∈ D, f: D→R háromszor differenciálható függvény, ha f’’(x<sub>0</sub>) = 0 és f’’’(x<sub>0</sub>) != 0, továbbá f’’’ folytonos x<sub>0</sub> ponton, akkor x<sub>0</sub> inflexiós pontja az f függvénynek.</p>
+<h4 id="f-asszimptotái">f asszimptotái</h4>
+<p>A függvényvizsgálat során az aszimptota olyan egyenes, melyhez a függvény ágai a végtelenben vagy az értelmezési tartomány szélén tartanak, de sosem érik el azt. Kétféle aszimptótát különböztetünk meg:</p>
+<ul>
+<li><p>Vízszintes aszimptota: Ha a függvény értéke a végtelenben (pozitív vagy negatív irányban) egy bizonyos értékhez tart, akkor van egy vízszintes aszimptotája ezen az értéknél.</p></li>
+<li><p>Függőleges aszimptota: Ha az x értéke a függvény értelmezési tartományának egy határértékéhez tart (de nem éri el azt), és a függvény értéke közben a végtelenhez tart pozitív vagy negatív irányban), akkor van egy függőleges aszimptotája ezen az x értéknél.</p></li>
+</ul>
+<h5 id="legkisebb-négyzetek-módszere"><img decoding="async" src="./media/image30.png" style="width:3.82986in;height:2.84028in" alt="">Legkisebb négyzetek módszere</h5>
+<p>A legkisebb négyzetek módszerének lényege, hogy megfigyelünk egy folyamatot, méréseket végzünk (melyek lehet hibával terheltek), és erre próbálunk egy minél inkább illeszkedő modellt választani, adott alakú modellek közül.</p>
+<p><img decoding="async" src="./media/image31.png" style="width:5.50051in;height:6.86071in" alt=""></p>
+<h4 id="gauss-féle-normálegyenlet">Gauss-féle normálegyenlet</h4>
+<p>Mindig megoldható.</p>
+<p>A megoldás a legkisebb négyzetes értelemben legjobban közelítő modell paramétereit adja.</p>
+<p>Ha A mátrix oszlopvektorai lineárisan függetlenek, akkor a Gauss-féle normálegyenletnek egyetlen megoldása van – Ha nem, akkor végtelen.</p>
+<h5 id="lineáris-függetlenség">Lineáris függetlenség</h5>
+<p>Egy mátrix lineárisan független, ha oszlopvektorai nem fejezhetőek ki egymás kombinációiként.</p>
+<p>Ezt determináns kiszámításával tudjuk ellenőrizni, független a mátrix, ha a determináns nem nulla.</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-2-2/">← Előző<br><small>I-2.2 Lépésszám, keresések, hash, gráfbejárás</small></a><a class="next" href="../i-3-2/">Következő →<br><small>I-3.2 Elsőrendű logika</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=3"></script>
+</body>
+</html>

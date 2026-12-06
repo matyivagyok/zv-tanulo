@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>II-3 Objektumorientált paradigma – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=3">
+</head>
+<body data-page="tetel" data-slug="ii-3">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">II-3</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#programozási-paradigma">Programozási paradigma</a></li><li class="lvl2"><a href="#objektum-orientált-programozás">Objektum orientált programozás</a></li><li class="lvl2"><a href="#osztály">Osztály</a></li><li class="lvl2"><a href="#objektum-példány">Objektum / példány</a></li><li class="lvl2"><a href="#példányosítás">Példányosítás</a></li><li class="lvl2"><a href="#öröklődés-osztályhierarchia">Öröklődés, osztályhierarchia</a></li><li class="lvl3"><a href="#öröklődés">Öröklődés</a></li><li class="lvl3"><a href="#osztályhierarchia">Osztályhierarchia</a></li><li class="lvl2"><a href="#polimorfizmus-többalakúság">Polimorfizmus – többalakúság</a></li><li class="lvl2"><a href="#metódus-túlterhelés">Metódus túlterhelés</a></li><li class="lvl2"><a href="#egységbezárás">Egységbezárás</a></li><li class="lvl2"><a href="#absztrakt-osztály">Absztrakt Osztály</a></li><li class="lvl2"><a href="#interfész">Interfész</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">II. rész</p>
+      <h1 class="tetel-title">II-3 Objektumorientált paradigma</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">3.</h1>
+<p>Az objektumorientált praradigma alapfogalmai</p>
+<p>Osztály, objektum, példányosítás.</p>
+<p>Öröklődés, osztályhierarchia</p>
+<p>Polimorfizmus, metódusterhelés.</p>
+<p>A bezárási eszközrendszer</p>
+<p>Absztrakt osztályok és interfészek</p>
+<p>Típustagok</p>
+<h2 id="programozási-paradigma">Programozási paradigma</h2>
+<p>Programozási mód, program felépítésére használt eszközkészlet, a programok alkotóelemei leíró és meghatározó módszer</p>
+<h2 id="objektum-orientált-programozás">Objektum orientált programozás</h2>
+<p>Egy programozási paradigma, mely fókuszában objektumok vannak, a program működése ezen objektumok kommunikációja.</p>
+<h2 id="osztály">Osztály</h2>
+<p>Egy összetett felhasználói típus, mely adattagokból és metódusokból áll. Egy tervrajz, mely alapján példányok, azaz objektumok kerülnek létrehozásra.</p>
+<p>Lehetnek privát (belső implementáció), publikus (interfész), protected (belső dolgok, privát + leszármazottak) tagjai.</p>
+<h2 id="objektum-példány">Objektum / példány</h2>
+<p>Az osztály „tervrajza” alapján elkészített adat- és metódusegyüttes, azaz információkat, és ezen információkkal számitásokat végző műveleteket tartalmaz. Van állapota (adattagjai), viselkedése (metódusai), valós időben azonosítható.</p>
+<h2 id="példányosítás">Példányosítás</h2>
+<p>Az a folyamat mely során egy osztályból egy konkrét objektumot hozunk létre.</p>
+<p>Általában konstruktorral történik – lehet adatokkal, vagy üresen.</p>
+<h2 id="öröklődés-osztályhierarchia">Öröklődés, osztályhierarchia</h2>
+<h3 id="öröklődés">Öröklődés</h3>
+<p>Olyan implementációs és modellezési eszköz, amely lehetővé teszi, hogy egy osztályból olyan újabb osztályokat származtassunk, melyek rendelkeznek az eredeti osztályban már definiált tulajdonságokkal, szerkezettel és viselkedéssel.</p>
+<h3 id="osztályhierarchia">Osztályhierarchia</h3>
+<p>Egymásból leszármazó osztályok hierarchikus rendszere</p>
+<ul>
+<li><p>Közvetlen ős – Egy szinttel magasabban levő osztály</p></li>
+<li><p>Ős – Osztályhierarchiában magasabban levő osztály</p></li>
+<li><p>Leszármazott – Osztályhierarchiában alacsonyabban levő osztály</p></li>
+</ul>
+<p><img decoding="async" src="./media/image110.png" style="width:5.97391in;height:2.65272in" alt=""></p>
+<p>Konstruktor, destruktor nem öröklődik, de hívható az őse.</p>
+<h2 id="polimorfizmus-többalakúság">Polimorfizmus – többalakúság</h2>
+<p>Egy objektumnak több „típusa” is lehet, ekkor mindegyik „típusaként” használható.</p>
+<p>Egy „kutya” objektumot kezelhetünk „állat”-ként.</p>
+<h2 id="metódus-túlterhelés">Metódus túlterhelés</h2>
+<p>Több azonos nevű, különböző szignatúrájú függvény, a függvényhíváskor megadott paraméterei határozzák meg, melyik függvény fog lefutni, futásidőben dől el – statikus kötés.</p>
+<h2 id="egységbezárás">Egységbezárás</h2>
+<p>Adatokat és hozzájuk tartozó műveleteket elrejtjük, „megvédjük”.</p>
+<p>Egy objektum belső állapota rejtve van, csak a public metódusokon keresztül érhető el, ezáltal csak ezeken keresztül módosítható – Getter, Setter.</p>
+<h2 id="absztrakt-osztály">Absztrakt Osztály</h2>
+<p>Egy osztály, melyben van legalább egy absztrakt metódus, mely deklarált, de nem megvalósított – virtuális metódus</p>
+<p>Nem példányosítható – Célja az öröklés kikényszerítése.</p>
+<p>A leszármazott osztályok kötelesek az örökölt absztrakt metódusokat implementálni.</p>
+<p>Ha nem implementálja, ő is absztrakt.</p>
+<p>Általános funkcionalitás írható le a hierarchia felsőbb szintjén.</p>
+<p><img decoding="async" src="./media/image111.png" style="width:4.10252in;height:1.62719in" alt=""></p>
+<h4 id="note">Note</h4>
+<p>Lezárt metódus, ami nem írható felül, lezárt osztály nem származtatható</p>
+<h2 id="interfész">Interfész</h2>
+<p>Egy művelethalmaz deklaráció, melyben a metódusok nincsenek megvalósítva. Amennyiben egy osztály implementál egy interfészt, köteles azokat megvalósítani. Az objektum az interfészben meghatározott viselkedéssel fog rendelkezni.</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../ii-2/">← Előző<br><small>II-2 Programozási nyelvek alapjai</small></a><a class="next" href="../ii-4/">Következő →<br><small>II-4 Operációs rendszerek</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-6.2 Automaták, formális nyelvek – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=3">
+</head>
+<body data-page="tetel" data-slug="i-6-2">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-6.2</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#determinisztikus-véges-automaták">Determinisztikus véges automaták</a></li><li class="lvl3"><a href="#kiterjesztett-állapotátmenet-függvény">Kiterjesztett állapotátmenet függvény</a></li><li class="lvl3"><a href="#elfogadás">Elfogadás</a></li><li class="lvl3"><a href="#szavak-megkülönböztetése">Szavak megkülönböztetése</a></li><li class="lvl3"><a href="#tétel">Tétel</a></li><li class="lvl2"><a href="#nemdeterminisztikus-véges-automata">Nemdeterminisztikus véges automata</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl3"><a href="#definició">Definició</a></li><li class="lvl3"><a href="#definició-1">Definició</a></li><li class="lvl3"><a href="#elfogadott-nyelv-1">Elfogadott nyelv</a></li><li class="lvl2"><a href="#reguláris-nyelv">Reguláris nyelv</a></li><li class="lvl3"><a href="#megoldhatóság-véges-automatával">Megoldhatóság véges automatával</a></li><li class="lvl2"><a href="#grammatikák">Grammatikák</a></li><li class="lvl3"><a href="#generatív-grammatika">Generatív grammatika</a></li><li class="lvl3"><a href="#környezetfüggetlen-grammatika">Környezetfüggetlen grammatika</a></li><li class="lvl3"><a href="#reguláris-környezetfüggetlen-grammatika">Reguláris környezetfüggetlen grammatika</a></li><li class="lvl3"><a href="#tétel-2">Tétel</a></li><li class="lvl3"><a href="#grammatika-egyértelműsége">Grammatika egyértelműsége</a></li><li class="lvl3"><a href="#chomsky-féle-normálforma">Chomsky-féle normálforma</a></li><li class="lvl3"><a href="#reguláris-lemma-környezetfüggetlenség-bizonyítására">Reguláris lemma környezetfüggetlenség bizonyítására</a></li><li class="lvl2"><a href="#veremautomaták">Veremautomaták</a></li><li class="lvl3"><a href="#nemdeterminisztikus-veremautomata">Nemdeterminisztikus veremautomata</a></li><li class="lvl3"><a href="#előrenézés">Előrenézés</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-6.2 Automaták, formális nyelvek</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">6.2</h1>
+<p>Determinisztikus és nemdeterminisztikus véges automaták</p>
+<p>Reguláris nyelvek</p>
+<p>Környezetfüggetlen grammatikák és környezetfüggetlen nyelvek</p>
+<p>Veremautomaták</p>
+<h2 id="determinisztikus-véges-automaták">Determinisztikus véges automaták</h2>
+<p>Egy véges automata <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">{</mo><mi>Q</mi><mo>,</mo><mo>∑</mo><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>q</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>A</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>δ</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">M\  = \ \{ Q,\sum,\ q_{0},\ A,\ \delta\}</annotation></semantics></math> , ahol</p>
+<ul>
+<li><p>Q: véges állapothalmaz</p></li>
+<li><p>∑: véges bemeneti ábécé</p></li>
+<li><p>q<sub>0</sub>: q<sub>0</sub> ∈ Q → Kezdőállapot</p></li>
+<li><p>A: A ⊆ Q → Végállapot, azaz elfogadó állapot</p></li>
+<li><p>δ: Q x ∑ → Q → Állapot átmenet függvény</p></li>
+</ul>
+<p><img decoding="async" src="./media/image62.png" style="width:2.41034in;height:1.08955in" alt=""></p>
+<p>M = ( {q0, q1, q2}, { a, b }, q0, { q2 } , δ), ahol</p>
+<p>δ a következő:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>δ(q0, a) = q1</p>
+<p>δ(q0, b) = q0</p>
+<p>q(q1, a) = q2</p></th>
+<th><p>δ(q1, b) = q0</p>
+<p>δ(q2, a) = q2</p>
+<p>δ(q2, b) = q0</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<h3 id="kiterjesztett-állapotátmenet-függvény">Kiterjesztett állapotátmenet függvény</h3>
+<p>δ*(q<sub>0</sub>, abaa) = q<sub>2</sub></p>
+<p>δ*(q<sub>2</sub>, ab) = q<sub>0</sub></p>
+<p>Betük helyett szót adunk meg</p>
+<h3 id="elfogadás">Elfogadás</h3>
+<h4 id="elfogadott-szó">Elfogadott szó</h4>
+<p>M elfogadja x-et, ha δ*(q<strong><sub>0</sub></strong>, x) ∈ A</p>
+<h4 id="elfogadott-nyelv">Elfogadott nyelv</h4>
+<p>M elfogadott nyelv, ha L(M) = {x ∈ ∑* | δ*(q<sub>0</sub>, x) ∈ A}</p>
+<h3 id="szavak-megkülönböztetése">Szavak megkülönböztetése</h3>
+<p>x és y megkülönböztethető L nyelvre nézve, ha létezik olyan z szó, hogy</p>
+<p>xz ∈ L és yz ∉ L VAGY xz ∉ L és yz ∈ L</p>
+<p>L nyelvet elfogadó véges automatának annyi állapotra van szüksége, mint az L szerinti megkülönböztethető ekvivalencia osztályainak (megkülönböztethető szavak száma).</p>
+<h3 id="tétel">Tétel</h3>
+<p>Ha egy L nyelvre nézve végtelen sok páronként L-megkülönböztethető szó van, akkor L semmilyen M véges automatával nem fogadható el.</p>
+<h2 id="nemdeterminisztikus-véges-automata">Nemdeterminisztikus véges automata</h2>
+<p><strong>Naivan</strong>: Ugyanarra a bemenetre több lehetőség</p>
+<h3 id="formálisan">Formálisan</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">{</mo><mi>Q</mi><mo>,</mo><mo>∑</mo><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>q</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>A</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>δ</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">M\  = \ \{ Q,\sum,\ q_{0},\ A,\ \delta\}</annotation></semantics></math> , ahol Q, ∑, q<strong><sub>0</sub></strong>, A mint determinisztikus esetben és δ: Q x (∑ ⋃ {λ}) → 2<sup>Q</sup></p>
+<h3 id="definició">Definició</h3>
+<p>Legyen S ⊆ Q és jelölje E(S) a következőt:</p>
+<ul>
+<li><p>S ⊆ E(S)</p></li>
+<li><p>Minden q ∈ E(S)-re δ(q, λ) ⊆ E(S) → E(S) ⊆ Q , az az állapothalmaz, amikbe S állapothalmazból λ állapothalmazba átmenetek mentén el lehet jutni</p></li>
+</ul>
+<h3 id="definició-1">Definició</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">{</mo><mi>Q</mi><mo>,</mo><mo>∑</mo><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>q</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>A</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>δ</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">M\  = \ \{ Q,\sum,\ q_{0},\ A,\ \delta\}</annotation></semantics></math> , legyen δ* : Q x ∑ → 2Q, úgy</p>
+<ul>
+<li><p>δ*(q, λ) = E({q}) minden q ∈ Q-ra</p></li>
+<li><p>δ*(q, xa) = E({δ(p,a) | P ∈ δ*(q, x)})</p></li>
+</ul>
+<p>Azok az <strong>a</strong> állapotok, ahova W szó elolvasásával viheti az automatát q-ból indulva δ*(q, w)</p>
+<h3 id="elfogadott-nyelv-1">Elfogadott nyelv</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">{</mo><mi>Q</mi><mo>,</mo><mo>∑</mo><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>q</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>A</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>δ</mi><mo stretchy="false" form="postfix">}</mo><mspace width="0.222em"></mspace></mrow><annotation encoding="application/x-tex">M\  = \ \{ Q,\sum,\ q_{0},\ A,\ \delta\}\ </annotation></semantics></math> által elfogadott L(M) nyelv a következő:</p>
+<p>L(M) = {W ∈ ∑* | δ*(q<sub>0</sub>, W) ⋂ A ≠ 0}</p>
+<h5 id="szó">Szó </h5>
+<p>Elfogad egy szót, ha létezik olyan „lehetőség”, amivel elfogadó állapotba jut</p>
+<h5 id="nyelv">Nyelv</h5>
+<p>Ha egy, az ábécé felett álló W szó olyan, hogy q<sub>0</sub>-ból indulva a szóval elfogadó állapotba jutunk</p>
+<h4 id="nemdeterminisztikusság-kiküszöbölése">Nemdeterminisztikusság kiküszöbölése</h4>
+<p><img decoding="async" src="./media/image63.png" style="width:3.72153in;height:2.8in" alt="">Megnézzük milyen bemenetre honnan hova tudunk menni és ahogy a példában látszik 2-ből a-val lehet menni 2 és 3-ba, ezért létrehozunk egy 2,3 állapotot. Ezt összes nem determinisztikus átmenetnél megtesszük, és ezáltal determinisztikussá tudjuk tenni.</p>
+<h2 id="reguláris-nyelv">Reguláris nyelv </h2>
+<p>Legyen ∑ egy ábécé, a ∑ feletti reguláris nyelvek halmaza R, a következő:</p>
+<ul>
+<li><p>∅ ∈ R</p></li>
+<li><p>{a} ∈ R , minden a ∈ ∑ ⋃ {λ<sub>(üres szó)</sub>}</p></li>
+<li><p>Ha L<sub>1</sub>, L<sub>2</sub> ∈ R , akkor L<sub>1</sub> ⋃ L<sub>2</sub> , L<sub>1</sub> x L<sub>2</sub> és L<sub>1</sub>* ∈ R</p></li>
+</ul>
+<p><img decoding="async" src="./media/image64.png" style="width:6.26806in;height:1.67083in" alt=""></p>
+<h3 id="megoldhatóság-véges-automatával">Megoldhatóság véges automatával</h3>
+<p>Reguláris műveletei → Unió, konkatenáció és lezárása</p>
+<p><img decoding="async" src="./media/image65.png" style="width:6.26806in;height:1.75139in" alt=""></p>
+<h4 id="tétel-1">Tétel</h4>
+<p>Ha L ⊆ ∑* nyelvet elfogadja <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">{</mo><mi>Q</mi><mo>,</mo><mo>∑</mo><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>q</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>A</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>δ</mi><mo stretchy="false" form="postfix">}</mo><mspace width="0.222em"></mspace></mrow><annotation encoding="application/x-tex">M\  = \ \{ Q,\sum,\ q_{0},\ A,\ \delta\}\ </annotation></semantics></math> véges automata és n = |Q| , akkor minden olyan x ∈ L L-beli szó amelyre |x| ≥ n felírható x = uvw , ahol</p>
+<ol type="1">
+<li><p>|uv| ≤ n – szó „első fele” rövidebb kell legyen az „elég hosszúnál”</p></li>
+<li><p>|v| &gt; 0 (azaz nem üres szó) – a középső, azaz pumpálható rész nem 0</p></li>
+<li><p>Minden i ≥ 0-ra uv<sup>i</sup>w ∈ L → A pumpálható részt akárhányszor ismételhetjük</p></li>
+</ol>
+<p>Ha egy nyelv nem teljesíti a pumpálási lemma feltételeit, nem lehet véges automatával elfogadni, azaz nem reguláris nyelv.</p>
+<p>Szükséges, de nem elégséges feltétel, tehát ha teljesül, még nem reguláris, de ha nem teljesül, akkor fix nem.</p>
+<h4 id="bizonyítás-pumpálási-lemmával-indirekt">Bizonyítás pumpálási lemmával – indirekt</h4>
+<p>Feltesszük a nyelv reguláris, ha nem teljesül a lemma, akkor nem az.</p>
+<p>Megpróbálunk olyan szót kitalálni, mely a nyelv része, ennek ellenére minden esetben sérti a három feltétel valamelyikét.</p>
+<h4 id="reguláris-kifejezések-és-véges-automata-kapcsolata">Reguláris kifejezések és véges automata kapcsolata</h4>
+<p>Reguláris kifejezésből tudunk véges automatát konstruálni.</p>
+<p>Véges automatából tudunk felírni egyenletrendszert reguláris kifejezésekkel, amiből reguláris kifejezést alkotunk az elfogadott nyelvre</p>
+<p>Megfeleltetés / ekvivalencia létezik véges automaták és reguláris kifejezések közt (általánosított véges automata)</p>
+<h2 id="grammatikák">Grammatikák</h2>
+<h3 id="generatív-grammatika">Generatív grammatika</h3>
+<p>G = (N, ∑, S, P)</p>
+<ul>
+<li><p>N – Nemterminális ábécé → { S, A, B }, segédszimbólumok halmaza</p></li>
+<li><p>∑ – Terminális ábécé → (a, b) , azaz a generálható nyelv ábécéje</p></li>
+<li><p>S – S ∈ N, kezdőszimbólum</p></li>
+<li><p>P – Helyettesítési szabályok: S → SA, S → λ, S → aSb</p></li>
+</ul>
+<p>L(G) a G által generált nyelvek halmaza</p>
+<h4 id="levezethetőség">Levezethetőség</h4>
+<p>Adott G = (N, ∑, S, P) , u szó közvetlenül levezethető egy V szóból, ha</p>
+<ul>
+<li><p>V = V<sub>1</sub> α V<sub>2</sub></p></li>
+<li><p>V = V<sub>1</sub> β V<sub>2</sub></p></li>
+<li><p>Létezik α → β ∈ P levezetési szabály – Kijön egyik szóból a másik</p></li>
+</ul>
+<p>Adott G = (N, ∑, S, P) , szavak W<sub>1</sub>, W<sub>2</sub>, ... , W<sub>n</sub> sorozatára azt mondjuk W<sub>n</sub> levezetése W<sub>1</sub>-ből, ha:</p>
+<ul>
+<li><p>W<sub>1</sub> → W<sub>2</sub> → ... → W<sub>n</sub> az előbbiek szerint</p></li>
+<li><p>W<sub>1</sub> → *W<sub>n</sub></p></li>
+</ul>
+<p>G = (N, ∑, S, P) generálja W szót, ha S → *W</p>
+<p>A G = (N, ∑, S, P) grammatika által generált nyelv az alábbi: L(G) { W ∈ ∑* | S → *W }</p>
+<p>Egy grammatika által generált nyelvben ∑ felett álló W szó levezethető a kezdőszimbólumból</p>
+<h3 id="környezetfüggetlen-grammatika">Környezetfüggetlen grammatika</h3>
+<p>G = (N, ∑, S, P), ahol az átírási szabályok alakja:</p>
+<p><img decoding="async" src="./media/image66.png" style="width:6.26806in;height:1.21875in" alt=""></p>
+<h3 id="reguláris-környezetfüggetlen-grammatika"> Reguláris környezetfüggetlen grammatika</h3>
+<p>A G = (N, ∑, S, P) környezetben grammatika reguláris, ha a levezetési szabályok alakja</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 79%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>A → aB</th>
+<th rowspan="3"><p>Tehát akkor reguláris ha egy nemterminálisból mindig:</p>
+<p>• Egy nemterminális és egy terminális A → aB</p>
+<p>• Egy terminális A → a</p>
+<p>• Törlés jön</p></th>
+</tr>
+<tr class="odd">
+<th>A → a</th>
+</tr>
+<tr class="header">
+<th>A → λ</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<h3 id="tétel-2">Tétel</h3>
+<p>L ⊂ ∑* reguláris akkor és csak akkor, ha L = L(G) , ahol G reguláris grammatika → nyelv pontosan akkor reguláris, ha reguláris grammatika által generálható</p>
+<p><strong>Környezetfüggetlen</strong> gramatikákkal olyan nyelv is megadható, ami <strong>véges automatákkal</strong> (vagy <strong>reguláris</strong> kifejezésekkel, vagy <strong>reguláris</strong> grammatikákkal) <strong>nem</strong> adható meg.</p>
+<p><img decoding="async" src="./media/image67.png" style="width:2.2084in;height:1.60972in" alt=""></p>
+<h3 id="grammatika-egyértelműsége">Grammatika egyértelműsége</h3>
+<p><img decoding="async" src="./media/image68.png" style="width:3.59028in;height:1.10417in" alt="">Egy grammatika nem egyértelmű, ha van olyan szó aminek több lényegesen különböző levezetése van. Két levezetés lényegesen különböző, ha levezetési fájuk különbözik, nem csak a szabályok sorrendjében.</p>
+<h3 id="chomsky-féle-normálforma">Chomsky-féle normálforma</h3>
+<p>Egy grammatika G = (N, ∑, S, P) Chomsky normálformában van, ha csak A → BC és A → a alakú szabályokat tartalmaz.</p>
+<p>Minden grammatikában létezik normálforma, csak törlőszabály nélküli.</p>
+<p>Ez azért jó, mert <strong>Cocke-Younger-Kasami</strong> algoritmus meg tudja állapítani egy Chomsky normálformában lévő G generálható-e egy bármely W string + lehetséges levezetések</p>
+<h3 id="reguláris-lemma-környezetfüggetlenség-bizonyítására">Reguláris lemma környezetfüggetlenség bizonyítására</h3>
+<p>Kb ugyanaz, csak 5 részre osztjuk és 2 pumpálható rész van</p>
+<p><img decoding="async" src="./media/image69.png" style="width:4.311in;height:2.05251in" alt=""></p>
+<h2 id="veremautomaták">Veremautomaták</h2>
+<p>Véges automatákkal csak reguláris környezetfüggetlen grammatikát tudunk elfogadni, ezzel szemben veremautomatákkal nem reguláris nyelv is elfogadható.</p>
+<p>Veremautomata M = (Q, ∑, Ѓ, q<sub>0</sub>, z<sub>0</sub>, δ, F)</p>
+<p>Q – Állapothalmaz</p>
+<p>∑ – Bementi ábécé</p>
+<p>Ѓ – Veremábécé</p>
+<p>q<sub>0</sub> ∈ Q – kezdőállapot</p>
+<p>z<sub>0</sub> ∈ Ѓ – kezdeti veremtartalom</p>
+<p>δ – Állapot átmenet reláció</p>
+<p>F ⊆ Q – Végállapotok halmaza</p>
+<p><img decoding="async" src="./media/image70.png" style="width:4.832in;height:3.0168in" alt=""></p>
+<h3 id="nemdeterminisztikus-veremautomata">Nemdeterminisztikus veremautomata</h3>
+<p>Általában nem igaz, hogy minden környezetfüggetlen nyelvnek lehet determinisztikus veremautomatát konstruálni.</p>
+<h3 id="előrenézés">Előrenézés</h3>
+<p>Veremautomatáknál nem mindig egyértelmű, hogy a szabályokat mely sorrendben hajtjuk végre, erre vannak különböző elemzések</p>
+<p>LL – Felülről lefelé</p>
+<p><img decoding="async" src="./media/image71.png" style="width:6.26806in;height:1.87569in" alt=""> <img decoding="async" src="./media/image72.png" style="width:1.632in;height:1.10033in" alt=""></p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-5-2/">← Előző<br><small>I-5.2 Intelligens ágensek, megerősítéses tanulás</small></a><a class="next" href="../i-7-1/">Következő →<br><small>I-7.1 Lineáris egyenletrendszerek</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=3"></script>
+</body>
+</html>

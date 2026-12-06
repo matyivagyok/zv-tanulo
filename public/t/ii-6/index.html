@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>II-6 Szoftverfejlesztési módszertanok – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=3">
+</head>
+<body data-page="tetel" data-slug="ii-6">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">II-6</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#vízesés-modell">Vízesés modell</a></li><li class="lvl2"><a href="#v-modell">V-modell</a></li><li class="lvl2"><a href="#spirális-fejlesztési-modell">Spirális fejlesztési modell</a></li><li class="lvl2"><a href="#spirális-fejlesztési-modell-1">Spirális fejlesztési modell</a></li><li class="lvl2"><a href="#inkrementális-iteratív-modell">Inkrementális / Iteratív modell</a></li><li class="lvl2"><a href="#gyors-alkalmazásfejlesztés-rapid-app-development-rad">Gyors alkalmazásfejlesztés – Rapid App Development (RAD)</a></li><li class="lvl2"><a href="#agilis-szoftverfejlesztés-alapjai">Agilis szoftverfejlesztés alapjai</a></li><li class="lvl3"><a href="#alapelképzelés">Alapelképzelés</a></li><li class="lvl3"><a href="#agile-manifesto">Agile manifesto</a></li><li class="lvl3"><a href="#alapelv">12 alapelv</a></li><li class="lvl2"><a href="#scrum">SCRUM</a></li><li class="lvl3"><a href="#fő-részei">Fő részei</a></li><li class="lvl3"><a href="#product-backlog">Product Backlog</a></li><li class="lvl3"><a href="#sprint-iteratív-rész">Sprint – Iteratív rész</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">II. rész</p>
+      <h1 class="tetel-title">II-6 Szoftverfejlesztési módszertanok</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">6. </h1>
+<p>Hagyományos szoftverfejlesztési módszertanok: Vízesés modell, V-modell, Spirális fejlesztési modell, prototípus alapú fejlesztés</p>
+<p>Iteratív és inkrementális módszertanok, gyors alkalmazásfejlesztés</p>
+<p>Agilis szoftverfejlesztési módszertanok, SCRUM</p>
+<h2 id="vízesés-modell">Vízesés modell</h2>
+<ul>
+<li><p><img decoding="async" src="./media/image121.png" style="width:2.64931in;height:2.05903in" alt="">Legalapabb módszertan</p></li>
+<li><p>Lineáris, lépések egymás után</p></li>
+<li><p>Mindent előre definiálunk – nem reagál változásokra</p></li>
+<li><p>Nem alakítható könnyen feedback alapján</p></li>
+<li><p>Akkor jó, ha a feladat nem változik</p></li>
+</ul>
+<h2 id="v-modell">V-modell</h2>
+<p><img decoding="async" src="./media/image122.png" style="width:2.64792in;height:1.13611in" alt="">Vízesés modell, csak minden lépéssel párhuzamosan tesztelés.</p>
+<h2 id="spirális-fejlesztési-modell">Spirális fejlesztési modell</h2>
+<ul>
+<li><p><img decoding="async" src="./media/image123.png" style="width:2.11024in;height:2.21654in" alt="">Első iteráció alapú modell</p></li>
+<li><p>Minden ciklus végén prototípus</p></li>
+<li><p>Kockázatelemzés nagyon fontos</p></li>
+<li><p>Nagy, bonyolult rendszerek esetén ajánlott</p></li>
+</ul>
+<h2 id="spirális-fejlesztési-modell-1">Spirális fejlesztési modell</h2>
+<p><img decoding="async" src="./media/image124.png" style="width:3.87847in;height:2.02222in" alt="">Válasz a vízesés modell hibáira, a végső termék leadása előtt mutassunk be több prototípust az ügyfélnek.</p>
+<p>Az ügyfél akkor tud megfelelő visszajelzést adni, ha a prototípust használja.</p>
+<h2 id="inkrementális-iteratív-modell">Inkrementális / Iteratív modell</h2>
+<ul>
+<li><p>Feladatok kisebb részekre bontása</p></li>
+<li><p>Folyamat egyenlő fázisokra bontása – Egymásra épülnek</p></li>
+<li><p>Visszajelzés alapján könnyen változtatható</p></li>
+<li><p>Konstans prototípus release, konstans újratervezés</p></li>
+<li><p>Nem feltétlen ellentétes a vízeséssel, keveredhetnek – Hibrid</p></li>
+</ul>
+<p><img decoding="async" src="./media/image125.png" style="width:3.69745in;height:1.57463in" alt=""></p>
+<p><img decoding="async" src="./media/image126.png" style="width:4.76378in;height:2.0687in" alt=""></p>
+<p><img decoding="async" src="./media/image127.png" style="width:4.76378in;height:2.25786in" alt=""></p>
+<h2 id="gyors-alkalmazásfejlesztés-rapid-app-development-rad">Gyors alkalmazásfejlesztés – Rapid App Development (RAD)</h2>
+<ul>
+<li><p>Gyors prototípusok, az első user design és tervezés alapján</p></li>
+<li><p>Akárhányszor újracsinálható / változtatható a prototípus</p></li>
+<li><p>A végtermék alapja a prototípus, ami jó<img decoding="async" src="./media/image128.png" style="width:4.32986in;height:1.30417in" alt=""></p></li>
+</ul>
+<h4 id="előny">Előny</h4>
+<ul>
+<li><p>Gyors fejleszés</p></li>
+<li><p>Korai user feedback</p></li>
+<li><p>Kevés integrációs probléma</p></li>
+<li><p>Könnyen újrafelhasználható</p></li>
+</ul>
+<h4 id="hátrány">Hátrány</h4>
+<ul>
+<li><p>Jó modellezés az alapja – Drága</p></li>
+<li><p>Modularizált rendszerekre működik</p></li>
+</ul>
+<h2 id="agilis-szoftverfejlesztés-alapjai">Agilis szoftverfejlesztés alapjai</h2>
+<h3 id="alapelképzelés">Alapelképzelés</h3>
+<ul>
+<li><p>Kevés felesleges procedúra, adminisztráció</p></li>
+<li><p>Hatékonyabb erőforrásfelhasználás</p></li>
+<li><p>Ügyfél a fókusz és a változások</p></li>
+<li><p>Gyors fejlesztés, visszajelzés</p></li>
+</ul>
+<p>Iteratív módszer – Minden fázis egy self-contained mini-project.</p>
+<p>Lényeg a Customer Satisfaction.</p>
+<p>Inkrementális növekedés.</p>
+<p>A folyamatos kommunikáció, egyeztetés és periodikus, illetve iteratív módszer</p>
+<h3 id="agile-manifesto">Agile manifesto</h3>
+<p><strong>INDIVIDUALS AND INTERACTIONS</strong> over processes and tools</p>
+<p><strong>WORKING SOFTWARE</strong> over comprehensive documentation</p>
+<p><strong>CUSTOMER COLLABORATION</strong> over contract negotiation</p>
+<p><strong>RESPONDING TO CHANGE</strong> over following plan</p>
+<h3 id="alapelv">12 alapelv</h3>
+<ol type="1">
+<li><p>Legfontosabbnak azt tartjuk, hogy az ügyfél elégedettségét a működő szoftver mielőbbi és folyamatos szállításával vívjuk ki.</p></li>
+<li><p>Elfogadjuk, hogy a követelmények változhatnak akár a fejlesztés vége felé is. Az agilis eljárások a változásból versenyelőnyt kovácsolnak az ügyfél számára.</p></li>
+<li><p>Szállíts működő szoftvert gyakran, azaz néhány hetenként vagy havonként, lehetőség szerint a gyakoribb szállítást választva.</p></li>
+<li><p>Az üzleti szakértők és a szoftverfejlesztők dolgozzanak együtt minden nap, a projekt teljes időtartamában.</p></li>
+<li><p>Építsd a projektet sikerorientált egyénekre. Biztosítsd számukra a szükséges környezetet és támogatást, és bízz meg bennük, hogy elvégzik a munkát.</p></li>
+<li><p>A leghatásosabb és leghatékonyabb módszer az információ átadásának a fejlesztési csapaton belül, a személyes beszélgetés.</p></li>
+<li><p>A működő szoftver az elsődleges mércéje az előrehaladásnak.</p></li>
+<li><p>Az agilis eljárások a fenntartható fejlesztést pártolják. Fontos, hogy a szponzorok, a fejlesztők és a felhasználók folytonosan képesek legyenek tartani egy állandó ütemet.</p></li>
+<li><p>A műszaki kiválóság és a jó terv folyamatos szem előtt tartása fokozza az agilitást.</p></li>
+<li><p>Elengedhetetlen az egyszerűség, azaz az elvégezetlen munkamennyiség maximalizálásának művészete.</p></li>
+<li><p>A legjobb architektúrák, követelmények és rendszertervek az önszerveződő csapatoktól származnak.</p></li>
+<li><p>A csapat rendszeresen mérlegeli, hogy miképpen lehet emelni a hatékonyságot, és ehhez hangolja és igazítja az működését.</p></li>
+</ol>
+<h2 id="scrum">SCRUM</h2>
+<p><img decoding="async" src="./media/image129.png" style="width:5.02226in;height:2.31304in" alt=""></p>
+<h3 id="fő-részei">Fő részei</h3>
+<ul>
+<li><p>Dev-Team</p></li>
+<li><p>Scrum Master – Projekt vezető, nem főnök</p></li>
+<li><p>Product Owner – Customer representative</p></li>
+</ul>
+<h3 id="product-backlog">Product Backlog</h3>
+<ul>
+<li><p>Követelmény / feladat lista</p></li>
+<li><p>User story-k</p></li>
+<li><p>Product owner prioritásokat rendel a user storykhoz</p></li>
+</ul>
+<h3 id="sprint-iteratív-rész">Sprint – Iteratív rész</h3>
+<ul>
+<li><p>Product backlogról Sprint backlog</p></li>
+<li><p>Magas prioritásúakkal foglalkoznak elősször</p></li>
+<li><p>Daily Scrum – Mit csináltál tegnap? Mit fogsz ma? Van valami akadály?</p></li>
+<li><p>Sprint végén review</p></li>
+</ul>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../ii-5/">← Előző<br><small>II-5 Verziókezelés, tesztelés, tervezési elvek</small></a><a class="next" href="../ii-7/">Következő →<br><small>II-7 Web alapjai</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=3"></script>
+</body>
+</html>

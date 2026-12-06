@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-3.2 Elsőrendű logika – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=3">
+</head>
+<body data-page="tetel" data-slug="i-3-2">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title">I-3.2</span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+</header>
+<div class="progress-line"><div class="progress-line-fill" id="readbar"></div></div>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#elsőrendű-logika-nyelvének-szintaxisa">Elsőrendű logika nyelvének szintaxisa</a></li><li class="lvl3"><a href="#példa">Példa:</a></li><li class="lvl3"><a href="#változók-kötött-és-szabad-előfordulása">Változók kötött és szabad előfordulása</a></li><li class="lvl3"><a href="#nyílt-zárt-formulák">Nyílt – zárt formulák</a></li><li class="lvl2"><a href="#nyelv-interpretációja-változó-kiértékelés-termek-és-formulák-értéke">Nyelv interpretációja, változó kiértékelés, termek és formulák értéke</a></li><li class="lvl3"><a href="#változó-kiértékelés">Változó kiértékelés</a></li><li class="lvl2"><a href="#centrális-logikai-fogalmak">Centrális logikai fogalmak</a></li><li class="lvl3"><a href="#törvény">Törvény</a></li><li class="lvl3"><a href="#ellentmondás">Ellentmondás</a></li><li class="lvl3"><a href="#következmény">Következmény</a></li><li class="lvl3"><a href="#érvényesség-logikai-törvény">Érvényesség (logikai törvény)</a></li><li class="lvl2"><a href="#logikai-kalkulusok">Logikai kalkulusok</a></li><li class="lvl3"><a href="#szekvent-kalkulus">Szekvent kalkulus</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-3.2 Elsőrendű logika</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<h1 id="section">3.2</h1>
+<p>Elsőrendű logika nyelvének szintaxisa</p>
+<p>Változók kötött és szabad előfordulása</p>
+<p>Nyelv implementációja, változó kiértékelés</p>
+<p>Term-ek és formulák értéke interpretációban, változókiértékelés mellett</p>
+<p>Törvény, ellentmondás, ekvivalencia, következmény</p>
+<p>Normálformák, prenex formulák</p>
+<p>Logikai kalkulusok</p>
+<h2 id="elsőrendű-logika-nyelvének-szintaxisa">Elsőrendű logika nyelvének szintaxisa</h2>
+<p>Elsőrendű nyelven az L<sup>1</sup> = &lt;LC, Var, Con, Term, Form&gt; rendezett ötöst értjük, ahol</p>
+<p><strong>LC</strong> = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mo>¬</mo><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mo>⊃</mo><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><msubsup><mo>⋀</mo><mrow></mrow><mrow></mrow></msubsup><mspace width="0.222em"></mspace><mo>,</mo><msubsup><mo>⋁</mo><mrow></mrow><mrow></mrow></msubsup><mspace width="0.222em"></mspace><mo>,</mo><mo>≡</mo><mspace width="0.222em"></mspace><mo>,</mo><mo>=</mo><mspace width="0.222em"></mspace><mo>,</mo><mo>∀</mo><mspace width="0.222em"></mspace><mo>,</mo><mo>∃</mo><mspace width="0.222em"></mspace><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mspace width="0.222em"></mspace><mo>,</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{\neg,\ \  \supset ,\ \ \bigwedge_{}^{}\ ,\bigvee_{}^{}\ , \equiv \ , = \ ,\forall\ ,\exists\ ,(\ ,)\}</annotation></semantics></math> – Logikai konstansok</p>
+<p><strong>Var</strong> = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">{</mo><msub><mi>x</mi><mi>n</mi></msub><mspace width="0.222em"></mspace><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.222em"></mspace><mi>n</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>2</mn><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\left\{ x_{n}\  \right|\ n = 0,\ 1,\ 2,\ldots\}</annotation></semantics></math> – Változók megszámlálható végtelen halmaza</p>
+<p><strong>Con</strong> = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>⋃</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mi>∞</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∪</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\bigcup_{n = 0}^{\infty}{(F(n) \cup P(n))}</annotation></semantics></math> – Nemlogikai konstansok legfeljebb megszámlálható végtelen halmaza</p>
+<ul>
+<li><p>F(0) – Argumentum nélküli függvény – névkonstans / névparaméter</p></li>
+<li><p>F(n) – n argumentumú függvények – függvény, melynek bemenete és kimenete névkonstans</p></li>
+<li><p>P(0) – Argumentum nélküli predikátumfüggvény – állításparaméterek</p></li>
+<li><p>P(n) – n argumentumú predikátumfüggvény – predikátumparaméterek, névkonstans bemenete, boolean kimenet</p></li>
+</ul>
+<p><strong>Term</strong> – Terminusok halmaza</p>
+<ul>
+<li><p>Var ⋃ F(0) ⊆ Term</p></li>
+<li><p>Ha f ∈ F(n) és t<strong><sub>1</sub></strong>, t<strong><sub>2</sub></strong>, ... , t<strong><sub>n</sub></strong> ∈ Term → f(t<strong><sub>1</sub></strong>, t<strong><sub>2</sub></strong>, ... , t<strong><sub>n</sub></strong>) ∈ Term</p></li>
+<li><p><strong>Magyarul</strong>: Névkonstansok, névből nevet képző függvények és változók képzik a terminusokat</p></li>
+</ul>
+<p><strong>Form</strong> – Formulák halmaza</p>
+<ul>
+<li><p>P(0) ⊆ Form</p></li>
+<li><p>Ha t1, t2 ∈ Form → (t1 = t2) ∈ Form</p></li>
+<li><p>Ha P ∈ P(n) és t1, t2, ... , tn ∈ Term → P(t1, t2, ... , tn) ∈ Term</p></li>
+<li><p>Ha A ∈ Form → ¬A ∈ Form</p></li>
+<li><p>Ha A,B ∈ Form → (A ⊃ B), (A ⋀ B), (A ⋃ B), (A ≡ B) ∈ Form</p></li>
+<li><p>Ha X ∈ Var, A ∈ Form → ∀xA, ∃ xA ∈ Form</p></li>
+<li><p><strong>Magyarul</strong>: Az állításkonstansok, különböző logikai operátorokkal összekötött függvények / állítások és a kvantorok képzik a formulákat</p></li>
+</ul>
+<p><strong>Univerzális kvantor</strong>: ∀x</p>
+<p><strong>Egzisztenciális kvantor:</strong> ∃x</p>
+<h3 id="példa">Példa: </h3>
+<p>F(0) = { Péter, János, Anna } – Névkonstans, egy konkrét dolog</p>
+<p>F(1) = { édesanyja(-) } – Egy argumentumú függvény, melynek bemenete egy név, kimenete: &lt;input név&gt; &lt;édesanyjának neve&gt;</p>
+<p>P(0) = { Esik az eső } – állításkonstans</p>
+<p>P(1) = { Román(-) }</p>
+<p>P(2) = { Szaktársak(-, -) } – n argumentumú függvény, mely inputja egy név, és boolean értéket ad vissza</p>
+<p>Terminusok a névvel kapcsolatos dolgok és a változók.</p>
+<p>Formulák a boolean dolgokkal kapcsolatos dolgok, összekötve logikai operátorokkal és kvantorokkal.</p>
+<h3 id="változók-kötött-és-szabad-előfordulása">Változók kötött és szabad előfordulása</h3>
+<p>A ∈ Form és x ∈ Var esetén</p>
+<ul>
+<li><p>X változó valamely A-beli előfordulását szabadnak nevezzük, ha a tekintett előfordulás nem esik az A formula valamely ∀xB vagy ∃xB alakú részformulájába.</p></li>
+<li><p>X változó valamely A-beli előfordulását kötöttnek nevezzük, ha a tekintett előrfordulás nem szabad.</p></li>
+</ul>
+<p><img decoding="async" src="./media/image32.png" style="width:5.01848in;height:0.91462in" alt=""></p>
+<h3 id="nyílt-zárt-formulák">Nyílt – zárt formulák</h3>
+<p>Ha egy formulában csak kötött változók vannak, a formula <strong>zárt</strong>.</p>
+<p>Ha legalább egy szabad változó van egy formulában, akkor <strong>nyílt</strong>.</p>
+<h2 id="nyelv-interpretációja-változó-kiértékelés-termek-és-formulák-értéke">Nyelv interpretációja, változó kiértékelés, termek és formulák értéke</h2>
+<p>Az &lt;U, ρ&gt; párt az L<sub>1</sub> = &lt;LC, Var, Con, Term, Form&gt; elsőrendű nyelv egy interpretációjának nevezzük, ha</p>
+<ol type="1">
+<li><p>U != ∅, azaz az Univerzum nem egy üres halmaz</p></li>
+<li><p>Dom(ρ) = Con, azaz a ρ a Con halmazon értelmezett, amelyre teljesülnek a következők</p>
+<ul>
+<li><p>Ha a ∈ F(0), akkor ρ(a) ∈ U</p></li>
+<li><p>Ha f ∈ F(n) n != 0, akkor ρ(n) az U<strong><sup>(n)</sup></strong> halmazon értelmezett az U halmazba képező függvény → ( ρ(f) : U<strong><sup>(n)</sup></strong> → U )</p></li>
+<li><p>Ha P ∈ ρ(0), akkor ρ(P) ∈ {0,1}</p></li>
+<li><p>Ha P ∈ P(n) n != 0, akkor ρ(P) ⊆ U<sup>(n)</sup></p></li>
+</ul></li>
+</ol>
+<p><em><strong>Magyarul</strong></em>: Egy elsőrendű interpretáció két részből áll, az Univerzumból, ami egy kontextust ad és egy ρ függvényből, ami megadja az általunk készített nyelv függvényei hogyan működnek, mi lesz a különböző leképezések eredménye.</p>
+<h3 id="változó-kiértékelés">Változó kiértékelés</h3>
+<p>Az &lt;U, ρ&gt; interpretációra támaszkodó v értékelésen egy olyan függvényt értünk, ami teljesíti a következőket</p>
+<ol type="1">
+<li><p>Dom(v) = Var</p></li>
+<li><p>Ha x ∈ Var, akkor v(x) ∈ U</p></li>
+</ol>
+<p>Változó kiértékelés zárt formula esetén semmit sem befolyásol</p>
+<h4 id="u-ρ-interpretáció">&lt;U, ρ&gt; interpretáció</h4>
+<p>1. U a város lakóinak halmaza: { lakó<sub>1</sub>, lakó<sub>2</sub>, ... , lakó<sub>n</sub>}</p>
+<p>2. ρ a következő függvény:</p>
+<ol type="a">
+<li><p>ρ(Péter) = lakó<sub>1</sub>, ρ(én) = lakó<sub>42</sub>, ρ(Juli néni) = lakó<sub>13</sub>, ρ(Mari néni) = lakó<sub>4</sub></p></li>
+<li><p>ρ(édesanyja(_)) olyan függvény, ahol lakó<sub>2</sub>→lakó<sub>4</sub> , lakó<sub>1</sub>→lakó<sub>3</sub></p></li>
+<li><p>ρ(tanul(_)) = { lakó<sub>1</sub>, lakó<sub>2</sub> }<br />
+ρ(dolgozik(_)) = { lakó<sub>4</sub> }<br />
+ρ(munkatársak(_, _)) = { (lakó<sub>42</sub>, lakó<sub>5</sub>), (lakó<sub>5</sub>, lakó<sub>42</sub>), (lakó<sub>3</sub>, lakó<sub>4</sub>), (lakó<sub>4</sub>, lakó<sub>3</sub>)}</p></li>
+</ol>
+<p>3. v: értékelés</p>
+<ul>
+<li><p>egy értékelés: v(x) = lakó<sub>1</sub> (ekkor munkatársak(én, x) <strong>hamis</strong>)</p></li>
+<li><p>egy másik értékelés: v(x) = lakó<sub>5</sub> (ekkor munkatársak(én, x) <strong>igaz</strong>)</p></li>
+</ul>
+<h2 id="centrális-logikai-fogalmak">Centrális logikai fogalmak</h2>
+<h3 id="törvény">Törvény</h3>
+<p>Egy formula, mely minden interpretációban igaz</p>
+<h4 id="modell">Modell</h4>
+<p>Az &lt;U, ρ, v&gt; rendezett hármas elsőrendű modellje Γ formulahalmazok, ha:</p>
+<ul>
+<li><p>&lt;U, ρ&gt; interpretációja a nyelvnek</p></li>
+<li><p>Minden A ∈ Γ esetén <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow><mo stretchy="true" form="prefix">|</mo><mi>A</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>v</mi><mrow><mo>&lt;</mo><mi>U</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>ρ</mi><mo>&gt;</mo></mrow></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">{|A|}_{v}^{&lt; U,\ \rho &gt;} = 1</annotation></semantics></math></p></li>
+<li><p>v egy &lt;U, ρ&gt; interpretációra támaszkodó értékelés</p></li>
+</ul>
+<p><em><strong>Magyarul</strong></em>:</p>
+<p>A modell egy olyan interpretáció, melyben igaz a formula + változó értékelés, ami az interpretációra támaszkodik.</p>
+<h4 id="kielégíthető-formula-formulahalmaz">Kielégíthető formula / formulahalmaz</h4>
+<p>Akkor kielégíthető ha van modellje</p>
+<h4 id="kielégíthetetlenség">Kielégíthetetlenség</h4>
+<p>Akkor kielégíthetetlen egy formula / formulahalmaz, ha nincs modellje</p>
+<h3 id="ellentmondás">Ellentmondás</h3>
+<p>Egy formula, mely minden interpretációban hamis</p>
+<h3 id="következmény">Következmény</h3>
+<p>L<sub>1</sub> = &lt;LC, Var, Con, Term, Form&gt;, A ∈ Term, B ∈ Form, Γ ⊆ Form</p>
+<p>A formulának következménye B formula, azaz A ⊨ B, ha A minden modellje B-nek is modellje</p>
+<p><em><strong>Magyarul</strong></em>: Ha a baloldal igaz, a jobboldal is szükségszerűen az</p>
+<h4 id="tétel">Tétel</h4>
+<p>Γ ⊨ A akkor és csak akkor, ha Γ ⋃ {¬A} kielégíthetetlen</p>
+<p><em><strong>Magyarul</strong></em>: Csak akkor igaz egy következmény, ha amikor vesszük a baloldalt és a jobboldal ellentetjét, azt kapjuk, hogy az lehetetlen, nincs olyan hogy bal oldal igaz és jobb oldal hamis.</p>
+<p><em><strong>Ember nyelven:</strong></em> A bal oldal (Γ) „iszol”, ennek a következvménye a jobb oldal (A), hogy „részeg leszel”. Ha ez a következmény, akkor közösen (uniózva) nem lehet igaz az, hogy „iszol” és „nem leszel részeg”.</p>
+<h3 id="érvényesség-logikai-törvény">Érvényesség (logikai törvény)</h3>
+<p>Egy A formula érvényes, ha következménye az üres halmaznak</p>
+<p>∅ ⊨ A vagy ⊨ A</p>
+<h4 id="ekvivalencia">Ekvivalencia</h4>
+<p>Két formula logikailag ekvivalens, ha A ⊨ B ⋀ B ⊨ A → A ↔︎ B ⋁ A ≡ B</p>
+<h4 id="normálformák-prenex">Normálformák, Prenex</h4>
+<h5 id="szükséges-fogalmak">Szükséges fogalmak</h5>
+<p><strong>Literál</strong>: Atomi formula, atomi formula negáltja: A / ¬A</p>
+<p><strong>Elemi Diszjunkció / konjunkció</strong>: Literálok diszjunkciója / konjunkciója (és, vagy)</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Diszjunktív normálforma</strong></th>
+<th><strong>Konjunktív normálforma</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Elemi konjunkciók diszjunkciója</td>
+<td>Elemi diszjunkciók konjunkciója</td>
+</tr>
+<tr class="even">
+<td><p>A ⇒ (A ∧ A) ∨ (A ∧ A)</p>
+<p>A ∨ B ⇒ (A ∧ A) ∨ (B ∧ B)</p>
+<p>A ∨ ¬B ⇒ (A ∧ A) ∨ (¬B ∧ ¬B)</p>
+<p>A ∧ ¬B ⇒ (A ∧ ¬B) ∨ ...</p>
+<p>(A ∧ ¬B) ∨ (¬A ∧ ¬B)</p></td>
+<td><p>A ∨ B ⇒ (A ∨ B) ∧ ...</p>
+<p>A ∨ ¬B ⇒ (A ∨ ¬B) ∧ ...</p>
+<p>A ∧ ¬B ⇒ (A ∨ A) ∧ (¬B ∨ ¬B)</p>
+<p>(A ∨ ¬B) ∧ (¬A ∨ ¬B)</p></td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="használat">Használat</h5>
+<p>Logikai kapuk áramkörökben, redukciós bizonyitási eljárás</p>
+<h2 id="logikai-kalkulusok">Logikai kalkulusok</h2>
+<h3 id="szekvent-kalkulus">Szekvent kalkulus</h3>
+<h4 id="szekvent">Szekvent: </h4>
+<p>Ha Γ és Δ két formulahalmaz, akkor Γ ⊢ Δ egy szekvent</p>
+<p>Levezetés során addig megyünk, amíg nem találunk egy axiómát, vagy csak atomi formulák vannak. Ha minden levél axióma, a szekvent érvényes</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Logikai törvény bizonyítás</strong></th>
+<th><strong>Ellentmondásos bizonyítás</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Szekvent a formula jobb oldalán</td>
+<td>Szekvent a formula bal oldalán</td>
+</tr>
+<tr class="even">
+<td>(A V ¬A) ⋀ (B V ¬B) ⊢</td>
+<td>⊢ (A V ¬A) ⋀ (B V ¬B)</td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-3-1/">← Előző<br><small>I-3.1 Szélsőérték, függvényvizsgálat</small></a><a class="next" href="../i-4-1/">Következő →<br><small>I-4.1 Függvények, görbék, felületek</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=3"></script>
+</body>
+</html>
