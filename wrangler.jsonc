@@ -10,6 +10,10 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": ["/api/*"]
   },
-  // ID nélkül a wrangler (4.45+) első deploykor magától létrehozza és hozzáköti a KV tárhelyet.
-  "kv_namespaces": [{ "binding": "ZV_KV" }]
+  // A haladás tárhelye (Cloudflare: zv-tanulo-progress).
+  "kv_namespaces": [{ "binding": "ZV_KV", "id": "152d0ffcc3fa418c9a0a114a1edb3108" }],
+  // A PR-ek előnézeti buildjei (`wrangler preview`) ugyanazt a tárhelyet használják.
+  "previews": {
+    "kv_namespaces": [{ "binding": "ZV_KV", "id": "152d0ffcc3fa418c9a0a114a1edb3108" }]
+  }
 }

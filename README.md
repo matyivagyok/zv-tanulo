@@ -50,7 +50,7 @@ A felhasználó választ egy kódot (min. 8 karakter). A szerver a kód SHA-256 
 
 ## Cloudflare beállítás
 
-Az oldal **Cloudflare Worker**-ként fut statikus fájlokkal (`wrangler.jsonc`): a `public/` mappát szolgálja ki, a `/api/sync/...` kéréseket a `src/worker.js` kezeli. A szinkronhoz egy `ZV_KV` nevű KV tárhely kell, ezt a wrangler az első deploykor magától létrehozza és hozzáköti (nincs benne azonosító a configban).
+Az oldal **Cloudflare Worker**-ként fut statikus fájlokkal (`wrangler.jsonc`): a `public/` mappát szolgálja ki, a `/api/sync/...` kéréseket a `src/worker.js` kezeli. A szinkronhoz a `zv-tanulo-progress` KV tárhely kell, `ZV_KV` néven van hozzákötve; az azonosítója a `wrangler.jsonc`-ben van (az élesben és a PR-előnézetekben is ezt használja).
 
 Ha a Worker GitHubról frissül (*Workers & Pages* → a Worker → *Settings* → *Build*):
 - a Worker neve egyezzen a `wrangler.jsonc`-ben lévő `name` mezővel (`zv-tanulo`), vagy írd át ott;
