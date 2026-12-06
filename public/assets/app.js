@@ -83,6 +83,12 @@
   // Egyetlen szótár: a három állapot, amit te állítasz (Nem olvastam · Olvastam · Tudom).
   // Az olvasottság (%) és az ismétlések száma ezek mellett minősítőként jelenik meg, nem külön szintként.
   const STATUS_LEVEL = { new: 0, read: 2, known: 4 }; // a style.css --l0 / --l2 / --l4 színei
+  // „Belekezdtél”: csak valódi olvasás számít, egy belepillantás vagy lapozgatás nem
+  const STARTED_PCT = 10;
+  const started = (it) => it.status === "new" && !!it.pos && it.pos.pct >= STARTED_PCT && it.pos.pct < 97;
+  // egy napon csak egy ismétlés számít (a gyors többszöri koppintás nem fújja fel a számlálót)
+  const sameDay = (a, b) => !!a && !!b && new Date(a).toDateString() === new Date(b).toDateString();
+  const reviewedToday = (it) => sameDay(it.lastReview, Date.now());
   function pill(el, status) {
     if (!el) return;
     el.dataset.level = STATUS_LEVEL[status];
@@ -204,7 +210,9 @@
       Object.entries(STATUS).map(([k, label]) =>
         `<button type="button" class="btn s-${k}" data-status="${k}" aria-pressed="${it.status === k}">${label}</button>`).join("") +
       `<span class="sep"></span>` +
-      `<button type="button" class="btn" data-review>＋ Átismételtem</button>` +
+      (reviewedToday(it)
+        ? `<button type="button" class="btn" data-review aria-disabled="true">✓ Ma átismételted</button>`
+        : `<button type="button" class="btn" data-review>＋ Átismételtem</button>`) +
       `<span class="reviews">${it.reviews ? `${it.reviews}× ismételve, utoljára ${relTime(it.lastReview)}` : "Még nem ismételted"}</span>`;
     document.querySelectorAll("[data-tetel-panel]").forEach((p) => {
       p.innerHTML = html;
@@ -218,11 +226,13 @@
           setProgress(slug, { status: b.dataset.status });
           toast("Állapot: " + STATUS[b.dataset.status], () => restoreItem(slug, prev, rerender));
         } else if ("review" in b.dataset) {
+          if (reviewedToday(prev)) { toast("Ma már átismételted, holnaptól számít újra"); return; }
           setProgress(slug, {
             reviews: (prev.reviews || 0) + 1, lastReview: Date.now(),
             status: prev.status === "new" ? "read" : prev.status,
           });
-          toast("Ismétlés rögzítve", () => restoreItem(slug, prev, rerender));
+          toast(prev.status === "new" ? "Ismétlés rögzítve, „Olvastam”-ra állítva" : "Ismétlés rögzítve",
+            () => restoreItem(slug, prev, rerender));
         }
         rerender();
       };
@@ -295,6 +305,7 @@
     let posTimer, ready = false, autoMarked = false;
     const openedAt = Date.now();
     const MIN_READ_MS = 60000; // az aljára ugrás magában még nem olvasás
+    const MIN_POS_MS = 20000; // az első 20 mp-ben (belepillantás, lapozgatás) még nem mentünk új olvasási helyet
 
     function onScroll() {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -313,7 +324,7 @@
       clearTimeout(posTimer);
       posTimer = setTimeout(() => {
         const p = currentPos();
-        setItem(slug, { pos: p, posAt: Date.now() });
+        if (item(slug).pos || Date.now() - openedAt >= MIN_POS_MS) setItem(slug, { pos: p, posAt: Date.now() });
         state.last = { slug, at: Date.now() };
         const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
         if (atBottom && item(slug).status === "new" && !autoMarked && Date.now() - openedAt > MIN_READ_MS) {
@@ -364,7 +375,7 @@
   // 3. még nem olvasott – tételsorrendben
   // 4. olvasott/ismételt, de még nem „Tudom” – a legrégebben ismételt
   // 5. ha mindet tudod: a legrégebben ismételt
-  const inProgress = (s) => s.status === "new" && s.pos && s.pos.pct > 2 && s.pos.pct < 97;
+  const inProgress = started;
   function pickNext(list) {
     const xs = list.map((t, i) => ({ t, i, s: item(t.slug) }));
     const first = (arr, cmp) => arr.slice().sort((a, b) => cmp(a, b) || a.i - b.i)[0];
@@ -423,12 +434,12 @@
         const parts = [];
         if (it.reviews) parts.push(`${it.reviews}× ismételve · utoljára ${relTime(it.lastReview)}`);
         else if (it.status !== "new") parts.push("Még nem ismételted");
-        if (it.pos && it.pos.pct > 2 && it.pos.pct < 97) parts.push(`${it.pos.pct}%-nál tartasz`);
+        if (started(it)) parts.push(`${it.pos.pct}%-nál tartasz`);
         li.querySelector("[data-meta]").textContent = parts.join(" · ");
         // a vékony csík csak a félbehagyott, még nem olvasott tételeknél látszik: mennyit olvastál belőle
-        const started = it.status === "new" && it.pos && it.pos.pct > 2;
-        li.classList.toggle("started", !!started);
-        li.querySelector("[data-prog]").style.width = (started ? Math.max(4, it.pos.pct) : 0) + "%";
+        const isStarted = started(it);
+        li.classList.toggle("started", isStarted);
+        li.querySelector("[data-prog]").style.width = (isStarted ? it.pos.pct : 0) + "%";
       });
       document.querySelectorAll(".item.missing").forEach((li) => li.classList.toggle("hidden", filter !== "all"));
       // szűréskor ne maradjon üres részcím
