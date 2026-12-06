@@ -6,6 +6,7 @@ képek változatlanul), és legenerálja a public/ mappába:
   - public/index.html            tétellista
   - public/t/<slug>/index.html   egy-egy tétel oldala
   - public/t/<slug>/media/...    a tétel képei
+  - public/huzas/index.html      tételhúzás (vizsgagyakorlás)
   - public/assets/tetelek.json   tétellista adatai a JS-nek
 
 A szöveg nem változik: csak a pandoc kimenetét csomagoljuk oldalsablonba.
@@ -27,7 +28,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "12"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "13"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -244,6 +245,7 @@ def main() -> int:
         <a class="btn primary" id="next-go" href="#">Megnyitás</a>
         <a class="btn" id="continue" hidden href="#">Folytatás</a>
       </div>
+      <p class="drill-line" id="drill"><a href="huzas/">Tételhúzás</a> <span id="drill-note">Két véletlen tétel, egy óra, papír, mint a vizsgán.</span></p>
     </div>
     <div class="dash-top">
       <div class="ready" id="ring">
@@ -260,7 +262,8 @@ def main() -> int:
       <ul>
         <li>Egy tételnek három állapota van: <b>Nem olvastam</b>, <b>Olvastam</b>, <b>Tudom</b>. Ezt te állítod a tétel oldalán. Ha legalább egy percig olvasol és a végére érsz, magától „Olvastam” lesz.</li>
         <li>Az ismétléseket („＋ Átismételtem”) külön számolja, naponta legfeljebb egyet, és a tétel mellett látod, hányszor és mikor ismételted. Ha belekezdtél (legalább 10%-ig olvastad), de még nem a végéig, azt is látod, hány százaléknál tartasz.</li>
-        <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
+        <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán ami a legutóbbi húzáson nem ment jól, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
+        <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: húz egy tételt az I. és egyet a II. részből, egy órád van papírra leírni őket, aztán a jegyzettel összeveted. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és az ajánlás előreveszi.</li>
         <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
         <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
       </ul>
@@ -295,6 +298,53 @@ def main() -> int:
 """
     (OUT / "index.html").write_text(
         page("ZV tanuló – Záróvizsga tételek", index_body, root="", body_attrs=' data-page="home"'),
+        encoding="utf-8",
+    )
+    huzas_body = """
+<header class="topbar">
+  <a class="home" href="../">← Tételek</a>
+  <span class="topbar-title">Tételhúzás</span>
+</header>
+<main class="drill">
+  <section class="drill-intro" id="d-intro">
+    <h1>Tételhúzás</h1>
+    <p>Húzol egy tételt az I. részből és egyet a II. részből, mint a vizsgán. Egy órád van, hogy papírra leírd őket fejből. Utána megnézed a jegyzetet, és megjelölöd, hogyan ment.</p>
+    <button type="button" class="btn primary" id="d-draw">Húzz két tételt</button>
+  </section>
+  <section id="d-run" hidden>
+    <div class="drill-bar">
+      <p class="clock" id="d-clock" role="timer"><b id="d-time">60:00</b> <span id="d-time-note">van hátra</span></p>
+      <div class="drill-acts" id="d-acts-slip">
+        <button type="button" class="btn" id="d-pause">Szünet</button>
+        <button type="button" class="btn primary" id="d-reveal">Kész, jöhet a jegyzet</button>
+      </div>
+    </div>
+    <div class="slips" id="d-slips"></div>
+    <div class="drill-foot" id="d-foot-slip">
+      <button type="button" class="linkbtn" id="d-cancel">Húzás elvetése</button>
+    </div>
+    <div class="drill-foot" id="d-foot-check" hidden>
+      <button type="button" class="btn primary" id="d-save" aria-disabled="true">Eredmény mentése</button>
+      <span class="drill-hint" id="d-save-hint">Jelöld meg mindkét tételt.</span>
+    </div>
+  </section>
+  <section class="drill-done" id="d-done" hidden>
+    <h1>Kész a húzás</h1>
+    <ul class="done-list" id="d-done-list"></ul>
+    <div class="actions">
+      <button type="button" class="btn primary" id="d-again">Új húzás</button>
+      <a class="btn" href="../">Vissza a tételekhez</a>
+    </div>
+  </section>
+  <section class="drill-hist" id="d-hist" hidden>
+    <h2>Korábbi húzások</h2>
+    <ul id="d-hist-list"></ul>
+  </section>
+</main>
+"""
+    (OUT / "huzas").mkdir(parents=True, exist_ok=True)
+    (OUT / "huzas" / "index.html").write_text(
+        page("Tételhúzás – ZV tanuló", huzas_body, root="../", body_attrs=' data-page="huzas"'),
         encoding="utf-8",
     )
     print(f"Kész: {len(tetelek)} tétel.")

@@ -5,14 +5,18 @@
   const LS_STATE = "zv.state.v1";
   const LS_SYNC = "zv.sync.code";
   const STATUS = { new: "Nem olvastam", read: "Olvastam", known: "Tudom" };
-  const root = document.body.dataset.page === "tetel" ? "../../" : "";
+  const PAGE = document.body.dataset.page;
+  const root = PAGE === "tetel" ? "../../" : PAGE === "huzas" ? "../" : "";
   const STATUS_KEYS = new Set(Object.keys(STATUS));
   const num = (x) => (Number.isFinite(x) && x >= 0 ? x : 0);
   const SLUG_RE = /^[a-z0-9-]{1,40}$/;
 
   // ---------------- állapot ----------------
-  // state = { v:1, items: { slug: { status, reviews, lastReview, t, pos:{i,o,pct}, posAt } }, last: { slug, at } }
-  function emptyState() { return { v: 1, items: {}, last: null }; }
+  // state = { v:1, items: { slug: { status, reviews, lastReview, t, pos:{i,o,pct}, posAt } }, last: { slug, at },
+  //           draws: [ { at, r: [ { s: slug, v: "ok"|"part"|"no" }, … ] }, … ] }  (tételhúzások eredménye)
+  function emptyState() { return { v: 1, items: {}, last: null, draws: [] }; }
+  const DRAW_VALS = new Set(["ok", "part", "no"]);
+  const MAX_DRAWS = 40;
 
   function load() {
     try {
@@ -56,7 +60,24 @@
       };
     }
     if (s.last && typeof s.last === "object" && SLUG_RE.test(s.last.slug)) out.last = { slug: s.last.slug, at: num(s.last.at) };
+    out.draws = sanitizeDraws(s.draws);
     return out;
+  }
+  function sanitizeDraws(ds) {
+    if (!Array.isArray(ds)) return [];
+    const out = [];
+    for (const d of ds.slice(-MAX_DRAWS * 2)) {
+      if (!d || typeof d !== "object" || !num(d.at) || !Array.isArray(d.r)) continue;
+      const r = d.r.slice(0, 2).filter((x) => x && SLUG_RE.test(x.s) && DRAW_VALS.has(x.v)).map((x) => ({ s: x.s, v: x.v }));
+      if (r.length) out.push({ at: num(d.at), r });
+    }
+    return out;
+  }
+  // húzások összefésülése: időbélyeg szerint egyesítve, a legutóbbi MAX_DRAWS marad
+  function mergeDraws(a, b) {
+    const by = new Map();
+    for (const d of [...(a || []), ...(b || [])]) by.set(d.at, d);
+    return [...by.values()].sort((x, y) => x.at - y.at).slice(-MAX_DRAWS);
   }
 
   // Két állapot összefésülése: tételenként a frissebb haladás és a frissebb olvasási pozíció nyer.
@@ -76,6 +97,7 @@
     }
     const la = a.last, lb = b.last;
     out.last = !la ? lb || null : !lb ? la : (lb.at > la.at ? lb : la);
+    out.draws = mergeDraws(a.draws, b.draws);
     return out;
   }
 
@@ -376,11 +398,26 @@
   // 4. olvasott/ismételt, de még nem „Tudom” – a legrégebben ismételt
   // 5. ha mindet tudod: a legrégebben ismételt
   const inProgress = started;
+  // a legutóbbi húzáson nem ment jól, és azóta (egy későbbi ismétléssel vagy „Tudom”-mal) nem foglalkoztál vele
+  function drillMiss(slug) {
+    const ds = state.draws || [];
+    for (let i = ds.length - 1; i >= 0; i--) {
+      const r = ds[i].r.find((x) => x.s === slug);
+      if (!r) continue;
+      const it = item(slug);
+      if (r.v === "ok" || it.status === "known" || (it.lastReview || 0) > ds[i].at + 1000) return null;
+      return { at: ds[i].at, v: r.v };
+    }
+    return null;
+  }
   function pickNext(list) {
     const xs = list.map((t, i) => ({ t, i, s: item(t.slug) }));
     const first = (arr, cmp) => arr.slice().sort((a, b) => cmp(a, b) || a.i - b.i)[0];
     let x = first(xs.filter((x) => inProgress(x.s)), (a, b) => (b.s.posAt || 0) - (a.s.posAt || 0));
     if (x) return { ...x, why: `${x.s.pos.pct}%-nál hagytad abba`, resume: true };
+    const misses = xs.map((x) => ({ ...x, m: drillMiss(x.t.slug) })).filter((x) => x.m);
+    x = first(misses, (a, b) => a.m.at - b.m.at);
+    if (x) return { ...x, why: `${relTime(x.m.at)} húztad, és ${x.m.v === "no" ? "nem ment" : "csak részben ment"}` };
     x = first(xs.filter((x) => x.s.status === "read" && !x.s.reviews), (a, b) => (a.s.t || 0) - (b.s.t || 0));
     if (x) return { ...x, why: `olvastad ${relTime(x.s.t)}, de még nem ismételted` };
     x = xs.find((x) => x.s.status === "new");
@@ -476,6 +513,7 @@
       const go = document.getElementById("next-go");
       go.href = href;
       go.textContent = p.resume ? "Folytatás" : "Megnyitás";
+      renderDrillLine();
       const cont = document.getElementById("continue");
       const last = state.last && bySlug[state.last.slug];
       if (last && last.slug !== p.t.slug) {
@@ -576,8 +614,211 @@
     setInterval(render, 60000);
   }
 
+  // ---------------- tételhúzás ----------------
+  // A folyamatban lévő húzás csak ezen az eszközön él (zv.huzas.v1); a kész eredmény a haladással együtt szinkronizálódik.
+  const LS_DRILL = "zv.huzas.v1";
+  const DRILL_MS = 60 * 60000;
+  const VERDICT = { ok: "Ment", part: "Részben", no: "Nem ment" };
+  const VERDICT_LEVEL = { ok: 4, part: 2, no: 1 };
+  function loadDrill() {
+    try {
+      const d = JSON.parse(localStorage.getItem(LS_DRILL));
+      if (d && Array.isArray(d.slugs) && d.slugs.length === 2 && d.slugs.every((x) => SLUG_RE.test(x))) {
+        d.ratings = d.ratings && typeof d.ratings === "object" ? d.ratings : {};
+        return d;
+      }
+    } catch (e) { /* nincs vagy sérült */ }
+    return null;
+  }
+  const saveDrill = (d) => (d ? localStorage.setItem(LS_DRILL, JSON.stringify(d)) : localStorage.removeItem(LS_DRILL));
+  // eltelt idő: a futó szakasz + a szünetek előtti szakaszok
+  const elapsed = (d) => (d.acc || 0) + (d.runFrom ? Date.now() - d.runFrom : 0);
+  const mmss = (ms) => {
+    const s = Math.max(0, Math.round(ms / 1000));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  };
+
+  function renderDrillLine() {
+    const note = document.getElementById("drill-note");
+    if (!note) return;
+    const d = loadDrill();
+    const link = document.querySelector("#drill a");
+    if (d) {
+      const left = DRILL_MS - elapsed(d);
+      link.textContent = "Tételhúzás folytatása";
+      note.textContent = d.phase === "check" ? "A jegyzettel való összevetésnél tartasz."
+        : left > 0 ? `${Math.ceil(left / 60000)} perc van hátra${d.runFrom ? "" : " (szünetel)"}.` : "Letelt az egy óra.";
+    } else {
+      link.textContent = "Tételhúzás";
+      note.textContent = "Két véletlen tétel, egy óra, papír, mint a vizsgán.";
+    }
+  }
+
+  async function initHuzas() {
+    const list = await tetelek();
+    const bySlug = Object.fromEntries(list.map((t) => [t.slug, t]));
+    const $ = (id) => document.getElementById(id);
+    let d = loadDrill();
+    let lastDone = null; // a most mentett húzás eredménye (a „Kész a húzás” nézethez)
+    if (d && !d.slugs.every((s) => bySlug[s])) { d = null; saveDrill(null); }
+    let tick;
+
+    function draw() {
+      const pick = (part) => { const xs = list.filter((t) => t.part === part); return xs[Math.floor(Math.random() * xs.length)].slug; };
+      d = { slugs: [pick("I"), pick("II")], drawnAt: Date.now(), runFrom: Date.now(), acc: 0, phase: "slip", ratings: {} };
+      saveDrill(d);
+      render();
+      scrollTo({ top: 0 });
+    }
+
+    function slipHTML(t, i) {
+      const pts = t.points.map((p) => `<li>${esc(p)}</li>`).join("");
+      const it = item(t.slug);
+      const check = d.phase === "check";
+      const rate = check
+        ? `<div class="rate" role="group" aria-label="Hogyan ment: ${esc(t.code)}">` +
+          Object.entries(VERDICT).map(([k, label]) =>
+            `<button type="button" class="btn v-${k}" data-rate="${k}" data-i="${i}" data-level="${VERDICT_LEVEL[k]}" aria-pressed="${d.ratings[t.slug] === k}">${label}</button>`).join("") +
+          `</div>`
+        : "";
+      return `<article class="slip">
+        <h2><span class="code">${esc(t.code)}</span> ${esc(t.name)}</h2>
+        <ul class="slip-pts">${pts}</ul>
+        ${check ? `<div class="slip-check">
+          <a class="btn" href="../t/${t.slug}/">Jegyzet megnyitása</a>
+          <span class="slip-state">Most: ${STATUS[it.status]}</span>
+          ${rate}
+        </div>` : ""}
+      </article>`;
+    }
+
+    function renderClock() {
+      if (!d) return;
+      if (d.phase === "check") {
+        $("d-time").textContent = mmss(elapsed(d));
+        $("d-time-note").textContent = "alatt írtad le. Most vesd össze a jegyzettel, és jelöld meg, hogyan ment.";
+        $("d-clock").classList.remove("over", "paused");
+        document.title = "Tételhúzás – ZV tanuló";
+        return;
+      }
+      const left = DRILL_MS - elapsed(d);
+      const over = left <= 0;
+      $("d-time").textContent = over ? mmss(-left) : mmss(left);
+      $("d-time-note").textContent = over ? "óta letelt az egy óra" : d.runFrom ? "van hátra" : "van hátra · szünetel";
+      $("d-clock").classList.toggle("over", over);
+      $("d-clock").classList.toggle("paused", !d.runFrom);
+      $("d-pause").textContent = d.runFrom ? "Szünet" : "Folytatás";
+      document.title = (d.phase === "slip" ? (over ? "Letelt · " : mmss(left) + " · ") : "") + "Tételhúzás – ZV tanuló";
+    }
+
+    function renderHist() {
+      const ds = (state.draws || []).slice(-8).reverse();
+      $("d-hist").hidden = !ds.length;
+      $("d-hist-list").innerHTML = ds.map((x) => {
+        const when = new Date(x.at).toLocaleDateString("hu-HU", { month: "long", day: "numeric" });
+        const rs = x.r.map((r) => {
+          const t = bySlug[r.s];
+          return t ? `<span class="hist-r"><a href="../t/${r.s}/">${esc(t.code)}</a> <span class="lvl-pill" data-level="${VERDICT_LEVEL[r.v]}">${VERDICT[r.v]}</span></span>` : "";
+        }).join("");
+        return `<li><span class="hist-when">${when}</span>${rs}</li>`;
+      }).join("");
+    }
+
+    function render() {
+      clearInterval(tick);
+      const phase = d ? d.phase : null;
+      $("d-intro").hidden = !!d || !!lastDone;
+      $("d-done").hidden = !lastDone || !!d;
+      $("d-run").hidden = !d;
+      renderHist();
+      if (!d) { document.title = "Tételhúzás – ZV tanuló"; return; }
+      $("d-slips").innerHTML = d.slugs.map((s, i) => slipHTML(bySlug[s], i)).join("");
+      $("d-acts-slip").hidden = phase !== "slip";
+      $("d-foot-slip").hidden = phase !== "slip";
+      $("d-foot-check").hidden = phase !== "check";
+      const all = d.slugs.every((s) => d.ratings[s]);
+      $("d-save").setAttribute("aria-disabled", String(!all));
+      $("d-save-hint").hidden = all;
+      renderClock();
+      if (phase === "slip") tick = setInterval(renderClock, 1000);
+    }
+
+    // eredmény: Ment -> Tudom, Részben/Nem ment -> Olvastam; ismétlés naponta legfeljebb egy
+    function finish() {
+      const at = Date.now();
+      const prevs = d.slugs.map((s) => [s, item(s)]);
+      const r = d.slugs.map((s) => ({ s, v: d.ratings[s] }));
+      for (const { s, v } of r) {
+        const it = item(s);
+        const patch = { status: v === "ok" ? "known" : "read" };
+        if (!reviewedToday(it)) Object.assign(patch, { reviews: (it.reviews || 0) + 1, lastReview: at });
+        setItem(s, Object.assign(patch, { t: at }));
+      }
+      state.draws = mergeDraws(state.draws, [{ at, r }]);
+      save();
+      const done = d;
+      lastDone = r;
+      d = null;
+      saveDrill(null);
+      $("d-done-list").innerHTML = r.map(({ s, v }) => {
+        const t = bySlug[s];
+        return `<li><a href="../t/${s}/"><span class="code">${esc(t.code)}</span> ${esc(t.name)}</a>
+          <span class="lvl-pill" data-level="${VERDICT_LEVEL[v]}">${VERDICT[v]}</span>
+          <span class="done-to">→ ${STATUS[v === "ok" ? "known" : "read"]}</span></li>`;
+      }).join("");
+      render();
+      scrollTo({ top: 0 });
+      toast("Eredmény mentve", () => {
+        for (const [s, p] of prevs) setItem(s, { status: p.status, reviews: p.reviews, lastReview: p.lastReview, t: Date.now() });
+        state.draws = state.draws.filter((x) => x.at !== at);
+        save();
+        d = done;
+        saveDrill(d);
+        lastDone = null;
+        render();
+        toast("Visszavonva");
+      });
+    }
+
+    $("d-draw").onclick = draw;
+    $("d-again").onclick = () => { lastDone = null; draw(); };
+    $("d-pause").onclick = () => {
+      if (d.runFrom) { d.acc = elapsed(d); d.runFrom = 0; } else d.runFrom = Date.now();
+      saveDrill(d);
+      renderClock();
+    };
+    $("d-reveal").onclick = () => {
+      d.acc = elapsed(d); d.runFrom = 0; d.phase = "check";
+      saveDrill(d);
+      render();
+      scrollTo({ top: 0 });
+    };
+    $("d-cancel").onclick = () => {
+      const was = d;
+      d = null; saveDrill(null); render();
+      toast("Húzás elvetve", () => { d = was; saveDrill(d); render(); });
+    };
+    $("d-slips").onclick = (e) => {
+      const b = e.target.closest("[data-rate]");
+      if (!b) return;
+      const s = d.slugs[+b.dataset.i];
+      d.ratings[s] = b.dataset.rate;
+      saveDrill(d);
+      render();
+    };
+    $("d-save").onclick = () => {
+      if (!d || !d.slugs.every((s) => d.ratings[s])) { toast("Előbb jelöld meg mindkét tételt"); return; }
+      finish();
+    };
+    syncListeners.push((err) => { if (!err) renderHist(); });
+    // másik lapon (pl. a jegyzetnél) történt változás
+    addEventListener("storage", (e) => { if (e.key === LS_DRILL) { d = loadDrill(); render(); } });
+    render();
+  }
+
   // ---------------- indulás ----------------
-  if (document.body.dataset.page === "tetel") initTetel();
-  else if (document.body.dataset.page === "home") initHome();
+  if (PAGE === "tetel") initTetel();
+  else if (PAGE === "home") initHome();
+  else if (PAGE === "huzas") initHuzas();
   scheduleSync(100);
 })();

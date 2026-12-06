@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tételhúzás – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
+<link rel="stylesheet" href="../assets/style.css?v=13">
+</head>
+<body data-page="huzas">
+
+<header class="topbar">
+  <a class="home" href="../">← Tételek</a>
+  <span class="topbar-title">Tételhúzás</span>
+</header>
+<main class="drill">
+  <section class="drill-intro" id="d-intro">
+    <h1>Tételhúzás</h1>
+    <p>Húzol egy tételt az I. részből és egyet a II. részből, mint a vizsgán. Egy órád van, hogy papírra leírd őket fejből. Utána megnézed a jegyzetet, és megjelölöd, hogyan ment.</p>
+    <button type="button" class="btn primary" id="d-draw">Húzz két tételt</button>
+  </section>
+  <section id="d-run" hidden>
+    <div class="drill-bar">
+      <p class="clock" id="d-clock" role="timer"><b id="d-time">60:00</b> <span id="d-time-note">van hátra</span></p>
+      <div class="drill-acts" id="d-acts-slip">
+        <button type="button" class="btn" id="d-pause">Szünet</button>
+        <button type="button" class="btn primary" id="d-reveal">Kész, jöhet a jegyzet</button>
+      </div>
+    </div>
+    <div class="slips" id="d-slips"></div>
+    <div class="drill-foot" id="d-foot-slip">
+      <button type="button" class="linkbtn" id="d-cancel">Húzás elvetése</button>
+    </div>
+    <div class="drill-foot" id="d-foot-check" hidden>
+      <button type="button" class="btn primary" id="d-save" aria-disabled="true">Eredmény mentése</button>
+      <span class="drill-hint" id="d-save-hint">Jelöld meg mindkét tételt.</span>
+    </div>
+  </section>
+  <section class="drill-done" id="d-done" hidden>
+    <h1>Kész a húzás</h1>
+    <ul class="done-list" id="d-done-list"></ul>
+    <div class="actions">
+      <button type="button" class="btn primary" id="d-again">Új húzás</button>
+      <a class="btn" href="../">Vissza a tételekhez</a>
+    </div>
+  </section>
+  <section class="drill-hist" id="d-hist" hidden>
+    <h2>Korábbi húzások</h2>
+    <ul id="d-hist-list"></ul>
+  </section>
+</main>
+
+<script src="../assets/app.js?v=13"></script>
+</body>
+</html>
