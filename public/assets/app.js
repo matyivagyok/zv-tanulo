@@ -14,7 +14,7 @@
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(LS_STATE));
-      if (s && s.v === 1 && s.items) return s;
+      if (s && s.v === 1 && s.items) return sanitize(s);
     } catch (e) { /* sérült adat: újrakezdjük */ }
     return emptyState();
   }
@@ -34,6 +34,29 @@
   function setProgress(slug, patch) {
     setItem(slug, Object.assign({}, patch, { t: Date.now() }));
     save();
+  }
+
+  // Csak az ismert mezőket tartjuk meg (fájlból vagy szerverről jövő adatnál),
+  // így nem kerülhet ismeretlen tartalom a felületre. (A szerveren ugyanez fut.)
+  const STATUS_KEYS = new Set(Object.keys(STATUS));
+  const num = (x) => (Number.isFinite(x) && x >= 0 ? x : 0);
+  const SLUG_RE = /^[a-z0-9-]{1,40}$/;
+  function sanitize(s) {
+    const out = emptyState();
+    if (!s || typeof s !== "object" || !s.items || typeof s.items !== "object") return out;
+    for (const [slug, it] of Object.entries(s.items).slice(0, 200)) {
+      if (!SLUG_RE.test(slug) || !it || typeof it !== "object") continue;
+      const pos = it.pos && typeof it.pos === "object"
+        ? { i: Math.floor(num(it.pos.i)), o: Number.isFinite(it.pos.o) ? Math.round(it.pos.o) : 0, pct: Math.min(100, Math.round(num(it.pos.pct))) }
+        : null;
+      out.items[slug] = {
+        status: STATUS_KEYS.has(it.status) ? it.status : "new",
+        reviews: Math.floor(num(it.reviews)), lastReview: num(it.lastReview), t: num(it.t),
+        pos, posAt: num(it.posAt),
+      };
+    }
+    if (s.last && typeof s.last === "object" && SLUG_RE.test(s.last.slug)) out.last = { slug: s.last.slug, at: num(s.last.at) };
+    return out;
   }
 
   // Két állapot összefésülése: tételenként a frissebb haladás és a frissebb olvasási pozíció nyer.
@@ -108,12 +131,12 @@
       });
       if (!res.ok) throw new Error((await res.text()) || "HTTP " + res.status);
       const remote = await res.json();
-      state = merge(state, remote);
+      state = merge(state, sanitize(remote));
       save({ sync: false });
       localStorage.setItem("zv.sync.at", String(Date.now()));
-      syncListeners.forEach((f) => f(null));
+      syncListeners.slice().forEach((f) => f(null));
     } catch (e) {
-      syncListeners.forEach((f) => f(e));
+      syncListeners.slice().forEach((f) => f(e));
     } finally {
       syncing = false;
       if (syncAgain) { syncAgain = false; scheduleSync(300); }
@@ -228,7 +251,8 @@
         const p = currentPos();
         setItem(slug, { pos: p, posAt: Date.now() });
         state.last = { slug, at: Date.now() };
-        if (p.pct >= 97 && item(slug).status === "new" && !autoMarked) {
+        const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+        if (atBottom && item(slug).status === "new" && !autoMarked) {
           autoMarked = true;
           setItem(slug, { status: "read", t: Date.now() });
           renderPanels(slug);
@@ -239,8 +263,17 @@
     }
     addEventListener("scroll", onScroll, { passive: true });
 
-    const saved = item(slug).pos;
+    let saved = item(slug).pos;
     const wantsResume = new URLSearchParams(location.search).has("folytat");
+    // Új eszközön a pozíció csak az első szinkron után érkezik meg: akkor állítjuk vissza.
+    if (wantsResume && !saved && syncCode()) {
+      const onFirstSync = (err) => {
+        syncListeners.splice(syncListeners.indexOf(onFirstSync), 1);
+        const p = item(slug).pos;
+        if (!err && p && p.pct > 2 && scrollY < 50) { saved = p; restore(p); }
+      };
+      syncListeners.push(onFirstSync);
+    }
     const start = () => {
       if (saved && saved.pct > 2 && !location.hash) {
         if (wantsResume) {
@@ -377,7 +410,7 @@
       try {
         const s = JSON.parse(await f.text());
         if (!s || s.v !== 1 || !s.items) throw new Error();
-        state = merge(state, s);
+        state = merge(state, sanitize(s));
         save();
         render();
         toast("Haladás visszatöltve");

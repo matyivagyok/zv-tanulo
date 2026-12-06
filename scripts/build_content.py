@@ -27,7 +27,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "3"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "4"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -83,6 +83,8 @@ def build_toc(body: str) -> list[tuple[int, str, str]]:
     toc = []
     for m in re.finditer(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', body, re.S):
         text = re.sub(r"<[^>]+>", "", m.group(3)).strip()
+        if not html.unescape(text).strip():
+            continue  # üres címsor (pandoc néha ilyet ad) ne kerüljön a tartalomjegyzékbe
         toc.append((int(m.group(1)), m.group(2), html.unescape(text)))
     return toc
 
