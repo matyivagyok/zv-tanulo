@@ -224,7 +224,8 @@
   function initTetel() {
     const slug = document.body.dataset.slug;
     const content = document.getElementById("content");
-    const blocks = () => content.children;
+    // a keretezett tételpontok blokkjai külön számítanak, így a mentett pozíciók nem csúsznak el
+    const blocks = () => content.querySelectorAll(":scope > :not(.pontok), :scope > .pontok > *");
     renderPanels(slug);
     syncListeners.push(() => renderPanels(slug));
 
@@ -236,12 +237,24 @@
     // tartalomjegyzék mobilon
     const toc = document.getElementById("toc");
     const tocBtn = document.querySelector(".toc-toggle");
-    tocBtn.addEventListener("click", () => {
-      const open = toc.classList.toggle("open");
+    const topbar = document.querySelector(".topbar");
+    const setTopbarH = () => document.documentElement.style.setProperty("--topbar-h", topbar.offsetHeight + "px");
+    setTopbarH();
+    addEventListener("resize", setTopbarH);
+    function setToc(open) {
+      toc.classList.toggle("open", open);
+      document.documentElement.classList.toggle("toc-open", open);
       tocBtn.setAttribute("aria-expanded", String(open));
-    });
-    toc.addEventListener("click", (e) => {
-      if (e.target.closest("a")) { toc.classList.remove("open"); tocBtn.setAttribute("aria-expanded", "false"); }
+      tocBtn.textContent = open ? "Bezár" : "Tartalom";
+      if (open) {
+        const cur = toc.querySelector("a.current");
+        if (cur) cur.scrollIntoView({ block: "center" });
+      }
+    }
+    tocBtn.addEventListener("click", () => setToc(!toc.classList.contains("open")));
+    toc.addEventListener("click", (e) => { if (e.target.closest("a")) setToc(false); });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toc.classList.contains("open")) { setToc(false); tocBtn.focus(); }
     });
 
     // olvasási pozíció: az első látható blokk indexe + eltolás
@@ -267,6 +280,7 @@
     }
 
     const bar = document.getElementById("readbar");
+    const secEl = document.getElementById("topbar-sec");
     const tocLinks = [...toc.querySelectorAll("a")];
     const heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
     let posTimer, ready = false, autoMarked = false;
@@ -279,6 +293,11 @@
       let cur = null;
       for (const h of heads) { if (h.getBoundingClientRect().top <= TOP + 10) cur = h; else break; }
       tocLinks.forEach((a) => a.classList.toggle("current", cur && a.hash === "#" + encodeURIComponent(cur.id) || cur && a.hash === "#" + cur.id));
+      // keskeny képernyőn a fejlécben látszik, melyik fejezetben jársz
+      let sec = cur;
+      while (sec && sec.tagName !== "H2") sec = heads[heads.indexOf(sec) - 1];
+      const secText = sec ? sec.textContent.trim() : "";
+      if (secEl.textContent !== secText) secEl.textContent = secText;
       if (!ready) return;
       clearTimeout(posTimer);
       posTimer = setTimeout(() => {
