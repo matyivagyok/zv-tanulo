@@ -642,15 +642,20 @@
     const note = document.getElementById("drill-note");
     if (!note) return;
     const d = loadDrill();
-    const link = document.querySelector("#drill a");
+    const go = document.getElementById("drill-go");
+    const line = document.querySelector(".drill-entry-line");
     if (d) {
       const left = DRILL_MS - elapsed(d);
-      link.textContent = "Tételhúzás folytatása";
+      line.textContent = "Folyamatban lévő tételhúzás";
+      go.textContent = "Folytatás";
+      go.classList.add("primary");
       note.textContent = d.phase === "check" ? "A jegyzettel való összevetésnél tartasz."
-        : left > 0 ? `${Math.ceil(left / 60000)} perc van hátra${d.runFrom ? "" : " (szünetel)"}.` : "Letelt az egy óra.";
+        : left > 0 ? `${Math.ceil(left / 60000)} perc van hátra${d.runFrom ? " az órából" : ", az óra szünetel"}.` : "Letelt az egy óra.";
     } else {
-      link.textContent = "Tételhúzás";
-      note.textContent = "Két véletlen tétel, egy óra, papír, mint a vizsgán.";
+      line.textContent = "Gyakorold a vizsgát";
+      go.textContent = "Tételhúzás";
+      go.classList.remove("primary");
+      note.textContent = "Egy tétel az I. részből, egy a II. részből. Egy órád van papírra leírni őket, aztán összeveted a jegyzettel.";
     }
   }
 

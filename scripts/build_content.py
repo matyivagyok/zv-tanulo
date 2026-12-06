@@ -245,7 +245,11 @@ def main() -> int:
         <a class="btn primary" id="next-go" href="#">Megnyitás</a>
         <a class="btn" id="continue" hidden href="#">Folytatás</a>
       </div>
-      <p class="drill-line" id="drill"><a href="huzas/">Tételhúzás</a> <span id="drill-note">Két véletlen tétel, egy óra, papír, mint a vizsgán.</span></p>
+    </div>
+    <div class="drill-entry" id="drill">
+      <p class="drill-entry-line">Gyakorold a vizsgát</p>
+      <p class="next-why" id="drill-note">Egy tétel az I. részből, egy a II. részből. Egy órád van papírra leírni őket, aztán összeveted a jegyzettel.</p>
+      <div class="actions"><a class="btn" id="drill-go" href="huzas/">Tételhúzás</a></div>
     </div>
     <div class="dash-top">
       <div class="ready" id="ring">
