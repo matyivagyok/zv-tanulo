@@ -152,7 +152,9 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
   .actions .btn { flex: 1 1 100%; }
 }
 
-.filters { display: flex; gap: 1.1rem; flex-wrap: wrap; margin: 1.3rem 0 .2rem; font-size: var(--fs-small); }
+/* szűrők balra, sorrend jobbra; keskeny képernyőn a sorrend a szűrők alá kerül */
+.listbar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.6rem; margin: 1.3rem 0 .2rem; }
+.filters { display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: var(--fs-small); }
 .chip {
   border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted);
   padding: .6em 0 .45em; font: inherit; cursor: pointer;
@@ -184,6 +186,9 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 .item-link::after { content: ""; position: absolute; inset: 0; } /* az egész sor kattintható */
 .item-link .code { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .3em; font-size: .9em; }
 .item-link .name { font-weight: 500; }
+/* jobb oszlop: állapot, alatta a nehézség halkabban (nem szín, csak szó: a színek az állapoté) */
+.item-side { display: flex; flex-direction: column; align-items: flex-end; gap: .1rem; flex-shrink: 0; }
+.diff { font-size: var(--fs-meta); color: var(--muted); white-space: nowrap; }
 .item-meta { font-size: var(--fs-meta); color: var(--muted); margin-top: .1rem; }
 .item-meta:empty { display: none; }
 .item-prog { height: 2px; background: var(--l0-bg); margin-top: .5rem; max-width: 14rem; }
@@ -272,6 +277,21 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 .tetel-title { margin: .35rem 0 1rem; font: 400 2.1rem/1.15 var(--serif); letter-spacing: -.005em; }
 .tetel-panel { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .tetel-panel .sep { flex-basis: 100%; height: 0; }
+.sorter { display: flex; align-items: baseline; gap: .7rem; font-size: var(--fs-small); color: var(--muted); }
+.sort-btn { border: 0; background: none; font: inherit; color: var(--muted); padding: .6em 0 .45em; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .2em; }
+.sort-btn:hover { color: var(--ink); text-decoration-color: var(--line-2); }
+.sort-btn[aria-pressed="true"] { color: var(--ink); font-weight: 600; cursor: default; text-decoration-color: transparent; }
+
+.diff-line { margin-top: .8rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; font-size: var(--fs-meta); color: var(--muted); }
+.diff-est b { font-weight: 600; color: var(--ink); }
+.diff-own { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; }
+.diff-btn {
+  border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; border-radius: var(--radius);
+  padding: .2em .6em; cursor: pointer; transition: border-color .15s, color .15s;
+}
+.diff-btn:hover { border-color: var(--ink); color: var(--ink); }
+.diff-btn[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background: var(--paper); font-weight: 600; }
+.diff-own .linkbtn { margin-left: .3rem; }
 .tetel-panel .reviews { color: var(--muted); font-size: var(--fs-meta); margin-left: .3rem; }
 .resume {
   margin-top: 1rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
@@ -428,3 +448,4 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 }
 @media (max-width: 420px) { .rate .btn { padding-inline: .5em; } }
 .drill-done { max-width: var(--maxw); }
+@media (max-width: 560px) { .diff-btn { padding: .45em .8em; } .diff-own .linkbtn { padding: .45em 0; } }
