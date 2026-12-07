@@ -10,11 +10,14 @@
   const STATUS_KEYS = new Set(Object.keys(STATUS));
   const num = (x) => (Number.isFinite(x) && x >= 0 ? x : 0);
   const SLUG_RE = /^[a-z0-9-]{1,40}$/;
+  const DIFF_VALS = new Set(["easy", "mid", "hard"]);
+  const DIFF_LABEL = { hard: "nehéz", mid: "közepes", easy: "könnyebb" };
+  const DIFF_ORDER = { hard: 0, mid: 1, easy: 2 };
 
   // ---------------- állapot ----------------
   // state = { v:1, items: { slug: { status, reviews, lastReview, t, pos:{i,o,pct}, posAt } }, last: { slug, at },
   //           draws: [ { at, r: [ { s: slug, v: "ok"|"part"|"no" }, … ] }, … ] }  (tételhúzások eredménye)
-  function emptyState() { return { v: 1, items: {}, last: null, draws: [] }; }
+  function emptyState() { return { v: 1, items: {}, last: null, draws: [], diff: {} }; }
   const DRAW_VALS = new Set(["ok", "part", "no"]);
   const MAX_DRAWS = 40;
 
@@ -61,6 +64,7 @@
     }
     if (s.last && typeof s.last === "object" && SLUG_RE.test(s.last.slug)) out.last = { slug: s.last.slug, at: num(s.last.at) };
     out.draws = sanitizeDraws(s.draws);
+    out.diff = sanitizeDiff(s.diff);
     return out;
   }
   function sanitizeDraws(ds) {
@@ -71,6 +75,23 @@
       const r = d.r.slice(0, 2).filter((x) => x && SLUG_RE.test(x.s) && DRAW_VALS.has(x.v)).map((x) => ({ s: x.s, v: x.v }));
       if (r.length) out.push({ at: num(d.at), r });
     }
+    return out;
+  }
+
+  // saját nehézség-felülírás: { slug: { v: "easy"|"mid"|"hard"|null, at } }; v=null: vissza a becslésre.
+  // Külön mező, hogy a haladás időbélyegét (t) ne mozdítsa; összefésüléskor a frissebb nyer.
+  function sanitizeDiff(d) {
+    const out = {};
+    if (!d || typeof d !== "object") return out;
+    for (const [slug, x] of Object.entries(d).slice(0, 200)) {
+      if (!SLUG_RE.test(slug) || !x || typeof x !== "object" || !num(x.at)) continue;
+      out[slug] = { v: DIFF_VALS.has(x.v) ? x.v : null, at: num(x.at) };
+    }
+    return out;
+  }
+  function mergeDiff(a, b) {
+    const out = Object.assign({}, a || {});
+    for (const [s, y] of Object.entries(b || {})) if (!out[s] || y.at > out[s].at) out[s] = y;
     return out;
   }
   // húzások összefésülése: időbélyeg szerint egyesítve, a legutóbbi MAX_DRAWS marad
@@ -98,6 +119,7 @@
     const la = a.last, lb = b.last;
     out.last = !la ? lb || null : !lb ? la : (lb.at > la.at ? lb : la);
     out.draws = mergeDraws(a.draws, b.draws);
+    out.diff = mergeDiff(a.diff, b.diff);
     return out;
   }
 
@@ -261,6 +283,42 @@
     });
   }
 
+  // ---------------- nehézség ----------------
+  // a becslés a buildből jön (rangsor + sáv), a saját besorolás a state.diff-ben van
+  function ownDiff(slug) { const x = (state.diff || {})[slug]; return x && x.v ? x.v : null; }
+  function setOwnDiff(slug, v) {
+    state.diff = Object.assign({}, state.diff, { [slug]: { v: v || null, at: Date.now() } });
+    save();
+  }
+  function renderDiffLine(slug) {
+    const el = document.querySelector("[data-diff-line]");
+    if (!el) return;
+    const { diffTier: est, diffRank: rank, diffOf: of } = document.body.dataset;
+    const own = ownDiff(slug);
+    const estTxt = `a ${of}-ból ${rank}.`;
+    el.innerHTML =
+      `<span class="diff-est">Nehézség: <b>${DIFF_LABEL[own || est]}</b> · ` +
+      (own ? `saját besorolás (becslés: ${DIFF_LABEL[est]}, ${estTxt})` : `becslés, ${estTxt}`) + `</span>` +
+      `<span class="diff-own" role="group" aria-label="Szerinted milyen nehéz?">Szerinted:` +
+      ["easy", "mid", "hard"].map((k) =>
+        `<button type="button" class="diff-btn" data-diff-set="${k}" aria-pressed="${own === k}">${DIFF_LABEL[k]}</button>`).join("") +
+      (own ? `<button type="button" class="linkbtn" data-diff-set="">vissza a becslésre</button>` : "") +
+      `</span>`;
+    el.onclick = (ev) => {
+      const b = ev.target.closest("[data-diff-set]");
+      if (!b) return;
+      const prev = (state.diff || {})[slug];
+      const v = b.dataset.diffSet || null;
+      if (v === own) return;
+      setOwnDiff(slug, v);
+      renderDiffLine(slug);
+      toast(v ? `Saját besorolás: ${DIFF_LABEL[v]}` : "Visszaállítva a becslésre", () => {
+        setOwnDiff(slug, prev ? prev.v : null);
+        renderDiffLine(slug);
+      });
+    };
+  }
+
   // ---------------- tétel oldal ----------------
   function initTetel() {
     const slug = document.body.dataset.slug;
@@ -268,7 +326,8 @@
     // a keretezett tételpontok blokkjai külön számítanak, így a mentett pozíciók nem csúsznak el
     const blocks = () => content.querySelectorAll(":scope > :not(.pontok), :scope > .pontok > *");
     renderPanels(slug);
-    syncListeners.push(() => renderPanels(slug));
+    renderDiffLine(slug);
+    syncListeners.push(() => { renderPanels(slug); renderDiffLine(slug); });
 
     state.last = { slug, at: Date.now() };
     save({ sync: false });
@@ -433,6 +492,22 @@
     const list = await tetelek();
     const bySlug = Object.fromEntries(list.map((t) => [t.slug, t]));
     let filter = "all";
+    const LS_SORT = "zv.sort";
+    let sort = localStorage.getItem(LS_SORT) === "diff" ? "diff" : "code";
+    document.querySelectorAll(".list > .item").forEach((li, i) => { li.dataset.idx = i; });
+    const effDiff = (li) => ownDiff(li.dataset.slug) || li.dataset.tier;
+    // sorrend: tételszám szerint, vagy részenként (I./II.) a nehezebbtől a könnyebbig; a saját besorolás számít
+    function applySort() {
+      document.querySelectorAll(".list").forEach((ul) => {
+        const lis = [...ul.children];
+        const key = (li) => sort === "diff" && li.dataset.slug
+          ? [DIFF_ORDER[effDiff(li)], +li.dataset.rank]
+          : [sort === "diff" ? 9 : 0, +li.dataset.idx];
+        lis.sort((x, y) => { const a = key(x), b = key(y); return a[0] - b[0] || a[1] - b[1]; });
+        lis.forEach((li) => ul.appendChild(li));
+      });
+      document.querySelectorAll(".sort-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sort === sort)));
+    }
 
     function renderCountdown() {
       const box = document.getElementById("countdown");
@@ -473,12 +548,15 @@
         else if (it.status !== "new") parts.push("Még nem ismételted");
         if (started(it)) parts.push(`${it.pos.pct}%-nál tartasz`);
         li.querySelector("[data-meta]").textContent = parts.join(" · ");
+        const own = ownDiff(li.dataset.slug);
+        li.querySelector("[data-diff]").textContent = DIFF_LABEL[effDiff(li)] + (own ? " (saját)" : "");
         // a vékony csík csak a félbehagyott, még nem olvasott tételeknél látszik: mennyit olvastál belőle
         const isStarted = started(it);
         li.classList.toggle("started", isStarted);
         li.querySelector("[data-prog]").style.width = (isStarted ? it.pos.pct : 0) + "%";
       });
-      document.querySelectorAll(".item.missing").forEach((li) => li.classList.toggle("hidden", filter !== "all"));
+      document.querySelectorAll(".item.missing").forEach((li) => li.classList.toggle("hidden", filter !== "all" || sort === "diff"));
+      applySort();
       // szűréskor ne maradjon üres részcím
       document.querySelectorAll(".part-sec").forEach((sec) => { sec.hidden = !sec.querySelector(".item:not(.hidden)"); });
       document.getElementById("filter-empty").hidden = !!document.querySelector(".part-sec:not([hidden])");
@@ -523,6 +601,13 @@
       } else cont.hidden = true;
     }
 
+    document.querySelector(".sorter").addEventListener("click", (e) => {
+      const b = e.target.closest(".sort-btn");
+      if (!b || b.dataset.sort === sort) return;
+      sort = b.dataset.sort;
+      localStorage.setItem(LS_SORT, sort);
+      render();
+    });
     document.querySelector(".filters").addEventListener("click", (e) => {
       const b = e.target.closest(".chip");
       if (!b) return;

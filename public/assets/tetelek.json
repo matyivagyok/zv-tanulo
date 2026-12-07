@@ -7,7 +7,12 @@
   "points": [
    "Diszkrét és folytonos valószínűségi eloszlás fogalma",
    "Nevezetes eloszlások: binomiális, Poisson, egyenletes, exponenciális, normális"
-  ]
+  ],
+  "diff": {
+   "rank": 23,
+   "tier": "easy",
+   "score": -1.085
+  }
  },
  {
   "code": "I-1.2",
@@ -19,7 +24,12 @@
    "Absztrakció, absztrakt adatszerkezetek.",
    "Elemi adatszerkezetek: lista, verem, sor, halmaz, multihalmaz, tömb",
    "Fák ábrázolása, bejárások, keresés, beszúrás, törlés"
-  ]
+  ],
+  "diff": {
+   "rank": 3,
+   "tier": "hard",
+   "score": 0.727
+  }
  },
  {
   "code": "I-2.1",
@@ -30,7 +40,12 @@
    "Valószínűség fogalma, kiszámításának kombinatorikus módszerei; Permutációk, variációk, kombinációk",
    "Feltételes valószínűség, függetlenség",
    "Bayes formula"
-  ]
+  ],
+  "diff": {
+   "rank": 17,
+   "tier": "mid",
+   "score": -0.415
+  }
  },
  {
   "code": "I-2.2",
@@ -43,7 +58,12 @@
    "Keresések lineáris és log lépésszámal.",
    "Táblázatok, hash függvények, hash táblák",
    "Gráfok, szélességi és mélységi bejárás"
-  ]
+  ],
+  "diff": {
+   "rank": 6,
+   "tier": "hard",
+   "score": 0.528
+  }
  },
  {
   "code": "I-3.1",
@@ -54,7 +74,12 @@
    "Függvények szélsőértéke",
    "Függvényvizsgálat",
    "Legkisebb négyzetek módszere"
-  ]
+  ],
+  "diff": {
+   "rank": 8,
+   "tier": "hard",
+   "score": 0.375
+  }
  },
  {
   "code": "I-3.2",
@@ -69,7 +94,12 @@
    "Törvény, ellentmondás, ekvivalencia, következmény",
    "Normálformák, prenex formulák",
    "Logikai kalkulusok"
-  ]
+  ],
+  "diff": {
+   "rank": 12,
+   "tier": "mid",
+   "score": -0.109
+  }
  },
  {
   "code": "I-4.1",
@@ -78,7 +108,12 @@
   "part": "I",
   "points": [
    "Függvények, görbék, felületek leírása, számítógépes ábrázolása"
-  ]
+  ],
+  "diff": {
+   "rank": 15,
+   "tier": "mid",
+   "score": -0.174
+  }
  },
  {
   "code": "I-4.2",
@@ -89,7 +124,12 @@
    "Problémák reprezentálása állapottérben",
    "A megoldás keresése visszalépéssel",
    "Szisztematikus és heurisztikus fa- és gráfkereső eljárások"
-  ]
+  ],
+  "diff": {
+   "rank": 16,
+   "tier": "mid",
+   "score": -0.208
+  }
  },
  {
   "code": "I-5.1",
@@ -101,7 +141,12 @@
    "Speciális mátrixok, inverz",
    "Mátrix, mint lineáris transzformáció",
    "Sajátérték, sajátvektor"
-  ]
+  ],
+  "diff": {
+   "rank": 11,
+   "tier": "mid",
+   "score": 0.1
+  }
  },
  {
   "code": "I-5.2",
@@ -114,7 +159,12 @@
    "TD (temporal difference) alapon hasznosságot tanuló ágens",
    "Aktív megerősítéses tanuló ágens, exploration-exploitation módszere",
    "Q-tanuló ágens"
-  ]
+  ],
+  "diff": {
+   "rank": 13,
+   "tier": "mid",
+   "score": -0.155
+  }
  },
  {
   "code": "I-6.2",
@@ -126,7 +176,12 @@
    "Reguláris nyelvek",
    "Környezetfüggetlen grammatikák és környezetfüggetlen nyelvek",
    "Veremautomaták"
-  ]
+  ],
+  "diff": {
+   "rank": 10,
+   "tier": "mid",
+   "score": 0.123
+  }
  },
  {
   "code": "I-7.1",
@@ -135,7 +190,12 @@
   "part": "I",
   "points": [
    "Lineáris egyenletrendszer fogalma, megoldása Gauss eliminációval"
-  ]
+  ],
+  "diff": {
+   "rank": 22,
+   "tier": "easy",
+   "score": -0.838
+  }
  },
  {
   "code": "I-7.2",
@@ -147,7 +207,12 @@
    "Rekurzív és rekurzívan felsorolható nyelvek",
    "Generatív grammatikák, nevezetes nyelvosztályok",
    "Chomsky-hierarchia"
-  ]
+  ],
+  "diff": {
+   "rank": 19,
+   "tier": "easy",
+   "score": -0.668
+  }
  },
  {
   "code": "I-8.1",
@@ -159,7 +224,12 @@
    "Átlag, szórás",
    "Konfidenciaintervallumok",
    "U-próba"
-  ]
+  ],
+  "diff": {
+   "rank": 14,
+   "tier": "mid",
+   "score": -0.17
+  }
  },
  {
   "code": "I-8.2",
@@ -172,7 +242,12 @@
    "AES és RSA",
    "Kártékony programok, osztályozásuk terjedési mód és büntető rutin szerint",
    "Fizikai védelem"
-  ]
+  ],
+  "diff": {
+   "rank": 2,
+   "tier": "hard",
+   "score": 0.752
+  }
  },
  {
   "code": "II-1",
@@ -186,7 +261,12 @@
    "Funkcionális függés fogalma",
    "Koncepcionális adatbázis-tervezés, ER modell leképezése relációs modellre",
    "SQL elemei: DDL, DML, DCL, egyszerű lekérdezés, táblák összekapcsolása"
-  ]
+  ],
+  "diff": {
+   "rank": 1,
+   "tier": "hard",
+   "score": 1.232
+  }
  },
  {
   "code": "II-2",
@@ -199,7 +279,12 @@
    "Programegységek, paraméterátadás, blokk",
    "Hatáskörkezelés, láthatóság",
    "Absztrakt adattípus, kivételkezelés"
-  ]
+  ],
+  "diff": {
+   "rank": 18,
+   "tier": "easy",
+   "score": -0.613
+  }
  },
  {
   "code": "II-3",
@@ -214,7 +299,12 @@
    "A bezárási eszközrendszer",
    "Absztrakt osztályok és interfészek",
    "Típustagok"
-  ]
+  ],
+  "diff": {
+   "rank": 21,
+   "tier": "easy",
+   "score": -0.725
+  }
  },
  {
   "code": "II-4",
@@ -227,7 +317,12 @@
    "Speciális fájlok UNIX alatt",
    "Átirányítás, csővezeték(behugyozok), folyamatkezelés",
    "Jelzések, szignálok, ütemezett végrehajtás"
-  ]
+  ],
+  "diff": {
+   "rank": 9,
+   "tier": "mid",
+   "score": 0.304
+  }
  },
  {
   "code": "II-5",
@@ -243,7 +338,12 @@
    "Tervezési minták",
    "Szabad és nem szabad szoftverek",
    "Szoftverlicenszek, szabad és nyílt licenszek"
-  ]
+  ],
+  "diff": {
+   "rank": 4,
+   "tier": "hard",
+   "score": 0.674
+  }
  },
  {
   "code": "II-6",
@@ -254,7 +354,12 @@
    "Hagyományos szoftverfejlesztési módszertanok: Vízesés modell, V-modell, Spirális fejlesztési modell, prototípus alapú fejlesztés",
    "Iteratív és inkrementális módszertanok, gyors alkalmazásfejlesztés",
    "Agilis szoftverfejlesztési módszertanok, SCRUM"
-  ]
+  ],
+  "diff": {
+   "rank": 20,
+   "tier": "easy",
+   "score": -0.702
+  }
  },
  {
   "code": "II-7",
@@ -268,7 +373,12 @@
    "Sütik, A web jelölőnyelvei: XML / HTML dokumentumok felépítése",
    "Stíluslap(XDDDD) nyelvek",
    "JSON"
-  ]
+  ],
+  "diff": {
+   "rank": 7,
+   "tier": "hard",
+   "score": 0.402
+  }
  },
  {
   "code": "II-8",
@@ -281,6 +391,11 @@
    "IP technológia címzési rendszere és vezérelve",
    "Forgalomirányítás elve és az útválasztási kategóriák jellemzése",
    "TCP és UDP mechanizmusok"
-  ]
+  ],
+  "diff": {
+   "rank": 5,
+   "tier": "hard",
+   "score": 0.643
+  }
  }
 ]

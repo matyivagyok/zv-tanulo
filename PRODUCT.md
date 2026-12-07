@@ -33,6 +33,7 @@ Ez nem általános jegyzetoldal vagy flashcard-app, hanem egy konkrét vizsga ko
 - Haladás localStorage-ban, opcionális szinkronkóddal több eszköz között (Cloudflare Worker + KV, regisztráció nélkül).
 - Statikus oldal: `public/`, a tartalom `content/tetelek/*.docx`-ből generálódik (`scripts/build_content.py`, pandoc, képletek MathML-ként, képek, táblázatok).
 - A tételek szövege a jegyzetből változatlan; nem írjuk át, nem javítjuk, a jegyzet vicces megjegyzései is maradnak.
+- Nehézségi becslés tételenként (nehéz / közepes / könnyebb, a jegyzet terjedelméből, képleteiből, fogalomsűrűségéből és tételpontjaiból), tételenként felülírható; csak címke és rendezés, az ajánlást nem befolyásolja.
 - Sötét mód és mobilnézet követelmény.
 - Kártyás (flashcard) ismétlés későbbre halasztva, nincs döntés.
 

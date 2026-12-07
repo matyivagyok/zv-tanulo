@@ -28,9 +28,51 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "13"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "14"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
+
+# ---------- nehézségi becslés ----------
+# A jegyzet szövegéből számolt becslés, nem a tényleges nehézség. Négy mérőszám, mindegyik a
+# 23 tétel átlagához viszonyítva (z-pontszám), súlyozva összeadva. A sávok a rangsorból jönnek.
+DIFF_WEIGHTS = {"vol": .40, "form": .25, "conc": .20, "pts": .15}
+WORDS_PER_SQIN = 7   # a beillesztett diaképek többnyire szöveges diák: kb. 7 szó négyzethüvelykenként
+FORMULAS_PER_IMG = 3  # a matek tételeknél (I-x.1) a képletek nagy része diaképeken van
+DIFF_TIERS = [("hard", 8), ("mid", 17), ("easy", 10**9)]  # rangsorhely-határok: 1–8, 9–17, 18–
+
+
+def diff_metrics(code: str, body: str, npoints: int) -> dict:
+    nomath = re.sub(r"<math.*?</math>", " ", body, flags=re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", nomath))
+    words = len(re.findall(r"\w+", text))
+    img_area = sum(float(w) * float(h) for w, h in re.findall(r"width:([\d.]+)in;height:([\d.]+)in", body))
+    imgs = len(re.findall(r"<img", body))
+    maths = len(re.findall(r"<math", body)) + len(re.findall(r'<math[^>]*display="block"', body))
+    if re.fullmatch(r"I-\d\.1", code):
+        maths += FORMULAS_PER_IMG * imgs
+    heads = len(re.findall(r"<h[2-6]", body))
+    strong = len(re.findall(r"<strong", body))
+    return {"vol": words + WORDS_PER_SQIN * img_area, "form": maths, "conc": heads + strong / 2, "pts": npoints}
+
+
+def rank_difficulty(metrics: dict[str, dict]) -> dict[str, dict]:
+    import statistics as st
+    codes = list(metrics)
+    score = dict.fromkeys(codes, 0.0)
+    for k, w in DIFF_WEIGHTS.items():
+        vals = [metrics[c][k] for c in codes]
+        m, sd = st.mean(vals), st.pstdev(vals) or 1
+        for c in codes:
+            score[c] += w * (metrics[c][k] - m) / sd
+    order = sorted(codes, key=lambda c: -score[c])
+    out = {}
+    for i, c in enumerate(order, 1):
+        tier = next(t for t, lim in DIFF_TIERS if i <= lim)
+        out[c] = {"rank": i, "tier": tier, "score": round(score[c], 3)}
+    return out
+
+
+DIFF_LABEL = {"hard": "nehéz", "mid": "közepes", "easy": "könnyebb"}
 
 
 def slugify(code: str) -> str:
@@ -141,9 +183,15 @@ def main() -> int:
     if tdir.exists():
         shutil.rmtree(tdir)
 
+    bodies = {t["code"]: convert(t["src"], tdir / t["slug"]) for t in tetelek}
+    diffs = rank_difficulty({t["code"]: diff_metrics(t["code"], bodies[t["code"]], len(t["points"])) for t in tetelek})
+    for t in tetelek:
+        t["diff"] = diffs[t["code"]]
+
     for i, t in enumerate(tetelek):
         outdir = tdir / t["slug"]
-        body = convert(t["src"], outdir)
+        body = bodies[t["code"]]
+        d = t["diff"]
         toc = build_toc(body)
         prev_t = tetelek[i - 1] if i > 0 else None
         next_t = tetelek[i + 1] if i + 1 < len(tetelek) else None
@@ -175,6 +223,7 @@ def main() -> int:
       <p class="part">{PARTS[t["part"]]}</p>
       <h1 class="tetel-title">{html.escape(t["code"])} {html.escape(t["name"])}</h1>
       <div class="tetel-panel" data-tetel-panel></div>
+      <div class="diff-line" data-diff-line><span class="diff-est">Nehézség: <b>{DIFF_LABEL[d["tier"]]}</b> · becslés, a {len(tetelek)}-ból {d["rank"]}.</span></div>
       <div class="resume" id="resume" hidden>
         <span>Legutóbb itt tartottál.</span>
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
@@ -194,12 +243,13 @@ def main() -> int:
 """
         (outdir / "index.html").write_text(
             page(f'{t["code"]} {t["name"]} – ZV tanuló', content, root="../../",
-                 body_attrs=f' data-page="tetel" data-slug="{t["slug"]}"'),
+                 body_attrs=(f' data-page="tetel" data-slug="{t["slug"]}"'
+                            f' data-diff-tier="{d["tier"]}" data-diff-rank="{d["rank"]}" data-diff-of="{len(tetelek)}"')),
             encoding="utf-8",
         )
         print(f"  {t['code']:8} -> t/{t['slug']}/  ({len(toc)} fejezet)")
 
-    data = [{k: t[k] for k in ("code", "name", "slug", "part", "points")} for t in tetelek]
+    data = [{k: t[k] for k in ("code", "name", "slug", "part", "points", "diff")} for t in tetelek]
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "tetelek.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -209,10 +259,11 @@ def main() -> int:
         items = []
         for t in (x for x in tetelek if x["part"] == part):
             pts = "".join(f"<li>{html.escape(p)}</li>" for p in t["points"])
-            items.append(f"""<li class="item" data-slug="{t["slug"]}">
+            d = t["diff"]
+            items.append(f"""<li class="item" data-slug="{t["slug"]}" data-rank="{d["rank"]}" data-tier="{d["tier"]}">
   <div class="item-top">
     <a class="item-link" href="t/{t["slug"]}/"><span class="code">{html.escape(t["code"])}</span> <span class="name">{html.escape(t["name"])}</span></a>
-    <span class="lvl-pill" data-pill></span>
+    <span class="item-side"><span class="lvl-pill" data-pill></span><span class="diff" data-diff>{DIFF_LABEL[d["tier"]]}</span></span>
   </div>
   <div class="item-meta" data-meta></div>
   <div class="item-prog" aria-hidden="true"><i data-prog></i></div>
@@ -268,16 +319,24 @@ def main() -> int:
         <li>Az ismétléseket („＋ Átismételtem”) külön számolja, naponta legfeljebb egyet, és a tétel mellett látod, hányszor és mikor ismételted. Ha belekezdtél (legalább 10%-ig olvastad), de még nem a végéig, azt is látod, hány százaléknál tartasz.</li>
         <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán ami a legutóbbi húzáson nem ment jól, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
         <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: húz egy tételt az I. és egyet a II. részből, egy órád van papírra leírni őket, aztán a jegyzettel összeveted. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és az ajánlás előreveszi.</li>
+        <li>A <b>nehézség</b> (nehéz, közepes, könnyebb) becslés a jegyzet alapján: mennyi a szöveg (a beillesztett diákkal együtt), hány képlet van benne, milyen sűrűn jönnek a fogalmak, és hány tételpontot kell lefedni. A rangsor első 8 tétele nehéz, az utolsó 6 könnyebb. A képek tartalmát és a bizonyítások nehézségét nem érzékeli, ezért a tétel oldalán felülírhatod a saját érzésed szerint. Az ajánlást nem befolyásolja.</li>
         <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
         <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
       </ul>
     </details>
   </section>
+  <div class="listbar">
   <div class="filters" role="group" aria-label="Szűrés">
     <button type="button" class="chip active" data-filter="all" aria-pressed="true">Mind <b>{len(tetelek)}</b></button>
     <button type="button" class="chip" data-filter="new" data-level="0" aria-pressed="false"><span class="dot"></span>Nem olvastam <b></b></button>
     <button type="button" class="chip" data-filter="read" data-level="2" aria-pressed="false"><span class="dot"></span>Olvastam <b></b></button>
     <button type="button" class="chip" data-filter="known" data-level="4" aria-pressed="false"><span class="dot"></span>Tudom <b></b></button>
+  </div>
+  <div class="sorter" role="group" aria-label="Sorrend">
+    <span>Sorrend:</span>
+    <button type="button" class="sort-btn" data-sort="code" aria-pressed="true">tételszám</button>
+    <button type="button" class="sort-btn" data-sort="diff" aria-pressed="false">nehézség</button>
+  </div>
   </div>
   {"".join(sections)}
   <p class="filter-empty" id="filter-empty" hidden>Ebben az állapotban most nincs tétel.</p>
