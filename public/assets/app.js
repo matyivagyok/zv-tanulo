@@ -77,7 +77,7 @@
     const out = [];
     for (const d of ds.slice(-MAX_DRAWS * 2)) {
       if (!d || typeof d !== "object" || !num(d.at) || !Array.isArray(d.r)) continue;
-      const r = d.r.slice(0, 2).filter((x) => x && SLUG_RE.test(x.s) && DRAW_VALS.has(x.v)).map((x) => ({ s: x.s, v: x.v }));
+      const r = d.r.slice(0, 3).filter((x) => x && SLUG_RE.test(x.s) && DRAW_VALS.has(x.v)).map((x) => ({ s: x.s, v: x.v }));
       if (r.length) out.push({ at: num(d.at), r });
     }
     return out;
@@ -131,7 +131,8 @@
   // húzások összefésülése: időbélyeg szerint egyesítve, a legutóbbi MAX_DRAWS marad
   function mergeDraws(a, b) {
     const by = new Map();
-    for (const d of [...(a || []), ...(b || [])]) by.set(d.at, d);
+    // ugyanannál az időpontnál a teljesebb eredmény marad (egy régi, kétsoros kliens ne vágja le a harmadik tételt)
+    for (const d of [...(a || []), ...(b || [])]) { const x = by.get(d.at); if (!x || d.r.length >= x.r.length) by.set(d.at, d); }
     return [...by.values()].sort((x, y) => x.at - y.at).slice(-MAX_DRAWS);
   }
 
@@ -745,7 +746,7 @@
       let html = rows.map(rowHTML).join("");
       if (drillRow) {
         const why = drewToday ? "ma már húztál" : drillRun ? "folyamatban van, ott folytathatod, ahol abbahagytad"
-          : "két tétel, egy óra, ahogy a vizsgán · nem számít bele a napi adagba";
+          : "két lap, egy óra, ahogy a vizsgán · nem számít bele a napi adagba";
         html += `<li class="plan-row drill${drewToday ? " done" : ""}${curIsDrill ? " current" : ""}">` +
           `<span class="plan-ring" aria-hidden="true"></span>` +
           `<div class="plan-body"><a class="plan-link" href="huzas/">Tételhúzás</a><p class="plan-why">${drewToday ? '<span class="sr-only">Kész. </span>' : ""}${why}</p></div>` +
@@ -996,7 +997,7 @@
   function loadDrill() {
     try {
       const d = JSON.parse(localStorage.getItem(LS_DRILL));
-      if (d && Array.isArray(d.slugs) && d.slugs.length === 2 && d.slugs.every((x) => SLUG_RE.test(x))) {
+      if (d && Array.isArray(d.slugs) && d.slugs.length >= 2 && d.slugs.length <= 3 && d.slugs.every((x) => SLUG_RE.test(x))) {
         d.ratings = d.ratings && typeof d.ratings === "object" ? d.ratings : {};
         return d;
       }
@@ -1028,7 +1029,7 @@
       line.textContent = "Gyakorold a vizsgát";
       go.textContent = "Tételhúzás";
       go.classList.remove("primary");
-      note.textContent = "Egy tétel az I. részből, egy a II. részből. Egy órád van papírra leírni őket, aztán összeveted a jegyzettel.";
+      note.textContent = "Egy lap az I. részből (rajta két tétel, pl. I-3.1 és I-3.2), egy tétel a II. részből. Egy órád van papírra leírni őket, aztán összeveted a jegyzettel.";
     }
   }
 
@@ -1041,25 +1042,41 @@
     if (d && !d.slugs.every((s) => bySlug[s])) { d = null; saveDrill(null); }
     let tick;
 
+    // Lapok, mint a vizsgán: az I. részben a tétel két fele egy lapon (I-3 → I-3.1 + I-3.2), a II. részben egy tétel egy lap.
+    // Az I-6-os lap is jöhet: az I-6.1 nincs a jegyzetben, azt a cetli jelzi, és csak az I-6.2-t értékeled.
+    const cardOf = (t) => (t.part === "I" ? t.code.replace(/\.\d+$/, "") : t.code);
     function draw() {
-      const pick = (part) => { const xs = list.filter((t) => t.part === part); return xs[Math.floor(Math.random() * xs.length)].slug; };
-      d = { slugs: [pick("I"), pick("II")], drawnAt: Date.now(), runFrom: Date.now(), acc: 0, phase: "slip", ratings: {} };
+      const rnd = (xs) => xs[Math.floor(Math.random() * xs.length)];
+      const card = rnd([...new Set(list.filter((t) => t.part === "I").map(cardOf))]);
+      const halves = list.filter((t) => t.part === "I" && cardOf(t) === card).map((t) => t.slug);
+      const two = rnd(list.filter((t) => t.part === "II")).slug;
+      d = { slugs: [...halves, two], drawnAt: Date.now(), runFrom: Date.now(), acc: 0, phase: "slip", ratings: {} };
       saveDrill(d);
       render();
       scrollTo({ top: 0 });
     }
+    // a húzott tételek lapokba rendezve: [{ card, part, ts }]
+    function cards() {
+      const out = [];
+      for (const s of d.slugs) {
+        const t = bySlug[s], c = cardOf(t);
+        const g = out.find((x) => x.card === c);
+        if (g) g.ts.push(t); else out.push({ card: c, part: t.part, ts: [t] });
+      }
+      return out;
+    }
 
-    function slipHTML(t, i) {
+    function partHTML(t) {
       const pts = t.points.map((p) => `<li>${esc(p)}</li>`).join("");
       const it = item(t.slug);
       const check = d.phase === "check";
       const rate = check
         ? `<div class="rate" role="group" aria-label="Hogyan ment: ${esc(t.code)}">` +
           Object.entries(VERDICT).map(([k, label]) =>
-            `<button type="button" class="btn v-${k}" data-rate="${k}" data-i="${i}" data-level="${VERDICT_LEVEL[k]}" aria-pressed="${d.ratings[t.slug] === k}">${label}</button>`).join("") +
+            `<button type="button" class="btn v-${k}" data-rate="${k}" data-s="${t.slug}" data-level="${VERDICT_LEVEL[k]}" aria-pressed="${d.ratings[t.slug] === k}">${label}</button>`).join("") +
           `</div>`
         : "";
-      return `<article class="slip">
+      return `<section class="slip-part">
         <h2><span class="code">${esc(t.code)}</span> ${esc(t.name)}</h2>
         <ul class="slip-pts">${pts}</ul>
         ${check ? `<div class="slip-check">
@@ -1067,7 +1084,20 @@
           <span class="slip-state">Most: ${STATUS[it.status]}</span>
           ${rate}
         </div>` : ""}
-      </article>`;
+      </section>`;
+    }
+    function slipHTML(g) {
+      let parts;
+      if (g.part === "I") {
+        parts = [1, 2].map((n) => {
+          const code = `${g.card}.${n}`;
+          const t = g.ts.find((x) => x.code === code);
+          return t ? partHTML(t)
+            : `<section class="slip-part slip-missing"><h2><span class="code">${esc(code)}</span> <span class="slip-none">nincs a jegyzetben</span></h2>` +
+              `<p class="slip-note">A vizsgán ez is a lapon lenne, de a jegyzetből hiányzik, ezért most csak a másik felét írod le és értékeled.</p></section>`;
+        }).join("");
+      } else parts = g.ts.map(partHTML).join("");
+      return `<article class="slip"><p class="slip-head">${g.part === "I" ? `I. rész · ${esc(g.card.slice(2))}. lap` : "II. rész"}</p>${parts}</article>`;
     }
 
     function renderClock() {
@@ -1110,7 +1140,7 @@
       $("d-run").hidden = !d;
       renderHist();
       if (!d) { document.title = "Tételhúzás – ZV tanuló"; return; }
-      $("d-slips").innerHTML = d.slugs.map((s, i) => slipHTML(bySlug[s], i)).join("");
+      $("d-slips").innerHTML = cards().map(slipHTML).join("");
       $("d-acts-slip").hidden = phase !== "slip";
       $("d-foot-slip").hidden = phase !== "slip";
       $("d-foot-check").hidden = phase !== "check";
@@ -1179,13 +1209,14 @@
     $("d-slips").onclick = (e) => {
       const b = e.target.closest("[data-rate]");
       if (!b) return;
-      const s = d.slugs[+b.dataset.i];
+      const s = b.dataset.s;
+      if (!d.slugs.includes(s)) return;
       d.ratings[s] = b.dataset.rate;
       saveDrill(d);
       render();
     };
     $("d-save").onclick = () => {
-      if (!d || !d.slugs.every((s) => d.ratings[s])) { toast("Előbb jelöld meg mindkét tételt"); return; }
+      if (!d || !d.slugs.every((s) => d.ratings[s])) { toast("Előbb jelöld meg mindegyik tételt"); return; }
       finish();
     };
     syncListeners.push((err) => { if (!err) renderHist(); });

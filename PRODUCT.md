@@ -10,7 +10,7 @@ web
 
 Elsősorban Matyi, aki a 2027. január 5-i informatikus záróvizsgára (ZV) készül. Az oldal nyilvános (zv.karancsi.eu), így évfolyamtársak is használhatják, és a ZV után Matyi valószínűleg továbbadja későbbi évfolyamoknak.
 
-A vizsga tételhúzós: két tételt kell húzni, és a húzott tételeket papírra kell kidolgozni, leírni. A tanulás célja tehát az, hogy minden tétel anyagát fejből, összefüggően le tudja írni. Telefonon és laptopon egyaránt tanul vele.
+A vizsga tételhúzós: két lapot kell húzni (egyet az I. részből, rajta a tétel két felével, pl. I-3.1 és I-3.2, és egyet a II. részből), és a húzott tételeket papírra kell kidolgozni, leírni. A tanulás célja tehát az, hogy minden tétel anyagát fejből, összefüggően le tudja írni. Telefonon és laptopon egyaránt tanul vele.
 
 ## Product Purpose
 
@@ -23,7 +23,7 @@ Ez nem általános jegyzetoldal vagy flashcard-app, hanem egy konkrét vizsga ko
 ## Operating Context
 
 - Tanulás laptopon (hosszabb olvasás) és telefonon (bármikor elővehető átnézés).
-- Vizsga: két tétel húzása, kidolgozás papíron. Hogy a két tétel a két blokkból (I. és II. rész) jön-e, nincs megerősítve.
+- Vizsga: két lap húzása, egy az I. részből (két féltétel, pl. I-3.1 + I-3.2) és egy a II. részből; kb. 1 óra a kidolgozásra papíron. (Matyi megerősítette, 2026-12-16.)
 - Tételstruktúra: I. rész 1.1–8.2 (x.1 matematika, x.2 elméleti informatika; az I-6.1 hiányzik a jegyzetből), II. rész 1–8 (adatbázisok, programozási nyelvek, OOP, operációs rendszerek, verziókezelés/tesztelés, módszertanok, web, hálózatok). Az „I./II. rész” elnevezés nem hivatalos, csak a két jegyzetblokkot különbözteti meg.
 - Ismétlés a vizsgáig egyre sűrűbben; a főoldalon visszaszámláló van a vizsga napjáig.
 
