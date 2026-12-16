@@ -17,9 +17,13 @@
   // ---------------- állapot ----------------
   // state = { v:1, items: { slug: { status, reviews, lastReview, t, pos:{i,o,pct}, posAt } }, last: { slug, at },
   //           draws: [ { at, r: [ { s: slug, v: "ok"|"part"|"no" }, … ] }, … ] }  (tételhúzások eredménye)
-  function emptyState() { return { v: 1, items: {}, last: null, draws: [], diff: {} }; }
+  //           plan: { cap, capAt, day, madeAt, dr, list: [ { s, k, n?, v?, x?, h? } ] }  (napi terv, lásd lent)
+  function emptyState() { return { v: 1, items: {}, last: null, draws: [], diff: {}, plan: null }; }
   const DRAW_VALS = new Set(["ok", "part", "no"]);
   const MAX_DRAWS = 40;
+  // a napi terv sorainak fajtái (lásd sanitizePlan); a load() előtt kell, hogy legyenek
+  const PLAN_KINDS = new Set(["resume", "miss", "rev", "new", "weak"]);
+  const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
   function load() {
     try {
@@ -65,6 +69,7 @@
     if (s.last && typeof s.last === "object" && SLUG_RE.test(s.last.slug)) out.last = { slug: s.last.slug, at: num(s.last.at) };
     out.draws = sanitizeDraws(s.draws);
     out.diff = sanitizeDiff(s.diff);
+    out.plan = sanitizePlan(s.plan);
     return out;
   }
   function sanitizeDraws(ds) {
@@ -94,6 +99,35 @@
     for (const [s, y] of Object.entries(b || {})) if (!out[s] || y.at > out[s].at) out[s] = y;
     return out;
   }
+  // napi terv: a napi adag (cap) és a mai, nap elején rögzített lista. Ugyanez a logika fut a szerveren (lib/sync.js).
+  // A napi adag a frissebb capAt szerint, a lista a későbbi nap szerint nyer; ugyanarra a napra a korábban rögzített.
+  function sanitizePlan(p) {
+    if (!p || typeof p !== "object") return null;
+    const cap = Number.isInteger(p.cap) && p.cap >= 2 && p.cap <= 6 ? p.cap : 4;
+    const out = { cap, capAt: num(p.capAt), day: "", madeAt: 0, dr: false, list: [] };
+    if (typeof p.day === "string" && DAY_RE.test(p.day) && Array.isArray(p.list)) {
+      out.day = p.day;
+      out.madeAt = num(p.madeAt);
+      out.dr = p.dr === true;
+      for (const x of p.list.slice(0, 12)) {
+        if (!x || typeof x !== "object" || !SLUG_RE.test(x.s) || !PLAN_KINDS.has(x.k)) continue;
+        const y = { s: x.s, k: x.k };
+        if (Number.isInteger(x.n) && x.n >= 0 && x.n < 1000) y.n = x.n;
+        if (DRAW_VALS.has(x.v)) y.v = x.v;
+        if (x.x === 1) y.x = 1;
+        if (x.h === 1) y.h = 1;
+        out.list.push(y);
+      }
+    }
+    return out;
+  }
+  function mergePlan(a, b) {
+    if (!a) return b || null;
+    if (!b) return a;
+    const c = b.capAt > a.capAt ? b : a;
+    const d = !a.day ? b : !b.day ? a : a.day !== b.day ? (b.day > a.day ? b : a) : (b.madeAt && b.madeAt < a.madeAt ? b : a);
+    return { cap: c.cap, capAt: c.capAt, day: d.day, madeAt: d.madeAt, dr: d.dr, list: d.list };
+  }
   // húzások összefésülése: időbélyeg szerint egyesítve, a legutóbbi MAX_DRAWS marad
   function mergeDraws(a, b) {
     const by = new Map();
@@ -120,6 +154,7 @@
     out.last = !la ? lb || null : !lb ? la : (lb.at > la.at ? lb : la);
     out.draws = mergeDraws(a.draws, b.draws);
     out.diff = mergeDiff(a.diff, b.diff);
+    out.plan = mergePlan(a.plan, b.plan);
     return out;
   }
 
@@ -247,6 +282,13 @@
     }
   });
 
+  // halk jelzés a tétel oldalán, ha a tétel a mai tervben van
+  function planFlag(slug) {
+    const p = state.plan, today = todayNo();
+    if (!p || p.day !== dayKey(today) || !p.list.some((x) => x.s === slug)) return "";
+    return `<span class="plan-flag">${touchedOn(slug, today) ? "✓ kipipálva a mai tervben" : "a mai tervben van"}</span>`;
+  }
+
   // ---------------- tétel panel (állapot gombok + ismétlés) ----------------
   function renderPanels(slug, onChange) {
     const it = item(slug);
@@ -257,7 +299,8 @@
       (reviewedToday(it)
         ? `<button type="button" class="btn" data-review aria-disabled="true">✓ Ma átismételted</button>`
         : `<button type="button" class="btn" data-review>＋ Átismételtem</button>`) +
-      `<span class="reviews">${it.reviews ? `${it.reviews}× ismételve, utoljára ${relTime(it.lastReview)}` : "Még nem ismételted"}</span>`;
+      `<span class="reviews">${it.reviews ? `${it.reviews}× ismételve, utoljára ${relTime(it.lastReview)}` : "Még nem ismételted"}</span>` +
+      planFlag(slug);
     document.querySelectorAll("[data-tetel-panel]").forEach((p) => {
       p.innerHTML = html;
       p.onclick = (ev) => {
@@ -449,14 +492,157 @@
     if (document.readyState === "complete") start(); else addEventListener("load", start);
   }
 
+  // ---------------- napi terv ----------------
+  // Az esedékességet nem tároljuk: mindig az előzményekből (állapot, ismétlések, húzások) számoljuk.
+  // A mai lista a nap elején rögzül (state.plan), napközben csak pipálódik.
+  const LADDER = [1, 3, 6, 10]; // ismétlési időközök napban; a nehéz tétel egy lépéssel lassabban halad
+  const DEFAULT_CAP = 4;
+  const dayNo = (y, m, d) => Math.round(Date.UTC(y, m, d) / 86400000);
+  const dayOf = (ts) => { const x = new Date(ts); return dayNo(x.getFullYear(), x.getMonth(), x.getDate()); };
+  const todayNo = () => dayOf(Date.now());
+  const dayKey = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+  const dayDate = (n) => new Date(n * 86400000); // UTC éjfél: formázáskor timeZone: "UTC"
+  const EXAM_DAY = dayNo(EXAM.y, EXAM.m, EXAM.d);
+  const NEW_BY = EXAM_DAY - 6;      // dec. 30.: addig minden tételt elolvasol
+  const DRILL_DAILY = EXAM_DAY - 5; // dec. 31-től naponta húzás
+  const FINAL = EXAM_DAY - 2;       // jan. 3–4.: csak átfutás
+  const WEEKDAY_ON = ["vasárnap", "hétfőn", "kedden", "szerdán", "csütörtökön", "pénteken", "szombaton"];
+  const planCap = () => (state.plan && state.plan.cap) || DEFAULT_CAP;
+  const daysAgo = (n) => (n <= 0 ? "ma" : n === 1 ? "tegnap" : n + " napja");
+
+  function drewOn(slug, day) {
+    return (state.draws || []).some((d) => dayOf(d.at) === day && d.r.some((r) => r.s === slug));
+  }
+  // „érintés”: olvasottra/tudomra állítás, ismétlés vagy húzás az adott napon
+  function touchedOn(slug, day) {
+    const it = item(slug);
+    return (it.lastReview && dayOf(it.lastReview) === day) || (it.status !== "new" && it.t && dayOf(it.t) === day) || drewOn(slug, day);
+  }
+  function lastDrawDay(before) {
+    let x = null;
+    for (const d of state.draws || []) { const n = dayOf(d.at); if (n < before && (x === null || n > x)) x = n; }
+    return x;
+  }
+  const effHard = (t) => (ownDiff(t.slug) || t.diff.tier) === "hard";
+
+  // tételenkénti modell a mostani állapotból
+  function buildModel(list) {
+    const today = todayNo();
+    return list.map((t, i) => {
+      const it = item(t.slug);
+      let last = null;
+      const bump = (n) => { if (n !== null && (last === null || n > last)) last = n; };
+      if (it.lastReview) bump(dayOf(it.lastReview));
+      if (it.status !== "new" && it.t) bump(dayOf(it.t));
+      for (const d of state.draws || []) if (d.r.some((r) => r.s === t.slug)) bump(dayOf(d.at));
+      if (it.status !== "new" && last === null) last = today - 1;
+      const miss = drillMiss(t.slug);
+      return {
+        slug: t.slug, i, st: it.status, k: it.reviews || 0, last, hard: effHard(t),
+        miss: miss ? { day: dayOf(miss.at), v: miss.v } : null,
+        started: started(it), posAt: it.posAt || 0,
+      };
+    });
+  }
+  function dueDay(m) {
+    if (m.st === "new") return Infinity;
+    if (m.miss) return m.miss.day + (m.miss.v === "no" ? 1 : 2);
+    const step = m.hard ? Math.max(0, m.k - 1) : m.k;
+    const iv = Math.min(LADDER[Math.min(step, LADDER.length - 1)], Math.max(1, Math.floor((EXAM_DAY - m.last) / 2)));
+    return m.last + iv;
+  }
+  function touchModel(m, day) {
+    if (m.st === "new") { m.st = "read"; m.started = false; } else m.k++;
+    m.miss = null;
+    m.last = day;
+  }
+  // húzásnap: az első átolvasás alatt minden 3. nap (a legutóbbi húzástól), dec. 31-től naponta, jan. 3–4-én nincs
+  function isDrillDay(day, lastDraw) {
+    if (day >= FINAL) return false;
+    if (day >= DRILL_DAILY) return true;
+    return lastDraw === null ? (EXAM_DAY - day) % 3 === 0 : day >= lastDraw + 3;
+  }
+
+  // egy nap listája: félbehagyott → húzáson rosszul ment → lejárt ismétlés (a napi adagig) → új tételek kvótája
+  function buildDay(ms, day, cap) {
+    const out = [];
+    if (day >= EXAM_DAY) return { list: out, slipped: 0 };
+    if (day >= FINAL) {
+      const weak = ms.filter((m) => m.st !== "new" && (m.miss || m.st !== "known"))
+        .sort((a, b) => (!!b.miss - !!a.miss) || (a.miss && b.miss ? a.miss.day - b.miss.day : 0) || a.last - b.last || a.i - b.i);
+      for (const m of weak.slice(0, cap)) out.push(Object.assign({ s: m.slug, k: "weak" }, m.miss ? { v: m.miss.v } : {}));
+      return { list: out, slipped: Math.max(0, weak.length - cap) };
+    }
+    const res = ms.filter((m) => m.started && m.st === "new").sort((a, b) => b.posAt - a.posAt)[0];
+    const misses = ms.filter((m) => m.miss && m.st !== "new" && dueDay(m) <= day).sort((a, b) => a.miss.day - b.miss.day || a.i - b.i);
+    const revs = ms.filter((m) => !m.miss && m.st !== "new" && dueDay(m) <= day).sort((a, b) => dueDay(a) - dueDay(b) || a.i - b.i);
+    const prio = [
+      ...(res ? [{ s: res.slug, k: "resume" }] : []),
+      ...misses.map((m) => ({ s: m.slug, k: "miss", n: day - m.miss.day, v: m.miss.v })),
+      ...revs.map((m) => Object.assign({ s: m.slug, k: "rev", n: day - m.last }, m.k ? { x: 1 } : {})),
+    ];
+    out.push(...prio.slice(0, cap));
+    const fresh = ms.filter((m) => m.st === "new" && m !== res).sort((a, b) => a.i - b.i);
+    const left = fresh.length + (res ? 1 : 0);
+    const daysLeft = day <= NEW_BY ? NEW_BY - day + 1 : FINAL - day;
+    const quota = Math.max(0, Math.ceil(left / daysLeft) - (res ? 1 : 0));
+    let j = 0;
+    const addNew = () => { const m = fresh[j++]; out.push(Object.assign({ s: m.slug, k: "new" }, m.hard ? { h: 1 } : {})); };
+    while (j < fresh.length && j < quota) addNew();
+    while (j < fresh.length && out.length < cap) addNew(); // szabad helyre is jöhet új: előre dolgozol
+    return { list: out, slipped: prio.length - Math.min(prio.length, cap) };
+  }
+
+  // a mai terv: ha még nincs (vagy tegnapi), most rögzítjük. hold: első szinkron előtt még nem mentjük
+  function ensurePlan(list, hold) {
+    const today = todayNo();
+    const key = dayKey(today);
+    if (today >= EXAM_DAY) return null;
+    if (state.plan && state.plan.day === key) return state.plan;
+    const cap = planCap();
+    const r = buildDay(buildModel(list), today, cap);
+    const plan = {
+      cap, capAt: (state.plan && state.plan.capAt) || 0, day: key, madeAt: Date.now(),
+      dr: isDrillDay(today, lastDrawDay(today)), list: r.list,
+    };
+    if (hold) return plan;
+    state.plan = plan;
+    save();
+    return plan;
+  }
+
+  // előrevetítés a vizsgáig: ha a terv szerint haladsz, melyik nap hány tétel és van-e húzás
+  function projectPlan(list, plan) {
+    const today = todayNo();
+    const ms = buildModel(list);
+    const by = Object.fromEntries(ms.map((m) => [m.slug, m]));
+    for (const x of plan.list) if (by[x.s] && !touchedOn(x.s, today)) touchModel(by[x.s], today);
+    const drewToday = (state.draws || []).some((d) => dayOf(d.at) === today);
+    let lastDraw = plan.dr || drewToday ? today : lastDrawDay(today);
+    const days = [{ day: today, n: plan.list.length, drill: plan.dr || drewToday }];
+    for (let d = today + 1; d < EXAM_DAY; d++) {
+      const r = buildDay(ms, d, plan.cap);
+      const drill = isDrillDay(d, lastDraw);
+      if (drill) lastDraw = d;
+      days.push({ day: d, n: r.list.length, drill, list: r.list });
+      for (const x of r.list) touchModel(by[x.s], d);
+    }
+    return days;
+  }
+
+  function planWhy(x) {
+    const it = item(x.s);
+    switch (x.k) {
+      case "resume": return it.pos ? `félbehagytad, ${it.pos.pct}%-nál tartasz` : "félbehagytad";
+      case "miss": return `${daysAgo(x.n || 0)} húztad, és ${x.v === "no" ? "nem ment" : "csak részben ment"}`;
+      case "rev": return `ismétlés · ${daysAgo(x.n || 0)} ${x.x ? "ismételted" : "olvastad"}`;
+      case "new": return "új" + (x.h ? " · nehéz tétel" : "");
+      case "weak": return x.v ? `átfutás · húzáson ${x.v === "no" ? "nem ment" : "csak részben ment"}` : "átfutás · még nem „Tudom”";
+    }
+    return "";
+  }
+
   // ---------------- főoldal ----------------
-  // Mindig ugyanazt ajánlja ugyanarra az állapotra (nincs véletlen). Sorrend:
-  // 1. félbehagyott (belekezdtél, de nincs kész) – a legutóbb olvasott
-  // 2. olvasott, de még nem ismételt – a legrégebben olvasott
-  // 3. még nem olvasott – tételsorrendben
-  // 4. olvasott/ismételt, de még nem „Tudom” – a legrégebben ismételt
-  // 5. ha mindet tudod: a legrégebben ismételt
-  const inProgress = started;
   // a legutóbbi húzáson nem ment jól, és azóta (egy későbbi ismétléssel vagy „Tudom”-mal) nem foglalkoztál vele
   function drillMiss(slug) {
     const ds = state.draws || [];
@@ -469,25 +655,6 @@
     }
     return null;
   }
-  function pickNext(list) {
-    const xs = list.map((t, i) => ({ t, i, s: item(t.slug) }));
-    const first = (arr, cmp) => arr.slice().sort((a, b) => cmp(a, b) || a.i - b.i)[0];
-    let x = first(xs.filter((x) => inProgress(x.s)), (a, b) => (b.s.posAt || 0) - (a.s.posAt || 0));
-    if (x) return { ...x, why: `${x.s.pos.pct}%-nál hagytad abba`, resume: true };
-    const misses = xs.map((x) => ({ ...x, m: drillMiss(x.t.slug) })).filter((x) => x.m);
-    x = first(misses, (a, b) => a.m.at - b.m.at);
-    if (x) return { ...x, why: `${relTime(x.m.at)} húztad, és ${x.m.v === "no" ? "nem ment" : "csak részben ment"}` };
-    x = first(xs.filter((x) => x.s.status === "read" && !x.s.reviews), (a, b) => (a.s.t || 0) - (b.s.t || 0));
-    if (x) return { ...x, why: `olvastad ${relTime(x.s.t)}, de még nem ismételted` };
-    x = xs.find((x) => x.s.status === "new");
-    if (x) return { ...x, why: "még nem olvastad, ez a következő a sorban" };
-    const lastRev = (a, b) => (a.s.lastReview || 0) - (b.s.lastReview || 0);
-    x = first(xs.filter((x) => x.s.status !== "known"), lastRev);
-    if (x) return { ...x, why: `még nem tudod, utoljára ${relTime(x.s.lastReview)} ismételted` };
-    x = first(xs, lastRev);
-    return { ...x, why: `mindet tudod; ezt ismételted a legrégebben (${relTime(x.s.lastReview)})` };
-  }
-
   async function initHome() {
     const list = await tetelek();
     const bySlug = Object.fromEntries(list.map((t) => [t.slug, t]));
@@ -531,6 +698,144 @@
         detail.textContent = "Sok sikert!";
       } else box.hidden = true;
     }
+
+    // ---------- napi terv ----------
+    // szinkronnal: az első szinkron előtt a tervet még nem rögzítjük, hogy minden eszközön ugyanaz legyen
+    let planHold = !!syncCode();
+    if (planHold) {
+      const release = () => { if (!planHold) return; planHold = false; render(); };
+      syncListeners.push(release);
+      setTimeout(release, 5000);
+    }
+    const $ = (id) => document.getElementById(id);
+    const fmtDay = (n, o) => dayDate(n).toLocaleDateString("hu-HU", Object.assign({ timeZone: "UTC" }, o));
+    function whenText(n, today) {
+      const d = n - today;
+      if (d === 1) return "holnap";
+      if (d === 2) return "holnapután";
+      return WEEKDAY_ON[dayDate(n).getUTCDay()]; // a húzások között legfeljebb 3 nap van
+    }
+    function renderPlan() {
+      const box = $("plan");
+      const today = todayNo();
+      const plan = ensurePlan(list, planHold);
+      if (!plan) { box.hidden = true; return; }
+      box.hidden = false;
+      const rows = plan.list.filter((x) => bySlug[x.s]).map((x) => ({ x, t: bySlug[x.s], done: !!touchedOn(x.s, today) }));
+      const drewToday = (state.draws || []).some((d) => dayOf(d.at) === today);
+      const drillRow = plan.dr || drewToday;
+      const drillRun = loadDrill();
+      const cur = rows.findIndex((r) => !r.done);
+      const curIsDrill = cur < 0 && drillRow && !drewToday;
+      const nDone = rows.filter((r) => r.done).length;
+      $("plan-meta").innerHTML = esc(fmtDay(today, { month: "long", day: "numeric", weekday: "long" })) +
+        (rows.length ? ` · <b>${nDone}/${rows.length} kész</b>` : "");
+
+      const rowHTML = (r, i) => {
+        const isCur = i === cur;
+        const resume = started(item(r.x.s));
+        const href = `t/${r.t.slug}/${resume ? "?folytat" : ""}`;
+        return `<li class="plan-row${r.done ? " done" : ""}${isCur ? " current" : ""}">` +
+          `<span class="plan-ring" aria-hidden="true"></span>` +
+          `<div class="plan-body"><a class="plan-link" href="${href}"><span class="code">${esc(r.t.code)}</span> ${esc(r.t.name)}</a>` +
+          `<p class="plan-why">${r.done ? '<span class="sr-only">Kész. </span>' : ""}${esc(planWhy(r.x))}</p></div>` +
+          (isCur ? `<a class="btn primary plan-go" href="${href}">${resume ? "Folytatás" : "Megnyitás"}</a>` : "") +
+          `</li>`;
+      };
+      let html = rows.map(rowHTML).join("");
+      if (drillRow) {
+        const why = drewToday ? "ma már húztál" : drillRun ? "folyamatban van, ott folytathatod, ahol abbahagytad"
+          : "két tétel, egy óra, ahogy a vizsgán · nem számít bele a napi adagba";
+        html += `<li class="plan-row drill${drewToday ? " done" : ""}${curIsDrill ? " current" : ""}">` +
+          `<span class="plan-ring" aria-hidden="true"></span>` +
+          `<div class="plan-body"><a class="plan-link" href="huzas/">Tételhúzás</a><p class="plan-why">${drewToday ? '<span class="sr-only">Kész. </span>' : ""}${why}</p></div>` +
+          (curIsDrill ? `<a class="btn primary plan-go" href="huzas/">${drillRun ? "Folytatás" : "Tételhúzás"}</a>` : "") + `</li>`;
+      }
+      $("plan-list").innerHTML = html;
+      $("plan-list").hidden = !html;
+
+      const days = projectPlan(list, plan);
+      // figyelmeztetés: lemaradás, utolsó napok
+      const warn = $("plan-warn");
+      const over = rows.length - plan.cap;
+      const revs = rows.filter((r) => !r.done && (r.x.k === "rev" || r.x.k === "miss")).length;
+      let w = "";
+      if (today === EXAM_DAY - 1) w = "Holnap vizsga, ma csak a tételpontokat fusd át.";
+      else if (today >= FINAL) w = "Már nincs új tétel: ma és holnap csak a leggyengébbeket fusd át.";
+      else if (over > 0 && cur >= 0) w = revs
+        ? `Ma ${rows.length} tétel jön ki, mert lemaradtál; emeld az adagot, vagy holnapra csúszik ${Math.min(over, revs)} ismétlés.`
+        : `Ma ${rows.length} tétel jön ki, mert lemaradtál az új tételekkel; ha belefér, emeld az adagot.`;
+      warn.textContent = w;
+      warn.hidden = !w;
+      // kész / nincs mára semmi
+      const doneEl = $("plan-done");
+      if (cur < 0 && !curIsDrill) {
+        const tm = days[1];
+        let t = rows.length ? "Mára kész." : "Mára nincs esedékes tétel.";
+        t += tm ? ` Holnap ${tm.n ? tm.n + " tétel jön" : "nincs esedékes tétel"}${tm.drill ? ", és tételhúzás" : ""}.` : " Holnap vizsga. Sok sikert!";
+        const extra = tm && tm.list.map((x) => bySlug[x.s]).find((t2) => t2 && !touchedOn(t2.slug, today));
+        doneEl.innerHTML = esc(t) + (extra
+          ? `<span class="plan-more">Ha van még kedved: <a href="t/${extra.slug}/"><span class="code">${esc(extra.code)}</span> ${esc(extra.name)}</a></span>` : "");
+        doneEl.hidden = false;
+      } else doneEl.hidden = true;
+      // húzás: ha ma nincs, mikor lesz
+      const nd = days.find((d) => d.day > today && d.drill);
+      $("plan-drill").textContent = drillRow ? "" : nd ? `Ma nincs tételhúzás, a következő ${whenText(nd.day, today)}.` : "A vizsgáig már nincs több tételhúzás.";
+      $("plan-drill").hidden = drillRow;
+
+      // a vizsgáig: napi oszlopok (magasság = aznapi tételek), pont = húzásnap, a végén a ZV
+      const max = Math.max(1, ...days.map((d) => d.n));
+      const nCols = days.length + 1;
+      const colHTML = days.map((d, i) => {
+        const label = `${fmtDay(d.day, { month: "long", day: "numeric" })}: ${d.n} tétel${d.drill ? " + tételhúzás" : ""}`;
+        return `<div class="pc-col${i === 0 ? " today" : ""}" title="${esc(label)}"><i class="pc-dot${d.drill ? "" : " off"}"></i>` +
+          `<span class="pc-track"><span class="pc-bar" style="height:${d.n ? Math.max(12, Math.round((d.n / max) * 100)) : 0}%"></span></span><small>${dayDate(d.day).getUTCDate()}</small></div>`;
+      }).join("") + `<div class="pc-col zv"><i class="pc-dot off"></i><span class="pc-track"><span class="pc-zv">ZV</span></span><small>${dayDate(EXAM_DAY).getUTCDate()}</small></div>`;
+      const a = days.filter((d) => d.day <= NEW_BY).length;
+      const phases = (a ? `<span style="grid-column:span ${a}">${a >= 5 ? "új tételek + ismétlés · dec. 30-ig mindet elolvasod" : "új + ismétlés"}</span>` : "") +
+        `<span style="grid-column:span ${nCols - a}">csak ismétlés, húzás</span>`;
+      const nDrill = days.filter((d) => d.drill).length;
+      $("plan-chart").innerHTML =
+        `<p class="pc-head"><b>A vizsgáig</b> · oszlop = aznapi tételek, pont = tételhúzás</p>` +
+        `<div class="pc-cols" style="grid-template-columns:repeat(${nCols},1fr)" role="img" aria-label="A vizsgáig ${days.length} tanulónap, ebből ${nDrill} húzásnap; ma ${days[0].n} tétel.">${colHTML}</div>` +
+        `<div class="pc-phases" style="grid-template-columns:repeat(${nCols},1fr)" aria-hidden="true">${phases}</div>`;
+
+      // napi adag
+      $("plan-cap-sum").textContent = `Napi adag: ${plan.cap} tétel`;
+      const unread = list.filter((t) => item(t.slug).status === "new").length;
+      const easier = " Ha kevesebb időd van, vedd lejjebb, ha lemaradtál, feljebb.";
+      $("plan-cap-note").textContent = !unread ? "Minden tételt elolvastál, a napi adag most az ismétlésé." + easier
+        : today <= NEW_BY ? `A még nem olvasott ${unread} tételhez napi ${Math.ceil(unread / (NEW_BY - today + 1))} új kell, hogy december 30-ig mindegyiket elolvasd; a többi hely az ismétlésé.` + easier
+        : `Még ${unread} tételt nem olvastál, ezek most előre kerülnek; a többi hely az ismétlésé.` + easier;
+      document.querySelectorAll("[data-cap]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.cap === plan.cap)));
+    }
+    // napi adag állítása: a mai lista is igazodik (a kész sorok maradnak)
+    $("plan-cap-btns").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cap]");
+      if (!b) return;
+      const cap = +b.dataset.cap;
+      const today = todayNo();
+      const key = dayKey(today);
+      const p = Object.assign(sanitizePlan({}), state.plan, { cap, capAt: Date.now() });
+      if (p.day === key) {
+        const lst = p.list.slice();
+        if (lst.length < cap) {
+          const have = new Set(lst.map((x) => x.s));
+          for (const x of buildDay(buildModel(list), today, cap).list) {
+            if (lst.length >= cap) break;
+            if (!have.has(x.s) && !touchedOn(x.s, today)) lst.push(x);
+          }
+        } else {
+          for (let i = lst.length - 1; i >= 0 && lst.length > cap; i--) if (!touchedOn(lst[i].s, today)) lst.splice(i, 1);
+        }
+        p.list = lst;
+      }
+      state.plan = p;
+      save();
+      render();
+    });
+    // másik lapon (pl. a tételnél) történt változás
+    addEventListener("storage", (e) => { if (e.key === LS_STATE) { state = load(); render(); } });
 
     function render() {
       const counts = { new: 0, read: 0, known: 0 };
@@ -580,25 +885,8 @@
       } else if (left === 0) note += " Mindet tudod, már csak ismételni kell.";
       document.getElementById("dash-note").textContent = note;
       renderCountdown();
-      // ajánlás: mindig látszik, indoklással
-      const p = pickNext(list);
-      const href = `t/${p.t.slug}/${p.resume ? "?folytat" : ""}`;
-      document.getElementById("next").hidden = false;
-      const nl = document.getElementById("next-link");
-      nl.href = href;
-      nl.innerHTML = `<span class="code">${esc(p.t.code)}</span> ${esc(p.t.name)}`;
-      document.getElementById("next-why").textContent = p.why.charAt(0).toUpperCase() + p.why.slice(1) + ".";
-      const go = document.getElementById("next-go");
-      go.href = href;
-      go.textContent = p.resume ? "Folytatás" : "Megnyitás";
+      renderPlan();
       renderDrillLine();
-      const cont = document.getElementById("continue");
-      const last = state.last && bySlug[state.last.slug];
-      if (last && last.slug !== p.t.slug) {
-        cont.hidden = false;
-        cont.href = `t/${last.slug}/?folytat`;
-        cont.textContent = `Legutóbbi: ${last.code} ${last.name}`;
-      } else cont.hidden = true;
     }
 
     document.querySelector(".sorter").addEventListener("click", (e) => {
