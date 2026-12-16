@@ -28,7 +28,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "17"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "18"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -73,6 +73,23 @@ def rank_difficulty(metrics: dict[str, dict]) -> dict[str, dict]:
 
 
 DIFF_LABEL = {"hard": "nehéz", "mid": "közepes", "easy": "könnyebb"}
+
+
+# Évfolyam-tierlist (Máté mappájából, „Tier list ZV tetelek par21.png”): lapokra szól (az I. részben a tétel
+# két fele egy lap). S a legkönnyebb/legkedvezőbb, F a legnehezebb. A napi tervben az E és F nehéznek számít.
+TIERLIST = {
+    "I-1": "C", "I-2": "D", "I-3": "F", "I-4": "D", "I-5": "F", "I-6": "D", "I-7": "E", "I-8": "C",
+    "II-1": "D", "II-2": "B", "II-3": "A", "II-4": "C", "II-5": "C", "II-6": "E", "II-7": "D", "II-8": "E",
+}
+
+
+def card_of(code: str) -> str:
+    return re.sub(r"\.\d+$", "", code) if code.startswith("I-") else code
+
+
+def tol(n: int) -> str:
+    """-ból/-ből a szám kiejtése szerint (23-ból, 24-ből)."""
+    return f"{n}-{'ból' if n % 10 in (3, 6, 8) or n % 100 in (20, 30, 60, 80) else 'ből'}"
 
 
 def slugify(code: str) -> str:
@@ -121,6 +138,30 @@ def convert(docx: Path, outdir: Path) -> str:
     # táblázatok vízszintesen görgethetők legyenek mobilon
     body = body.replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
     return wrap_points(body)
+
+
+# A tételpontok szövege Vajda Máté kézírásos jegyzetének piros keretei szerint (a gépelt jegyzetben elírások,
+# kimaradt szavak voltak). Csak a tételpont-keretre hat; a tételjegyzékben (00_Tételjegyzék.md) is így szerepel.
+POINT_FIXES = [
+    ("I-3.2", "Nyelv implementációja, változó kiértékelés", "Nyelv interpretációja, változó kiértékelés"),
+    ("II-2", "Programegységek, paraméterátadás, blokk", "Programegységek, paraméterkiértékelés, paraméterátadás, blokk"),
+    ("II-3", "Az objektumorientált praradigma alapfogalmai", "Az objektumorientált paradigma alapfogalmai"),
+    ("II-3", "Polimorfizmus, metódusterhelés.", "Polimorfizmus, metódustúlterhelés."),
+    ("II-6", "Agilis szoftverfejlesztési módszertanok, SCRUM", "Agilis szoftverfejlesztési módszertanok: agilis szoftverfejlesztés alapjai, az agilis kiáltvány, széles körben elterjedt agilis módszertan bemutatása: SCRUM"),
+    ("I-2.2", "Keresések lineáris és log lépésszámal.", "Keresések lineáris és log lépésszámmal."),
+]
+
+
+def fix_points(code: str, body: str) -> str:
+    m = re.search(r'<section class="pontok".*?</section>', body, re.S)
+    if not m:
+        return body
+    block = m.group(0)
+    for c, old, new in POINT_FIXES:
+        if c == code:
+            assert old in block, f"POINT_FIXES: nem található ({code}): {old}"
+            block = block.replace(old, new)
+    return body[:m.start()] + block + body[m.end():]
 
 
 def wrap_points(body: str) -> str:
@@ -185,10 +226,11 @@ def main() -> int:
     if tdir.exists():
         shutil.rmtree(tdir)
 
-    bodies = {t["code"]: convert(t["src"], tdir / t["slug"]) for t in tetelek}
+    bodies = {t["code"]: fix_points(t["code"], convert(t["src"], tdir / t["slug"])) for t in tetelek}
     diffs = rank_difficulty({t["code"]: diff_metrics(t["code"], bodies[t["code"]], len(t["points"])) for t in tetelek})
     for t in tetelek:
         t["diff"] = diffs[t["code"]]
+        t["ev"] = TIERLIST[card_of(t["code"])]
 
     for i, t in enumerate(tetelek):
         outdir = tdir / t["slug"]
@@ -225,7 +267,7 @@ def main() -> int:
       <p class="part">{PARTS[t["part"]]}</p>
       <h1 class="tetel-title">{html.escape(t["code"])} {html.escape(t["name"])}</h1>
       <div class="tetel-panel" data-tetel-panel></div>
-      <div class="diff-line" data-diff-line><span class="diff-est">Nehézség: <b>{DIFF_LABEL[d["tier"]]}</b> · becslés, a {len(tetelek)}-ból {d["rank"]}.</span></div>
+      <div class="diff-line" data-diff-line><span class="diff-est">Nehézség: <b>{DIFF_LABEL[d["tier"]]}</b> · becslés, a {tol(len(tetelek))} {d["rank"]}.</span></div>
       <div class="resume" id="resume" hidden>
         <span>Legutóbb itt tartottál.</span>
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
@@ -246,12 +288,12 @@ def main() -> int:
         (outdir / "index.html").write_text(
             page(f'{t["code"]} {t["name"]} – ZV tanuló', content, root="../../",
                  body_attrs=(f' data-page="tetel" data-slug="{t["slug"]}"'
-                            f' data-diff-tier="{d["tier"]}" data-diff-rank="{d["rank"]}" data-diff-of="{len(tetelek)}"')),
+                            f' data-diff-tier="{d["tier"]}" data-diff-rank="{d["rank"]}" data-diff-of="{len(tetelek)}" data-ev="{t["ev"]}"')),
             encoding="utf-8",
         )
         print(f"  {t['code']:8} -> t/{t['slug']}/  ({len(toc)} fejezet)")
 
-    data = [{k: t[k] for k in ("code", "name", "slug", "part", "points", "diff")} for t in tetelek]
+    data = [{k: t[k] for k in ("code", "name", "slug", "part", "points", "diff", "ev")} for t in tetelek]
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "tetelek.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -262,10 +304,10 @@ def main() -> int:
         for t in (x for x in tetelek if x["part"] == part):
             pts = "".join(f"<li>{html.escape(p)}</li>" for p in t["points"])
             d = t["diff"]
-            items.append(f"""<li class="item" data-slug="{t["slug"]}" data-rank="{d["rank"]}" data-tier="{d["tier"]}">
+            items.append(f"""<li class="item" data-slug="{t["slug"]}" data-rank="{d["rank"]}" data-tier="{d["tier"]}" data-ev="{t["ev"]}">
   <div class="item-top">
     <a class="item-link" href="t/{t["slug"]}/"><span class="code">{html.escape(t["code"])}</span> <span class="name">{html.escape(t["name"])}</span></a>
-    <span class="item-side"><span class="lvl-pill" data-pill></span><span class="diff" data-diff>{DIFF_LABEL[d["tier"]]}</span></span>
+    <span class="item-side"><span class="lvl-pill" data-pill></span><span class="diff" data-diff>{DIFF_LABEL[d["tier"]]} · évf. {t["ev"]}</span></span>
   </div>
   <div class="item-meta" data-meta></div>
   <div class="item-prog" aria-hidden="true"><i data-prog></i></div>
@@ -324,7 +366,7 @@ def main() -> int:
         <li>Az ismétléseket („＋ Átismételtem”) külön számolja, naponta legfeljebb egyet, és a tétel mellett látod, hányszor és mikor ismételted. Ha belekezdtél (legalább 10%-ig olvastad), de még nem a végéig, azt is látod, hány százaléknál tartasz.</li>
         <li>A <b>Mai terv</b> minden nap elején összeállítja a napi adagnyi tételt (alapból 4, a terv alján 2 és 6 között állíthatod). Sorrend: a félbehagyott tétel, aztán ami a húzáson nem ment jól, aztán a lejárt ismétlések, végül az új tételek tételsorrendben, úgy, hogy december 30-ig mindet elolvasd. Az ismétlések egyre ritkábban jönnek (1, 3, 6, majd 10 nap múlva, a nehéz tétel egy lépéssel lassabban), de a vizsga közeledtével megint sűrűsödnek. Ha egy húzáson nem ment, másnap jön újra, ha részben, két nap múlva. Egy tétel akkor pipálódik ki, ha olvasottra vagy „Tudom”-ra állítod, átismétled, vagy szerepel egy húzásban; a lista napközben nem változik. Tételhúzás minden harmadik nap van, december 31-től naponta, január 3–4-én pedig már csak a leggyengébb tételek jönnek, átfutásra.</li>
         <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: ahogy a vizsgán, húz egy lapot az I. részből (rajta a tétel két fele, pl. I-3.1 és I-3.2) és egy tételt a II. részből. Egy órád van papírra leírni őket, aztán a jegyzettel összeveted, és tételenként jelölöd, hogyan ment. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és a napi terv előreveszi.</li>
-        <li>A <b>nehézség</b> (nehéz, közepes, könnyebb) becslés a jegyzet alapján: mennyi a szöveg (a beillesztett diákkal együtt), hány képlet van benne, milyen sűrűn jönnek a fogalmak, és hány tételpontot kell lefedni. A rangsor első 8 tétele nehéz, az utolsó 6 könnyebb. A képek tartalmát és a bizonyítások nehézségét nem érzékeli, ezért a tétel oldalán felülírhatod a saját érzésed szerint. A napi tervben a nehéz tétel az ismétlésnél egy lépéssel lassabban halad.</li>
+        <li>A <b>nehézség</b> (nehéz, közepes, könnyebb) becslés a jegyzet alapján: mennyi a szöveg (a beillesztett diákkal együtt), hány képlet van benne, milyen sűrűn jönnek a fogalmak, és hány tételpontot kell lefedni. A rangsor első 8 tétele nehéz, az utolsó 6 könnyebb. A képek tartalmát és a bizonyítások nehézségét nem érzékeli, ezért a tétel oldalán felülírhatod a saját érzésed szerint. Mellette az <b>évfolyam tierlistje</b> is látszik („évf. A” … „évf. F”: S a legkönnyebb, F a legnehezebb lap). A napi tervben a nehéz tétel az ismétlésnél egy lépéssel lassabban halad; nehéznek számít, ha a becslés szerint nehéz, vagy ha a lapja a tierlistben E vagy F, kivéve, ha te másképp sorolod be.</li>
         <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
         <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
       </ul>

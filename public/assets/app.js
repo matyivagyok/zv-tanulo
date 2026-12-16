@@ -337,12 +337,13 @@
   function renderDiffLine(slug) {
     const el = document.querySelector("[data-diff-line]");
     if (!el) return;
-    const { diffTier: est, diffRank: rank, diffOf: of } = document.body.dataset;
+    const { diffTier: est, diffRank: rank, diffOf: of, ev } = document.body.dataset;
     const own = ownDiff(slug);
-    const estTxt = `a ${of}-ból ${rank}.`;
+    const estTxt = `a ${tol(+of)} ${rank}.`;
     el.innerHTML =
       `<span class="diff-est">Nehézség: <b>${DIFF_LABEL[own || est]}</b> · ` +
-      (own ? `saját besorolás (becslés: ${DIFF_LABEL[est]}, ${estTxt})` : `becslés, ${estTxt}`) + `</span>` +
+      (own ? `saját besorolás (becslés: ${DIFF_LABEL[est]}, ${estTxt})` : `becslés, ${estTxt}`) +
+      (ev ? ` · <span title="Az évfolyam tierlistje a lapokról: S a legkönnyebb, F a legnehezebb">évfolyam-tierlist: <b>${ev}</b></span>` : "") + `</span>` +
       `<span class="diff-own" role="group" aria-label="Szerinted milyen nehéz?">Szerinted:` +
       ["easy", "mid", "hard"].map((k) =>
         `<button type="button" class="diff-btn" data-diff-set="${k}" aria-pressed="${own === k}">${DIFF_LABEL[k]}</button>`).join("") +
@@ -362,6 +363,9 @@
       });
     };
   }
+
+  // -ból/-ből a szám kiejtése szerint (23-ból, 24-ből)
+  const tol = (n) => `${n}-${[3, 6, 8].includes(n % 10) || [20, 30, 60, 80].includes(n % 100) ? "ból" : "ből"}`;
 
   // ---------------- tétel oldal ----------------
   function initTetel() {
@@ -524,7 +528,9 @@
     for (const d of state.draws || []) { const n = dayOf(d.at); if (n < before && (x === null || n > x)) x = n; }
     return x;
   }
-  const effHard = (t) => (ownDiff(t.slug) || t.diff.tier) === "hard";
+  // nehéz: a saját besorolás dönt; ha nincs, a becslés „nehéz”, vagy az évfolyam-tierlistben E/F
+  const EV_HARD = new Set(["E", "F"]);
+  const effHard = (t) => { const own = ownDiff(t.slug); return own ? own === "hard" : t.diff.tier === "hard" || EV_HARD.has(t.ev); };
 
   // tételenkénti modell a mostani állapotból
   function buildModel(list) {
@@ -855,7 +861,7 @@
         if (started(it)) parts.push(`${it.pos.pct}%-nál tartasz`);
         li.querySelector("[data-meta]").textContent = parts.join(" · ");
         const own = ownDiff(li.dataset.slug);
-        li.querySelector("[data-diff]").textContent = DIFF_LABEL[effDiff(li)] + (own ? " (saját)" : "");
+        li.querySelector("[data-diff]").textContent = DIFF_LABEL[effDiff(li)] + (own ? " (saját)" : "") + (li.dataset.ev ? ` · évf. ${li.dataset.ev}` : "");
         // a vékony csík csak a félbehagyott, még nem olvasott tételeknél látszik: mennyit olvastál belőle
         const isStarted = started(it);
         li.classList.toggle("started", isStarted);
