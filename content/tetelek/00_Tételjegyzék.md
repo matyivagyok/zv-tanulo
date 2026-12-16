@@ -185,6 +185,6 @@ Az eredeti jegyzet (Záróvizsga.jegyzet.docx) tételenként szétválasztva, a 
 ## Bizonytalan / figyelmet érdemlő pontok
 
 - **Gráfok áthelyezve: I-1.2 → I-2.2.** Az eredetiben a „Gráfok” fejezet (fogalmak, reprezentáció, nevezetes gráfok, szélességi és mélységi bejárás) az 1.2 Adatszerkezetek alatt állt, de a tételcímek szerint a 2.2-höz tartozik („Gráfok, szélességi és mélységi bejárás”). Az I-2.2 fájl végére tettem, szövege változatlan. Ez az egyetlen hely, ahol nem az eredeti sorrendet követtem.
-- **6.1 tétel hiányzik.** A jegyzetben 6.1 nincs, 5.2 után rögtön 6.2 jön.
+- **6.1 tétel pótolva.** A gépelt jegyzetben 6.1 nem volt (5.2 után rögtön 6.2 jött). Vajda Máté kézírásos jegyzetéből (69–70. oldal) gépelve került be, Markdown-forrásként (`I-6.1 Gráf fogalma, megadásának módjai.md`).
 - **II. rész számozása:** az eredetiben az első tétel „1.1”, a többi „2.”, „3.” … „8.”; egységesen II-1 … II-8 néven mentettem.
 
