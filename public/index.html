@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZV tanuló – Záróvizsga tételek</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body data-page="home">
 
@@ -24,13 +24,18 @@
 </header>
 <main class="home-main">
   <section class="dash" id="dash">
-    <div class="next" id="next" hidden>
-      <p class="next-line">Most ezt vedd át: <a id="next-link" href="#"></a></p>
-      <p class="next-why" id="next-why"></p>
-      <div class="actions">
-        <a class="btn primary" id="next-go" href="#">Megnyitás</a>
-        <a class="btn" id="continue" hidden href="#">Folytatás</a>
-      </div>
+    <div class="plan" id="plan" hidden>
+      <div class="plan-head"><h2>Mai terv</h2><p class="plan-meta" id="plan-meta"></p></div>
+      <ol class="plan-list" id="plan-list"></ol>
+      <p class="plan-warn" id="plan-warn" hidden></p>
+      <p class="plan-done" id="plan-done" hidden></p>
+      <p class="plan-drill" id="plan-drill" hidden></p>
+      <div class="plan-chart" id="plan-chart"></div>
+      <details class="plan-cap">
+        <summary id="plan-cap-sum">Napi adag: 4 tétel</summary>
+        <p id="plan-cap-note"></p>
+        <div class="cap-btns" id="plan-cap-btns" role="group" aria-label="Napi adag"><button type="button" class="btn" data-cap="2" aria-pressed="false">2</button><button type="button" class="btn" data-cap="3" aria-pressed="false">3</button><button type="button" class="btn" data-cap="4" aria-pressed="true">4</button><button type="button" class="btn" data-cap="5" aria-pressed="false">5</button><button type="button" class="btn" data-cap="6" aria-pressed="false">6</button></div>
+      </details>
     </div>
     <div class="drill-entry" id="drill">
       <p class="drill-entry-line">Gyakorold a vizsgát</p>
@@ -52,9 +57,9 @@
       <ul>
         <li>Egy tételnek három állapota van: <b>Nem olvastam</b>, <b>Olvastam</b>, <b>Tudom</b>. Ezt te állítod a tétel oldalán. Ha legalább egy percig olvasol és a végére érsz, magától „Olvastam” lesz.</li>
         <li>Az ismétléseket („＋ Átismételtem”) külön számolja, naponta legfeljebb egyet, és a tétel mellett látod, hányszor és mikor ismételted. Ha belekezdtél (legalább 10%-ig olvastad), de még nem a végéig, azt is látod, hány százaléknál tartasz.</li>
-        <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán ami a legutóbbi húzáson nem ment jól, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
-        <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: húz egy tételt az I. és egyet a II. részből, egy órád van papírra leírni őket, aztán a jegyzettel összeveted. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és az ajánlás előreveszi.</li>
-        <li>A <b>nehézség</b> (nehéz, közepes, könnyebb) becslés a jegyzet alapján: mennyi a szöveg (a beillesztett diákkal együtt), hány képlet van benne, milyen sűrűn jönnek a fogalmak, és hány tételpontot kell lefedni. A rangsor első 8 tétele nehéz, az utolsó 6 könnyebb. A képek tartalmát és a bizonyítások nehézségét nem érzékeli, ezért a tétel oldalán felülírhatod a saját érzésed szerint. Az ajánlást nem befolyásolja.</li>
+        <li>A <b>Mai terv</b> minden nap elején összeállítja a napi adagnyi tételt (alapból 4, a terv alján 2 és 6 között állíthatod). Sorrend: a félbehagyott tétel, aztán ami a húzáson nem ment jól, aztán a lejárt ismétlések, végül az új tételek tételsorrendben, úgy, hogy december 30-ig mindet elolvasd. Az ismétlések egyre ritkábban jönnek (1, 3, 6, majd 10 nap múlva, a nehéz tétel egy lépéssel lassabban), de a vizsga közeledtével megint sűrűsödnek. Ha egy húzáson nem ment, másnap jön újra, ha részben, két nap múlva. Egy tétel akkor pipálódik ki, ha olvasottra vagy „Tudom”-ra állítod, átismétled, vagy szerepel egy húzásban; a lista napközben nem változik. Tételhúzás minden harmadik nap van, december 31-től naponta, január 3–4-én pedig már csak a leggyengébb tételek jönnek, átfutásra.</li>
+        <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: húz egy tételt az I. és egyet a II. részből, egy órád van papírra leírni őket, aztán a jegyzettel összeveted. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és a napi terv előreveszi.</li>
+        <li>A <b>nehézség</b> (nehéz, közepes, könnyebb) becslés a jegyzet alapján: mennyi a szöveg (a beillesztett diákkal együtt), hány képlet van benne, milyen sűrűn jönnek a fogalmak, és hány tételpontot kell lefedni. A rangsor első 8 tétele nehéz, az utolsó 6 könnyebb. A képek tartalmát és a bizonyítások nehézségét nem érzékeli, ezért a tétel oldalán felülírhatod a saját érzésed szerint. A napi tervben a nehéz tétel az ismétlésnél egy lépéssel lassabban halad.</li>
         <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
         <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
       </ul>
@@ -278,6 +283,6 @@
   <button type="button" class="linkbtn danger" id="reset">Haladás törlése</button>
 </footer>
 
-<script src="assets/app.js?v=14"></script>
+<script src="assets/app.js?v=15"></script>
 </body>
 </html>

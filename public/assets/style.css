@@ -449,3 +449,71 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 @media (max-width: 420px) { .rate .btn { padding-inline: .5em; } }
 .drill-done { max-width: var(--maxw); }
 @media (max-width: 560px) { .diff-btn { padding: .45em .8em; } .diff-own .linkbtn { padding: .45em 0; } }
+
+/* ---------- napi terv ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.plan { margin: 0 0 1.6rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+.plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; flex-wrap: wrap; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+.plan-head h2 { margin: 0; font: 400 1.45rem/1.3 var(--serif); }
+.plan-meta { margin: 0; color: var(--muted); font-size: var(--fs-small); }
+.plan-meta b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.plan-list { list-style: none; margin: 0; padding: 0; }
+.plan-row {
+  display: grid; grid-template-columns: 1.1rem 1fr auto; column-gap: .9rem; align-items: center;
+  padding: .8rem 0; border-bottom: 1px solid var(--line);
+}
+.plan-ring { align-self: start; margin-top: .3rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1.5px solid var(--line-2); }
+.plan-row.current .plan-ring { border: 2px solid var(--accent); }
+.plan-row.done .plan-ring { border-color: var(--l4); background: var(--l4); }
+.plan-body { min-width: 0; }
+.plan-link { color: var(--ink); text-decoration: none; font: 400 1.2rem/1.3 var(--serif); }
+.plan-link:hover { color: var(--accent); }
+.plan-link .code { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: .15em; }
+.plan-why { margin: .15rem 0 0; color: var(--muted); font-size: var(--fs-small); }
+.plan-row.done .plan-link { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); }
+.plan-row.done .plan-link .code { color: inherit; }
+.plan-row.done .plan-body { opacity: .75; }
+.plan-go { grid-column: 3; }
+.plan-warn, .plan-done, .plan-drill { margin: .9rem 0 0; font-size: var(--fs-small); color: var(--muted); max-width: var(--measure); }
+.plan-warn { color: var(--ink); border-left: 3px solid var(--accent); padding-left: .7rem; }
+.plan-done { color: var(--ink); }
+.plan-more { display: block; color: var(--muted); margin-top: .2rem; }
+.plan-more a { color: var(--ink); text-decoration-color: var(--line-2); }
+.plan-more a:hover { color: var(--accent); }
+.plan-more .code { color: var(--accent); }
+
+.plan-chart { margin-top: 1.3rem; }
+.pc-head { margin: 0 0 .5rem; font-size: var(--fs-meta); color: var(--faint); }
+.pc-head b { color: var(--ink); font-weight: 400; font-size: var(--fs-small); }
+.pc-cols { display: grid; gap: 0 2px; align-items: end; }
+.pc-col { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.pc-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); margin-bottom: .3rem; }
+.pc-dot.off { visibility: hidden; }
+.pc-track { height: 2.6rem; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.pc-bar { display: block; width: min(100%, 1.5rem); min-height: 2px; background: var(--line-2); border-radius: 1px; }
+.pc-col.today .pc-bar { background: var(--accent); }
+.pc-col small { margin-top: .3rem; font-size: .72rem; line-height: 1; color: var(--faint); font-variant-numeric: tabular-nums; }
+.pc-col.today small { color: var(--accent); font-weight: 600; }
+.pc-zv { background: var(--ink); color: var(--bg); font-size: .68rem; font-weight: 600; line-height: 1; padding: .25rem .2rem; border-radius: 2px; letter-spacing: .02em; }
+.pc-col.zv small { color: var(--ink); font-weight: 600; }
+.pc-phases { display: grid; gap: 0 .5rem; margin-top: .35rem; font-size: var(--fs-meta); color: var(--muted); line-height: 1.35; }
+.pc-phases span { border-top: 1px solid var(--line-2); padding-top: .3rem; min-width: 0; }
+
+.plan-cap { margin-top: 1.1rem; font-size: var(--fs-small); color: var(--muted); }
+.plan-cap summary { cursor: pointer; width: max-content; padding: .35rem 0; }
+.plan-cap summary:hover { color: var(--ink); }
+.plan-cap p { margin: .4rem 0 .8rem; max-width: var(--measure); }
+.cap-btns { display: flex; gap: .4rem; }
+.cap-btns .btn { min-width: 2.75rem; padding-inline: .8em; }
+.cap-btns .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tetel-panel .plan-flag { color: var(--accent); font-size: var(--fs-meta); margin-left: .3rem; }
+
+@media (max-width: 560px) {
+  .plan { margin-bottom: 1.2rem; padding-bottom: 1.2rem; }
+  .plan-head h2 { font-size: 1.3rem; }
+  .plan-row { grid-template-columns: 1.1rem 1fr; }
+  .plan-go { grid-column: 2; justify-self: start; margin-top: .6rem; }
+  .plan-link { font-size: 1.1rem; }
+  .pc-col small { font-size: .62rem; }
+  .pc-zv { font-size: .6rem; padding: .2rem .12rem; }
+}
