@@ -524,3 +524,23 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 .slip-missing h2 { margin-bottom: .3rem; }
 .slip-none { color: var(--muted); font-style: italic; }
 .slip-note { margin: 0; color: var(--muted); font-size: var(--fs-small); max-width: var(--measure); }
+
+/* pótolt tétel: halk forrásjelzés (pl. I-6.1 Máté kézírásos jegyzetéből) */
+.content .source-note {
+  max-width: var(--measure); margin: -1rem 0 2rem; padding: .1rem 0 .1rem .8rem;
+  border-left: 3px solid var(--line-2); color: var(--muted); font-size: var(--fs-small);
+}
+.content .source-note p { margin: .2rem 0; }
+
+/* gráfábrák (inline SVG): a tinta színével rajzolva, így sötét módban is olvashatók */
+.graph { display: block; width: 100%; height: auto; color: var(--ink); overflow: visible; }
+.graph .g-edges line, .graph .g-edges path { stroke: currentColor; stroke-width: 1.4; fill: none; }
+.graph .g-node circle { fill: var(--paper); stroke: currentColor; stroke-width: 1.4; }
+.graph .g-node text { font: 13px var(--sans); fill: currentColor; text-anchor: middle; dominant-baseline: central; }
+.graph .g-note { font: italic 13px var(--serif); fill: var(--muted); }
+.graph-loop { max-width: 9rem; margin: .4rem 0 .8rem; }
+.content .graph-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 1.2rem 0 1.4rem; }
+.content .graph-fig { min-width: 0; }
+.content .graph-fig > p:first-child { margin: 0 0 .4rem; color: var(--muted); font-size: var(--fs-small); }
+.content .graph-fig > p:last-child { font-size: var(--fs-small); }
+@media (max-width: 600px) { .content .graph-pair { grid-template-columns: 1fr; } }
