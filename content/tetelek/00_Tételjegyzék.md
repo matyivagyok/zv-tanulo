@@ -72,6 +72,11 @@ Az eredeti jegyzet (Záróvizsga.jegyzet.docx) tételenként szétválasztva, a 
 - Aktív megerősítéses tanuló ágens, exploration-exploitation módszere
 - Q-tanuló ágens
 
+### I-6.1 Gráf fogalma, megadásának módjai
+
+- Csúcsok, irányított, irányítatlan gráfok. Séta, út, összefüggőség
+- Nevezetes gráfok: Páros gráf, teljes gráf, fa, kör, súlyozott gráf
+
 ### I-6.2 Automaták, formális nyelvek
 
 - Determinisztikus és nemdeterminisztikus véges automaták

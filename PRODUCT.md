@@ -24,7 +24,7 @@ Ez nem általános jegyzetoldal vagy flashcard-app, hanem egy konkrét vizsga ko
 
 - Tanulás laptopon (hosszabb olvasás) és telefonon (bármikor elővehető átnézés).
 - Vizsga: két lap húzása, egy az I. részből (két féltétel, pl. I-3.1 + I-3.2) és egy a II. részből; kb. 1 óra a kidolgozásra papíron. (Matyi megerősítette, 2026-12-16.)
-- Tételstruktúra: I. rész 1.1–8.2 (x.1 matematika, x.2 elméleti informatika; az I-6.1 hiányzik a jegyzetből), II. rész 1–8 (adatbázisok, programozási nyelvek, OOP, operációs rendszerek, verziókezelés/tesztelés, módszertanok, web, hálózatok). Az „I./II. rész” elnevezés nem hivatalos, csak a két jegyzetblokkot különbözteti meg.
+- Tételstruktúra: I. rész 1.1–8.2 (x.1 matematika, x.2 elméleti informatika; az I-6.1 a gépelt jegyzetből hiányzott, Vajda Máté kézírásos jegyzetéből pótolva), II. rész 1–8 (adatbázisok, programozási nyelvek, OOP, operációs rendszerek, verziókezelés/tesztelés, módszertanok, web, hálózatok). Az „I./II. rész” elnevezés nem hivatalos, csak a két jegyzetblokkot különbözteti meg.
 - Ismétlés a vizsgáig egyre sűrűbben; a főoldalon visszaszámláló van a vizsga napjáig.
 
 ## Capabilities and Constraints

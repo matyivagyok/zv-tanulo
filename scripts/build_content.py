@@ -28,7 +28,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "16"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "17"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -42,7 +42,7 @@ DIFF_TIERS = [("hard", 8), ("mid", 17), ("easy", 10**9)]  # rangsorhely-határok
 
 
 def diff_metrics(code: str, body: str, npoints: int) -> dict:
-    nomath = re.sub(r"<math.*?</math>", " ", body, flags=re.S)
+    nomath = re.sub(r"<math.*?</math>|<svg.*?</svg>", " ", body, flags=re.S)
     text = html.unescape(re.sub(r"<[^>]+>", " ", nomath))
     words = len(re.findall(r"\w+", text))
     img_area = sum(float(w) * float(h) for w, h in re.findall(r"width:([\d.]+)in;height:([\d.]+)in", body))
@@ -104,11 +104,12 @@ def sort_key(code: str):
 
 
 def convert(docx: Path, outdir: Path) -> str:
+    """A forrás Word (.docx) vagy Markdown (.md; pl. a kézírásos jegyzetből pótolt I-6.1, LaTeX-képletekkel, SVG-ábrákkal)."""
     if outdir.exists():
         shutil.rmtree(outdir)
     outdir.mkdir(parents=True)
     res = subprocess.run(
-        ["pandoc", str(docx), "-f", "docx", "-t", "html5", "--mathml",
+        ["pandoc", str(docx), "-f", "markdown" if docx.suffix == ".md" else "docx", "-t", "html5", "--mathml",
          "--extract-media=.", "--wrap=none"],
         cwd=outdir, check=True, capture_output=True, text=True,
     )
@@ -127,7 +128,7 @@ def wrap_points(body: str) -> str:
     címsorig) keretbe tesszük, hogy kiemelve látszódjanak. A szöveg nem változik; a h1 helyére
     egy címke kerül, így az oldalon egy h1 marad, és a blokkok száma sem változik
     (az olvasási pozíció blokkindex alapján mentődik)."""
-    m = re.match(r'\s*<h1 id="[^"]*">(.*?)</h1>\s*((?:<p>.*?</p>\s*)+)(?=<h[2-6])', body, re.S)
+    m = re.match(r'\s*<h1 id="[^"]*">(.*?)</h1>\s*((?:<p>.*?</p>\s*)+)(?=<h[2-6]|<div class="source-note")', body, re.S)
     if not m:
         return body
     num, paras = m.group(1).strip(), m.group(2).strip()
@@ -169,7 +170,8 @@ def main() -> int:
         print("Hiba: a pandoc nincs telepítve.", file=sys.stderr)
         return 1
     points = parse_index_md()
-    docs = sorted(SRC.glob("*.docx"), key=lambda p: sort_key(p.stem.split(" ", 1)[0]))
+    srcs = [*SRC.glob("*.docx"), *(p for p in SRC.glob("*.md") if not p.name.startswith("00_"))]
+    docs = sorted(srcs, key=lambda p: sort_key(p.stem.split(" ", 1)[0]))
     tetelek = []
     for docx in docs:
         code, name = docx.stem.split(" ", 1)
@@ -269,8 +271,6 @@ def main() -> int:
   <div class="item-prog" aria-hidden="true"><i data-prog></i></div>
   <details class="points"><summary>Tételpontok</summary><ul>{pts}</ul></details>
 </li>""")
-            if part == "I" and t["code"] == "I-5.2":
-                items.append('<li class="item missing"><span class="code">I-6.1</span> <span class="name">Nincs a jegyzetben</span></li>')
         sections.append(f'<section class="part-sec"><h2>{label}</h2><ul class="list">{"".join(items)}</ul></section>')
 
     index_body = f"""

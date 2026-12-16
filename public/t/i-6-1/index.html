@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-6.1 Gráf fogalma, megadásának módjai – ZV tanuló</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
+<link rel="stylesheet" href="../../assets/style.css?v=17">
+</head>
+<body data-page="tetel" data-slug="i-6-1" data-diff-tier="easy" data-diff-rank="24" data-diff-of="24">
+
+<header class="topbar">
+  <a class="home" href="../../">← Tételek</a>
+  <span class="topbar-title"><span class="topbar-code">I-6.1</span><span class="topbar-sec" id="topbar-sec"></span><span class="cd-mini" id="cd-mini"></span></span>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Tartalom</button>
+  <div class="progress-line" aria-hidden="true"><div class="progress-line-fill" id="readbar"></div></div>
+</header>
+<div class="layout">
+  <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
+    <p class="toc-head">Tartalom</p>
+    <ul><li class="lvl2"><a href="#gráf-fogalma">Gráf fogalma</a></li><li class="lvl2"><a href="#gráf-megadása">Gráf megadása</a></li><li class="lvl2"><a href="#irányítatlan-gráf">Irányítatlan gráf</a></li><li class="lvl2"><a href="#irányított-gráf">Irányított gráf</a></li><li class="lvl2"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#séta">Séta</a></li><li class="lvl3"><a href="#út">Út</a></li><li class="lvl3"><a href="#összefüggőség">Összefüggőség</a></li><li class="lvl3"><a href="#kör">Kör</a></li><li class="lvl2"><a href="#nevezetes-gráfok">Nevezetes gráfok</a></li><li class="lvl3"><a href="#egyszerű-gráf">Egyszerű gráf</a></li><li class="lvl3"><a href="#páros-gráf">Páros gráf</a></li><li class="lvl3"><a href="#teljes-gráf">Teljes gráf</a></li><li class="lvl3"><a href="#fa">Fa</a></li><li class="lvl3"><a href="#súlyozott-gráf">Súlyozott gráf</a></li></ul>
+  </nav>
+  <main class="tetel">
+    <div class="tetel-head">
+      <p class="part">I. rész</p>
+      <h1 class="tetel-title">I-6.1 Gráf fogalma, megadásának módjai</h1>
+      <div class="tetel-panel" data-tetel-panel></div>
+      <div class="diff-line" data-diff-line><span class="diff-est">Nehézség: <b>könnyebb</b> · becslés, a 24-ból 24.</span></div>
+      <div class="resume" id="resume" hidden>
+        <span>Legutóbb itt tartottál.</span>
+        <button type="button" id="resume-btn" class="btn">Folytatás</button>
+        <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
+      </div>
+    </div>
+    <article class="content" id="content">
+<section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>6.1</span></p>
+<p>Csúcsok, irányított, irányítatlan gráfok. Séta, út, összefüggőség</p>
+<p>Nevezetes gráfok: Páros gráf, teljes gráf, fa, kör, súlyozott gráf</p>
+</section>
+<div class="source-note">
+<p>Ez a tétel hiányzott a gépelt jegyzetből: Vajda Máté kézírásos jegyzetéből (69–70. oldal) pótolva. Máté jelölése szerint a tartalom egy része AI-eszköztől vagy nem ellenőrizhető forrásból való, és nem volt biztos benne, pontosan mi kell ide („???”).</p>
+</div>
+<h2 id="gráf-fogalma">Gráf fogalma</h2>
+<p><em>Csúcsok/pontok ugyanaz, mivel matekos tétel, lehet inkább pontok</em></p>
+<p>Gráfnak nevezzük pontok és élek halmazát, ahol az élek pontokat kötnek össze, úgy hogy minden élre legalább egy, legfeljebb kettő pont illeszkedik</p>
+<p>Minden adatelemnek tetszőleges számú megelőzője, rákövetkezője van ⇒ Hálós adatszerkezet</p>
+<h2 id="gráf-megadása">Gráf megadása</h2>
+<p>Pontok, és pontpárok <em>(kettő között él)</em> halmazával, vagy ábrával</p>
+<div class="graph-pair">
+<div class="graph-fig">
+<p><strong>Irányítatlan</strong></p>
+<svg class="graph" viewBox="0 0 375 235" role="img" aria-label="Irányítatlan példagráf 9 csúccsal">
+<g class="g-edges"><line x1="43.1" y1="32.2" x2="116.9" y2="72.8"/><line x1="144.3" y1="75.4" x2="215.7" y2="52.6"/><line x1="134.2" y1="94.4" x2="150.8" y2="150.6"/><line x1="234.4" y1="62.4" x2="253.6" y2="125.6"/><line x1="243.8" y1="53.9" x2="291.2" y2="74.1"/><line x1="295.8" y1="91.8" x2="267.2" y2="128.2"/><line x1="310.8" y1="93.8" x2="324.2" y2="126.2"/><line x1="335.8" y1="153.8" x2="349.2" y2="186.2"/><line x1="169.6" y1="161.5" x2="243.4" y2="143.5"/><line x1="141.2" y1="171.0" x2="53.8" y2="209.0"/></g><g class="g-node"><circle cx="30" cy="25" r="15"/><text x="30" y="25">6</text></g><g class="g-node"><circle cx="130" cy="80" r="15"/><text x="130" y="80">4</text></g><g class="g-node"><circle cx="230" cy="48" r="15"/><text x="230" y="48">5</text></g><g class="g-node"><circle cx="305" cy="80" r="15"/><text x="305" y="80">1</text></g><g class="g-node"><circle cx="330" cy="140" r="15"/><text x="330" y="140">9</text></g><g class="g-node"><circle cx="355" cy="200" r="15"/><text x="355" y="200">8</text></g><g class="g-node"><circle cx="258" cy="140" r="15"/><text x="258" y="140">2</text></g><g class="g-node"><circle cx="155" cy="165" r="15"/><text x="155" y="165">3</text></g><g class="g-node"><circle cx="40" cy="215" r="15"/><text x="40" y="215">7</text></g>
+</svg>
+<p><em>G</em> = (<em>V</em>, <em>E</em>), ahol <em>V</em> = {1, 2, 3, 4, 5, 6, 7, 8, 9}, és <em>E</em> = {(1,2), (1,5), (1,9), (2,3), (2,5), (3,4), (3,7), (4,6), (8,9)}.</p>
+</div>
+<div class="graph-fig">
+<p><strong>Irányított</strong></p>
+<svg class="graph" viewBox="0 0 355 230" role="img" aria-label="Irányított példagráf 9 csúccsal">
+<defs><marker id="g-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker><marker id="g-arr-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L0,5 L10,9 z" fill="currentColor"/></marker></defs><g class="g-edges"><line x1="274.9" y1="86.1" x2="247.1" y2="116.7" marker-end="url(#g-arr)"/><line x1="217.8" y1="135.4" x2="157.2" y2="154.6" marker-end="url(#g-arr)" marker-start="url(#g-arr-s)"/><line x1="228.7" y1="113.1" x2="211.3" y2="66.9" marker-end="url(#g-arr)" marker-start="url(#g-arr-s)"/><line x1="133.7" y1="143.1" x2="116.3" y2="96.9" marker-end="url(#g-arr)" marker-start="url(#g-arr-s)"/><line x1="127.2" y1="74.6" x2="187.8" y2="55.4" marker-end="url(#g-arr)" marker-start="url(#g-arr-s)"/><line x1="219.3" y1="54.5" x2="267.8" y2="69.6" marker-end="url(#g-arr)"/><line x1="42.4" y1="33.5" x2="95.2" y2="69.8" marker-end="url(#g-arr)"/><line x1="48.5" y1="203.6" x2="123.7" y2="167.7" marker-end="url(#g-arr)"/><line x1="329.2" y1="181.2" x2="316.9" y2="151.6" marker-end="url(#g-arr)"/><line x1="304.2" y1="121.2" x2="291.9" y2="91.6" marker-end="url(#g-arr)"/></g><g class="g-node"><circle cx="30" cy="25" r="15"/><text x="30" y="25">6</text></g><g class="g-node"><circle cx="110" cy="80" r="15"/><text x="110" y="80">4</text></g><g class="g-node"><circle cx="205" cy="50" r="15"/><text x="205" y="50">5</text></g><g class="g-node"><circle cx="285" cy="75" r="15"/><text x="285" y="75">1</text></g><g class="g-node"><circle cx="310" cy="135" r="15"/><text x="310" y="135">9</text></g><g class="g-node"><circle cx="335" cy="195" r="15"/><text x="335" y="195">8</text></g><g class="g-node"><circle cx="235" cy="130" r="15"/><text x="235" y="130">2</text></g><g class="g-node"><circle cx="140" cy="160" r="15"/><text x="140" y="160">3</text></g><g class="g-node"><circle cx="35" cy="210" r="15"/><text x="35" y="210">7</text></g>
+</svg>
+<p><em>G</em> = (<em>V</em>, <em>E</em>), ahol <em>V</em> = {1, 2, 3, 4, 5, 6, 7, 8, 9}, és <em>E</em> = {(1,2), (2,3), (2,5), (3,2), (3,4), (4,3), (4,5), (5,1), (5,2), (5,4), (6,4), (7,3), (8,9), (9,1)}.</p>
+</div>
+</div>
+<p>/Lehet ide tartozik a szomszédsági lista/mátrix ⇒ lásd 2. tétel/</p>
+<h2 id="irányítatlan-gráf">Irányítatlan gráf</h2>
+<p>Az élek halmazát a csúcsok halmazának elemeiből alkotott rendezetlen párok alkotják ⇒ Nincs meghatározott irány</p>
+<h2 id="irányított-gráf">Irányított gráf</h2>
+<p>Az élek halmazát alkotó csúcspárok rendezettek ⇒ Meghatározott irány</p>
+<h2 id="fogalmak">Fogalmak</h2>
+<h3 id="séta">Séta</h3>
+<p>Csúcsok és – őket összekötő – élek sorozata, nem feltétlen érintjük minden csúcsát a gráfnak, haladhat át egy élen többször</p>
+<ul>
+<li><strong>Hossz:</strong> Azon élek száma, melyen keresztül áthalad</li>
+<li><strong>Zárt séta:</strong> Ha kezdő és végpontja ugyanaz, ha nem ⇒ nyílt</li>
+<li><strong>Egyszerű séta:</strong> Minden élen pontosan egyszer halad végig ⇒ (Vonal)</li>
+</ul>
+<h3 id="út">Út</h3>
+<p>Csúcsok és élek olyan sorozata, melyben minden csúcsot legfeljebb egyszer érintünk ⇒ /Csúcsokkal, élekkel is?/</p>
+<ul>
+<li><strong>Hossz:</strong> Az élek száma</li>
+<li><strong>Zárt út:</strong> Kezdő és végpontja megegyezik ⇒ Kör</li>
+</ul>
+<h3 id="összefüggőség">Összefüggőség</h3>
+<p>Egy gráf összefüggő, ha létezik út bármely két csúcs között ⇒ Irányítás nem számít</p>
+<h3 id="kör">Kör</h3>
+<p>Zárt út, kezdő és végpontja ugyanaz, mindegyik ponton egyszer érintünk</p>
+<h2 id="nevezetes-gráfok">Nevezetes gráfok</h2>
+<h3 id="egyszerű-gráf">Egyszerű gráf</h3>
+<p>Bármely két csúcs között legfeljebb egy él, nincs hurok</p>
+<svg class="graph graph-loop" viewBox="0 0 120 70" role="img" aria-label="Hurok: él, amely egy csúcsot önmagával köt össze">
+<defs><marker id="g-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker></defs><g class="g-edges"><path d="M76,50 C58,30 70,4 88,6 C106,8 112,32 94,48" marker-end="url(#g-arr2)"/></g><g class="g-node"><circle cx="85" cy="56" r="9"/></g><text class="g-note" x="8" y="40">hurok</text>
+</svg>
+<h3 id="páros-gráf">Páros gráf</h3>
+<p>Minden csúcsának fokszáma ⇒ Páros számú él csatlakozik hozzá</p>
+<h3 id="teljes-gráf">Teljes gráf</h3>
+<p>Olyan gráf, melynek bármely két csúcsa között van él</p>
+<h3 id="fa">Fa</h3>
+<p>Összefüggő, kör nélküli gráf, csúcsok száma ⇒ Élek száma + 1</p>
+<h3 id="súlyozott-gráf">Súlyozott gráf</h3>
+<p>Olyan gráf, melyben minden élhez egy számértéket rendelünk, ez lehet költség, fontosságot reprezentáló érték.</p>
+
+    </article>
+    <div class="tetel-end">
+      <p>A tétel végére értél.</p>
+      <div class="tetel-panel" data-tetel-panel></div>
+    </div>
+    <nav class="pager"><a class="prev" href="../i-5-2/">← Előző<br><small>I-5.2 Intelligens ágensek, megerősítéses tanulás</small></a><a class="next" href="../i-6-2/">Következő →<br><small>I-6.2 Automaták, formális nyelvek</small></a></nav>
+  </main>
+</div>
+
+<script src="../../assets/app.js?v=17"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
   "diff": {
    "rank": 23,
    "tier": "easy",
-   "score": -1.085
+   "score": -1.011
   }
  },
  {
@@ -28,7 +28,7 @@
   "diff": {
    "rank": 3,
    "tier": "hard",
-   "score": 0.727
+   "score": 0.757
   }
  },
  {
@@ -44,7 +44,7 @@
   "diff": {
    "rank": 17,
    "tier": "mid",
-   "score": -0.415
+   "score": -0.344
   }
  },
  {
@@ -62,7 +62,7 @@
   "diff": {
    "rank": 6,
    "tier": "hard",
-   "score": 0.528
+   "score": 0.577
   }
  },
  {
@@ -78,7 +78,7 @@
   "diff": {
    "rank": 8,
    "tier": "hard",
-   "score": 0.375
+   "score": 0.431
   }
  },
  {
@@ -98,7 +98,7 @@
   "diff": {
    "rank": 12,
    "tier": "mid",
-   "score": -0.109
+   "score": -0.06
   }
  },
  {
@@ -112,7 +112,7 @@
   "diff": {
    "rank": 15,
    "tier": "mid",
-   "score": -0.174
+   "score": -0.113
   }
  },
  {
@@ -128,7 +128,7 @@
   "diff": {
    "rank": 16,
    "tier": "mid",
-   "score": -0.208
+   "score": -0.162
   }
  },
  {
@@ -145,7 +145,7 @@
   "diff": {
    "rank": 11,
    "tier": "mid",
-   "score": 0.1
+   "score": 0.155
   }
  },
  {
@@ -163,7 +163,22 @@
   "diff": {
    "rank": 13,
    "tier": "mid",
-   "score": -0.155
+   "score": -0.107
+  }
+ },
+ {
+  "code": "I-6.1",
+  "name": "Gráf fogalma, megadásának módjai",
+  "slug": "i-6-1",
+  "part": "I",
+  "points": [
+   "Csúcsok, irányított, irányítatlan gráfok. Séta, út, összefüggőség",
+   "Nevezetes gráfok: Páros gráf, teljes gráf, fa, kör, súlyozott gráf"
+  ],
+  "diff": {
+   "rank": 24,
+   "tier": "easy",
+   "score": -1.147
   }
  },
  {
@@ -180,7 +195,7 @@
   "diff": {
    "rank": 10,
    "tier": "mid",
-   "score": 0.123
+   "score": 0.163
   }
  },
  {
@@ -194,7 +209,7 @@
   "diff": {
    "rank": 22,
    "tier": "easy",
-   "score": -0.838
+   "score": -0.774
   }
  },
  {
@@ -211,7 +226,7 @@
   "diff": {
    "rank": 19,
    "tier": "easy",
-   "score": -0.668
+   "score": -0.611
   }
  },
  {
@@ -228,7 +243,7 @@
   "diff": {
    "rank": 14,
    "tier": "mid",
-   "score": -0.17
+   "score": -0.109
   }
  },
  {
@@ -246,7 +261,7 @@
   "diff": {
    "rank": 2,
    "tier": "hard",
-   "score": 0.752
+   "score": 0.79
   }
  },
  {
@@ -265,7 +280,7 @@
   "diff": {
    "rank": 1,
    "tier": "hard",
-   "score": 1.232
+   "score": 1.254
   }
  },
  {
@@ -283,7 +298,7 @@
   "diff": {
    "rank": 18,
    "tier": "easy",
-   "score": -0.613
+   "score": -0.555
   }
  },
  {
@@ -303,7 +318,7 @@
   "diff": {
    "rank": 21,
    "tier": "easy",
-   "score": -0.725
+   "score": -0.666
   }
  },
  {
@@ -321,7 +336,7 @@
   "diff": {
    "rank": 9,
    "tier": "mid",
-   "score": 0.304
+   "score": 0.345
   }
  },
  {
@@ -342,7 +357,7 @@
   "diff": {
    "rank": 4,
    "tier": "hard",
-   "score": 0.674
+   "score": 0.712
   }
  },
  {
@@ -358,7 +373,7 @@
   "diff": {
    "rank": 20,
    "tier": "easy",
-   "score": -0.702
+   "score": -0.647
   }
  },
  {
@@ -377,7 +392,7 @@
   "diff": {
    "rank": 7,
    "tier": "hard",
-   "score": 0.402
+   "score": 0.444
   }
  },
  {
@@ -395,7 +410,7 @@
   "diff": {
    "rank": 5,
    "tier": "hard",
-   "score": 0.643
+   "score": 0.678
   }
  }
 ]

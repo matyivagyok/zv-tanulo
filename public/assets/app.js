@@ -1043,7 +1043,7 @@
     let tick;
 
     // Lapok, mint a vizsgán: az I. részben a tétel két fele egy lapon (I-3 → I-3.1 + I-3.2), a II. részben egy tétel egy lap.
-    // Az I-6-os lap is jöhet: az I-6.1 nincs a jegyzetben, azt a cetli jelzi, és csak az I-6.2-t értékeled.
+    // Ha egy féltétel hiányozna a jegyzetből, azt a cetli jelzi, és csak a meglévő felét értékeled.
     const cardOf = (t) => (t.part === "I" ? t.code.replace(/\.\d+$/, "") : t.code);
     function draw() {
       const rnd = (xs) => xs[Math.floor(Math.random() * xs.length)];
