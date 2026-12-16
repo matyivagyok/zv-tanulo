@@ -2,6 +2,27 @@
 
 Ez az átadás egy új Claude Code munkamenetnek szól, hogy folytatni tudja a munkát. Utolsó frissítés: 2026. december 16. A vizsgáig (2027. január 5.) 20 nap van hátra.
 
+## 0. Hogyan kezdj neki
+
+Minden, amire szükséged van, ebben a mappában (`docs/handoff/`) van, a `claude/project-thread-7s6fpc` ágon:
+
+- `HANDOFF.md`: ez a fájl.
+- `terv.md`: a teljes specifikáció (napi terv + tételösszegzés).
+- `terv-*.png`: a napi terv makettjei.
+- `osszegzes-*.png`: az összegzés-fül makettjei.
+- `osszegzes-minta-ii-5.md`: minta-összegzés.
+
+```sh
+git clone https://github.com/matyivagyok/zv-tanulo.git
+cd zv-tanulo
+git checkout claude/project-thread-7s6fpc    # itt van a docs/handoff/
+git checkout -b napi-terv                    # új munkaág a mainről vagy erről az ágról
+```
+
+- A pusht Matyi gépén az ő saját git-hitelesítő adatai végzik. A PR-t is ő nyitja, vagy a `gh` parancssori eszköz az ő fiókjával.
+- Mergelés előtt kell egy előnézeti link. A Cloudflare a PR-ágakra magától preview-buildet készít, ennek a linkje a PR-on jelenik meg.
+- Ha a munkamenet nem a zv-tanulo repóból indul, először klónozd le, ahogy fent látod.
+
 ## 1. A projekt
 
 - **Mi ez:** Matyi informatikus záróvizsgájához készült tanulóoldal: https://zv.karancsi.eu
@@ -36,7 +57,7 @@ Ez az átadás egy új Claude Code munkamenetnek szól, hogy folytatni tudja a m
 - nehézségi becslés + rendezés + saját felülírás;
 - sötét mód, mobilnézet.
 
-**Kipróbálás:** `npx wrangler dev` → http://localhost:8787. A cloud konténer nem éri el a zv.karancsi.eu-t; a PR-ekhez Cloudflare preview-build készül.
+**Kipróbálás:** `npx wrangler dev` → http://localhost:8787. A PR-ekhez a Cloudflare preview-buildet készít.
 
 ## 3. Matyi szabályai és preferenciái
 
@@ -53,8 +74,8 @@ Ez az átadás egy új Claude Code munkamenetnek szól, hogy folytatni tudja a m
 
 ### A) Napi terv – **JÓVÁHAGYVA, építhető**
 Matyi mind a négy kérdésre igent mondott: alapból napi 4 tétel, az új tételek december 30-ig, a húzás ritmusa, és a „Most ezt vedd át” blokk megszűnik.
-- Teljes specifikáció: [`terv.md`](terv.md), az első rész („Napi terv a vizsgáig”).
-- Makettek: `terv-mobil.png`, `terv-laptop.png`, `terv-mobil-sotet.png`.
+- Teljes specifikáció: `docs/handoff/terv.md`, az első rész („Napi terv a vizsgáig”).
+- Makettek: `docs/handoff/terv-mobil.png`, `terv-laptop.png`, `terv-mobil-sotet.png`.
 - Röviden:
   - A főoldal tetején egy **Mai terv** lista. Sorrend: félbehagyott → húzáson rosszul ment → lejárt ismétlés → mai új tételek. Az új tételek kvótája mindig bekerül.
   - Ismétlési lépcső: 1 → 3 → 6 → 10 nap. A nehéz tétel egy lépéssel lassabban halad. Az időköz legfeljebb a vizsgáig hátralévő napok fele.
@@ -69,8 +90,8 @@ Matyi mind a négy kérdésre igent mondott: alapból napi 4 tétel, az új tét
 - Építés: egy PR, `ASSET_VER` 15, a „Hogyan működik?” részbe új pont, majd az előnézeti link Matyinak.
 
 ### B) Tételösszegzések – **tervezet, Matyi válaszára vár**
-- Specifikáció: [`terv.md`](terv.md), a második rész („Tételösszegzés – terv”).
-- Minta: `osszegzes-minta-ii-5.md`. Makettek: `osszegzes-mobil.png`, `osszegzes-laptop.png`.
+- Specifikáció: `docs/handoff/terv.md`, a második rész („Tételösszegzés – terv”).
+- Minta: `docs/handoff/osszegzes-minta-ii-5.md`. Makettek: `docs/handoff/osszegzes-mobil.png`, `osszegzes-laptop.png`.
 - Röviden:
   - Minden tételhez rövid összegzés `content/osszegzes/<slug>.md` fájlban. A Claude Code munkamenet írja meg a jegyzetből, csak a jegyzet tartalmából, tételpontonként, „jegyzet →” linkekkel a jegyzet megfelelő helyére. A hossza nagyjából a jegyzet ötöde-negyede.
   - A tételoldalon **Jegyzet | Összegzés** fülek, a választás megmarad.
@@ -94,4 +115,4 @@ Személyes jegyzetek és kiemelések, keresés, nyomtatható vázlat. Az élő A
   - futtasd le a `python3 scripts/build_content.py`-t, ha a tartalom vagy a build változott;
   - növeld az `ASSET_VER` értékét, ha a CSS vagy a JS változott;
   - nézd meg az oldalt telefonos és laptopos méretben, világos és sötét módban is (Playwright).
-- **Projektjegyzetek:** `/mnt/project-files/` (ha elérhető). Kritikák: `critique/`, nehézség: `nehezseg/rangsor.md`, ez a mappa: `napi-terv/`.
+- Ennek az átadásnak minden anyaga a `docs/handoff/` mappában van; más helyre nem hivatkozik.

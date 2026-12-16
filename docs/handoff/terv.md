@@ -1,6 +1,6 @@
 # Napi terv a vizsgáig – terv
 
-Állapot: tervezet, építés előtt jóváhagyásra vár. Látványterv: `terv-mobil.png`, `terv-laptop.png`, `terv-mobil-sotet.png` (statikus makett, kitalált példaadatokkal).
+Állapot: tervezet, építés előtt jóváhagyásra vár. Látványterv (ebben a mappában): `terv-mobil.png`, `terv-laptop.png`, `terv-mobil-sotet.png` (statikus makett, kitalált példaadatokkal).
 
 ## Mit tud
 
