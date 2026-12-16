@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-5.1 Mátrixok – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=18">
+<link rel="stylesheet" href="../../assets/style.css?v=19">
 </head>
 <body data-page="tetel" data-slug="i-5-1" data-diff-tier="mid" data-diff-rank="11" data-diff-of="24" data-ev="F">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul><li class="lvl2"><a href="#mátrix-fogalma">Mátrix fogalma</a></li><li class="lvl3"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl3"><a href="#mátrix-tulajdonságai">Mátrix tulajdonságai</a></li><li class="lvl2"><a href="#speciális-mátrixok">Speciális mátrixok</a></li><li class="lvl3"><a href="#transzponált-mátrix">Transzponált mátrix</a></li><li class="lvl3"><a href="#egységmátrix">Egységmátrix</a></li><li class="lvl3"><a href="#diagonális-mátrix">Diagonális mátrix</a></li><li class="lvl3"><a href="#nullmátrix-egymátrix">Nullmátrix / Egymátrix</a></li><li class="lvl3"><a href="#mátrixinvertálás-tulajdonságai">Mátrixinvertálás tulajdonságai</a></li><li class="lvl3"><a href="#determináns-kiszámítása">Determináns kiszámítása</a></li><li class="lvl3"><a href="#determináns-és-invertálás-kapcsolata">Determináns és invertálás kapcsolata</a></li><li class="lvl3"><a href="#mátrix-rangja">Mátrix rangja</a></li><li class="lvl3"><a href="#mátrix-mint-lineáris-transzformáció">Mátrix mint lineáris transzformáció</a></li><li class="lvl2"><a href="#sajátérték-sajátvektor">Sajátérték, sajátvektor</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#mátrix-fogalma">Mátrix fogalma</a></li><li class="lvl3"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl3"><a href="#mátrix-tulajdonságai">Mátrix tulajdonságai</a></li><li class="lvl2"><a href="#speciális-mátrixok">Speciális mátrixok</a></li><li class="lvl3"><a href="#transzponált-mátrix">Transzponált mátrix</a></li><li class="lvl3"><a href="#egységmátrix">Egységmátrix</a></li><li class="lvl3"><a href="#diagonális-mátrix">Diagonális mátrix</a></li><li class="lvl3"><a href="#nullmátrix-egymátrix">Nullmátrix / Egymátrix</a></li><li class="lvl3"><a href="#mátrixinvertálás-tulajdonságai">Mátrixinvertálás tulajdonságai</a></li><li class="lvl3"><a href="#determináns-kiszámítása">Determináns kiszámítása</a></li><li class="lvl3"><a href="#determináns-és-invertálás-kapcsolata">Determináns és invertálás kapcsolata</a></li><li class="lvl3"><a href="#mátrix-rangja">Mátrix rangja</a></li><li class="lvl3"><a href="#mátrix-mint-lineáris-transzformáció">Mátrix mint lineáris transzformáció</a></li><li class="lvl2"><a href="#sajátérték-sajátvektor">Sajátérték, sajátvektor</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-mátrix-fogalma-műveletek">Mátrix fogalma, műveletek</a></li><li class="lvl2"><a href="#o-speciális-mátrixok-inverz">Speciális mátrixok, inverz</a></li><li class="lvl2"><a href="#o-determináns">Determináns</a></li><li class="lvl2"><a href="#o-rang">Rang</a></li><li class="lvl2"><a href="#o-lineáris-transzformáció">Lineáris transzformáció</a></li><li class="lvl2"><a href="#o-sajátérték-sajátvektor">Sajátérték, sajátvektor</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -31,8 +31,9 @@
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
+      <div class="view-tabs" role="tablist" aria-label="Nézet"><button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button><button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>
     </div>
-    <article class="content" id="content">
+    <article class="content" id="content" role="tabpanel" aria-labelledby="tab-jegyzet">
 <section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>5.1</span></p>
 <p>Mátrix fogalma, műveletek, determináns, rang</p>
 <p>Speciális mátrixok, inverz</p>
@@ -141,6 +142,43 @@
 <p><img decoding="async" src="./media/image57.png" style="width:6.26806in;height:2.10278in" alt=""></p>
 
     </article>
+    <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
+<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-mátrix-fogalma-műveletek">Mátrix fogalma, műveletek <a class="j-link" href="#mátrix-fogalma" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n = m</annotation></semantics></math> → <strong>négyzetes</strong>. Főátló: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>11</mn></msub><mo>,</mo><msub><mi>a</mi><mn>22</mn></msub><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">a_{11}, a_{22}, \dots</annotation></semantics></math>. Egyenlő: azonos típus és azonos elemek. <strong>Egységmátrix</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>n</mi></msub><annotation encoding="application/x-tex">E_n</annotation></semantics></math>: főátlóban 1, máshol 0.</li>
+<li><strong>Összeadás:</strong> csak azonos típusúakat, elemenként. <strong>Skalárral szorzás:</strong> minden elemet.</li>
+<li><strong>Szorzás</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math>: csak ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> oszlopainak száma = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> sorainak száma.</li>
+</ul>
+<h2 id="o-speciális-mátrixok-inverz">Speciális mátrixok, inverz <a class="j-link" href="#speciális-mátrixok" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Transzponált</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>T</mi></msup><annotation encoding="application/x-tex">A^T</annotation></semantics></math>: sorai <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> oszlopai; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>T</mi></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A^T = A</annotation></semantics></math> → szimmetrikus. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>T</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">(A^T)^T = A</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mo>=</mo><msup><mi>B</mi><mi>T</mi></msup><msup><mi>A</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(AB)^T = B^T A^T</annotation></semantics></math>.</li>
+<li>Egységmátrix, <strong>diagonális</strong> (főátlón kívül 0), null- / egymátrix.</li>
+<li><strong>Inverz:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">(A^{-1})^{-1} = A</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><msup><mi>B</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(AB)^{-1} = B^{-1}A^{-1}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>T</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(A^T)^{-1} = (A^{-1})^T</annotation></semantics></math>.</li>
+</ul>
+<h2 id="o-determináns">Determináns <a class="j-link" href="#determináns-kiszámítása" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Számítás: Sarrus-szabály, Gauss-elimináció, kifejtési tétel.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mi>E</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\det E = 1</annotation></semantics></math>; diagonális és háromszögmátrixé a főátló szorzata. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mi>A</mi><mo>⋅</mo><mo>det</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">\det(AB) = \det A \cdot \det B</annotation></semantics></math>.</li>
+<li>Sor λ-szorosát egy másikhoz adva nem változik; két sor cseréje → <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1)</annotation></semantics></math>-szeres.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det A = 0</annotation></semantics></math> → <strong>szinguláris</strong>, különben <strong>reguláris</strong>. Pontosan a reguláris mátrix invertálható; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\det(A^{-1}) = \det(A)^{-1}</annotation></semantics></math>.</li>
+</ul>
+<h2 id="o-rang">Rang <a class="j-link" href="#mátrix-rangja" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>A sorok / oszlopok mint vektorrendszer rangja = a lineárisan független oszlopok száma; Gauss-eliminációval.</li>
+<li>Nem változtatja: sor szorzása <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda \ne 0</annotation></semantics></math>-val, sorhoz másik sor λ-szorosának hozzáadása, sorcsere.</li>
+</ul>
+<h2 id="o-lineáris-transzformáció">Lineáris transzformáció <a class="j-link" href="#mátrix-mint-lineáris-transzformáció" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">A \in \mathbb{R}^{m \times n}</annotation></semantics></math> minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> elemű oszlopvektorhoz egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> eleműt rendel.</li>
+</ul>
+<h2 id="o-sajátérték-sajátvektor">Sajátérték, sajátvektor <a class="j-link" href="#sajátérték-sajátvektor" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \ne 0</annotation></semantics></math> sajátvektor, λ sajátérték, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>λ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Ax = \lambda x</annotation></semantics></math>.</li>
+<li>Nemtriviális megoldás pontosan akkor van, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>λ</mi><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det(A - \lambda E) = 0</annotation></semantics></math> (<strong>karakterisztikus egyenlet</strong>).</li>
+</ul>
+
+    </article>
     <div class="tetel-end">
       <p>A tétel végére értél.</p>
       <div class="tetel-panel" data-tetel-panel></div>
@@ -149,6 +187,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=18"></script>
+<script src="../../assets/app.js?v=19"></script>
 </body>
 </html>

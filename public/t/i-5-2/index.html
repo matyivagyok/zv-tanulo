@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-5.2 Intelligens ágensek, megerősítéses tanulás – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=18">
+<link rel="stylesheet" href="../../assets/style.css?v=19">
 </head>
 <body data-page="tetel" data-slug="i-5-2" data-diff-tier="mid" data-diff-rank="13" data-diff-of="24" data-ev="F">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul><li class="lvl2"><a href="#ágens">Ágens</a></li><li class="lvl3"><a href="#intelligens-racionális-ágens">Intelligens / racionális ágens</a></li><li class="lvl3"><a href="#ágensek-környezetét-leíró-tulajdonságok">Ágensek környezetét leíró tulajdonságok</a></li><li class="lvl3"><a href="#ágensek-típusai">Ágensek típusai</a></li><li class="lvl2"><a href="#megerősítéses-tanulás">Megerősítéses tanulás</a></li><li class="lvl3"><a href="#építőkövei">Építőkövei:</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl3"><a href="#markov-döntési-folyamat">Markov döntési folyamat</a></li><li class="lvl2"><a href="#adaptív-dinamikus-programozás">Adaptív dinamikus programozás</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#ágens">Ágens</a></li><li class="lvl3"><a href="#intelligens-racionális-ágens">Intelligens / racionális ágens</a></li><li class="lvl3"><a href="#ágensek-környezetét-leíró-tulajdonságok">Ágensek környezetét leíró tulajdonságok</a></li><li class="lvl3"><a href="#ágensek-típusai">Ágensek típusai</a></li><li class="lvl2"><a href="#megerősítéses-tanulás">Megerősítéses tanulás</a></li><li class="lvl3"><a href="#építőkövei">Építőkövei:</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl3"><a href="#markov-döntési-folyamat">Markov döntési folyamat</a></li><li class="lvl2"><a href="#adaptív-dinamikus-programozás">Adaptív dinamikus programozás</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-ágens-racionalitás">Ágens, racionalitás</a></li><li class="lvl2"><a href="#o-környezet-tulajdonságai">Környezet tulajdonságai</a></li><li class="lvl2"><a href="#o-ágensek-típusai">Ágensek típusai</a></li><li class="lvl2"><a href="#o-megerősítéses-tanulás-mdp">Megerősítéses tanulás, MDP</a></li><li class="lvl2"><a href="#o-adaptív-dinamikus-programozás">Adaptív dinamikus programozás</a></li><li class="lvl2"><a href="#o-aktív-ágens-felfedezés-kihasználás">Aktív ágens, felfedezés / kihasználás</a></li><li class="lvl2"><a href="#o-td-és-q-tanulás">TD és Q-tanulás</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -31,8 +31,9 @@
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
+      <div class="view-tabs" role="tablist" aria-label="Nézet"><button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button><button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>
     </div>
-    <article class="content" id="content">
+    <article class="content" id="content" role="tabpanel" aria-labelledby="tab-jegyzet">
 <section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>5.2</span></p>
 <p>Intelligens ágensek, ágensek típusai, ágensek környezetét leíró tulajdonságok</p>
 <p>Markov döntési folyamatok és adaptív dinamikus programozás alapú ágens</p>
@@ -180,6 +181,48 @@
 <p><img decoding="async" src="./media/image61.png" style="width:3.56693in;height:0.75609in" alt=""></p>
 
     </article>
+    <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
+<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-ágens-racionalitás">Ágens, racionalitás <a class="j-link" href="#ágens" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Ágens: függvény, amely érzékeléssorozatot cselekvésre képez le, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><msup><mi>P</mi><mo>*</mo></msup><mo>→</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">f: P^* \to A</annotation></semantics></math>.</li>
+<li><strong>Racionális ágens:</strong> azt a cselekvést választja, amely maximalizálja a várható teljesítményértéket; nem mindentudó, ezért nem feltétlen sikeres. Feltételei: felfedezés, tanulás, autonómia.</li>
+<li>Tervezéshez: teljesítményérték, környezet, beavatkozók, érzékelők.</li>
+</ul>
+<h2 id="o-környezet-tulajdonságai">Környezet tulajdonságai <a class="j-link" href="#ágensek-környezetét-leíró-tulajdonságok" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Teljesen / részben megfigyelhető · determinisztikus / sztochasztikus / stratégiai · epizódszerű / sorozatszerű · statikus / dinamikus / szemidinamikus · diszkrét / folytonos · egy- / többágenses.</li>
+</ul>
+<h2 id="o-ágensek-típusai">Ágensek típusai <a class="j-link" href="#ágensek-típusai" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Egyszerű reflex:</strong> ha–akkor szabálylista. <strong>Modellalapú reflex:</strong> + belső modell a környezetről.</li>
+<li><strong>Célorientált:</strong> modell alapján célokhoz választ. <strong>Hasznosságorientált:</strong> célok helyett hasznosság (teljesítményérték) alapján.</li>
+<li><strong>Tanuló:</strong> a kritikus a teljesítményszabvánnyal veti össze, a tanuló elem és a problémagenerátor módosítja a végrehajtó elemet.</li>
+</ul>
+<h2 id="o-megerősítéses-tanulás-mdp">Megerősítéses tanulás, MDP <a class="j-link" href="#megerősítéses-tanulás" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Cél: az összjutalom maximalizálása. Építőkövek: környezet, állapot <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, cselekvés <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, jutalom <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</li>
+<li><strong>Markov-tulajdonság:</strong> minden állapot csak az előzőtől függ. <strong>MDP:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> állapotok, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> cselekvések, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> jutalomfüggvény, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> átmenet-valószínűség, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> diszkontfaktor.</li>
+</ul>
+<h2 id="o-adaptív-dinamikus-programozás">Adaptív dinamikus programozás <a class="j-link" href="#adaptív-dinamikus-programozás" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Menet közben megtanulja az állapot-átmenet modellt, és dinamikus programozással megoldja az MDP-t (Bellman-egyenlet).</li>
+<li><strong>Passzív ágens:</strong> rögzített π stratégia, csak a hasznosságfüggvényt tanulja.</li>
+<li>Megközelítések: policy based (π), model based (világmodell), value based (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(s)</annotation></semantics></math> állapotok, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(s, a)</annotation></semantics></math> cselekvések jósága).</li>
+</ul>
+<h2 id="o-aktív-ágens-felfedezés-kihasználás">Aktív ágens, felfedezés / kihasználás <a class="j-link" href="#aktív-megerősítéses-tanuló-ágens" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Maga dönt a cselekvésről; teljes modellt tanul.</li>
+<li><strong>Kihasználás:</strong> a jelenlegi becslés szerinti legjobb; <strong>felfedezés:</strong> új állapotok, cselekvések kipróbálása (különben mohón ragad egy szuboptimális stratégián).</li>
+<li><strong>ε-mohó:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">1 - \varepsilon</annotation></semantics></math> valószínűséggel kihasználás, ε folyamatosan csökken.</li>
+</ul>
+<h2 id="o-td-és-q-tanulás">TD és Q-tanulás <a class="j-link" href="#temporal-difference-időbeli-különbség-alapú-ágens" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>TD:</strong> a megfigyelt átmenetek alapján minden időlépésben frissíti a hasznosságbecslést.</li>
+<li><strong>Q-tanuló ágens:</strong> TD alapú, de állapotok helyett <strong>cselekvések</strong> jóságát (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(s, a)</annotation></semantics></math>) becsli.</li>
+</ul>
+
+    </article>
     <div class="tetel-end">
       <p>A tétel végére értél.</p>
       <div class="tetel-panel" data-tetel-panel></div>
@@ -188,6 +231,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=18"></script>
+<script src="../../assets/app.js?v=19"></script>
 </body>
 </html>
