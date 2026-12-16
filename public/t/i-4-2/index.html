@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-4.2 Állapottér, kereső eljárások – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=18">
+<link rel="stylesheet" href="../../assets/style.css?v=19">
 </head>
 <body data-page="tetel" data-slug="i-4-2" data-diff-tier="mid" data-diff-rank="16" data-diff-of="24" data-ev="D">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul><li class="lvl2"><a href="#problémák-reprezentálása-állapottérben">Problémák reprezentálása állapottérben</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl2"><a href="#kényszerkielégítés">Kényszerkielégítés</a></li><li class="lvl3"><a href="#kényszerkielégítési-problémák">Kényszerkielégítési problémák</a></li><li class="lvl2"><a href="#visszalépéses-keresés">Visszalépéses keresés</a></li><li class="lvl3"><a href="#visszalépéses-keresés-hatékonyságának-növelése">Visszalépéses keresés hatékonyságának növelése</a></li><li class="lvl3"><a href="#előrenéző-ellenörzés">Előrenéző ellenörzés</a></li><li class="lvl2"><a href="#szisztematikus-és-heurisztikus-fa--és-gráfkereső-eljárások">Szisztematikus és heurisztikus fa- és gráfkereső eljárások</a></li><li class="lvl3"><a href="#szisztematikus-fa--és-gráfkeresés-neminformált-keresések">Szisztematikus fa- és gráfkeresés – Neminformált keresések</a></li><li class="lvl3"><a href="#heurisztikus-keresések">Heurisztikus keresések</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#problémák-reprezentálása-állapottérben">Problémák reprezentálása állapottérben</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl2"><a href="#kényszerkielégítés">Kényszerkielégítés</a></li><li class="lvl3"><a href="#kényszerkielégítési-problémák">Kényszerkielégítési problémák</a></li><li class="lvl2"><a href="#visszalépéses-keresés">Visszalépéses keresés</a></li><li class="lvl3"><a href="#visszalépéses-keresés-hatékonyságának-növelése">Visszalépéses keresés hatékonyságának növelése</a></li><li class="lvl3"><a href="#előrenéző-ellenörzés">Előrenéző ellenörzés</a></li><li class="lvl2"><a href="#szisztematikus-és-heurisztikus-fa--és-gráfkereső-eljárások">Szisztematikus és heurisztikus fa- és gráfkereső eljárások</a></li><li class="lvl3"><a href="#szisztematikus-fa--és-gráfkeresés-neminformált-keresések">Szisztematikus fa- és gráfkeresés – Neminformált keresések</a></li><li class="lvl3"><a href="#heurisztikus-keresések">Heurisztikus keresések</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-állapottér-reprezentáció">Állapottér-reprezentáció</a></li><li class="lvl2"><a href="#o-kényszerkielégítés">Kényszerkielégítés</a></li><li class="lvl2"><a href="#o-visszalépéses-keresés">Visszalépéses keresés</a></li><li class="lvl2"><a href="#o-neminformált-keresések">Neminformált keresések</a></li><li class="lvl2"><a href="#o-heurisztikus-keresések">Heurisztikus keresések</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -31,8 +31,9 @@
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
+      <div class="view-tabs" role="tablist" aria-label="Nézet"><button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button><button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>
     </div>
-    <article class="content" id="content">
+    <article class="content" id="content" role="tabpanel" aria-labelledby="tab-jegyzet">
 <section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>4.2</span></p>
 <p>Problémák reprezentálása állapottérben</p>
 <p>A megoldás keresése visszalépéssel</p>
@@ -245,6 +246,38 @@
 </ul>
 
     </article>
+    <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
+<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-állapottér-reprezentáció">Állapottér-reprezentáció <a class="j-link" href="#problémák-reprezentálása-állapottérben" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>A probléma absztrakt leírása: honnan indulunk, mi a cél, milyen állapotokon át juthatunk oda.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>A</mi><mo>,</mo><msub><mi>a</mi><mn>0</mn></msub><mo>,</mo><mi>C</mi><mo>,</mo><mi>O</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle A, a_0, C, O \rangle</annotation></semantics></math>: érvényes állapotok, kezdőállapot, célállapot(ok), operátorok. Operátornál: alkalmazási előfeltétel és hatásdefiníció. (Plusz a jellemzők, amivel az állapotot leírjuk.) Példa: Hanoi tornyai.</li>
+</ul>
+<h2 id="o-kényszerkielégítés">Kényszerkielégítés <a class="j-link" href="#kényszerkielégítés" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Változók (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>i</mi></msub><annotation encoding="application/x-tex">D_i</annotation></semantics></math> tartományokból; a célteszt a kényszerek halmaza. <strong>Kényszergráf:</strong> csúcs = változó, él = kényszer.</li>
+<li>Kemény kényszer: unáris, bináris, magasabb rendű; puha kényszer = preferencia (órarend, menetrend, logisztika).</li>
+</ul>
+<h2 id="o-visszalépéses-keresés">Visszalépéses keresés <a class="j-link" href="#visszalépéses-keresés" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Mélységi keresés, minden csúcsban egy változó kap értéket.</li>
+<li>Gyorsítás: <strong>legkevesebb fennmaradó érték</strong> (holtversenyben <strong>fokszám heurisztika</strong>) · <strong>legkevésbé korlátozó érték</strong> · <strong>előrenéző ellenőrzés</strong> (leáll, ha egy változónak nem maradt értéke) · <strong>élkonzisztencia</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math> konzisztens, ha minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-hez van megengedett <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>).</li>
+</ul>
+<h2 id="o-neminformált-keresések">Neminformált keresések <a class="j-link" href="#szisztematikus-fa--és-gráfkeresés-neminformált-keresések" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Csak a probléma definíciójában adott információt használják. A csúcs adatszerkezet (szülő, mélység, útköltség), nem állapot.</li>
+<li>Szempontok: teljesség, idő- és tárbonyolultság, optimalitás (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> elágazási faktor, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> a legolcsóbb megoldás mélysége, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> maximális mélység).</li>
+<li><strong>Szélességi</strong> (legkisebb mélységű csúcsot terjeszti ki) · <strong>mélységi</strong> (legmélyebbet) · <strong>egyenletes költségű</strong> (legolcsóbbat) · <strong>mélységkorlátozott</strong> · <strong>iteratívan mélyülő</strong> (a mélységi és szélességi előnyei).</li>
+<li><strong>Gráfkeresés:</strong> explored lista, a már felfedezett csúcsokat nem terjeszti ki újra; exponenciálisan hatékonyabb lehet.</li>
+</ul>
+<h2 id="o-heurisztikus-keresések">Heurisztikus keresések <a class="j-link" href="#heurisztikus-keresések" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Legjobbat először:</strong> kiértékelő függvény becsli a csúcs kívánatosságát.</li>
+<li><strong>Mohó:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(n)</annotation></semantics></math> = becsült távolság a céltól; nem teljes, nem optimális, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>b</mi><mi>m</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(b^m)</annotation></semantics></math>.</li>
+<li><strong>A*:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(n) = g(n) + h(n)</annotation></semantics></math> (megtett út + becsült hátralévő). Elfogadható heurisztikával (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msup><mi>h</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(n) \le h^*(n)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h \ge 0</annotation></semantics></math>) teljes (véges csúcsszámnál) és <strong>optimális</strong>; tárigénye nagy.</li>
+</ul>
+
+    </article>
     <div class="tetel-end">
       <p>A tétel végére értél.</p>
       <div class="tetel-panel" data-tetel-panel></div>
@@ -253,6 +286,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=18"></script>
+<script src="../../assets/app.js?v=19"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-2.2 Lépésszám, keresések, hash, gráfbejárás – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=18">
+<link rel="stylesheet" href="../../assets/style.css?v=19">
 </head>
 <body data-page="tetel" data-slug="i-2-2" data-diff-tier="hard" data-diff-rank="6" data-diff-of="24" data-ev="D">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul><li class="lvl2"><a href="#algoritmusok-lépésszáma">Algoritmusok lépésszáma</a></li><li class="lvl3"><a href="#lépésszámok-osztályozása">Lépésszámok osztályozása</a></li><li class="lvl2"><a href="#aszimptotikus-jelölések">Aszimptotikus jelölések</a></li><li class="lvl3"><a href="#aszimptotikus-felső-korlát">Aszimptotikus felső korlát</a></li><li class="lvl3"><a href="#aszimptotikus-alsó-korlát">Aszimptotikus alsó korlát</a></li><li class="lvl3"><a href="#aszimptotikus-éles-korlát">Aszimptotikus éles korlát</a></li><li class="lvl2"><a href="#beszúrásos-rendezés">Beszúrásos rendezés</a></li><li class="lvl2"><a href="#keresések-lineáris-és-logaritmikus-lépésszámmal">Keresések lineáris és logaritmikus lépésszámmal</a></li><li class="lvl3"><a href="#lineáris">Lineáris</a></li><li class="lvl3"><a href="#logaritmikus">Logaritmikus</a></li><li class="lvl2"><a href="#táblázatok">Táblázatok</a></li><li class="lvl3"><a href="#tulajdonságok">Tulajdonságok</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl3"><a href="#típusok">Típusok</a></li><li class="lvl3"><a href="#gráfok">Gráfok</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#algoritmusok-lépésszáma">Algoritmusok lépésszáma</a></li><li class="lvl3"><a href="#lépésszámok-osztályozása">Lépésszámok osztályozása</a></li><li class="lvl2"><a href="#aszimptotikus-jelölések">Aszimptotikus jelölések</a></li><li class="lvl3"><a href="#aszimptotikus-felső-korlát">Aszimptotikus felső korlát</a></li><li class="lvl3"><a href="#aszimptotikus-alsó-korlát">Aszimptotikus alsó korlát</a></li><li class="lvl3"><a href="#aszimptotikus-éles-korlát">Aszimptotikus éles korlát</a></li><li class="lvl2"><a href="#beszúrásos-rendezés">Beszúrásos rendezés</a></li><li class="lvl2"><a href="#keresések-lineáris-és-logaritmikus-lépésszámmal">Keresések lineáris és logaritmikus lépésszámmal</a></li><li class="lvl3"><a href="#lineáris">Lineáris</a></li><li class="lvl3"><a href="#logaritmikus">Logaritmikus</a></li><li class="lvl2"><a href="#táblázatok">Táblázatok</a></li><li class="lvl3"><a href="#tulajdonságok">Tulajdonságok</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl3"><a href="#típusok">Típusok</a></li><li class="lvl3"><a href="#gráfok">Gráfok</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-algoritmusok-lépésszáma">Algoritmusok lépésszáma</a></li><li class="lvl2"><a href="#o-aszimptotikus-jelölések">Aszimptotikus jelölések</a></li><li class="lvl2"><a href="#o-beszúrásos-rendezés">Beszúrásos rendezés</a></li><li class="lvl2"><a href="#o-keresések">Keresések</a></li><li class="lvl2"><a href="#o-táblázatok-hash">Táblázatok, hash</a></li><li class="lvl2"><a href="#o-gráfok-bejárások">Gráfok, bejárások</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -31,8 +31,9 @@
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
+      <div class="view-tabs" role="tablist" aria-label="Nézet"><button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button><button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>
     </div>
-    <article class="content" id="content">
+    <article class="content" id="content" role="tabpanel" aria-labelledby="tab-jegyzet">
 <section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>2.2</span></p>
 <p>Algoritmusok lépésszáma,</p>
 <p>Aszimptotikus jelölések, beszúrásos rendezés,</p>
@@ -212,6 +213,45 @@
 <p><img decoding="async" src="./media/image19.png" style="width:4.62205in;height:2.04423in" alt=""></p>
 
     </article>
+    <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
+<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-algoritmusok-lépésszáma">Algoritmusok lépésszáma <a class="j-link" href="#algoritmusok-lépésszáma" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Futási idő = egy bemenetre végrehajtott alapműveletek száma (a pszeudokód minden sora 1 lépés).</li>
+<li>Legjobb, átlagos, <strong>legrosszabb</strong> eset; általában a legrosszabb a mérvadó.</li>
+</ul>
+<h2 id="o-aszimptotikus-jelölések">Aszimptotikus jelölések <a class="j-link" href="#aszimptotikus-jelölések" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(g(n))</annotation></semantics></math>, felső korlát:</strong> van <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><msub><mi>n</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c, n_0 &gt; 0</annotation></semantics></math>, hogy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>c</mi><mo>⋅</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0 \le f(n) \le c \cdot g(n)</annotation></semantics></math> minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msub><mi>n</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">n \ge n_0</annotation></semantics></math>-ra.</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega(g(n))</annotation></semantics></math>, alsó korlát:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>c</mi><mo>⋅</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0 \le c \cdot g(n) \le f(n)</annotation></semantics></math>, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msub><mi>n</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">n \ge n_0</annotation></semantics></math>.</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(g(n))</annotation></semantics></math>, éles korlát:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>c</mi><mn>2</mn></msub><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c_1 g(n) \le f(n) \le c_2 g(n)</annotation></semantics></math>; pontosan akkor, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math> és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math> is.</li>
+</ul>
+<h2 id="o-beszúrásos-rendezés">Beszúrásos rendezés <a class="j-link" href="#beszúrásos-rendezés" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Legjobb eset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> (már rendezett), legrosszabb <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>. A key = A[j] elemet beszúrja a már rendezett A[1..j−1] részbe.</li>
+</ul>
+<h2 id="o-keresések">Keresések <a class="j-link" href="#keresések-lineáris-és-logaritmikus-lépésszámmal" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Lineáris:</strong> lineáris keresés, szélességi és mélységi keresés.</li>
+<li><strong>Logaritmikus:</strong> bináris keresés, legrosszabb eset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_2(n+1)</annotation></semantics></math>.</li>
+</ul>
+<h2 id="o-táblázatok-hash">Táblázatok, hash <a class="j-link" href="#táblázatok" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Kulcs–érték párok, kulcs egyedi. Típusok: soros, önátrendező (az elért elem a tetejére kerül), hash tábla.</li>
+<li><strong>Közvetlen címzés:</strong> csak kis U kulcstérnél hatékony.</li>
+<li><strong>Hash függvény:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>:</mo><mi>U</mi><mo>→</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">h: U \to \{0, \dots, m-1\}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≪</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">m \ll |U|</annotation></semantics></math>. Probléma az <strong>ütközés</strong>.</li>
+<li><strong>Feloldás:</strong> osztásos módszer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>k</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>m</mi></mrow></mrow><annotation encoding="application/x-tex">h(k) = k \bmod m</annotation></semantics></math>; láncolás (azonos hash → láncolt lista); nyílt címzés (lineáris / kvadratikus próba, következő üres hely).</li>
+</ul>
+<h2 id="o-gráfok-bejárások">Gráfok, bejárások <a class="j-link" href="#gráfok" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Pontok és élek; hálós adatszerkezet. Séta, út, kör, összefüggőség; irányított / irányítatlan.</li>
+<li><strong>Reprezentáció:</strong> szomszédsági lista, szomszédsági mátrix.</li>
+<li><strong>Szélességi bejárás:</strong> <strong>sor</strong> (Q); a sor elején lévő csúcs gyerekeit tesszük be, amíg a sor ki nem ürül.</li>
+<li><strong>Mélységi bejárás:</strong> <strong>verem</strong> (S); a verem tetején lévő csúcs gyerekeit tesszük be.</li>
+<li>Csúcsállapotok: nem látogatott, a sorban / veremben van, látogatott.</li>
+</ul>
+
+    </article>
     <div class="tetel-end">
       <p>A tétel végére értél.</p>
       <div class="tetel-panel" data-tetel-panel></div>
@@ -220,6 +260,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=18"></script>
+<script src="../../assets/app.js?v=19"></script>
 </body>
 </html>

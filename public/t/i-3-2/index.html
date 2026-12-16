@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-3.2 Elsőrendű logika – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=18">
+<link rel="stylesheet" href="../../assets/style.css?v=19">
 </head>
 <body data-page="tetel" data-slug="i-3-2" data-diff-tier="mid" data-diff-rank="12" data-diff-of="24" data-ev="F">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul><li class="lvl2"><a href="#elsőrendű-logika-nyelvének-szintaxisa">Elsőrendű logika nyelvének szintaxisa</a></li><li class="lvl3"><a href="#példa">Példa:</a></li><li class="lvl3"><a href="#változók-kötött-és-szabad-előfordulása">Változók kötött és szabad előfordulása</a></li><li class="lvl3"><a href="#nyílt-zárt-formulák">Nyílt – zárt formulák</a></li><li class="lvl2"><a href="#nyelv-interpretációja-változó-kiértékelés-termek-és-formulák-értéke">Nyelv interpretációja, változó kiértékelés, termek és formulák értéke</a></li><li class="lvl3"><a href="#változó-kiértékelés">Változó kiértékelés</a></li><li class="lvl2"><a href="#centrális-logikai-fogalmak">Centrális logikai fogalmak</a></li><li class="lvl3"><a href="#törvény">Törvény</a></li><li class="lvl3"><a href="#ellentmondás">Ellentmondás</a></li><li class="lvl3"><a href="#következmény">Következmény</a></li><li class="lvl3"><a href="#érvényesség-logikai-törvény">Érvényesség (logikai törvény)</a></li><li class="lvl2"><a href="#logikai-kalkulusok">Logikai kalkulusok</a></li><li class="lvl3"><a href="#szekvent-kalkulus">Szekvent kalkulus</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#elsőrendű-logika-nyelvének-szintaxisa">Elsőrendű logika nyelvének szintaxisa</a></li><li class="lvl3"><a href="#példa">Példa:</a></li><li class="lvl3"><a href="#változók-kötött-és-szabad-előfordulása">Változók kötött és szabad előfordulása</a></li><li class="lvl3"><a href="#nyílt-zárt-formulák">Nyílt – zárt formulák</a></li><li class="lvl2"><a href="#nyelv-interpretációja-változó-kiértékelés-termek-és-formulák-értéke">Nyelv interpretációja, változó kiértékelés, termek és formulák értéke</a></li><li class="lvl3"><a href="#változó-kiértékelés">Változó kiértékelés</a></li><li class="lvl2"><a href="#centrális-logikai-fogalmak">Centrális logikai fogalmak</a></li><li class="lvl3"><a href="#törvény">Törvény</a></li><li class="lvl3"><a href="#ellentmondás">Ellentmondás</a></li><li class="lvl3"><a href="#következmény">Következmény</a></li><li class="lvl3"><a href="#érvényesség-logikai-törvény">Érvényesség (logikai törvény)</a></li><li class="lvl2"><a href="#logikai-kalkulusok">Logikai kalkulusok</a></li><li class="lvl3"><a href="#szekvent-kalkulus">Szekvent kalkulus</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-szintaxis">Szintaxis</a></li><li class="lvl2"><a href="#o-kötött-és-szabad-változó">Kötött és szabad változó</a></li><li class="lvl2"><a href="#o-interpretáció-kiértékelés">Interpretáció, kiértékelés</a></li><li class="lvl2"><a href="#o-centrális-fogalmak">Centrális fogalmak</a></li><li class="lvl2"><a href="#o-normálformák">Normálformák</a></li><li class="lvl2"><a href="#o-logikai-kalkulusok">Logikai kalkulusok</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -31,8 +31,9 @@
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
+      <div class="view-tabs" role="tablist" aria-label="Nézet"><button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button><button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>
     </div>
-    <article class="content" id="content">
+    <article class="content" id="content" role="tabpanel" aria-labelledby="tab-jegyzet">
 <section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>3.2</span></p>
 <p>Elsőrendű logika nyelvének szintaxisa</p>
 <p>Változók kötött és szabad előfordulása</p>
@@ -219,6 +220,45 @@
 </table></div>
 
     </article>
+    <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
+<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-szintaxis">Szintaxis <a class="j-link" href="#elsőrendű-logika-nyelvének-szintaxisa" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Elsőrendű nyelv: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>L</mi><mi>C</mi><mo>,</mo><mi>V</mi><mi>a</mi><mi>r</mi><mo>,</mo><mi>C</mi><mi>o</mi><mi>n</mi><mo>,</mo><mi>T</mi><mi>e</mi><mi>r</mi><mi>m</mi><mo>,</mo><mi>F</mi><mi>o</mi><mi>r</mi><mi>m</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">L_1 = \langle LC, Var, Con, Term, Form \rangle</annotation></semantics></math>.</li>
+<li><strong>LC:</strong> logikai konstansok (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo>,</mo><mo>⊃</mo><mo>,</mo><mo>∧</mo><mo>,</mo><mo>∨</mo><mo>,</mo><mo>≡</mo><mo>,</mo><mo>=</mo><mo>,</mo><mo>∀</mo><mo>,</mo><mo>∃</mo></mrow><annotation encoding="application/x-tex">\neg, \supset, \wedge, \vee, \equiv, =, \forall, \exists</annotation></semantics></math>, zárójelek). <strong>Var:</strong> megszámlálhatóan végtelen sok változó.</li>
+<li><strong>Con:</strong> nemlogikai konstansok: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(0)</annotation></semantics></math> névkonstans, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(n)</annotation></semantics></math> függvény, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(0)</annotation></semantics></math> állításparaméter, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(n)</annotation></semantics></math> predikátum.</li>
+<li><strong>Term:</strong> változók, névkonstansok és függvények alkalmazása termekre (a „nevek”).</li>
+<li><strong>Form:</strong> atomi formulák (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(t_1, \dots, t_n)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>=</mo><msub><mi>t</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">t_1 = t_2</annotation></semantics></math>), ezek logikai összekötése és kvantálása (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\forall x A</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>x</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\exists x A</annotation></semantics></math>).</li>
+</ul>
+<h2 id="o-kötött-és-szabad-változó">Kötött és szabad változó <a class="j-link" href="#változók-kötött-és-szabad-előfordulása" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Szabad</strong> egy előfordulás, ha nem esik <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\forall x B</annotation></semantics></math> vagy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>x</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\exists x B</annotation></semantics></math> alakú részformulába; különben <strong>kötött</strong>.</li>
+<li>Csak kötött változó → <strong>zárt</strong> formula; van szabad változó → <strong>nyílt</strong>.</li>
+</ul>
+<h2 id="o-interpretáció-kiértékelés">Interpretáció, kiértékelés <a class="j-link" href="#nyelv-interpretációja-változó-kiértékelés-termek-és-formulák-értéke" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Interpretáció:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>U</mi><mo>,</mo><mi>ρ</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle U, \rho \rangle</annotation></semantics></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>≠</mo><mi>∅</mi></mrow><annotation encoding="application/x-tex">U \ne \emptyset</annotation></semantics></math> univerzum, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> megadja a konstansok jelentését: névkonstans → <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> eleme, függvény → <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>n</mi></msup><mo>→</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">U^n \to U</annotation></semantics></math>, állítás → <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0, 1\}</annotation></semantics></math>, predikátum → <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>n</mi></msup><annotation encoding="application/x-tex">U^n</annotation></semantics></math> részhalmaza.</li>
+<li><strong>Változókiértékelés:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>:</mo><mi>V</mi><mi>a</mi><mi>r</mi><mo>→</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">v: Var \to U</annotation></semantics></math>. Zárt formula értékét nem befolyásolja.</li>
+<li>A termek és formulák értéke az interpretációban, adott <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> mellett számolható (pl. munkatársak(én, x) igaz vagy hamis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(x)</annotation></semantics></math>-től függően).</li>
+</ul>
+<h2 id="o-centrális-fogalmak">Centrális fogalmak <a class="j-link" href="#centrális-logikai-fogalmak" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Törvény:</strong> minden interpretációban igaz. <strong>Ellentmondás:</strong> minden interpretációban hamis.</li>
+<li><strong>Modell:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>U</mi><mo>,</mo><mi>ρ</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle U, \rho, v \rangle</annotation></semantics></math>, amelyben Γ minden formulája igaz. Van modellje → <strong>kielégíthető</strong>, nincs → kielégíthetetlen.</li>
+<li><strong>Következmény:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>⊨</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\Gamma \vDash A</annotation></semantics></math>, ha Γ minden modellje <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>-nak is modellje; pontosan akkor, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo>¬</mo><mi>A</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\Gamma \cup \{\neg A\}</annotation></semantics></math> kielégíthetetlen.</li>
+<li><strong>Érvényes:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊨</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\vDash A</annotation></semantics></math> (az üres halmaz következménye). <strong>Ekvivalencia:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊨</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \vDash B</annotation></semantics></math> és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>⊨</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">B \vDash A</annotation></semantics></math>.</li>
+</ul>
+<h2 id="o-normálformák">Normálformák <a class="j-link" href="#normálformák-prenex" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Literál:</strong> atomi formula vagy negáltja. <strong>DNF:</strong> elemi konjunkciók diszjunkciója; <strong>KNF:</strong> elemi diszjunkciók konjunkciója.</li>
+<li>Használat: logikai kapuk, rezolúciós (redukciós) bizonyítás.</li>
+</ul>
+<h2 id="o-logikai-kalkulusok">Logikai kalkulusok <a class="j-link" href="#logikai-kalkulusok" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Szekvent kalkulus:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>⊢</mo><mi>Δ</mi></mrow><annotation encoding="application/x-tex">\Gamma \vdash \Delta</annotation></semantics></math>; addig bontjuk, amíg axiómát vagy csak atomi formulákat kapunk. Ha minden levél axióma, a szekvent érvényes.</li>
+</ul>
+
+    </article>
     <div class="tetel-end">
       <p>A tétel végére értél.</p>
       <div class="tetel-panel" data-tetel-panel></div>
@@ -227,6 +267,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=18"></script>
+<script src="../../assets/app.js?v=19"></script>
 </body>
 </html>

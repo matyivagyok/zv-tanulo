@@ -429,8 +429,57 @@
 
     const bar = document.getElementById("readbar");
     const secEl = document.getElementById("topbar-sec");
-    const tocLinks = [...toc.querySelectorAll("a")];
-    const heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    let tocLinks = [], heads = [];
+    const collectToc = () => {
+      tocLinks = [...toc.querySelectorAll("ul:not([hidden]) a")];
+      heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    };
+    collectToc();
+
+    // Jegyzet | Összegzés fülek (ha van összegzés). A választás ezen az eszközön megmarad;
+    // a ?nezet=osszegzes (napi terv utolsó napjai, húzás utáni összevetés) csak erre a megnyitásra szól.
+    const summary = document.getElementById("summary");
+    let view = "jegyzet";
+    function setView(v, { remember = false, scroll = true } = {}) {
+      if (!summary) return;
+      view = v;
+      const sum = v === "osszegzes";
+      content.hidden = sum;
+      summary.hidden = !sum;
+      document.querySelector(".tetel-end").hidden = sum;
+      document.querySelectorAll(".view-tabs [data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+      toc.querySelectorAll("ul[data-toc]").forEach((u) => { u.hidden = u.dataset.toc !== v; });
+      if (sum) document.getElementById("resume").hidden = true;
+      collectToc();
+      if (remember) try { localStorage.setItem("zv.nezet", v); } catch (e) { /* nem baj */ }
+      if (scroll) {
+        const head = document.querySelector(".tetel-head");
+        if (scrollY > head.offsetTop + head.offsetHeight) scrollTo({ top: head.offsetTop + head.offsetHeight - 70, behavior: "instant" });
+      }
+      onScroll();
+    }
+    if (summary) {
+      document.querySelector(".view-tabs").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-view]");
+        if (b && b.dataset.view !== view) setView(b.dataset.view, { remember: true });
+      });
+      // „jegyzet →”: átvált a jegyzetre, és a megfelelő részhez ugrik
+      summary.addEventListener("click", (e) => {
+        const a = e.target.closest("[data-to-jegyzet]");
+        if (!a) return;
+        e.preventDefault();
+        setView("jegyzet", { remember: true, scroll: false });
+        const id = decodeURIComponent(a.hash.slice(1));
+        const el = id && document.getElementById(id);
+        if (el) { history.replaceState(null, "", "#" + encodeURIComponent(id)); el.scrollIntoView(); }
+        else content.scrollIntoView();
+      });
+      const q = new URLSearchParams(location.search).get("nezet");
+      let saved = "jegyzet";
+      try { saved = localStorage.getItem("zv.nezet") || "jegyzet"; } catch (e) { /* nem baj */ }
+      const want = location.hash.startsWith("#o-") ? "osszegzes" : q === "osszegzes" || q === "jegyzet" ? q : saved;
+      if (want === "osszegzes") queueMicrotask(() => setView("osszegzes", { scroll: false })); // a görgetéskezelő változói után
+    }
     let posTimer, ready = false, autoMarked = false;
     const openedAt = Date.now();
     const MIN_READ_MS = 60000; // az aljára ugrás magában még nem olvasás
@@ -449,7 +498,7 @@
       while (sec && sec.tagName !== "H2") sec = heads[heads.indexOf(sec) - 1];
       const secText = sec ? sec.textContent.trim() : "";
       if (secEl.textContent !== secText) secEl.textContent = secText;
-      if (!ready) return;
+      if (!ready || view !== "jegyzet") return; // olvasási hely és „Olvastam” csak a jegyzet nézetben
       clearTimeout(posTimer);
       posTimer = setTimeout(() => {
         const p = currentPos();
@@ -480,7 +529,7 @@
       syncListeners.push(onFirstSync);
     }
     const start = () => {
-      if (saved && saved.pct > 2 && !location.hash) {
+      if (saved && saved.pct > 2 && !location.hash && view === "jegyzet") {
         if (wantsResume) {
           restore(saved);
         } else {
@@ -741,7 +790,8 @@
       const rowHTML = (r, i) => {
         const isCur = i === cur;
         const resume = started(item(r.x.s));
-        const href = `t/${r.t.slug}/${resume ? "?folytat" : ""}`;
+        // jan. 3–4.: átfutás → az összegzéssel nyílik (ha van)
+        const href = `t/${r.t.slug}/${r.x.k === "weak" && r.t.summary ? "?nezet=osszegzes" : resume ? "?folytat" : ""}`;
         return `<li class="plan-row${r.done ? " done" : ""}${isCur ? " current" : ""}">` +
           `<span class="plan-ring" aria-hidden="true"></span>` +
           `<div class="plan-body"><a class="plan-link" href="${href}"><span class="code">${esc(r.t.code)}</span> ${esc(r.t.name)}</a>` +
@@ -1086,7 +1136,9 @@
         <h2><span class="code">${esc(t.code)}</span> ${esc(t.name)}</h2>
         <ul class="slip-pts">${pts}</ul>
         ${check ? `<div class="slip-check">
-          <a class="btn" href="../t/${t.slug}/">Jegyzet megnyitása</a>
+          ${t.summary
+            ? `<a class="btn" href="../t/${t.slug}/?nezet=osszegzes">Összegzés</a><a class="btn ghost" href="../t/${t.slug}/?nezet=jegyzet">Teljes jegyzet</a>`
+            : `<a class="btn" href="../t/${t.slug}/">Jegyzet megnyitása</a>`}
           <span class="slip-state">Most: ${STATUS[it.status]}</span>
           ${rate}
         </div>` : ""}

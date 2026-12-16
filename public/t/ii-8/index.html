@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>II-8 Számítógép-hálózatok – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=18">
+<link rel="stylesheet" href="../../assets/style.css?v=19">
 </head>
 <body data-page="tetel" data-slug="ii-8" data-diff-tier="hard" data-diff-rank="5" data-diff-of="24" data-ev="E">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul><li class="lvl2"><a href="#hálózati-alapfogalmak">Hálózati alapfogalmak</a></li><li class="lvl3"><a href="#számitógép-hálózat">Számitógép hálózat</a></li><li class="lvl3"><a href="#célok">Célok</a></li><li class="lvl3"><a href="#hálózat-összetevői">Hálózat összetevői</a></li><li class="lvl2"><a href="#kommunikációs-alapfogalmak">Kommunikációs alapfogalmak</a></li><li class="lvl3"><a href="#csomópont">Csomópont</a></li><li class="lvl3"><a href="#adatátvitel">Adatátvitel</a></li><li class="lvl3"><a href="#jel">Jel</a></li><li class="lvl3"><a href="#kapcsolódó-módok">Kapcsolódó módok</a></li><li class="lvl2"><a href="#hálózatok-osztályozási-szempontjai">Hálózatok osztályozási szempontjai</a></li><li class="lvl3"><a href="#lefedett-fizikai-terület-mérete-alapján">Lefedett fizikai terület mérete alapján</a></li><li class="lvl3"><a href="#adatátviteli-ráta-szerint">Adatátviteli ráta szerint</a></li><li class="lvl3"><a href="#tulajdonjog-szerint">Tulajdonjog szerint</a></li><li class="lvl3"><a href="#mobilitás">Mobilitás</a></li><li class="lvl2"><a href="#hálózati-rétegmodellek">Hálózati rétegmodellek</a></li><li class="lvl3"><a href="#általános-rétegelt-architektúra">Általános rétegelt architektúra</a></li><li class="lvl3"><a href="#iso-osi-modell">ISO – OSI modell</a></li><li class="lvl2"><a href="#hálózati-köztes-csomópont-típusok">Hálózati köztes csomópont típusok</a></li><li class="lvl2"><a href="#ip-technológia">IP technológia</a></li><li class="lvl3"><a href="#ip-címzés">IP címzés</a></li><li class="lvl3"><a href="#ip-vezérlő-mechanizmusok-icmp">IP vezérlő mechanizmusok – ICMP</a></li><li class="lvl2"><a href="#forgalomirányítás">Forgalomirányítás</a></li><li class="lvl3"><a href="#fogalma">Fogalma</a></li><li class="lvl3"><a href="#routing-tábla">Routing tábla</a></li><li class="lvl3"><a href="#forgalomirányítási-osztályok">Forgalomirányítási osztályok</a></li><li class="lvl3"><a href="#távolságvektor-alapú-forgalomirányítás">Távolságvektor alapú forgalomirányítás</a></li><li class="lvl3"><a href="#link-állapot-alapú-forgalomirányítás">Link-állapot alapú forgalomirányítás</a></li><li class="lvl3"><a href="#transzport-protokollok-ip-felett">Transzport protokollok IP felett</a></li><li class="lvl3"><a href="#transzport-protokollok-szolgáltatásai">Transzport protokollok szolgáltatásai</a></li><li class="lvl2"><a href="#udp-user-datagram-protocol">UDP – User Datagram Protocol</a></li><li class="lvl3"><a href="#alkalmazások-jellemzői">Alkalmazások jellemzői</a></li><li class="lvl3"><a href="#tcp-transmission-control-protocol">TCP – Transmission Control Protocol</a></li><li class="lvl2"><a href="#protokollok-összehasonlítása">Protokollok összehasonlítása</a></li><li class="lvl2"><a href="#szegmens-fejrész-ellenörző-összeg-számolási-algoritmusa-udp-és-tcp-esetén">Szegmens fejrész ellenörző összeg számolási algoritmusa (UDP és TCP esetén)</a></li><li class="lvl3"><a href="#álfejrész-pseudo-header">Álfejrész (Pseudo Header)</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#hálózati-alapfogalmak">Hálózati alapfogalmak</a></li><li class="lvl3"><a href="#számitógép-hálózat">Számitógép hálózat</a></li><li class="lvl3"><a href="#célok">Célok</a></li><li class="lvl3"><a href="#hálózat-összetevői">Hálózat összetevői</a></li><li class="lvl2"><a href="#kommunikációs-alapfogalmak">Kommunikációs alapfogalmak</a></li><li class="lvl3"><a href="#csomópont">Csomópont</a></li><li class="lvl3"><a href="#adatátvitel">Adatátvitel</a></li><li class="lvl3"><a href="#jel">Jel</a></li><li class="lvl3"><a href="#kapcsolódó-módok">Kapcsolódó módok</a></li><li class="lvl2"><a href="#hálózatok-osztályozási-szempontjai">Hálózatok osztályozási szempontjai</a></li><li class="lvl3"><a href="#lefedett-fizikai-terület-mérete-alapján">Lefedett fizikai terület mérete alapján</a></li><li class="lvl3"><a href="#adatátviteli-ráta-szerint">Adatátviteli ráta szerint</a></li><li class="lvl3"><a href="#tulajdonjog-szerint">Tulajdonjog szerint</a></li><li class="lvl3"><a href="#mobilitás">Mobilitás</a></li><li class="lvl2"><a href="#hálózati-rétegmodellek">Hálózati rétegmodellek</a></li><li class="lvl3"><a href="#általános-rétegelt-architektúra">Általános rétegelt architektúra</a></li><li class="lvl3"><a href="#iso-osi-modell">ISO – OSI modell</a></li><li class="lvl2"><a href="#hálózati-köztes-csomópont-típusok">Hálózati köztes csomópont típusok</a></li><li class="lvl2"><a href="#ip-technológia">IP technológia</a></li><li class="lvl3"><a href="#ip-címzés">IP címzés</a></li><li class="lvl3"><a href="#ip-vezérlő-mechanizmusok-icmp">IP vezérlő mechanizmusok – ICMP</a></li><li class="lvl2"><a href="#forgalomirányítás">Forgalomirányítás</a></li><li class="lvl3"><a href="#fogalma">Fogalma</a></li><li class="lvl3"><a href="#routing-tábla">Routing tábla</a></li><li class="lvl3"><a href="#forgalomirányítási-osztályok">Forgalomirányítási osztályok</a></li><li class="lvl3"><a href="#távolságvektor-alapú-forgalomirányítás">Távolságvektor alapú forgalomirányítás</a></li><li class="lvl3"><a href="#link-állapot-alapú-forgalomirányítás">Link-állapot alapú forgalomirányítás</a></li><li class="lvl3"><a href="#transzport-protokollok-ip-felett">Transzport protokollok IP felett</a></li><li class="lvl3"><a href="#transzport-protokollok-szolgáltatásai">Transzport protokollok szolgáltatásai</a></li><li class="lvl2"><a href="#udp-user-datagram-protocol">UDP – User Datagram Protocol</a></li><li class="lvl3"><a href="#alkalmazások-jellemzői">Alkalmazások jellemzői</a></li><li class="lvl3"><a href="#tcp-transmission-control-protocol">TCP – Transmission Control Protocol</a></li><li class="lvl2"><a href="#protokollok-összehasonlítása">Protokollok összehasonlítása</a></li><li class="lvl2"><a href="#szegmens-fejrész-ellenörző-összeg-számolási-algoritmusa-udp-és-tcp-esetén">Szegmens fejrész ellenörző összeg számolási algoritmusa (UDP és TCP esetén)</a></li><li class="lvl3"><a href="#álfejrész-pseudo-header">Álfejrész (Pseudo Header)</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-alapfogalmak-osztályozás">Alapfogalmak, osztályozás</a></li><li class="lvl2"><a href="#o-rétegmodellek">Rétegmodellek</a></li><li class="lvl2"><a href="#o-ip">IP</a></li><li class="lvl2"><a href="#o-forgalomirányítás">Forgalomirányítás</a></li><li class="lvl2"><a href="#o-tcp-és-udp">TCP és UDP</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -31,8 +31,9 @@
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
+      <div class="view-tabs" role="tablist" aria-label="Nézet"><button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button><button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>
     </div>
-    <article class="content" id="content">
+    <article class="content" id="content" role="tabpanel" aria-labelledby="tab-jegyzet">
 <section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>8.</span></p>
 <p>Számítógép hálózatok osztályozási szempontjai</p>
 <p>Hálózati rétegmodellek</p>
@@ -1181,6 +1182,36 @@ F</td>
 </ul>
 
     </article>
+    <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
+<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-alapfogalmak-osztályozás">Alapfogalmak, osztályozás <a class="j-link" href="#hálózati-alapfogalmak" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Autonóm gépek összekapcsolt rendszere; cél a kommunikáció és erőforrás-megosztás. Csomópont: végpont vagy köztes; vonal-, üzenet-, csomagkapcsolás.</li>
+<li>Terület szerint: BAN, PAN, SOHO, <strong>LAN</strong> (egy intézmény), <strong>MAN</strong> (város), <strong>WAN</strong> (nagy terület); továbbá sebesség, tulajdonjog, mobilitás.</li>
+</ul>
+<h2 id="o-rétegmodellek">Rétegmodellek <a class="j-link" href="#hálózati-rétegmodellek" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Rétegenként saját protokoll; enkapszuláció / dekapszuláció.</li>
+<li><strong>OSI:</strong> fizikai, adatkapcsolati (MAC, keret), hálózati (routing, csomag), szállítási (szegmens), viszony, megjelenítési, alkalmazási. <strong>TCP/IP:</strong> alkalmazási, transzport, hálózati, gép-hálózat.</li>
+</ul>
+<h2 id="o-ip">IP <a class="j-link" href="#ip-technológia" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Összeköttetés-mentes, datagram alapú hálózati protokoll; a router darabolhat. <strong>IP-cím:</strong> interfészt azonosít, hálózati + hoszt rész (/n, A/B/C osztály).</li>
+<li><strong>ICMP:</strong> az IP hibáinak jelzése (pl. destination unreachable).</li>
+</ul>
+<h2 id="o-forgalomirányítás">Forgalomirányítás <a class="j-link" href="#forgalomirányítás" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Routing tábla alapján dönt a továbbításról. Statikus / dinamikus; belső (RIP, EIGRP, OSPF, IS-IS) és külső (BGP).</li>
+<li><strong>Távolságvektor:</strong> Bellman–Ford, szomszédok vektoraiból; gond a végtelenig számlálás. <strong>Link-állapot:</strong> elárasztással mindenki ismeri a topológiát, Dijkstra.</li>
+</ul>
+<h2 id="o-tcp-és-udp">TCP és UDP <a class="j-link" href="#transzport-protokollok-ip-felett" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>UDP:</strong> összeköttetés nélküli, nem megbízható, 8 B fejléc; DNS, DHCP, VoIP.</li>
+<li><strong>TCP:</strong> összeköttetés alapú, megbízható, nyugtázott, sorszámozott; 20–60 B; <strong>háromutas kézfogás</strong> SYN → SYN/ACK → ACK; HTTP, FTP, SSH.</li>
+<li>Ellenőrző összeg álfejrésszel (IP-címek, protokoll ID, hossz).</li>
+</ul>
+
+    </article>
     <div class="tetel-end">
       <p>A tétel végére értél.</p>
       <div class="tetel-panel" data-tetel-panel></div>
@@ -1189,6 +1220,6 @@ F</td>
   </main>
 </div>
 
-<script src="../../assets/app.js?v=18"></script>
+<script src="../../assets/app.js?v=19"></script>
 </body>
 </html>

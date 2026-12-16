@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-4.1 Függvények, görbék, felületek – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=18">
+<link rel="stylesheet" href="../../assets/style.css?v=19">
 </head>
 <body data-page="tetel" data-slug="i-4-1" data-diff-tier="mid" data-diff-rank="15" data-diff-of="24" data-ev="D">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul><li class="lvl2"><a href="#függvények-és-görbék">Függvények és görbék</a></li><li class="lvl3"><a href="#formálisabban">Formálisabban</a></li><li class="lvl3"><a href="#függvények-és-görbék-megadási-módjai">Függvények és görbék megadási módjai</a></li><li class="lvl2"><a href="#módszerek-használata-grafikában-sík">Módszerek használata grafikában – Sík</a></li><li class="lvl3"><a href="#explicit-függvények-használata">Explicit függvények használata</a></li><li class="lvl3"><a href="#implicit-görbék-használata">Implicit görbék használata</a></li><li class="lvl3"><a href="#paraméteres-görbék-használata">Paraméteres görbék használata</a></li><li class="lvl3"><a href="#milyen-konkrét-függvényeket-használjunk">Milyen konkrét függvényeket használjunk?</a></li><li class="lvl2"><a href="#görbék-térben">Görbék térben</a></li><li class="lvl3"><a href="#felületes-térben">Felületes térben</a></li><li class="lvl2"><a href="#érintők-deriválás">Érintők, deriválás</a></li><li class="lvl3"><a href="#interpoláció-lagrange">Interpoláció – Lagrange</a></li><li class="lvl3"><a href="#hermite-interpoláció-megoldás-az-oszcillációra">Hermite interpoláció – Megoldás az oszcillációra</a></li><li class="lvl3"><a href="#bézier-görbe">Bézier-görbe</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#függvények-és-görbék">Függvények és görbék</a></li><li class="lvl3"><a href="#formálisabban">Formálisabban</a></li><li class="lvl3"><a href="#függvények-és-görbék-megadási-módjai">Függvények és görbék megadási módjai</a></li><li class="lvl2"><a href="#módszerek-használata-grafikában-sík">Módszerek használata grafikában – Sík</a></li><li class="lvl3"><a href="#explicit-függvények-használata">Explicit függvények használata</a></li><li class="lvl3"><a href="#implicit-görbék-használata">Implicit görbék használata</a></li><li class="lvl3"><a href="#paraméteres-görbék-használata">Paraméteres görbék használata</a></li><li class="lvl3"><a href="#milyen-konkrét-függvényeket-használjunk">Milyen konkrét függvényeket használjunk?</a></li><li class="lvl2"><a href="#görbék-térben">Görbék térben</a></li><li class="lvl3"><a href="#felületes-térben">Felületes térben</a></li><li class="lvl2"><a href="#érintők-deriválás">Érintők, deriválás</a></li><li class="lvl3"><a href="#interpoláció-lagrange">Interpoláció – Lagrange</a></li><li class="lvl3"><a href="#hermite-interpoláció-megoldás-az-oszcillációra">Hermite interpoláció – Megoldás az oszcillációra</a></li><li class="lvl3"><a href="#bézier-görbe">Bézier-görbe</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-függvények-és-görbék-megadása">Függvények és görbék megadása</a></li><li class="lvl2"><a href="#o-ábrázolás-síkban">Ábrázolás síkban</a></li><li class="lvl2"><a href="#o-görbék-és-felületek-térben">Görbék és felületek térben</a></li><li class="lvl2"><a href="#o-érintők-interpoláció">Érintők, interpoláció</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -31,8 +31,9 @@
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
+      <div class="view-tabs" role="tablist" aria-label="Nézet"><button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button><button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>
     </div>
-    <article class="content" id="content">
+    <article class="content" id="content" role="tabpanel" aria-labelledby="tab-jegyzet">
 <section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>4.1</span></p>
 <p>Függvények, görbék, felületek leírása, számítógépes ábrázolása</p>
 </section>
@@ -178,6 +179,38 @@ y(t) = 4t + 5
 <p>Van Spline is – alacsony fokszámú görbék összekötése.</p>
 
     </article>
+    <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
+<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-függvények-és-görbék-megadása">Függvények és görbék megadása <a class="j-link" href="#függvények-és-görbék" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Függvény:</strong> két halmaz közti egyértelmű leképezés (egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-hez nem tartozhat több <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>).</li>
+<li><strong>Explicit:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y = f(x)</annotation></semantics></math>, pl. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">y = 3x + 5</annotation></semantics></math>; csak ez valódi függvény.</li>
+<li><strong>Implicit (görbe):</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x, y) = 0</annotation></semantics></math>, pl. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2 + y^2 - 9 = 0</annotation></semantics></math>; egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-hez több érték is tartozhat.</li>
+<li><strong>Paraméteres:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(t) = (x(t), y(t))</annotation></semantics></math>; valós számhoz helyvektort rendel, a végpontok rajzolják ki a görbét.</li>
+</ul>
+<h2 id="o-ábrázolás-síkban">Ábrázolás síkban <a class="j-link" href="#módszerek-használata-grafikában-sík" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Explicit:</strong> egyszerű, kevés erőforrás (pontok között szakaszok), de nem „fordulhat vissza”, nem görbülhet maga alá.</li>
+<li><strong>Implicit:</strong> rugalmas, de számpárok behelyettesítése nagyon erőforrásigényes → vizualizációban zsákutca.</li>
+<li><strong>Paraméteres:</strong> majdnem olyan egyszerű, mint az explicit (csak <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> sűrűsége számít), és maga alá görbülhet → <strong>ezt használjuk</strong>.</li>
+<li>Jó függvények: gyorsak, stabilan számolhatók (polinomok, harmadfokú), rugalmasak.</li>
+</ul>
+<h2 id="o-görbék-és-felületek-térben">Görbék és felületek térben <a class="j-link" href="#görbék-térben" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Térgörbe csak paraméteresen: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(t) = (x(t), y(t), z(t))</annotation></semantics></math>.</li>
+<li><strong>Explicit felület:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z = f(x, y)</annotation></semantics></math>; rácsként, jól programozható, de nem hajolhat maga alá.</li>
+<li><strong>Implicit felület:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x, y, z) = 0</annotation></semantics></math> (pl. gömb); rugalmas, de erőforrásigényes.</li>
+<li><strong>Paraméteres felület:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(t, s)</annotation></semantics></math>, paramétersík dupla ciklussal; gyors, maga alá hajolhat → a kedvenc.</li>
+</ul>
+<h2 id="o-érintők-interpoláció">Érintők, interpoláció <a class="j-link" href="#érintők-deriválás" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Az érintő (meredekség) jó indikátor, ha pontokra illesztünk függvényt.</li>
+<li><strong>Lagrange:</strong> adott pontokra görbe (2 pont egyenes, 3 parabola); <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> pontra <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> ismeretlenes egyenletrendszer. Általános, jól algoritmizálható, de sok pontnál magas fokszám, instabil, <strong>oszcillál</strong>.</li>
+<li><strong>Hermite:</strong> pontok + érintővektorok, darabonként két pont között → nincs oszcilláció, de a felhasználó adja meg az érintőket.</li>
+<li><strong>Bézier:</strong> Hermite-ív alapján 4 pont (kezdő, vég és két érintőpont); általánosítható <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> pontra. <strong>Spline:</strong> alacsony fokszámú görbék összekötése.</li>
+</ul>
+
+    </article>
     <div class="tetel-end">
       <p>A tétel végére értél.</p>
       <div class="tetel-panel" data-tetel-panel></div>
@@ -186,6 +219,6 @@ y(t) = 4t + 5
   </main>
 </div>
 
-<script src="../../assets/app.js?v=18"></script>
+<script src="../../assets/app.js?v=19"></script>
 </body>
 </html>

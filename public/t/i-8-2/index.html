@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-8.2 Informatikai biztonság – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=18">
+<link rel="stylesheet" href="../../assets/style.css?v=19">
 </head>
 <body data-page="tetel" data-slug="i-8-2" data-diff-tier="hard" data-diff-rank="2" data-diff-of="24" data-ev="C">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul><li class="lvl2"><a href="#informatikai-biztonság-fogalma">Informatikai biztonság fogalma</a></li><li class="lvl3"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#információ-biztonság">Információ biztonság</a></li><li class="lvl3"><a href="#legfontosabb-biztonsági-célok">Legfontosabb biztonsági célok</a></li><li class="lvl3"><a href="#sérülési-szintek">Sérülési szintek</a></li><li class="lvl2"><a href="#algoritmikus-védelem-eszközei">Algoritmikus védelem eszközei</a></li><li class="lvl3"><a href="#titkosítás">Titkosítás</a></li><li class="lvl3"><a href="#digitális-aláírás">Digitális aláírás</a></li><li class="lvl3"><a href="#kriptográfiai-hash-függvények">Kriptográfiai Hash függvények</a></li><li class="lvl3"><a href="#aes-szimmetrikus-titkosítás">AES – Szimmetrikus titkosítás</a></li><li class="lvl3"><a href="#rsa">RSA</a></li><li class="lvl2"><a href="#kártékony-programok-osztályozása">Kártékony programok osztályozása</a></li><li class="lvl3"><a href="#terjedés-módja-szerint">Terjedés módja szerint</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-rendszer-károsítása">Büntető rutin szerint – Rendszer károsítása</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-támadó-ügynök-xddddd">Büntető rutin szerint – támadó ügynök (xddddd)</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-információszerzés">Büntető rutin szerint – információszerzés</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-lopakodás">Büntető rutin szerint – lopakodás</a></li><li class="lvl2"><a href="#fizikai-védelem">Fizikai védelem</a></li><li class="lvl3"><a href="#fizikai-infrastruktúra">Fizikai infrastruktúra</a></li><li class="lvl3"><a href="#fenyegetés-kategóriái">Fenyegetés kategóriái</a></li><li class="lvl3"><a href="#preventív-kontroll">Preventív kontroll</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#informatikai-biztonság-fogalma">Informatikai biztonság fogalma</a></li><li class="lvl3"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#információ-biztonság">Információ biztonság</a></li><li class="lvl3"><a href="#legfontosabb-biztonsági-célok">Legfontosabb biztonsági célok</a></li><li class="lvl3"><a href="#sérülési-szintek">Sérülési szintek</a></li><li class="lvl2"><a href="#algoritmikus-védelem-eszközei">Algoritmikus védelem eszközei</a></li><li class="lvl3"><a href="#titkosítás">Titkosítás</a></li><li class="lvl3"><a href="#digitális-aláírás">Digitális aláírás</a></li><li class="lvl3"><a href="#kriptográfiai-hash-függvények">Kriptográfiai Hash függvények</a></li><li class="lvl3"><a href="#aes-szimmetrikus-titkosítás">AES – Szimmetrikus titkosítás</a></li><li class="lvl3"><a href="#rsa">RSA</a></li><li class="lvl2"><a href="#kártékony-programok-osztályozása">Kártékony programok osztályozása</a></li><li class="lvl3"><a href="#terjedés-módja-szerint">Terjedés módja szerint</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-rendszer-károsítása">Büntető rutin szerint – Rendszer károsítása</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-támadó-ügynök-xddddd">Büntető rutin szerint – támadó ügynök (xddddd)</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-információszerzés">Büntető rutin szerint – információszerzés</a></li><li class="lvl3"><a href="#büntető-rutin-szerint-lopakodás">Büntető rutin szerint – lopakodás</a></li><li class="lvl2"><a href="#fizikai-védelem">Fizikai védelem</a></li><li class="lvl3"><a href="#fizikai-infrastruktúra">Fizikai infrastruktúra</a></li><li class="lvl3"><a href="#fenyegetés-kategóriái">Fenyegetés kategóriái</a></li><li class="lvl3"><a href="#preventív-kontroll">Preventív kontroll</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-fogalom-célok">Fogalom, célok</a></li><li class="lvl2"><a href="#o-algoritmikus-védelem">Algoritmikus védelem</a></li><li class="lvl2"><a href="#o-aes-és-rsa">AES és RSA</a></li><li class="lvl2"><a href="#o-kártékony-programok">Kártékony programok</a></li><li class="lvl2"><a href="#o-fizikai-védelem">Fizikai védelem</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -31,8 +31,9 @@
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
+      <div class="view-tabs" role="tablist" aria-label="Nézet"><button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button><button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>
     </div>
-    <article class="content" id="content">
+    <article class="content" id="content" role="tabpanel" aria-labelledby="tab-jegyzet">
 <section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>8.2</span></p>
 <p>Az informatikai biztonság fogalma, legfontosabb biztonsági célok</p>
 <p>Algoritmikus védelem eszközei: titkosítás, digitális aláírás, hash függvények</p>
@@ -327,6 +328,36 @@ False\ \ \ \ egyébként\ \ \ \ \ \ \ \ \ \ \
 </ul>
 
     </article>
+    <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
+<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-fogalom-célok">Fogalom, célok <a class="j-link" href="#informatikai-biztonság-fogalma" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>A rendszer állapota, amelyben az adatok bizalmassága, sértetlensége, rendelkezésre állása biztosított; a védelem <strong>zárt, teljes körű, folytonos, kockázatokkal arányos</strong>.</li>
+<li><strong>CIA + AA:</strong> bizalmasság, sértetlenség, rendelkezésre állás, nyomon követhetőség, garancia. Sérülési szintek: alacsony, közepes, magas.</li>
+</ul>
+<h2 id="o-algoritmikus-védelem">Algoritmikus védelem <a class="j-link" href="#algoritmikus-védelem-eszközei" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Szimmetrikus:</strong> egy kulcs, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>e</mi><msub><mi>c</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mi>n</mi><msub><mi>c</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">Dec_K(Enc_K(m)) = m</annotation></semantics></math>; gyors, de a kulcsot át kell adni.</li>
+<li><strong>Aszimmetrikus:</strong> (PK, SK); PK-val titkosít, csak SK-val fejthető vissza.</li>
+<li><strong>Digitális aláírás:</strong> SK-val aláír, PK-val bárki ellenőriz → hitelesség, letagadhatatlanság.</li>
+<li><strong>Hash:</strong> fix hosszú lenyomat, lavinahatás; ősképellenálló, második ősképellenálló, ütközésmentes.</li>
+</ul>
+<h2 id="o-aes-és-rsa">AES és RSA <a class="j-link" href="#aes-szimmetrikus-titkosítás" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>AES:</strong> szimmetrikus, 128 bites blokk, 128 / 192 / 256 bites kulcs, körkulcsok.</li>
+<li><strong>RSA:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">n = pq</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varphi(n) = (p-1)(q-1)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>d</mi><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">ed \equiv 1 \pmod{\varphi(n)}</annotation></semantics></math>; titkosítás <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>m</mi><mi>e</mi></msup><annotation encoding="application/x-tex">m^e</annotation></semantics></math>, visszafejtés <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>d</mi></msup><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>n</mi></mrow></mrow><annotation encoding="application/x-tex">c^d \bmod n</annotation></semantics></math>; aláírás <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>m</mi><mi>d</mi></msup><annotation encoding="application/x-tex">m^d</annotation></semantics></math>. Biztonsága a prímfaktorizáció nehézségén múlik.</li>
+</ul>
+<h2 id="o-kártékony-programok">Kártékony programok <a class="j-link" href="#kártékony-programok-osztályozása" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Terjedés szerint:</strong> vírus (fertőzött fájl; fertőző mechanizmus, büntető rutin, indíték), féreg (sebezhetőség, önsokszorozó), social engineering (phishing, trójai).</li>
+<li><strong>Büntető rutin szerint:</strong> károsítás (ransomware), támadó ügynök (zombi, botnet), információszerzés (keylogger, spyware), lopakodás (hátsóajtó, rootkit).</li>
+</ul>
+<h2 id="o-fizikai-védelem">Fizikai védelem <a class="j-link" href="#fizikai-védelem" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Infrastruktúra (rendszerek, épület, személyzet) védelme; fenyegetés: környezeti, technikai, emberi. Preventív: backup, érzékelők, UPS.</li>
+</ul>
+
+    </article>
     <div class="tetel-end">
       <p>A tétel végére értél.</p>
       <div class="tetel-panel" data-tetel-panel></div>
@@ -335,6 +366,6 @@ False\ \ \ \ egyébként\ \ \ \ \ \ \ \ \ \ \
   </main>
 </div>
 
-<script src="../../assets/app.js?v=18"></script>
+<script src="../../assets/app.js?v=19"></script>
 </body>
 </html>

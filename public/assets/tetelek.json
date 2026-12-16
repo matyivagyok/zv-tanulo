@@ -13,7 +13,8 @@
    "tier": "easy",
    "score": -1.012
   },
-  "ev": "C"
+  "ev": "C",
+  "summary": true
  },
  {
   "code": "I-1.2",
@@ -31,7 +32,8 @@
    "tier": "hard",
    "score": 0.757
   },
-  "ev": "C"
+  "ev": "C",
+  "summary": true
  },
  {
   "code": "I-2.1",
@@ -48,7 +50,8 @@
    "tier": "mid",
    "score": -0.345
   },
-  "ev": "D"
+  "ev": "D",
+  "summary": true
  },
  {
   "code": "I-2.2",
@@ -67,7 +70,8 @@
    "tier": "hard",
    "score": 0.577
   },
-  "ev": "D"
+  "ev": "D",
+  "summary": true
  },
  {
   "code": "I-3.1",
@@ -84,7 +88,8 @@
    "tier": "hard",
    "score": 0.43
   },
-  "ev": "F"
+  "ev": "F",
+  "summary": true
  },
  {
   "code": "I-3.2",
@@ -105,7 +110,8 @@
    "tier": "mid",
    "score": -0.061
   },
-  "ev": "F"
+  "ev": "F",
+  "summary": true
  },
  {
   "code": "I-4.1",
@@ -120,7 +126,8 @@
    "tier": "mid",
    "score": -0.114
   },
-  "ev": "D"
+  "ev": "D",
+  "summary": true
  },
  {
   "code": "I-4.2",
@@ -137,7 +144,8 @@
    "tier": "mid",
    "score": -0.162
   },
-  "ev": "D"
+  "ev": "D",
+  "summary": true
  },
  {
   "code": "I-5.1",
@@ -155,7 +163,8 @@
    "tier": "mid",
    "score": 0.154
   },
-  "ev": "F"
+  "ev": "F",
+  "summary": true
  },
  {
   "code": "I-5.2",
@@ -174,7 +183,8 @@
    "tier": "mid",
    "score": -0.108
   },
-  "ev": "F"
+  "ev": "F",
+  "summary": true
  },
  {
   "code": "I-6.1",
@@ -190,7 +200,8 @@
    "tier": "easy",
    "score": -1.147
   },
-  "ev": "D"
+  "ev": "D",
+  "summary": true
  },
  {
   "code": "I-6.2",
@@ -208,7 +219,8 @@
    "tier": "mid",
    "score": 0.162
   },
-  "ev": "D"
+  "ev": "D",
+  "summary": true
  },
  {
   "code": "I-7.1",
@@ -223,7 +235,8 @@
    "tier": "easy",
    "score": -0.774
   },
-  "ev": "E"
+  "ev": "E",
+  "summary": true
  },
  {
   "code": "I-7.2",
@@ -241,7 +254,8 @@
    "tier": "easy",
    "score": -0.612
   },
-  "ev": "E"
+  "ev": "E",
+  "summary": true
  },
  {
   "code": "I-8.1",
@@ -259,7 +273,8 @@
    "tier": "mid",
    "score": -0.109
   },
-  "ev": "C"
+  "ev": "C",
+  "summary": true
  },
  {
   "code": "I-8.2",
@@ -278,7 +293,8 @@
    "tier": "hard",
    "score": 0.79
   },
-  "ev": "C"
+  "ev": "C",
+  "summary": true
  },
  {
   "code": "II-1",
@@ -298,7 +314,8 @@
    "tier": "hard",
    "score": 1.254
   },
-  "ev": "D"
+  "ev": "D",
+  "summary": true
  },
  {
   "code": "II-2",
@@ -317,7 +334,8 @@
    "tier": "easy",
    "score": -0.555
   },
-  "ev": "B"
+  "ev": "B",
+  "summary": true
  },
  {
   "code": "II-3",
@@ -338,7 +356,8 @@
    "tier": "easy",
    "score": -0.666
   },
-  "ev": "A"
+  "ev": "A",
+  "summary": true
  },
  {
   "code": "II-4",
@@ -357,7 +376,8 @@
    "tier": "mid",
    "score": 0.345
   },
-  "ev": "C"
+  "ev": "C",
+  "summary": true
  },
  {
   "code": "II-5",
@@ -379,7 +399,8 @@
    "tier": "hard",
    "score": 0.712
   },
-  "ev": "C"
+  "ev": "C",
+  "summary": true
  },
  {
   "code": "II-6",
@@ -396,7 +417,8 @@
    "tier": "easy",
    "score": -0.638
   },
-  "ev": "E"
+  "ev": "E",
+  "summary": true
  },
  {
   "code": "II-7",
@@ -416,7 +438,8 @@
    "tier": "hard",
    "score": 0.443
   },
-  "ev": "D"
+  "ev": "D",
+  "summary": true
  },
  {
   "code": "II-8",
@@ -435,6 +458,7 @@
    "tier": "hard",
    "score": 0.678
   },
-  "ev": "E"
+  "ev": "E",
+  "summary": true
  }
 ]
