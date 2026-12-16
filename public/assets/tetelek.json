@@ -11,8 +11,9 @@
   "diff": {
    "rank": 23,
    "tier": "easy",
-   "score": -1.011
-  }
+   "score": -1.012
+  },
+  "ev": "C"
  },
  {
   "code": "I-1.2",
@@ -29,7 +30,8 @@
    "rank": 3,
    "tier": "hard",
    "score": 0.757
-  }
+  },
+  "ev": "C"
  },
  {
   "code": "I-2.1",
@@ -44,8 +46,9 @@
   "diff": {
    "rank": 17,
    "tier": "mid",
-   "score": -0.344
-  }
+   "score": -0.345
+  },
+  "ev": "D"
  },
  {
   "code": "I-2.2",
@@ -55,7 +58,7 @@
   "points": [
    "Algoritmusok lépésszáma",
    "Aszimptotikus jelölések, beszúrásos rendezés",
-   "Keresések lineáris és log lépésszámal.",
+   "Keresések lineáris és log lépésszámmal.",
    "Táblázatok, hash függvények, hash táblák",
    "Gráfok, szélességi és mélységi bejárás"
   ],
@@ -63,7 +66,8 @@
    "rank": 6,
    "tier": "hard",
    "score": 0.577
-  }
+  },
+  "ev": "D"
  },
  {
   "code": "I-3.1",
@@ -78,8 +82,9 @@
   "diff": {
    "rank": 8,
    "tier": "hard",
-   "score": 0.431
-  }
+   "score": 0.43
+  },
+  "ev": "F"
  },
  {
   "code": "I-3.2",
@@ -89,7 +94,7 @@
   "points": [
    "Elsőrendű logika nyelvének szintaxisa",
    "Változók kötött és szabad előfordulása",
-   "Nyelv implementációja, változó kiértékelés",
+   "Nyelv interpretációja, változó kiértékelés",
    "Term-ek és formulák értéke interpretációban, változókiértékelés mellett",
    "Törvény, ellentmondás, ekvivalencia, következmény",
    "Normálformák, prenex formulák",
@@ -98,8 +103,9 @@
   "diff": {
    "rank": 12,
    "tier": "mid",
-   "score": -0.06
-  }
+   "score": -0.061
+  },
+  "ev": "F"
  },
  {
   "code": "I-4.1",
@@ -112,8 +118,9 @@
   "diff": {
    "rank": 15,
    "tier": "mid",
-   "score": -0.113
-  }
+   "score": -0.114
+  },
+  "ev": "D"
  },
  {
   "code": "I-4.2",
@@ -129,7 +136,8 @@
    "rank": 16,
    "tier": "mid",
    "score": -0.162
-  }
+  },
+  "ev": "D"
  },
  {
   "code": "I-5.1",
@@ -145,8 +153,9 @@
   "diff": {
    "rank": 11,
    "tier": "mid",
-   "score": 0.155
-  }
+   "score": 0.154
+  },
+  "ev": "F"
  },
  {
   "code": "I-5.2",
@@ -163,8 +172,9 @@
   "diff": {
    "rank": 13,
    "tier": "mid",
-   "score": -0.107
-  }
+   "score": -0.108
+  },
+  "ev": "F"
  },
  {
   "code": "I-6.1",
@@ -179,7 +189,8 @@
    "rank": 24,
    "tier": "easy",
    "score": -1.147
-  }
+  },
+  "ev": "D"
  },
  {
   "code": "I-6.2",
@@ -195,8 +206,9 @@
   "diff": {
    "rank": 10,
    "tier": "mid",
-   "score": 0.163
-  }
+   "score": 0.162
+  },
+  "ev": "D"
  },
  {
   "code": "I-7.1",
@@ -210,7 +222,8 @@
    "rank": 22,
    "tier": "easy",
    "score": -0.774
-  }
+  },
+  "ev": "E"
  },
  {
   "code": "I-7.2",
@@ -226,8 +239,9 @@
   "diff": {
    "rank": 19,
    "tier": "easy",
-   "score": -0.611
-  }
+   "score": -0.612
+  },
+  "ev": "E"
  },
  {
   "code": "I-8.1",
@@ -244,7 +258,8 @@
    "rank": 14,
    "tier": "mid",
    "score": -0.109
-  }
+  },
+  "ev": "C"
  },
  {
   "code": "I-8.2",
@@ -262,7 +277,8 @@
    "rank": 2,
    "tier": "hard",
    "score": 0.79
-  }
+  },
+  "ev": "C"
  },
  {
   "code": "II-1",
@@ -281,7 +297,8 @@
    "rank": 1,
    "tier": "hard",
    "score": 1.254
-  }
+  },
+  "ev": "D"
  },
  {
   "code": "II-2",
@@ -291,7 +308,7 @@
   "points": [
    "Adattípusok, változók, műveletek, operátorok, operandusok",
    "Vezérlési szerkezetek, kifejezések, utasítások",
-   "Programegységek, paraméterátadás, blokk",
+   "Programegységek, paraméterkiértékelés, paraméterátadás, blokk",
    "Hatáskörkezelés, láthatóság",
    "Absztrakt adattípus, kivételkezelés"
   ],
@@ -299,7 +316,8 @@
    "rank": 18,
    "tier": "easy",
    "score": -0.555
-  }
+  },
+  "ev": "B"
  },
  {
   "code": "II-3",
@@ -307,10 +325,10 @@
   "slug": "ii-3",
   "part": "II",
   "points": [
-   "Az objektumorientált praradigma alapfogalmai",
+   "Az objektumorientált paradigma alapfogalmai",
    "Osztály, objektum, példányosítás.",
    "Öröklődés, osztályhierarchia",
-   "Polimorfizmus, metódusterhelés.",
+   "Polimorfizmus, metódustúlterhelés.",
    "A bezárási eszközrendszer",
    "Absztrakt osztályok és interfészek",
    "Típustagok"
@@ -319,7 +337,8 @@
    "rank": 21,
    "tier": "easy",
    "score": -0.666
-  }
+  },
+  "ev": "A"
  },
  {
   "code": "II-4",
@@ -337,7 +356,8 @@
    "rank": 9,
    "tier": "mid",
    "score": 0.345
-  }
+  },
+  "ev": "C"
  },
  {
   "code": "II-5",
@@ -358,7 +378,8 @@
    "rank": 4,
    "tier": "hard",
    "score": 0.712
-  }
+  },
+  "ev": "C"
  },
  {
   "code": "II-6",
@@ -368,13 +389,14 @@
   "points": [
    "Hagyományos szoftverfejlesztési módszertanok: Vízesés modell, V-modell, Spirális fejlesztési modell, prototípus alapú fejlesztés",
    "Iteratív és inkrementális módszertanok, gyors alkalmazásfejlesztés",
-   "Agilis szoftverfejlesztési módszertanok, SCRUM"
+   "Agilis szoftverfejlesztési módszertanok: agilis szoftverfejlesztés alapjai, az agilis kiáltvány, széles körben elterjedt agilis módszertan bemutatása: SCRUM"
   ],
   "diff": {
    "rank": 20,
    "tier": "easy",
-   "score": -0.647
-  }
+   "score": -0.638
+  },
+  "ev": "E"
  },
  {
   "code": "II-7",
@@ -392,8 +414,9 @@
   "diff": {
    "rank": 7,
    "tier": "hard",
-   "score": 0.444
-  }
+   "score": 0.443
+  },
+  "ev": "D"
  },
  {
   "code": "II-8",
@@ -411,6 +434,7 @@
    "rank": 5,
    "tier": "hard",
    "score": 0.678
-  }
+  },
+  "ev": "E"
  }
 ]
