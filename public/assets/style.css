@@ -517,3 +517,10 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
   .pc-col small { font-size: .62rem; }
   .pc-zv { font-size: .6rem; padding: .2rem .12rem; }
 }
+
+/* lapok: az I-es lapon a tétel két fele, vékony vonallal elválasztva */
+.slip-head { margin: 0 0 .7rem; color: var(--muted); font-size: var(--fs-meta); letter-spacing: .02em; }
+.slip-part + .slip-part { margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.slip-missing h2 { margin-bottom: .3rem; }
+.slip-none { color: var(--muted); font-style: italic; }
+.slip-note { margin: 0; color: var(--muted); font-size: var(--fs-small); max-width: var(--measure); }

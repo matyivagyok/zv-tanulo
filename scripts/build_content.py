@@ -28,7 +28,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "15"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "16"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -304,7 +304,7 @@ def main() -> int:
     </div>
     <div class="drill-entry" id="drill">
       <p class="drill-entry-line">Gyakorold a vizsgát</p>
-      <p class="next-why" id="drill-note">Egy tétel az I. részből, egy a II. részből. Egy órád van papírra leírni őket, aztán összeveted a jegyzettel.</p>
+      <p class="next-why" id="drill-note">Egy lap az I. részből (rajta két tétel, pl. I-3.1 és I-3.2), egy tétel a II. részből. Egy órád van papírra leírni őket, aztán összeveted a jegyzettel.</p>
       <div class="actions"><a class="btn" id="drill-go" href="huzas/">Tételhúzás</a></div>
     </div>
     <div class="dash-top">
@@ -323,7 +323,7 @@ def main() -> int:
         <li>Egy tételnek három állapota van: <b>Nem olvastam</b>, <b>Olvastam</b>, <b>Tudom</b>. Ezt te állítod a tétel oldalán. Ha legalább egy percig olvasol és a végére érsz, magától „Olvastam” lesz.</li>
         <li>Az ismétléseket („＋ Átismételtem”) külön számolja, naponta legfeljebb egyet, és a tétel mellett látod, hányszor és mikor ismételted. Ha belekezdtél (legalább 10%-ig olvastad), de még nem a végéig, azt is látod, hány százaléknál tartasz.</li>
         <li>A <b>Mai terv</b> minden nap elején összeállítja a napi adagnyi tételt (alapból 4, a terv alján 2 és 6 között állíthatod). Sorrend: a félbehagyott tétel, aztán ami a húzáson nem ment jól, aztán a lejárt ismétlések, végül az új tételek tételsorrendben, úgy, hogy december 30-ig mindet elolvasd. Az ismétlések egyre ritkábban jönnek (1, 3, 6, majd 10 nap múlva, a nehéz tétel egy lépéssel lassabban), de a vizsga közeledtével megint sűrűsödnek. Ha egy húzáson nem ment, másnap jön újra, ha részben, két nap múlva. Egy tétel akkor pipálódik ki, ha olvasottra vagy „Tudom”-ra állítod, átismétled, vagy szerepel egy húzásban; a lista napközben nem változik. Tételhúzás minden harmadik nap van, december 31-től naponta, január 3–4-én pedig már csak a leggyengébb tételek jönnek, átfutásra.</li>
-        <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: húz egy tételt az I. és egyet a II. részből, egy órád van papírra leírni őket, aztán a jegyzettel összeveted. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és a napi terv előreveszi.</li>
+        <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: ahogy a vizsgán, húz egy lapot az I. részből (rajta a tétel két fele, pl. I-3.1 és I-3.2) és egy tételt a II. részből. Egy órád van papírra leírni őket, aztán a jegyzettel összeveted, és tételenként jelölöd, hogyan ment. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és a napi terv előreveszi.</li>
         <li>A <b>nehézség</b> (nehéz, közepes, könnyebb) becslés a jegyzet alapján: mennyi a szöveg (a beillesztett diákkal együtt), hány képlet van benne, milyen sűrűn jönnek a fogalmak, és hány tételpontot kell lefedni. A rangsor első 8 tétele nehéz, az utolsó 6 könnyebb. A képek tartalmát és a bizonyítások nehézségét nem érzékeli, ezért a tétel oldalán felülírhatod a saját érzésed szerint. A napi tervben a nehéz tétel az ismétlésnél egy lépéssel lassabban halad.</li>
         <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
         <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
@@ -376,8 +376,8 @@ def main() -> int:
 <main class="drill">
   <section class="drill-intro" id="d-intro">
     <h1>Tételhúzás</h1>
-    <p>Húzol egy tételt az I. részből és egyet a II. részből, mint a vizsgán. Egy órád van, hogy papírra leírd őket fejből. Utána megnézed a jegyzetet, és megjelölöd, hogyan ment.</p>
-    <button type="button" class="btn primary" id="d-draw">Húzz két tételt</button>
+    <p>Húzol egy lapot az I. részből és egyet a II. részből, mint a vizsgán. Az I-es lapon a tétel két fele áll (pl. I-3.1 és I-3.2), a II-esen egy tétel. Egy órád van, hogy papírra leírd őket fejből. Utána megnézed a jegyzetet, és tételenként megjelölöd, hogyan ment.</p>
+    <button type="button" class="btn primary" id="d-draw">Húzz két lapot</button>
   </section>
   <section id="d-run" hidden>
     <div class="drill-bar">
@@ -393,7 +393,7 @@ def main() -> int:
     </div>
     <div class="drill-foot" id="d-foot-check" hidden>
       <button type="button" class="btn primary" id="d-save" aria-disabled="true">Eredmény mentése</button>
-      <span class="drill-hint" id="d-save-hint">Jelöld meg mindkét tételt.</span>
+      <span class="drill-hint" id="d-save-hint">Jelöld meg mindegyik tételt.</span>
     </div>
   </section>
   <section class="drill-done" id="d-done" hidden>
