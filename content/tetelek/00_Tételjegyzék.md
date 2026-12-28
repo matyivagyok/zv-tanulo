@@ -27,7 +27,7 @@ Az eredeti jegyzet (Záróvizsga.jegyzet.docx) tételenként szétválasztva, a 
 
 - Algoritmusok lépésszáma
 - Aszimptotikus jelölések, beszúrásos rendezés
-- Keresések lineáris és log lépésszámal.
+- Keresések lineáris és log lépésszámmal.
 - Táblázatok, hash függvények, hash táblák
 - Gráfok, szélességi és mélységi bejárás
 
@@ -41,7 +41,7 @@ Az eredeti jegyzet (Záróvizsga.jegyzet.docx) tételenként szétválasztva, a 
 
 - Elsőrendű logika nyelvének szintaxisa
 - Változók kötött és szabad előfordulása
-- Nyelv implementációja, változó kiértékelés
+- Nyelv interpretációja, változó kiértékelés
 - Term-ek és formulák értéke interpretációban, változókiértékelés mellett
 - Törvény, ellentmondás, ekvivalencia, következmény
 - Normálformák, prenex formulák
@@ -71,6 +71,11 @@ Az eredeti jegyzet (Záróvizsga.jegyzet.docx) tételenként szétválasztva, a 
 - TD (temporal difference) alapon hasznosságot tanuló ágens
 - Aktív megerősítéses tanuló ágens, exploration-exploitation módszere
 - Q-tanuló ágens
+
+### I-6.1 Gráf fogalma, megadásának módjai
+
+- Csúcsok, irányított, irányítatlan gráfok. Séta, út, összefüggőség
+- Nevezetes gráfok: Páros gráf, teljes gráf, fa, kör, súlyozott gráf
 
 ### I-6.2 Automaták, formális nyelvek
 
@@ -121,16 +126,16 @@ Az eredeti jegyzet (Záróvizsga.jegyzet.docx) tételenként szétválasztva, a 
 
 - Adattípusok, változók, műveletek, operátorok, operandusok
 - Vezérlési szerkezetek, kifejezések, utasítások
-- Programegységek, paraméterátadás, blokk
+- Programegységek, paraméterkiértékelés, paraméterátadás, blokk
 - Hatáskörkezelés, láthatóság
 - Absztrakt adattípus, kivételkezelés
 
 ### II-3 Objektumorientált paradigma
 
-- Az objektumorientált praradigma alapfogalmai
+- Az objektumorientált paradigma alapfogalmai
 - Osztály, objektum, példányosítás.
 - Öröklődés, osztályhierarchia
-- Polimorfizmus, metódusterhelés.
+- Polimorfizmus, metódustúlterhelés.
 - A bezárási eszközrendszer
 - Absztrakt osztályok és interfészek
 - Típustagok
@@ -158,7 +163,7 @@ Az eredeti jegyzet (Záróvizsga.jegyzet.docx) tételenként szétválasztva, a 
 
 - Hagyományos szoftverfejlesztési módszertanok: Vízesés modell, V-modell, Spirális fejlesztési modell, prototípus alapú fejlesztés
 - Iteratív és inkrementális módszertanok, gyors alkalmazásfejlesztés
-- Agilis szoftverfejlesztési módszertanok, SCRUM
+- Agilis szoftverfejlesztési módszertanok: agilis szoftverfejlesztés alapjai, az agilis kiáltvány, széles körben elterjedt agilis módszertan bemutatása: SCRUM
 
 ### II-7 Web alapjai
 
@@ -179,7 +184,9 @@ Az eredeti jegyzet (Záróvizsga.jegyzet.docx) tételenként szétválasztva, a 
 
 ## Bizonytalan / figyelmet érdemlő pontok
 
+- **Tételpontok Máté piros keretei alapján javítva (2026-12-16):** I-3.2 „implementációja” → „interpretációja”; II-2 + „paraméterkiértékelés”; II-3 „praradigma” → „paradigma”, „metódusterhelés” → „metódustúlterhelés”; II-6 az agilis pont teljes szövege; I-2.2 „lépésszámal” → „lépésszámmal”. A tételoldalak tételpont-keretében ugyanezt a `scripts/build_content.py` POINT_FIXES listája javítja (a Word-forrás változatlan).
+
 - **Gráfok áthelyezve: I-1.2 → I-2.2.** Az eredetiben a „Gráfok” fejezet (fogalmak, reprezentáció, nevezetes gráfok, szélességi és mélységi bejárás) az 1.2 Adatszerkezetek alatt állt, de a tételcímek szerint a 2.2-höz tartozik („Gráfok, szélességi és mélységi bejárás”). Az I-2.2 fájl végére tettem, szövege változatlan. Ez az egyetlen hely, ahol nem az eredeti sorrendet követtem.
-- **6.1 tétel hiányzik.** A jegyzetben 6.1 nincs, 5.2 után rögtön 6.2 jön.
+- **6.1 tétel pótolva.** A gépelt jegyzetben 6.1 nem volt (5.2 után rögtön 6.2 jött). Vajda Máté kézírásos jegyzetéből (69–70. oldal) gépelve került be, Markdown-forrásként (`I-6.1 Gráf fogalma, megadásának módjai.md`).
 - **II. rész számozása:** az eredetiben az első tétel „1.1”, a többi „2.”, „3.” … „8.”; egységesen II-1 … II-8 néven mentettem.
 

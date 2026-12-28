@@ -28,7 +28,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "14"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "19"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -42,7 +42,7 @@ DIFF_TIERS = [("hard", 8), ("mid", 17), ("easy", 10**9)]  # rangsorhely-határok
 
 
 def diff_metrics(code: str, body: str, npoints: int) -> dict:
-    nomath = re.sub(r"<math.*?</math>", " ", body, flags=re.S)
+    nomath = re.sub(r"<math.*?</math>|<svg.*?</svg>", " ", body, flags=re.S)
     text = html.unescape(re.sub(r"<[^>]+>", " ", nomath))
     words = len(re.findall(r"\w+", text))
     img_area = sum(float(w) * float(h) for w, h in re.findall(r"width:([\d.]+)in;height:([\d.]+)in", body))
@@ -75,6 +75,23 @@ def rank_difficulty(metrics: dict[str, dict]) -> dict[str, dict]:
 DIFF_LABEL = {"hard": "nehéz", "mid": "közepes", "easy": "könnyebb"}
 
 
+# Évfolyam-tierlist (Máté mappájából, „Tier list ZV tetelek par21.png”): lapokra szól (az I. részben a tétel
+# két fele egy lap). S a legkönnyebb/legkedvezőbb, F a legnehezebb. A napi tervben az E és F nehéznek számít.
+TIERLIST = {
+    "I-1": "C", "I-2": "D", "I-3": "F", "I-4": "D", "I-5": "F", "I-6": "D", "I-7": "E", "I-8": "C",
+    "II-1": "D", "II-2": "B", "II-3": "A", "II-4": "C", "II-5": "C", "II-6": "E", "II-7": "D", "II-8": "E",
+}
+
+
+def card_of(code: str) -> str:
+    return re.sub(r"\.\d+$", "", code) if code.startswith("I-") else code
+
+
+def tol(n: int) -> str:
+    """-ból/-ből a szám kiejtése szerint (23-ból, 24-ből)."""
+    return f"{n}-{'ból' if n % 10 in (3, 6, 8) or n % 100 in (20, 30, 60, 80) else 'ből'}"
+
+
 def slugify(code: str) -> str:
     s = unicodedata.normalize("NFKD", code).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -104,11 +121,12 @@ def sort_key(code: str):
 
 
 def convert(docx: Path, outdir: Path) -> str:
+    """A forrás Word (.docx) vagy Markdown (.md; pl. a kézírásos jegyzetből pótolt I-6.1, LaTeX-képletekkel, SVG-ábrákkal)."""
     if outdir.exists():
         shutil.rmtree(outdir)
     outdir.mkdir(parents=True)
     res = subprocess.run(
-        ["pandoc", str(docx), "-f", "docx", "-t", "html5", "--mathml",
+        ["pandoc", str(docx), "-f", "markdown" if docx.suffix == ".md" else "docx", "-t", "html5", "--mathml",
          "--extract-media=.", "--wrap=none"],
         cwd=outdir, check=True, capture_output=True, text=True,
     )
@@ -122,18 +140,69 @@ def convert(docx: Path, outdir: Path) -> str:
     return wrap_points(body)
 
 
+# A tételpontok szövege Vajda Máté kézírásos jegyzetének piros keretei szerint (a gépelt jegyzetben elírások,
+# kimaradt szavak voltak). Csak a tételpont-keretre hat; a tételjegyzékben (00_Tételjegyzék.md) is így szerepel.
+POINT_FIXES = [
+    ("I-3.2", "Nyelv implementációja, változó kiértékelés", "Nyelv interpretációja, változó kiértékelés"),
+    ("II-2", "Programegységek, paraméterátadás, blokk", "Programegységek, paraméterkiértékelés, paraméterátadás, blokk"),
+    ("II-3", "Az objektumorientált praradigma alapfogalmai", "Az objektumorientált paradigma alapfogalmai"),
+    ("II-3", "Polimorfizmus, metódusterhelés.", "Polimorfizmus, metódustúlterhelés."),
+    ("II-6", "Agilis szoftverfejlesztési módszertanok, SCRUM", "Agilis szoftverfejlesztési módszertanok: agilis szoftverfejlesztés alapjai, az agilis kiáltvány, széles körben elterjedt agilis módszertan bemutatása: SCRUM"),
+    ("I-2.2", "Keresések lineáris és log lépésszámal.", "Keresések lineáris és log lépésszámmal."),
+]
+
+
+def fix_points(code: str, body: str) -> str:
+    m = re.search(r'<section class="pontok".*?</section>', body, re.S)
+    if not m:
+        return body
+    block = m.group(0)
+    for c, old, new in POINT_FIXES:
+        if c == code:
+            assert old in block, f"POINT_FIXES: nem található ({code}): {old}"
+            block = block.replace(old, new)
+    return body[:m.start()] + block + body[m.end():]
+
+
 def wrap_points(body: str) -> str:
     """A tétel elején álló tételpontokat (a sorszám h1 és az utána jövő bekezdések az első
     címsorig) keretbe tesszük, hogy kiemelve látszódjanak. A szöveg nem változik; a h1 helyére
     egy címke kerül, így az oldalon egy h1 marad, és a blokkok száma sem változik
     (az olvasási pozíció blokkindex alapján mentődik)."""
-    m = re.match(r'\s*<h1 id="[^"]*">(.*?)</h1>\s*((?:<p>.*?</p>\s*)+)(?=<h[2-6])', body, re.S)
+    m = re.match(r'\s*<h1 id="[^"]*">(.*?)</h1>\s*((?:<p>.*?</p>\s*)+)(?=<h[2-6]|<div class="source-note")', body, re.S)
     if not m:
         return body
     num, paras = m.group(1).strip(), m.group(2).strip()
     block = (f'<section class="pontok" aria-label="Tételpontok">'
              f'<p class="pontok-head">Tételpontok <span>{num}</span></p>\n{paras}\n</section>\n')
     return block + body[m.end():]
+
+
+OSSZ = SRC.parent / "osszegzes"
+
+
+def convert_summary(slug: str, jegyzet: str) -> str | None:
+    """Tételösszegzés: content/osszegzes/<slug>.md (a jegyzetből írt rövid váz). A címsorok `{j=<jegyzet-horgony>}`
+    attribútuma a jegyzet megfelelő helyére mutat: ellenőrizzük, hogy létezik, és „jegyzet →” linket teszünk mellé.
+    Az összegzés címsorai „o-” előtagot kapnak, hogy ne ütközzenek a jegyzet azonosítóival."""
+    src = OSSZ / f"{slug}.md"
+    if not src.exists():
+        return None
+    res = subprocess.run(["pandoc", str(src), "-f", "markdown", "-t", "html5", "--mathml", "--wrap=none"],
+                         check=True, capture_output=True, text=True)
+    out = res.stdout
+
+    def head(m):
+        lvl, attrs, inner = m.group(1), m.group(2), m.group(3)
+        hid = re.search(r'id="([^"]*)"', attrs).group(1)
+        j = re.search(r'data-j="([^"]+)"', attrs)
+        link = ""
+        if j:
+            anchor = j.group(1)
+            assert f'id="{anchor}"' in jegyzet, f"összegzés {slug}: nincs ilyen jegyzet-horgony: {anchor}"
+            link = f' <a class="j-link" href="#{anchor}" data-to-jegyzet>jegyzet →</a>'
+        return f'<h{lvl} id="o-{hid}">{inner}{link}</h{lvl}>'
+    return re.sub(r'<h([2-4])(\s[^>]*)>(.*?)</h\1>', head, out, flags=re.S)
 
 
 def build_toc(body: str) -> list[tuple[int, str, str]]:
@@ -169,7 +238,8 @@ def main() -> int:
         print("Hiba: a pandoc nincs telepítve.", file=sys.stderr)
         return 1
     points = parse_index_md()
-    docs = sorted(SRC.glob("*.docx"), key=lambda p: sort_key(p.stem.split(" ", 1)[0]))
+    srcs = [*SRC.glob("*.docx"), *(p for p in SRC.glob("*.md") if not p.name.startswith("00_"))]
+    docs = sorted(srcs, key=lambda p: sort_key(p.stem.split(" ", 1)[0]))
     tetelek = []
     for docx in docs:
         code, name = docx.stem.split(" ", 1)
@@ -183,10 +253,11 @@ def main() -> int:
     if tdir.exists():
         shutil.rmtree(tdir)
 
-    bodies = {t["code"]: convert(t["src"], tdir / t["slug"]) for t in tetelek}
+    bodies = {t["code"]: fix_points(t["code"], convert(t["src"], tdir / t["slug"])) for t in tetelek}
     diffs = rank_difficulty({t["code"]: diff_metrics(t["code"], bodies[t["code"]], len(t["points"])) for t in tetelek})
     for t in tetelek:
         t["diff"] = diffs[t["code"]]
+        t["ev"] = TIERLIST[card_of(t["code"])]
 
     for i, t in enumerate(tetelek):
         outdir = tdir / t["slug"]
@@ -199,6 +270,19 @@ def main() -> int:
         toc_html = "".join(
             f'<li class="lvl{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in toc
         )
+        summary = convert_summary(t["slug"], body)
+        if summary:
+            stoc = [(lvl, hid, re.sub(r"\s*jegyzet →$", "", text)) for lvl, hid, text in build_toc(summary)]
+            stoc_html = "".join(f'<li class="lvl{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in stoc)
+            toc_block = f'<ul data-toc="jegyzet">{toc_html}</ul><ul data-toc="osszegzes" hidden>{stoc_html}</ul>'
+            tabs = ('<div class="view-tabs" role="tablist" aria-label="Nézet">'
+                    '<button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button>'
+                    '<button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>')
+            summary_block = (f'<article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>\n'
+                             f'<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>\n'
+                             f'{summary}\n    </article>')
+        else:
+            toc_block, tabs, summary_block = f"<ul>{toc_html}</ul>", "", ""
 
         def nav_link(x, label, cls):
             if not x:
@@ -216,23 +300,25 @@ def main() -> int:
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul>{toc_html}</ul>
+    {toc_block}
   </nav>
   <main class="tetel">
     <div class="tetel-head">
       <p class="part">{PARTS[t["part"]]}</p>
       <h1 class="tetel-title">{html.escape(t["code"])} {html.escape(t["name"])}</h1>
       <div class="tetel-panel" data-tetel-panel></div>
-      <div class="diff-line" data-diff-line><span class="diff-est">Nehézség: <b>{DIFF_LABEL[d["tier"]]}</b> · becslés, a {len(tetelek)}-ból {d["rank"]}.</span></div>
+      <div class="diff-line" data-diff-line><span class="diff-est">Nehézség: <b>{DIFF_LABEL[d["tier"]]}</b> · becslés, a {tol(len(tetelek))} {d["rank"]}.</span></div>
       <div class="resume" id="resume" hidden>
         <span>Legutóbb itt tartottál.</span>
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
+      {tabs}
     </div>
-    <article class="content" id="content">
+    <article class="content" id="content"{' role="tabpanel" aria-labelledby="tab-jegyzet"' if summary else ""}>
 {body}
     </article>
+    {summary_block}
     <div class="tetel-end">
       <p>A tétel végére értél.</p>
       <div class="tetel-panel" data-tetel-panel></div>
@@ -244,12 +330,13 @@ def main() -> int:
         (outdir / "index.html").write_text(
             page(f'{t["code"]} {t["name"]} – ZV tanuló', content, root="../../",
                  body_attrs=(f' data-page="tetel" data-slug="{t["slug"]}"'
-                            f' data-diff-tier="{d["tier"]}" data-diff-rank="{d["rank"]}" data-diff-of="{len(tetelek)}"')),
+                            f' data-diff-tier="{d["tier"]}" data-diff-rank="{d["rank"]}" data-diff-of="{len(tetelek)}" data-ev="{t["ev"]}"')),
             encoding="utf-8",
         )
         print(f"  {t['code']:8} -> t/{t['slug']}/  ({len(toc)} fejezet)")
 
-    data = [{k: t[k] for k in ("code", "name", "slug", "part", "points", "diff")} for t in tetelek]
+    data = [{**{k: t[k] for k in ("code", "name", "slug", "part", "points", "diff", "ev")},
+             "summary": (OSSZ / f'{t["slug"]}.md').exists()} for t in tetelek]
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "tetelek.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -260,17 +347,15 @@ def main() -> int:
         for t in (x for x in tetelek if x["part"] == part):
             pts = "".join(f"<li>{html.escape(p)}</li>" for p in t["points"])
             d = t["diff"]
-            items.append(f"""<li class="item" data-slug="{t["slug"]}" data-rank="{d["rank"]}" data-tier="{d["tier"]}">
+            items.append(f"""<li class="item" data-slug="{t["slug"]}" data-rank="{d["rank"]}" data-tier="{d["tier"]}" data-ev="{t["ev"]}">
   <div class="item-top">
     <a class="item-link" href="t/{t["slug"]}/"><span class="code">{html.escape(t["code"])}</span> <span class="name">{html.escape(t["name"])}</span></a>
-    <span class="item-side"><span class="lvl-pill" data-pill></span><span class="diff" data-diff>{DIFF_LABEL[d["tier"]]}</span></span>
+    <span class="item-side"><span class="lvl-pill" data-pill></span><span class="diff" data-diff>{DIFF_LABEL[d["tier"]]} · évf. {t["ev"]}</span></span>
   </div>
   <div class="item-meta" data-meta></div>
   <div class="item-prog" aria-hidden="true"><i data-prog></i></div>
   <details class="points"><summary>Tételpontok</summary><ul>{pts}</ul></details>
 </li>""")
-            if part == "I" and t["code"] == "I-5.2":
-                items.append('<li class="item missing"><span class="code">I-6.1</span> <span class="name">Nincs a jegyzetben</span></li>')
         sections.append(f'<section class="part-sec"><h2>{label}</h2><ul class="list">{"".join(items)}</ul></section>')
 
     index_body = f"""
@@ -289,17 +374,22 @@ def main() -> int:
 </header>
 <main class="home-main">
   <section class="dash" id="dash">
-    <div class="next" id="next" hidden>
-      <p class="next-line">Most ezt vedd át: <a id="next-link" href="#"></a></p>
-      <p class="next-why" id="next-why"></p>
-      <div class="actions">
-        <a class="btn primary" id="next-go" href="#">Megnyitás</a>
-        <a class="btn" id="continue" hidden href="#">Folytatás</a>
-      </div>
+    <div class="plan" id="plan" hidden>
+      <div class="plan-head"><h2>Mai terv</h2><p class="plan-meta" id="plan-meta"></p></div>
+      <ol class="plan-list" id="plan-list"></ol>
+      <p class="plan-warn" id="plan-warn" hidden></p>
+      <p class="plan-done" id="plan-done" hidden></p>
+      <p class="plan-drill" id="plan-drill" hidden></p>
+      <div class="plan-chart" id="plan-chart"></div>
+      <details class="plan-cap">
+        <summary id="plan-cap-sum">Napi adag: 4 tétel</summary>
+        <p id="plan-cap-note"></p>
+        <div class="cap-btns" id="plan-cap-btns" role="group" aria-label="Napi adag">{"".join(f'<button type="button" class="btn" data-cap="{n}" aria-pressed="{str(n == 4).lower()}">{n}</button>' for n in range(2, 7))}</div>
+      </details>
     </div>
     <div class="drill-entry" id="drill">
       <p class="drill-entry-line">Gyakorold a vizsgát</p>
-      <p class="next-why" id="drill-note">Egy tétel az I. részből, egy a II. részből. Egy órád van papírra leírni őket, aztán összeveted a jegyzettel.</p>
+      <p class="next-why" id="drill-note">Egy lap az I. részből (rajta két tétel, pl. I-3.1 és I-3.2), egy tétel a II. részből. Egy órád van papírra leírni őket, aztán összeveted a jegyzettel.</p>
       <div class="actions"><a class="btn" id="drill-go" href="huzas/">Tételhúzás</a></div>
     </div>
     <div class="dash-top">
@@ -317,10 +407,11 @@ def main() -> int:
       <ul>
         <li>Egy tételnek három állapota van: <b>Nem olvastam</b>, <b>Olvastam</b>, <b>Tudom</b>. Ezt te állítod a tétel oldalán. Ha legalább egy percig olvasol és a végére érsz, magától „Olvastam” lesz.</li>
         <li>Az ismétléseket („＋ Átismételtem”) külön számolja, naponta legfeljebb egyet, és a tétel mellett látod, hányszor és mikor ismételted. Ha belekezdtél (legalább 10%-ig olvastad), de még nem a végéig, azt is látod, hány százaléknál tartasz.</li>
-        <li>Az ajánlás sorrendje: a félbehagyott tétel, aztán ami a legutóbbi húzáson nem ment jól, aztán az olvasott, de még nem ismételt, aztán a még nem olvasottak tételsorrendben, végül a legrégebben ismételt.</li>
-        <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: húz egy tételt az I. és egyet a II. részből, egy órád van papírra leírni őket, aztán a jegyzettel összeveted. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és az ajánlás előreveszi.</li>
-        <li>A <b>nehézség</b> (nehéz, közepes, könnyebb) becslés a jegyzet alapján: mennyi a szöveg (a beillesztett diákkal együtt), hány képlet van benne, milyen sűrűn jönnek a fogalmak, és hány tételpontot kell lefedni. A rangsor első 8 tétele nehéz, az utolsó 6 könnyebb. A képek tartalmát és a bizonyítások nehézségét nem érzékeli, ezért a tétel oldalán felülírhatod a saját érzésed szerint. Az ajánlást nem befolyásolja.</li>
+        <li>A <b>Mai terv</b> minden nap elején összeállítja a napi adagnyi tételt (alapból 4, a terv alján 2 és 6 között állíthatod). Sorrend: a félbehagyott tétel, aztán ami a húzáson nem ment jól, aztán a lejárt ismétlések, végül az új tételek tételsorrendben, úgy, hogy december 30-ig mindet elolvasd. Az ismétlések egyre ritkábban jönnek (1, 3, 6, majd 10 nap múlva, a nehéz tétel egy lépéssel lassabban), de a vizsga közeledtével megint sűrűsödnek. Ha egy húzáson nem ment, másnap jön újra, ha részben, két nap múlva. Egy tétel akkor pipálódik ki, ha olvasottra vagy „Tudom”-ra állítod, átismétled, vagy szerepel egy húzásban; a lista napközben nem változik. Tételhúzás minden harmadik nap van, december 31-től naponta, január 3–4-én pedig már csak a leggyengébb tételek jönnek, átfutásra.</li>
+        <li>A <b>Tételhúzás</b> a vizsgát gyakoroltatja: ahogy a vizsgán, húz egy lapot az I. részből (rajta a tétel két fele, pl. I-3.1 és I-3.2) és egy tételt a II. részből. Egy órád van papírra leírni őket, aztán a jegyzettel összeveted, és tételenként jelölöd, hogyan ment. Ha jól ment, „Tudom” lesz, ha nem, „Olvastam”, és a napi terv előreveszi.</li>
+        <li>A <b>nehézség</b> (nehéz, közepes, könnyebb) becslés a jegyzet alapján: mennyi a szöveg (a beillesztett diákkal együtt), hány képlet van benne, milyen sűrűn jönnek a fogalmak, és hány tételpontot kell lefedni. A rangsor első 8 tétele nehéz, az utolsó 6 könnyebb. A képek tartalmát és a bizonyítások nehézségét nem érzékeli, ezért a tétel oldalán felülírhatod a saját érzésed szerint. Mellette az <b>évfolyam tierlistje</b> is látszik („évf. A” … „évf. F”: S a legkönnyebb, F a legnehezebb lap). A napi tervben a nehéz tétel az ismétlésnél egy lépéssel lassabban halad; nehéznek számít, ha a becslés szerint nehéz, vagy ha a lapja a tierlistben E vagy F, kivéve, ha te másképp sorolod be.</li>
         <li>A tétel oldalán az olvasási helyed is mentődik, innen a „Folytatás” gombbal ott folytathatod.</li>
+        <li>Minden tételnek van <b>Összegzés</b> füle is: rövid váz a jegyzetből (definíciók, felsorolások, képletek), tételpontonként, „jegyzet →” linkekkel a teljes szöveg megfelelő helyére. A jegyzet nem változik; az összegzés csak a jegyzetben szereplő dolgokat tartalmazza. Átnézni, ismételni jó, de olvasottnak a jegyzet végigolvasása számít. A húzás utáni összevetés és az utolsó napok átfutása az összegzéssel nyílik.</li>
         <li>A haladás ebben a böngészőben mentődik. Több eszközhöz kapcsold be lent a szinkront.</li>
       </ul>
     </details>
@@ -371,8 +462,8 @@ def main() -> int:
 <main class="drill">
   <section class="drill-intro" id="d-intro">
     <h1>Tételhúzás</h1>
-    <p>Húzol egy tételt az I. részből és egyet a II. részből, mint a vizsgán. Egy órád van, hogy papírra leírd őket fejből. Utána megnézed a jegyzetet, és megjelölöd, hogyan ment.</p>
-    <button type="button" class="btn primary" id="d-draw">Húzz két tételt</button>
+    <p>Húzol egy lapot az I. részből és egyet a II. részből, mint a vizsgán. Az I-es lapon a tétel két fele áll (pl. I-3.1 és I-3.2), a II-esen egy tétel. Egy órád van, hogy papírra leírd őket fejből. Utána megnézed a jegyzetet, és tételenként megjelölöd, hogyan ment.</p>
+    <button type="button" class="btn primary" id="d-draw">Húzz két lapot</button>
   </section>
   <section id="d-run" hidden>
     <div class="drill-bar">
@@ -388,7 +479,7 @@ def main() -> int:
     </div>
     <div class="drill-foot" id="d-foot-check" hidden>
       <button type="button" class="btn primary" id="d-save" aria-disabled="true">Eredmény mentése</button>
-      <span class="drill-hint" id="d-save-hint">Jelöld meg mindkét tételt.</span>
+      <span class="drill-hint" id="d-save-hint">Jelöld meg mindegyik tételt.</span>
     </div>
   </section>
   <section class="drill-done" id="d-done" hidden>
