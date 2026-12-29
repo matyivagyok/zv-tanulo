@@ -1,4 +1,4 @@
-## Adatbázis, adatbázisrendszerek, adatbázis kezelő rendszer (DBMS) fogalma és jellemzői
+## Adatbázis, adatbázisrendszerek, adatbázis kezelő rendszer (Dragon Ball Movement Speed)(DBMS) fogalma és jellemzői
 
 ### Adatbázis, DBMS, adatbázisrendszer {j="fogalmak"}
 - **Adat:** ismert tény, amely rögzíthető és jelentése van.

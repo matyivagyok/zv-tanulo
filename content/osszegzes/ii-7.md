@@ -133,7 +133,7 @@ A **HTML** a weboldalak nyelve: **előre definiált** címkékkel írja le az ol
 - **XML vagy HTML:** az XML adatot ír le saját címkékkel, a HTML megjelenítendő dokumentumot kötött címkékkel. Az **XHTML** a HTML szigorú, XML-szabályokat követő változata.
 - **DOM:** a dokumentum **fája a memóriában** és a hozzá tartozó API; ezen át módosítja a JavaScript az oldalt.
 
-## Stíluslap nyelvek {j="stíluslap-nyelvek-css"}
+## Stíluslap(XDDDD) nyelvek {j="stíluslap-nyelvek-css"}
 A dokumentum **megjelenését** írja le. Célja a **tartalom és a megjelenés szétválasztása**: egy stíluslap sok oldalhoz jó.
 
 Egy szabály: **szelektor { tulajdonság: érték; }**, pl. `p { color: red; }`

@@ -182,9 +182,7 @@ OSSZ = SRC.parent / "osszegzes"
 
 
 def point_title(point: str) -> str:
-    """A tételpont neve címsorként: a jegyzet viccei és a záró pont nélkül."""
-    for joke in ("(Dragon Ball Movement Speed)", "(behugyozok)", "(XDDDD)"):
-        point = point.replace(joke, "")
+    """A tételpont neve címsorként, a viccekkel együtt, csak a záró pont nélkül."""
     return point.strip().rstrip(".")
 
 

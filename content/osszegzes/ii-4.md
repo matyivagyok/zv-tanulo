@@ -55,7 +55,7 @@ UNIX-ban „**minden fájl**”: az eszközök és kommunikációs csatornák is
 - **Eszközfájl:** egy hardvert képvisel, a `/dev` alatt (pl. `/dev/sda`).
 - `/dev/null`: mindent elnyel. `/dev/random`: véletlen bájtokat ad.
 
-## Átirányítás, csővezeték, folyamatkezelés
+## Átirányítás, csővezeték(behugyozok), folyamatkezelés
 
 ### Átirányítás {j="átirányítás"}
 Minden folyamat három csatornát kap: **stdin** (0, bemenet, alapból billentyűzet), **stdout** (1, kimenet, képernyő), **stderr** (2, hibaüzenetek, képernyő). Ezek átirányíthatók:
