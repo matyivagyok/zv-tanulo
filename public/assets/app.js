@@ -1298,8 +1298,157 @@
     render();
   }
 
+  // ---------------- képnagyító ----------------
+  // A jegyzet képei és ábrái kattintásra teljes képernyőn nyílnak; ott görgővel, két ujjal,
+  // dupla kattintással/koppintással vagy a gombokkal nagyíthatók, és húzással mozgathatók.
+  function initZoom() {
+    const SEL = ".content img, .content svg.graph";
+    const pics = document.querySelectorAll(SEL);
+    if (!pics.length || !window.HTMLDialogElement) return;
+    const MAX = 8;   // legfeljebb ennyiszerese a képernyőre illesztett méretnek
+    const STEP = 1.5;
+
+    const dlg = document.createElement("dialog");
+    dlg.className = "zoom";
+    dlg.setAttribute("aria-label", "Kép nagyítva");
+    dlg.innerHTML = `<div class="zoom-stage"></div>
+      <div class="zoom-bar">
+        <button type="button" class="btn" data-z="out" aria-label="Kicsinyítés">−</button>
+        <button type="button" class="btn" data-z="in" aria-label="Nagyítás">+</button>
+        <button type="button" class="btn" data-z="close">Bezárás</button>
+      </div>`;
+    document.body.append(dlg);
+    const stage = dlg.querySelector(".zoom-stage");
+    const [outBtn, inBtn] = dlg.querySelectorAll("[data-z]");
+    let pic = null, nw = 1, nh = 1, fit = 1;  // a kép, a saját mérete és a képernyőre illesztés aránya
+    let z = 1, x = 0, y = 0;                  // nagyítás az illesztetthez képest; eltolás a középponttól
+
+    function layout() {
+      const w = nw * fit * z, h = nh * fit * z;
+      // csak addig húzható, amíg a széle a képernyő széléig ér; ami kifér, középen marad
+      const mx = Math.max(0, (w - stage.clientWidth) / 2), my = Math.max(0, (h - stage.clientHeight) / 2);
+      x = Math.min(mx, Math.max(-mx, x));
+      y = Math.min(my, Math.max(-my, y));
+      pic.style.width = w + "px";
+      pic.style.height = h + "px";
+      pic.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+      stage.classList.toggle("can-pan", mx > 0 || my > 0);
+      outBtn.setAttribute("aria-disabled", z <= 1);
+      inBtn.setAttribute("aria-disabled", z >= MAX);
+    }
+    function refit() {
+      const pad = Math.min(48, stage.clientWidth * .04);
+      // az apró képeket se fújja fel életlenre: legfeljebb a saját méretük háromszorosára
+      fit = Math.min((stage.clientWidth - 2 * pad) / nw, (stage.clientHeight - 2 * pad) / nh, 3);
+      layout();
+    }
+    // a (cx, cy) képernyőpont alatti képrészlet a helyén marad
+    function zoomTo(nz, cx = stage.clientWidth / 2, cy = stage.clientHeight / 2) {
+      nz = Math.min(MAX, Math.max(1, nz));
+      const dx = cx - stage.clientWidth / 2, dy = cy - stage.clientHeight / 2, k = nz / z;
+      x = dx - (dx - x) * k;
+      y = dy - (dy - y) * k;
+      z = nz;
+      layout();
+    }
+    const toggle = (cx, cy) => zoomTo(z > 1.05 ? 1 : 2.5, cx, cy);
+
+    function open(src) {
+      if (src.tagName === "IMG") {
+        if (!src.naturalWidth) return;
+        nw = src.naturalWidth; nh = src.naturalHeight;
+        pic = new Image();
+        pic.src = src.currentSrc || src.src;
+        pic.alt = src.alt;
+        pic.draggable = false;
+      } else {
+        nw = src.viewBox.baseVal.width; nh = src.viewBox.baseVal.height;
+        pic = src.cloneNode(true);
+        ["role", "tabindex"].forEach((a) => pic.removeAttribute(a));
+      }
+      pic.classList.add("zoom-pic");
+      stage.replaceChildren(pic);
+      z = 1; x = y = 0;
+      pts.clear();
+      dlg.showModal();
+      refit();
+    }
+
+    pics.forEach((el) => {
+      el.classList.add("zoomable");
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      const name = el.tagName === "IMG" ? "" : el.getAttribute("aria-label");
+      el.setAttribute("aria-label", name ? `${name} – nagyítás` : "Kép nagyítása");
+      el.addEventListener("click", () => open(el));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(el); }
+      });
+    });
+
+    // egy ujj/egér: húzás; két ujj: nagyítás a két ujj közepe körül
+    const pts = new Map();
+    let moved = false, onPic = false, multi = false, lastTap = null;
+    const mid = () => {
+      const [a, b] = [...pts.values()];
+      return b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) } : { ...a, d: 0 };
+    };
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      if (!pts.size) { moved = multi = false; onPic = e.target !== stage; }
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
+      if (pts.size > 1) multi = true;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove", (e) => {
+      const p = pts.get(e.pointerId);
+      if (!p) return;
+      if (!moved && !multi && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < 6) return; // remegő ujj még koppintás
+      moved = true;
+      const a = mid();
+      p.x = e.clientX; p.y = e.clientY;
+      const b = mid();
+      x += b.x - a.x; y += b.y - a.y;
+      if (a.d && b.d) zoomTo(z * b.d / a.d, b.x, b.y); else layout();
+    });
+    stage.addEventListener("pointerup", (e) => {
+      if (!pts.delete(e.pointerId) || pts.size || moved || multi) { if (moved || multi) lastTap = null; return; }
+      if (!onPic) { dlg.close(); return; }
+      const t = { at: e.timeStamp, x: e.clientX, y: e.clientY };
+      if (lastTap && t.at - lastTap.at < 350 && Math.hypot(t.x - lastTap.x, t.y - lastTap.y) < 30) {
+        lastTap = null;
+        toggle(t.x, t.y);
+      } else lastTap = t;
+    });
+    stage.addEventListener("pointercancel", (e) => pts.delete(e.pointerId));
+    dlg.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const d = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      zoomTo(z * Math.exp(-Math.max(-120, Math.min(120, d)) * (e.ctrlKey ? .01 : .0025)), e.clientX, e.clientY);
+    }, { passive: false });
+
+    dlg.querySelector(".zoom-bar").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-z]");
+      if (!b) return;
+      if (b.dataset.z === "close") dlg.close();
+      else zoomTo(b.dataset.z === "in" ? z * STEP : z / STEP);
+    });
+    dlg.addEventListener("keydown", (e) => {
+      const pan = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+      if (pan) { x += pan[0]; y += pan[1]; layout(); }
+      else if (e.ctrlKey || e.metaKey) return; // a böngésző saját nagyítása
+      else if (e.key === "+" || e.key === "=") zoomTo(z * STEP);
+      else if (e.key === "-") zoomTo(z / STEP);
+      else if (e.key === "0") zoomTo(1);
+      else if (!["PageUp", "PageDown", "Home", "End"].includes(e.key)) return;
+      e.preventDefault(); // a háttérben lévő jegyzet ne gördüljön
+    });
+    dlg.addEventListener("close", () => { pts.clear(); lastTap = null; stage.replaceChildren(); pic = null; });
+    addEventListener("resize", () => { if (dlg.open) refit(); });
+  }
+
   // ---------------- indulás ----------------
-  if (PAGE === "tetel") initTetel();
+  if (PAGE === "tetel") { initTetel(); initZoom(); }
   else if (PAGE === "home") initHome();
   else if (PAGE === "huzas") initHuzas();
   scheduleSync(100);
