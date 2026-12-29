@@ -486,7 +486,6 @@
     const MIN_POS_MS = 20000; // az első 20 mp-ben (belepillantás, lapozgatás) még nem mentünk új olvasási helyet
 
     // kattintás után a választott rész marad kiemelve, amíg a felhasználó maga nem görget tovább
-    const pontLinks = summary ? [...summary.querySelectorAll(".pontok a")] : [];
     let jump = null;
     [toc, summary].forEach((box) => box && box.addEventListener("click", (e) => {
       const a = e.target.closest(".toc a, .pontok a");
@@ -513,11 +512,6 @@
       let sec = cur;
       while (sec && sec.tagName !== "H2") sec = heads[heads.indexOf(sec) - 1];
       const secText = sec ? sec.textContent.replace(/\s*jegyzet →\s*$/, "").trim() : "";
-      pontLinks.forEach((a) => {
-        const on = view === "osszegzes" && !!sec && decodeURIComponent(a.hash.slice(1)) === sec.id;
-        a.classList.toggle("current", on);
-        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-      });
       if (secEl.textContent !== secText) secEl.textContent = secText;
       if (!ready || view !== "jegyzet") return; // olvasási hely és „Olvastam” csak a jegyzet nézetben
       clearTimeout(posTimer);
