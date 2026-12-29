@@ -6,10 +6,18 @@
 - **Adatbázis:** logikailag összefüggő, jelentéssel bíró adatok összessége.
 - **Adatbázis-kezelő rendszer (DBMS):** a **szoftver**, amellyel adatbázist létrehozunk, karbantartunk és lekérdezünk (pl. Oracle, MySQL).
 - **Adatbázisrendszer:** a DBMS és az adatok **együtt**.
-- **Adatmodell:** fogalmak, amelyekkel leírjuk az adatok szerkezetét, műveleteit és megszorításait. Szintjei: **koncepcionális** (ahogy a felhasználó gondolkodik), **implementációs** (pl. relációs), **fizikai** (hogyan tároljuk).
+- **Adatmodell:** fogalmak, amelyekkel leírjuk az adatok szerkezetét, műveleteit és megszorításait. Szintjei:
+    - **koncepcionális** (ahogy a felhasználó gondolkodik)
+    - **implementációs** (pl. relációs)
+    - **fizikai** (hogyan tároljuk)
 
 ### A DBMS jellemzői {j="dbms-jellemzői"}
-**Feladatai:** az adatbázis definiálása, feltöltése, lekérdezése és módosítása, a konzisztencia fenntartása, többfelhasználós hozzáférés kezelése.
+**Feladatai:**
+
+- az adatbázis definiálása és feltöltése
+- lekérdezés és módosítás
+- a konzisztencia fenntartása
+- többfelhasználós hozzáférés kezelése
 
 **Háromséma-architektúra:** ugyanazt az adatbázist három szinten írjuk le.
 
@@ -22,9 +30,16 @@
 - **Logikai:** a koncepcionális séma változhat a külső sémák változtatása nélkül.
 - **Fizikai:** a belső séma változhat a koncepcionális változtatása nélkül.
 
-**Architektúrák:** centralizált (minden egy gépen), kétrétegű kliens–szerver, háromrétegű (kliens, alkalmazásszerver, adatbázisszerver).
+**Architektúrák:**
 
-**Mikor kell DBMS?** Ha az adat összetett és változó, és egyszerre többen használják.
+- **centralizált:** minden egy gépen
+- **kétrétegű:** kliens–szerver
+- **háromrétegű:** kliens, alkalmazásszerver, adatbázisszerver
+
+**Mikor kell DBMS?** Ha
+
+- az adat összetett és változó
+- egyszerre többen használják
 
 ## Egyed, tulajdonság, kapcsolat fogalma / tulajdonságai {j="egyed-tulajdonság-kapcsolat-fogalma-tulajdonságai"}
 - **Egyed:** amit modellezünk, pl. egy hallgató.
@@ -34,24 +49,34 @@
 
 **Tulajdonságok fajtái:**
 
-- **atomi / összetett:** születési hely / lakcím (irányítószám, város, utca)
-- **egyértékű / többértékű:** születési év / telefonszámok
-- **tárolt / származtatott:** születési dátum / életkor
+- **atomi:** nem bontható tovább, pl. születési hely
+- **összetett:** több részből áll, pl. lakcím (irányítószám, város, utca)
+- **egyértékű:** egy értéke van, pl. születési év
+- **többértékű:** több is lehet, pl. telefonszámok
+- **tárolt:** ezt mentjük el, pl. születési dátum
+- **származtatott:** a tároltból kiszámolható, pl. életkor
 - **NULL érték:** nem értelmezhető vagy nem ismert
 
 **Kapcsolatok jellemzői:**
 
 - **fok:** hány egyedtípus vesz részt (bináris: 2, ternáris: 3)
-- **számosság:** **1:1** (ország–főváros), **1:N** (osztály–dolgozó), **M:N** (hallgató–kurzus)
+- **számosság:**
+    - **1:1** (ország–főváros)
+    - **1:N** (osztály–dolgozó)
+    - **M:N** (hallgató–kurzus)
 - **szorosság:** kötelező, félig kötelező vagy opcionális a részvétel
 
 ## Relációs, objektum-relációs és NoSQL adatbázisok jellemzése
 
 ### Relációs adatbázisok {j="relációs-adatbázisok-jellemzése"}
-Az adatokat **táblákban (relációkban)** tároljuk. Egy **sor (rekord)** egy előfordulás, egy **oszlop** egy attribútum.
+Az adatokat **táblákban (relációkban)** tároljuk.
 
-- Matematikailag a reláció a tartományok Descartes-szorzatának részhalmaza: $r(R) \subseteq dom(A_1) \times \dots \times dom(A_n)$. A **relációséma** állandó, a reláció a pillanatnyi tartalom.
-- **Szuperkulcs:** olyan attribútumhalmaz, amely egyértelműen azonosít minden sort. **Kulcs:** ebből a minimális, amelyből már semmi sem hagyható el.
+- Egy **sor (rekord)** egy előfordulás
+- Egy **oszlop** egy attribútum
+- Matematikailag a reláció a tartományok Descartes-szorzatának részhalmaza: $r(R) \subseteq dom(A_1) \times \dots \times dom(A_n)$.
+- A **relációséma** állandó, a reláció a pillanatnyi tartalom.
+- **Szuperkulcs:** olyan attribútumhalmaz, amely egyértelműen azonosít minden sort.
+- **Kulcs:** ebből a minimális, amelyből már semmi sem hagyható el.
 - **Külső kulcs:** egy másik tábla kulcsára hivatkozik; így kapcsoljuk össze a táblákat.
 
 **Megszorítások:**
@@ -66,7 +91,8 @@ Az adatokat **táblákban (relációkban)** tároljuk. Egy **sor (rekord)** egy 
 ### Objektum-relációs adatbázisok {j="objektum-relációs-objektum-orientált-adatbázisrendszerek"}
 A relációs modell **objektumorientált** elemekkel bővítve, összetett adatokhoz. Az SQL-szabvány része (Oracle, MS SQL Server).
 
-- **Objektum** = állapot + viselkedés, saját azonosítóval (**OID**). Perzisztens, azaz a program leállása után is megmarad.
+- **Objektum** = állapot + viselkedés, saját azonosítóval (**OID**).
+- Perzisztens, azaz a program leállása után is megmarad.
 - **Felhasználói típus (UDT):** `CREATE TYPE cim AS (...)`, saját műveletekkel, egységbezárással.
 - **Kollekciók:** ARRAY, MULTISET, LIST, SET.
 - **Öröklődés** az `UNDER` kulcsszóval.
@@ -99,16 +125,33 @@ $X \to Y$ („$X$ meghatározza $Y$-t”): ha két sor $X$-ben megegyezik, akkor
 - **Reflexivitás:** ha $Y \subseteq X$, akkor $X \to Y$
 - **Augmentivitás (bővítés):** $X \to Y$-ból $XZ \to YZ$
 - **Tranzitivitás:** $X \to Y$ és $Y \to Z$, akkor $X \to Z$
-- Az első három (Armstrong-axiómák) **helyes és teljes**: minden más levezethető belőlük, így a **dekompozíció** ($X \to YZ$-ből $X \to Y$), az **additivitás** ($X \to Y$ és $X \to Z$, akkor $X \to YZ$) és a **pszeudotranzitivitás** ($X \to Y$ és $WY \to Z$, akkor $WX \to Z$).
+
+Ez a három (Armstrong-axiómák) **helyes és teljes**: minden más levezethető belőlük, például:
+
+- **Dekompozíció:** $X \to YZ$-ből $X \to Y$
+- **Additivitás:** $X \to Y$ és $X \to Z$, akkor $X \to YZ$
+- **Pszeudotranzitivitás:** $X \to Y$ és $WY \to Z$, akkor $WX \to Z$
 
 Mire jó? Kulcsok megkeresésére és a redundancia csökkentésére (normalizálás).
 
 ## Koncepcionális adatbázis-tervezés, ER modell leképezése relációs modellre
 
 ### Koncepcionális tervezés, ER-modell {j="koncepcionális-adatbázis-tervezés"}
-**A tervezés lépései:** kisvilág és igények felmérése → **koncepcionális modell (ER-diagram)** → **logikai séma** (táblák) → **fizikai séma**.
+**A tervezés lépései:**
 
-Az **ER-diagram** jelei: téglalap = egyedtípus, rombusz = kapcsolat, ellipszis = attribútum, aláhúzott = kulcs, dupla ellipszis = többértékű, szaggatott ellipszis = származtatott.
+1. kisvilág és igények felmérése
+2. **koncepcionális modell** (ER-diagram)
+3. **logikai séma** (táblák)
+4. **fizikai séma**
+
+Az **ER-diagram** jelei:
+
+- téglalap = egyedtípus
+- rombusz = kapcsolat
+- ellipszis = attribútum
+- aláhúzott = kulcs
+- dupla ellipszis = többértékű
+- szaggatott ellipszis = származtatott
 
 **Gyenge egyedtípus** (dupla téglalap): nincs saját kulcsa, csak **részleges kulcsa**; egy másik egyeddel együtt azonosítható. Pl. egy épület szobája: a „12-es szoba” csak az épülettel együtt egyértelmű.
 
@@ -126,10 +169,14 @@ Az **ER-diagram** jelei: téglalap = egyedtípus, rombusz = kapcsolat, ellipszis
 ### SQL: DDL, DML, DCL {j="ddl-dml-dcl"}
 - **DDL (Data Definition):** a szerkezet: `CREATE`, `ALTER`, `DROP`.
 - **DML (Data Manipulation):** az adatok: `SELECT`, `INSERT`, `UPDATE`, `DELETE`.
-- **DCL (Data Control):** a jogosultságok: `GRANT` (ad), `REVOKE` (visszavon).
+- **DCL (Data Control):** a jogosultságok:
+    - `GRANT`: ad
+    - `REVOKE`: visszavon
 
 ### Egyszerű lekérdezés {j="egyszerű-lekérdezések"}
-`SELECT` melyik oszlopok, `FROM` melyik tábla, `WHERE` milyen feltétellel.
+- `SELECT`: melyik oszlopok
+- `FROM`: melyik tábla
+- `WHERE`: milyen feltétellel
 
 ```
 SELECT Vnev, Knev FROM DOLGOZO

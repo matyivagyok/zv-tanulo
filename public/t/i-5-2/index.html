@@ -196,8 +196,19 @@
 <ul>
 <li><strong>Racionális ágens:</strong> azt a cselekvést választja, amely az eddigi érzékelései alapján <strong>maximalizálja a várható teljesítményértéket</strong>.</li>
 <li>A racionális nem jelent mindentudót: az érzékelők nem adnak teljes képet, ezért hibázhat is.</li>
-<li>Szükséges hozzá: <strong>felfedezés, tanulás, autonómia</strong>.</li>
-<li>Tervezéskor négy dolgot kell megadni: <strong>teljesítményérték, környezet, beavatkozók, érzékelők</strong>. Önvezető autónál: biztonságos és gyors út; utak és forgalom; kormány, fék; kamera, GPS.</li>
+<li>Szükséges hozzá:
+<ul>
+<li><strong>felfedezés</strong></li>
+<li><strong>tanulás</strong></li>
+<li><strong>autonómia</strong></li>
+</ul></li>
+<li>Tervezéskor négy dolgot kell megadni (zárójelben az önvezető autó példája):
+<ul>
+<li><strong>teljesítményérték</strong> (biztonságos és gyors út)</li>
+<li><strong>környezet</strong> (utak és forgalom)</li>
+<li><strong>beavatkozók</strong> (kormány, fék)</li>
+<li><strong>érzékelők</strong> (kamera, GPS)</li>
+</ul></li>
 </ul>
 <h3 id="o-ágensek-típusai">Ágensek típusai <a class="j-link" href="#ágensek-típusai" data-to-jegyzet>jegyzet →</a></h3>
 <p>Egyre okosabb sorrendben:</p>
@@ -217,9 +228,15 @@
 <h3 id="o-a-környezet-tulajdonságai">A környezet tulajdonságai <a class="j-link" href="#ágensek-környezetét-leíró-tulajdonságok" data-to-jegyzet>jegyzet →</a></h3>
 <ul>
 <li><strong>Teljesen / részben megfigyelhető:</strong> látja-e az ágens a teljes állapotot? (sakk / póker)</li>
-<li><strong>Determinisztikus / sztochasztikus:</strong> a mostani állapot és a cselekvés egyértelműen meghatározza-e a következőt? <strong>Stratégiai:</strong> csak a többi ágens miatt bizonytalan.</li>
+<li><strong>Determinisztikus / sztochasztikus:</strong> a mostani állapot és a cselekvés egyértelműen meghatározza-e a következőt?
+<ul>
+<li><strong>Stratégiai:</strong> csak a többi ágens miatt bizonytalan.</li>
+</ul></li>
 <li><strong>Epizódszerű / sorozatszerű:</strong> független epizódokból áll, vagy a mostani döntés kihat a későbbiekre?</li>
-<li><strong>Statikus / dinamikus:</strong> változik-e a környezet, amíg az ágens gondolkodik? <strong>Szemidinamikus:</strong> a környezet nem, de a teljesítményérték igen (sakkóra).</li>
+<li><strong>Statikus / dinamikus:</strong> változik-e a környezet, amíg az ágens gondolkodik?
+<ul>
+<li><strong>Szemidinamikus:</strong> a környezet nem, de a teljesítményérték igen (sakkóra).</li>
+</ul></li>
 <li><strong>Diszkrét / folytonos:</strong> véges sok jól elkülönülő állapot és lépés, vagy folyamatos értékek?</li>
 <li><strong>Egy- / többágenses:</strong> egyedül van, vagy mások is (versengve vagy együttműködve)?</li>
 </ul>
@@ -241,19 +258,26 @@
 <ul>
 <li><strong>Policy based:</strong> közvetlenül a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> stratégiát.</li>
 <li><strong>Model based:</strong> a világ modelljét, és abból tervez.</li>
-<li><strong>Value based:</strong> értékeket: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(s)</annotation></semantics></math> egy <strong>állapot</strong> jósága, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(s, a)</annotation></semantics></math> egy <strong>cselekvés</strong> jósága az adott állapotban.</li>
+<li><strong>Value based:</strong> értékeket:
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(s)</annotation></semantics></math> egy <strong>állapot</strong> jósága</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(s, a)</annotation></semantics></math> egy <strong>cselekvés</strong> jósága az adott állapotban</li>
+</ul></li>
 </ul>
 <h3 id="o-adaptív-dinamikus-programozás">Adaptív dinamikus programozás <a class="j-link" href="#adaptív-dinamikus-programozás" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Modellalapú</strong> módszer: az ágens menet közben megtanulja az átmenet-valószínűségeket és a jutalmakat, majd ezeket behelyettesíti a <strong>Bellman-egyenletbe</strong>, és <strong>dinamikus programozással</strong> megoldja az MDP-t.</p>
 <ul>
 <li><strong>Passzív ágensnél</strong> a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> stratégia <strong>rögzített</strong>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>-ben mindig <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi(s)</annotation></semantics></math>-t teszi. Csak azt tanulja meg, mennyire jók az állapotok.</li>
-<li>Előnye, hogy kevés tapasztalatból is jól tanul. Hátránya, hogy sok állapotnál nagyon számításigényes.</li>
+<li>Előnye, hogy kevés tapasztalatból is jól tanul.</li>
+<li>Hátránya, hogy sok állapotnál nagyon számításigényes.</li>
 </ul>
 <h2 id="o-td-temporal-difference-alapon-hasznosságot-tanuló-ágens">TD (temporal difference) alapon hasznosságot tanuló ágens <a class="j-link" href="#temporal-difference-időbeli-különbség-alapú-ágens" data-to-jegyzet>jegyzet →</a></h2>
 <p><strong>Nem kell hozzá modell.</strong> Minden lépés után egy kicsit kijavítja az állapot becsült értékét a tapasztalat felé:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>←</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">V(s_t) \leftarrow V(s_t) + \alpha\,[\,r_{t+1} + \gamma V(s_{t+1}) - V(s_t)\,]</annotation></semantics></math></p>
 <ul>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r_{t+1} + \gamma V(s_{t+1})</annotation></semantics></math> az <strong>új becslés</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(s_t)</annotation></semantics></math> a <strong>régi</strong>. A különbségük az időbeli különbség, innen a név.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r_{t+1} + \gamma V(s_{t+1})</annotation></semantics></math> az <strong>új becslés</strong></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(s_t)</annotation></semantics></math> a <strong>régi</strong></li>
+<li>A különbségük az időbeli különbség, innen a név</li>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> a <strong>tanulási ráta</strong>: mekkorát javítunk egyszerre.</li>
 <li>Az ADP-hez képest lépésenként olcsóbb, de több tapasztalat kell neki.</li>
 </ul>
@@ -262,8 +286,14 @@
 <ul>
 <li><strong>Kihasználás (exploitation):</strong> az eddigi tudás szerinti legjobb lépés.</li>
 <li><strong>Felfedezés (exploration):</strong> valami új kipróbálása, hátha jobb.</li>
-<li>A csak kihasználó, <strong>mohó</strong> ágens leragad egy közepes stratégiánál. A csak felfedező sosem hasznosítja, amit tud. Egyensúly kell. Hétköznapi példa: a megszokott étterem, vagy egy új?</li>
-<li><strong>ε-mohó stratégia:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> valószínűséggel felfedez, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">1 - \varepsilon</annotation></semantics></math> valószínűséggel kihasznál. Az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> idővel <strong>csökken</strong>: eleinte sokat kísérletez, később a tudására támaszkodik.</li>
+<li>A csak kihasználó, <strong>mohó</strong> ágens leragad egy közepes stratégiánál. A csak felfedező sosem hasznosítja, amit tud. Egyensúly kell.</li>
+<li>Hétköznapi példa: a megszokott étterem, vagy egy új?</li>
+<li><strong>ε-mohó stratégia:</strong>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> valószínűséggel felfedez</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">1 - \varepsilon</annotation></semantics></math> valószínűséggel kihasznál</li>
+<li>Az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> idővel <strong>csökken</strong>: eleinte sokat kísérletez, később a tudására támaszkodik</li>
+</ul></li>
 </ul>
 <h2 id="o-q-tanuló-ágens">Q-tanuló ágens <a class="j-link" href="#q-tanuló-ágens" data-to-jegyzet>jegyzet →</a></h2>
 <p>TD-alapú, de állapotok helyett <strong>cselekvések</strong> értékét tanulja: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(s, a)</annotation></semantics></math> = mennyire jó <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>-ben az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> cselekvés.</p>

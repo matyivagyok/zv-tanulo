@@ -6,7 +6,14 @@ Szoftver, amely **közvetít a felhasználó (és a programjai) és a hardver k�
 - **A programoknak absztrakciót ad:** nem kell tudniuk, hogyan működik a lemez, elég annyi, hogy „nyisd meg a fájlt”.
 - **Erőforráskezelő:** elosztja a processzort, a memóriát és az eszközöket a programok között.
 
-**Feladatai:** folyamat-, memória-, tárhely-, I/O- és fájlkezelés, biztonság.
+**Feladatai:**
+
+- folyamatkezelés
+- memóriakezelés
+- tárhelykezelés
+- I/O-kezelés
+- fájlkezelés
+- biztonság
 
 ### Felépítése {j="operációs-rendszer-felépítése"}
 Rétegek, belülről kifelé:
@@ -38,11 +45,29 @@ A programok **rendszerhívásokkal** kérnek szolgáltatást a kerneltől.
 ## Fájlok, fájlrendszerek {j="fájlok"}
 **Fájl:** névvel ellátott, összetartozó adat a háttértáron; az OS szemében folytonos logikai címtér.
 
-- **Attribútumai:** név, azonosító, típus, hely, méret, jogosultságok, időpontok.
-- **Műveletek:** létrehozás, törlés, megnyitás, bezárás, olvasás, írás, pozicionálás (seek), csonkolás (truncate).
-- **Típusok:** futtatható (exe), forráskód (c, java), szkript (sh, bat), könyvtár (dll, so), tömörített (zip), multimédia.
+- **Attribútumai:**
+    - név, azonosító, típus
+    - hely, méret
+    - jogosultságok, időpontok
+- **Műveletek:**
+    - létrehozás, törlés
+    - megnyitás, bezárás
+    - olvasás, írás
+    - pozicionálás (seek)
+    - csonkolás (truncate)
+- **Típusok:**
+    - futtatható (exe)
+    - forráskód (c, java)
+    - szkript (sh, bat)
+    - könyvtár (dll, so)
+    - tömörített (zip)
+    - multimédia
 
-**Fájlrendszer:** a háttértár csak számozott, fix méretű **blokkokat (szektorokat)** ismer. A fájlrendszer ezekből szervez **fájlokat és könyvtárakat**, és nyilvántartja, melyik blokk melyik fájlé, és melyik szabad. Példák: FAT32, NTFS (Windows), ext4 (Linux).
+**Fájlrendszer:** a háttértár csak számozott, fix méretű **blokkokat (szektorokat)** ismer. A fájlrendszer ezekből szervez **fájlokat és könyvtárakat**, és nyilvántartja, melyik blokk melyik fájlé, és melyik szabad. Példák:
+
+- FAT32
+- NTFS (Windows)
+- ext4 (Linux)
 
 ## Speciális fájlok UNIX alatt {j="speciális-fájlok-unix-alatt"}
 UNIX-ban „**minden fájl**”: az eszközök és kommunikációs csatornák is fájlként látszanak.
@@ -53,12 +78,19 @@ UNIX-ban „**minden fájl**”: az eszközök és kommunikációs csatornák is
 - **Nevesített csővezeték (FIFO):** két folyamat kommunikál rajta: az egyik beleír, a másik olvassa.
 - **Socket:** hasonló, kliens–szerver kommunikációra, hálózaton is.
 - **Eszközfájl:** egy hardvert képvisel, a `/dev` alatt (pl. `/dev/sda`).
-- `/dev/null`: mindent elnyel. `/dev/random`: véletlen bájtokat ad.
+- `/dev/null`: mindent elnyel.
+- `/dev/random`: véletlen bájtokat ad.
 
 ## Átirányítás, csővezeték(behugyozok), folyamatkezelés
 
 ### Átirányítás {j="átirányítás"}
-Minden folyamat három csatornát kap: **stdin** (0, bemenet, alapból billentyűzet), **stdout** (1, kimenet, képernyő), **stderr** (2, hibaüzenetek, képernyő). Ezek átirányíthatók:
+Minden folyamat három csatornát kap:
+
+- **stdin** (0): bemenet, alapból a billentyűzet
+- **stdout** (1): kimenet, a képernyő
+- **stderr** (2): hibaüzenetek, a képernyő
+
+Ezek átirányíthatók:
 
 - `< fájl`: a bemenet fájlból jön
 - `> fájl`: a kimenet fájlba megy, **felülírja**
@@ -73,35 +105,74 @@ Az egyik parancs kimenete a következő bemenete. Pl. `ls | sort | more`: listá
 ### Folyamatkezelés {j="folyamatkezelés"}
 **Folyamat:** végrehajtás alatt álló program. A program a lemezen **passzív**, a folyamat **aktív**; egy programból több folyamat is futhat.
 
-- **Részei:** programkód, utasításszámláló, adatszegmens, **stack** (függvényhívások, lokális változók), **heap** (dinamikus memória).
-- **PCB (Process Control Block):** itt tárolja róla az OS az adatokat: PID, állapot, regiszterek, memória.
-- **Állapotok:** létrejövő → **futásra kész** → **futó** → terminált; a futó **várakozó** lesz, ha pl. I/O-ra vár, utána újra futásra kész.
+- **Részei:**
+    - programkód
+    - utasításszámláló
+    - adatszegmens
+    - **stack** (függvényhívások, lokális változók)
+    - **heap** (dinamikus memória)
+- **PCB (Process Control Block):** itt tárolja róla az OS az adatokat:
+    - PID
+    - állapot
+    - regiszterek
+    - memória
+- **Állapotok:**
+    - **létrejövő:** most indul
+    - **futásra kész:** a CPU-ra vár
+    - **futó:** épp végrehajtódik
+    - **várakozó:** pl. I/O-ra vár, utána újra futásra kész
+    - **terminált:** befejeződött
 - **Hierarchia:** minden folyamatnak egy szülője van; a gyökér az **init** (PID 1).
-- **Árva:** a szülője előbb ért véget, az init örökbe fogadja. **Zombi:** már befejeződött, de a szülője még nem olvasta ki a kilépési állapotát, ezért a bejegyzése megmaradt.
+- **Árva:** a szülője előbb ért véget, az init örökbe fogadja.
+- **Zombi:** már befejeződött, de a szülője még nem olvasta ki a kilépési állapotát, ezért a bejegyzése megmaradt.
 - Futhat **előtérben** vagy **háttérben** (`parancs &`).
 
 ## Jelzések, szignálok, ütemezett végrehajtás
 
 ### Jelzések, szignálok {j="jelzések-szignálok"}
-A **szignál** rövid üzenet egy folyamatnak, hogy történt valami. A folyamat kezelheti, figyelmen kívül hagyhatja, vagy az alapértelmezett művelet hajtódik végre.
+A **szignál** rövid üzenet egy folyamatnak, hogy történt valami. A folyamat háromféleképp reagálhat:
+
+- kezeli
+- figyelmen kívül hagyja
+- az alapértelmezett művelet hajtódik végre
+
+Küldés és a fontosabb szignálok:
 
 - `kill -szignál PID`: **bármilyen** szignált küld, nem csak leállítót.
-- **SIGTERM (15):** kérés a leállásra, ez a `kill` alapértelmezése. **SIGKILL (9):** azonnali leállítás, nem hárítható el.
-- **SIGINT:** Ctrl+C, megszakítás. **SIGTSTP:** Ctrl+Z, felfüggesztés (`fg` / `bg` folytatja).
+- **SIGTERM (15):** kérés a leállásra, ez a `kill` alapértelmezése.
+- **SIGKILL (9):** azonnali leállítás, nem hárítható el.
+- **SIGINT:** Ctrl+C, megszakítás.
+- **SIGTSTP:** Ctrl+Z, felfüggesztés (`fg` / `bg` folytatja).
 
 ### Ütemezett végrehajtás {j="ütemezett-végrehajtás"}
-Több folyamat verseng a CPU-ért. Amíg az egyik I/O-ra vár, a másik futhat, így a CPU nem áll üresen (**multiprogramozás**). Az **ütemező** dönt, ki következik; a **dispatcher** hajtja végre a **kontextusváltást**.
+Több folyamat verseng a CPU-ért. Amíg az egyik I/O-ra vár, a másik futhat, így a CPU nem áll üresen (**multiprogramozás**).
 
-- **Preemptív:** a futó folyamattól elvehető a CPU (minden modern rendszer). **Nem preemptív:** addig fut, amíg le nem mond róla.
-- **Szempontok:** legyen **nagy** a CPU-kihasználtság és az átbocsátás (kész feladat / idő); legyen **kicsi** a körülfordulási idő (indulástól a végéig), a várakozási idő és a válaszidő.
+- **Ütemező:** dönt, ki következik.
+- **Dispatcher:** végrehajtja a **kontextusváltást**.
+- **Preemptív:** a futó folyamattól elvehető a CPU (minden modern rendszer).
+- **Nem preemptív:** addig fut, amíg le nem mond róla.
+- **Legyen nagy:**
+    - a CPU-kihasználtság
+    - az átbocsátás (kész feladat / idő)
+- **Legyen kicsi:**
+    - a körülfordulási idő (indulástól a végéig)
+    - a várakozási idő
+    - a válaszidő
 
 **Algoritmusok:**
 
 - **FCFS:** érkezési sorrendben. Egyszerű, de egy hosszú feladat mindenkit feltart (**konvojhatás**).
 - **SJF:** a legrövidebb előre. Minimális átlagos várakozás, de a hosszt csak becsülni lehet.
 - **Prioritásos:** a legfontosabb előre. Veszélye az **éhezés**; megoldás az **öregítés** (aging): a várakozással nő a prioritás.
-- **Round Robin:** mindenki kap egy időszeletet (kb. 10–100 ms), aztán a sor végére áll. Túl nagy szelet: olyan, mint az FCFS; túl kicsi: sok a kontextusváltás.
+- **Round Robin:** mindenki kap egy időszeletet (kb. 10–100 ms), aztán a sor végére áll.
+    - Túl nagy szelet: olyan, mint az FCFS
+    - Túl kicsi: sok a kontextusváltás
 - **Többszintű sorok:** külön sorok más-más szabállyal; a visszacsatolásos változatban a folyamat át is kerülhet.
-- **Több processzor:** **affinitás** (maradjon lehetőleg ugyanazon a CPU-n) és **terheléselosztás**.
+- **Több processzor:**
+    - **affinitás** (maradjon lehetőleg ugyanazon a CPU-n)
+    - **terheléselosztás**
 
-**Időzített futtatás UNIX-ban:** [kiegészítés]{.kieg} `at`: egyszer, adott időpontban. `cron`: ismétlődően, a `crontab`-ban megadva; pl. `0 3 * * * mentes.sh` minden nap 3:00-kor fut.
+**Időzített futtatás UNIX-ban:** [kiegészítés]{.kieg}
+
+- `at`: egyszer, adott időpontban.
+- `cron`: ismétlődően, a `crontab`-ban megadva; pl. `0 3 * * * mentes.sh` minden nap 3:00-kor fut.

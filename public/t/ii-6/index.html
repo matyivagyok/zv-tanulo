@@ -152,12 +152,31 @@
 <p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
 <h2 id="o-hagyományos-szoftverfejlesztési-módszertanok-vízesés-modell-v-modell-spirális-fejlesztési-modell-prototípus-alapú-fejlesztés">Hagyományos szoftverfejlesztési módszertanok: Vízesés modell, V-modell, Spirális fejlesztési modell, prototípus alapú fejlesztés</h2>
 <h3 id="o-mi-a-módszertan">Mi a módszertan? <a class="j-link" href="#vízesés-modell" data-to-jegyzet>jegyzet →</a></h3>
-<p>A <strong>szoftverfejlesztési módszertan</strong> leírja, milyen lépésekben, milyen szerepekkel és szabályokkal készüljön el a szoftver. Az alaplépések mindenhol hasonlóak: <strong>követelmények, tervezés, megvalósítás, tesztelés, üzemeltetés</strong>. Az a különbség, milyen sorrendben és hányszor megyünk végig rajtuk.</p>
+<p>A <strong>szoftverfejlesztési módszertan</strong> leírja, milyen lépésekben, milyen szerepekkel és szabályokkal készüljön el a szoftver. Az alaplépések mindenhol hasonlóak:</p>
+<ol type="1">
+<li><strong>követelmények</strong></li>
+<li><strong>tervezés</strong></li>
+<li><strong>megvalósítás</strong></li>
+<li><strong>tesztelés</strong></li>
+<li><strong>üzemeltetés</strong></li>
+</ol>
+<p>Az a különbség, milyen sorrendben és hányszor megyünk végig rajtuk.</p>
 <h3 id="o-vízesés-modell">Vízesés modell <a class="j-link" href="#vízesés-modell" data-to-jegyzet>jegyzet →</a></h3>
 <p>A legrégebbi, <strong>lineáris</strong> modell: a következő fázis akkor kezdődik, ha az előző lezárult.</p>
 <ul>
-<li><strong>Előny:</strong> egyszerű, jól tervezhető, jól dokumentált.</li>
-<li><strong>Hátrány:</strong> mindent előre kell tudni, nehezen reagál a változásra, az ügyfél csak a végén látja az eredményt, és a hibák későn derülnek ki.</li>
+<li><strong>Előny:</strong>
+<ul>
+<li>egyszerű</li>
+<li>jól tervezhető</li>
+<li>jól dokumentált</li>
+</ul></li>
+<li><strong>Hátrány:</strong>
+<ul>
+<li>mindent előre kell tudni</li>
+<li>nehezen reagál a változásra</li>
+<li>az ügyfél csak a végén látja az eredményt</li>
+<li>a hibák későn derülnek ki</li>
+</ul></li>
 <li><strong>Mikor jó?</strong> Ha a követelmények biztosak és nem változnak.</li>
 </ul>
 <h3 id="o-v-modell">V-modell <a class="j-link" href="#v-modell" data-to-jegyzet>jegyzet →</a></h3>
@@ -177,13 +196,21 @@
 <li>fejlesztés és tesztelés, a kör végén <strong>prototípus</strong></li>
 <li>értékelés, a következő kör tervezése</li>
 </ol>
-<p>Nagy, bonyolult, kockázatos rendszerekhez ajánlott. Hátránya, hogy drága, és szakértő kell a kockázatelemzéshez.</p>
+<ul>
+<li><strong>Mikor jó?</strong> Nagy, bonyolult, kockázatos rendszerekhez.</li>
+<li><strong>Hátrány:</strong> drága, és szakértő kell a kockázatelemzéshez.</li>
+</ul>
 <h3 id="o-prototípus-alapú-fejlesztés">Prototípus alapú fejlesztés <a class="j-link" href="#spirális-fejlesztési-modell-1" data-to-jegyzet>jegyzet →</a></h3>
 <p>A végleges termék előtt <strong>egy vagy több prototípust</strong> mutatunk az ügyfélnek, mert akkor tud igazán visszajelzést adni, <strong>ha ki is próbálja</strong>. (A jegyzetben ez a rész tévesen „Spirális” címmel szerepel.)</p>
 <ul>
-<li><strong>Eldobható prototípus:</strong> csak a követelmények tisztázására való. <strong>Evolúciós:</strong> ebből fejlődik ki a termék. <span class="kieg">kiegészítés</span></li>
+<li><strong>Eldobható prototípus:</strong> csak a követelmények tisztázására való. <span class="kieg">kiegészítés</span></li>
+<li><strong>Evolúciós prototípus:</strong> ebből fejlődik ki a termék. <span class="kieg">kiegészítés</span></li>
 <li><strong>Előny:</strong> hamar kiderülnek a félreértések.</li>
-<li><strong>Hátrány:</strong> az ügyfél késznek hiheti a prototípust, és könnyen elhúzódik a módosítgatás.</li>
+<li><strong>Hátrány:</strong>
+<ul>
+<li>az ügyfél késznek hiheti a prototípust</li>
+<li>könnyen elhúzódik a módosítgatás</li>
+</ul></li>
 </ul>
 <h2 id="o-iteratív-és-inkrementális-módszertanok-gyors-alkalmazásfejlesztés">Iteratív és inkrementális módszertanok, gyors alkalmazásfejlesztés</h2>
 <h3 id="o-iteratív-és-inkrementális-fejlesztés">Iteratív és inkrementális fejlesztés <a class="j-link" href="#inkrementális-iteratív-modell" data-to-jegyzet>jegyzet →</a></h3>
@@ -191,15 +218,38 @@
 <ul>
 <li><strong>Inkrementális:</strong> <strong>darabonként</strong> készül el, minden lépésben új funkció kerül hozzá.</li>
 <li><strong>Iteratív:</strong> ismétlésekben <strong>finomítjuk</strong>, ami már megvan.</li>
-<li>Példa egy festményre: inkrementálisan a sarkától kezdve kész részeket festesz; iteratívan először vázlat, aztán egyre részletesebb.</li>
+<li>Példa egy festményre:
+<ul>
+<li>inkrementálisan a sarkától kezdve kész részeket festesz</li>
+<li>iteratívan először vázlat, aztán egyre részletesebb</li>
+</ul></li>
 </ul>
-<p>A gyakorlatban együtt használják őket. <strong>Előny:</strong> hamar van működő változat, könnyű változtatni. <strong>Hátrány:</strong> a teljes költség és határidő nehezebben látszik előre. A vízeséssel keverhető (hibrid).</p>
+<p>A gyakorlatban együtt használják őket. A vízeséssel keverhető (hibrid).</p>
+<ul>
+<li><strong>Előny:</strong> hamar van működő változat, könnyű változtatni.</li>
+<li><strong>Hátrány:</strong> a teljes költség és határidő nehezebben látszik előre.</li>
+</ul>
 <h3 id="o-gyors-alkalmazásfejlesztés-rad">Gyors alkalmazásfejlesztés (RAD) <a class="j-link" href="#gyors-alkalmazásfejlesztés-rapid-app-development-rad" data-to-jegyzet>jegyzet →</a></h3>
 <p>Hosszú tervezés helyett <strong>gyors prototípusok</strong>, amelyeket a felhasználóval addig alakítunk, amíg jók nem lesznek. A jó prototípusból <strong>lesz a végtermék</strong>.</p>
 <ul>
-<li><strong>Lépések:</strong> követelmények → felhasználói tervezés prototípusokkal (ismétlődik) → megvalósítás → átadás.</li>
-<li><strong>Előny:</strong> gyors, korai visszajelzés, kevés integrációs gond, újrafelhasználható elemek.</li>
-<li><strong>Hátrány:</strong> jó modellezők kellenek hozzá, ami drága, és csak <strong>modulokra bontható</strong> rendszernél működik.</li>
+<li><strong>Lépések:</strong>
+<ol type="1">
+<li>követelmények</li>
+<li>felhasználói tervezés prototípusokkal (ismétlődik)</li>
+<li>megvalósítás</li>
+<li>átadás</li>
+</ol></li>
+<li><strong>Előny:</strong>
+<ul>
+<li>gyors, korai visszajelzés</li>
+<li>kevés integrációs gond</li>
+<li>újrafelhasználható elemek</li>
+</ul></li>
+<li><strong>Hátrány:</strong>
+<ul>
+<li>jó modellezők kellenek hozzá, ami drága</li>
+<li>csak <strong>modulokra bontható</strong> rendszernél működik</li>
+</ul></li>
 </ul>
 <h2 id="o-agilis-szoftverfejlesztési-módszertanok-agilis-szoftverfejlesztés-alapjai-az-agilis-kiáltvány-széles-körben-elterjedt-agilis-módszertan-bemutatása-scrum">Agilis szoftverfejlesztési módszertanok: agilis szoftverfejlesztés alapjai, az agilis kiáltvány, széles körben elterjedt agilis módszertan bemutatása: SCRUM</h2>
 <h3 id="o-az-agilis-fejlesztés-alapjai">Az agilis fejlesztés alapjai <a class="j-link" href="#agilis-szoftverfejlesztés-alapjai" data-to-jegyzet>jegyzet →</a></h3>
@@ -207,8 +257,14 @@
 <ul>
 <li>Rövid ciklusok, mindegyik végén <strong>működő szoftver</strong>.</li>
 <li>Folyamatos kommunikáció az ügyféllel.</li>
-<li>Kevés felesleges adminisztráció, önszerveződő csapat.</li>
-<li>Ilyen módszertan a <strong>Scrum</strong>, a Kanban és az XP (extrém programozás).</li>
+<li>Kevés felesleges adminisztráció.</li>
+<li>Önszerveződő csapat.</li>
+<li>Ilyen módszertan:
+<ul>
+<li>a <strong>Scrum</strong></li>
+<li>a Kanban</li>
+<li>az XP (extrém programozás)</li>
+</ul></li>
 </ul>
 <h3 id="o-az-agilis-kiáltvány">Az agilis kiáltvány <a class="j-link" href="#agile-manifesto" data-to-jegyzet>jegyzet →</a></h3>
 <p>2001-ben fogalmazták meg. A <strong>bal oldalt fontosabbnak tartja</strong>, de a jobb oldal is értékes:</p>
@@ -218,7 +274,21 @@
 <li><strong>együttműködés az ügyféllel</strong>, szemben a szerződéses egyeztetéssel</li>
 <li><strong>reagálás a változásra</strong>, szemben a terv követésével</li>
 </ul>
-<p><strong>A 12 alapelv lényege:</strong> korai és folyamatos szállítás; a változás késő is jöhet; néhány hetente működő szoftver; üzleti emberek és fejlesztők napi együttműködése; motivált egyének, bizalom; személyes beszélgetés; a haladás mércéje a működő szoftver; fenntartható tempó; műszaki kiválóság; egyszerűség; önszerveződő csapat; rendszeres visszatekintés és javítás.</p>
+<p><strong>A 12 alapelv lényege:</strong></p>
+<ol type="1">
+<li>korai és folyamatos szállítás</li>
+<li>a változás késő is jöhet</li>
+<li>néhány hetente működő szoftver</li>
+<li>üzleti emberek és fejlesztők napi együttműködése</li>
+<li>motivált egyének, bizalom</li>
+<li>személyes beszélgetés</li>
+<li>a haladás mércéje a működő szoftver</li>
+<li>fenntartható tempó</li>
+<li>műszaki kiválóság</li>
+<li>egyszerűség</li>
+<li>önszerveződő csapat</li>
+<li>rendszeres visszatekintés és javítás</li>
+</ol>
 <h3 id="o-scrum">SCRUM <a class="j-link" href="#scrum" data-to-jegyzet>jegyzet →</a></h3>
 <p>A legelterjedtebb agilis keretrendszer. A munka rövid, fix hosszú (1–4 hetes) <strong>sprintekben</strong> folyik, és minden sprint végén van egy használható termékváltozat (<strong>inkrementum</strong>).</p>
 <p><strong>Szerepek:</strong></p>
@@ -235,7 +305,12 @@
 <p><strong>A sprint menete:</strong></p>
 <ol type="1">
 <li><strong>Tervezés (Sprint Planning):</strong> mi kerül a sprintbe.</li>
-<li><strong>Daily Scrum:</strong> napi kb. 15 perc: mit csináltam tegnap, mit fogok ma, mi akadályoz?</li>
+<li><strong>Daily Scrum:</strong> napi kb. 15 perc, három kérdés:
+<ul>
+<li>mit csináltam tegnap?</li>
+<li>mit fogok ma?</li>
+<li>mi akadályoz?</li>
+</ul></li>
 <li><strong>Sprint Review:</strong> bemutatjuk az eredményt, visszajelzést kérünk.</li>
 <li><strong>Retrospektív:</strong> mit csináljunk jobban legközelebb? <span class="kieg">kiegészítés</span></li>
 </ol>

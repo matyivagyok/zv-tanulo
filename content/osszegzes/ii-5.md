@@ -1,12 +1,21 @@
 ## Verziókezelés, verziókezelő rendszerek {j="verziókezelés-verziókezelő-rendszerek"}
 Egy adathalmaz (jellemzően forráskód) **változatainak nyilvántartása**. Azért kell, mert többen, párhuzamosan dolgoznak rajta.
 
-A **verziókezelő rendszer** (pl. Git, SVN) segítségével minden korábbi változat visszakereshető, két változat összehasonlítható, és látszik, ki mikor mit módosított.
+A **verziókezelő rendszer** (pl. Git, SVN) segítségével
 
-- **Repository:** a tároló az összes változattal. **Commit:** egy elmentett változtatás.
-- **Branch:** külön fejlesztési ág, hogy ne zavarjuk egymást. **Merge:** ágak összefésülése.
+- minden korábbi változat visszakereshető
+- két változat összehasonlítható
+- látszik, ki mikor mit módosított
+
+Alapfogalmak:
+
+- **Repository:** a tároló az összes változattal.
+- **Commit:** egy elmentett változtatás.
+- **Branch:** külön fejlesztési ág, hogy ne zavarjuk egymást.
+- **Merge:** ágak összefésülése.
 - **Konfliktus:** ketten ugyanazt a részt módosították, kézzel kell dönteni.
-- **Központosított** (SVN): egy szerveren van a történet. **Elosztott** (Git): mindenkinél teljes másolat van. [kiegészítés]{.kieg}
+- **Központosított** (SVN): egy szerveren van a történet. [kiegészítés]{.kieg}
+- **Elosztott** (Git): mindenkinél teljes másolat van. [kiegészítés]{.kieg}
 
 ## Szoftvertesztelési alapfogalmak, tesztszintek, teszttípusok, teszttervezés
 
@@ -15,7 +24,10 @@ A **verziókezelő rendszer** (pl. Git, SVN) segítségével minden korábbi vá
 
 - **Verifikáció:** jól építjük-e? Megfelel-e a **követelményeknek**?
 - **Validáció:** a jót építjük-e? Megfelel-e az **ügyfél elvárásainak**?
-- **Error → bug → failure:** az ember **téved**, ettől **hiba** kerül a kódba, ami futáskor **meghibásodást** okozhat.
+- **Error → bug → failure:**
+    - **error:** az ember **téved**
+    - **bug:** ettől **hiba** kerül a kódba
+    - **failure:** a hiba futáskor **meghibásodást** okozhat
 
 **A tesztelés 7 alapelve:**
 
@@ -34,38 +46,74 @@ A legkisebb egységtől a kész rendszerig:
 - **Komponensintegrációs:** a komponensek együttműködése, interfészei; a fejlesztők végzik.
 - **Rendszerteszt:** a teljes rendszer viselkedése; független tesztelők, a specifikáció alapján.
 - **Rendszerintegrációs:** kapcsolat más rendszerekkel, külső szolgáltatásokkal.
-- **Elfogadási:** kész-e a használatra; az ügyfél végzi. **Alfa:** a fejlesztő cégnél, **béta:** a felhasználóknál, saját környezetben.
+- **Elfogadási:** kész-e a használatra; az ügyfél végzi.
+    - **Alfa:** a fejlesztő cégnél
+    - **Béta:** a felhasználóknál, saját környezetben
 
 ### Teszttípusok {j="teszttípusok"}
 - **Funkcionális:** **mit** csinál a rendszer, jól működnek-e a funkciók.
-- **Nem funkcionális:** **mennyire jól**: teljesítmény, használhatóság, biztonság.
+- **Nem funkcionális:** **mennyire jól**:
+    - teljesítmény
+    - használhatóság
+    - biztonság
 - **Fehér dobozos:** ismerjük a belső felépítést, a kódot (pl. minden ág lefutott-e).
 - **Fekete dobozos:** csak a bemenetet és kimenetet nézzük.
-- **Változással kapcsolatos:** **megerősítő** (tényleg kijavult-e a hiba) és **regressziós** (nem romlott-e el más).
+- **Változással kapcsolatos:**
+    - **megerősítő** (tényleg kijavult-e a hiba)
+    - **regressziós** (nem romlott-e el más)
 
 ### Teszttervezés {j="teszteset-istqb"}
-A **tesztfolyamat** lépései: tervezés (planning) → felügyelet → elemzés → **teszttervezés (design)** → megvalósítás → végrehajtás → lezárás.
+A **tesztfolyamat** lépései:
+
+1. tervezés (planning)
+2. felügyelet
+3. elemzés
+4. **teszttervezés (design)**
+5. megvalósítás
+6. végrehajtás
+7. lezárás
+
+A teszttervezés fogalmai:
 
 - **Tesztfeltétel:** amit tesztelni akarunk (pl. a bejelentkezés).
-- **Teszteset:** **előfeltételek, bemenetek, tevékenységek, elvárt eredmény, utófeltételek**. Lehet **magas szintű** (absztrakt: „hibás jelszó”) vagy **alacsony szintű** (konkrét: „alma123”).
-- A tesztadat előállítása és a végrehajtás automatizálható; az elvárt eredményt meg kell határozni.
-- **Technikák:** [kiegészítés]{.kieg} **ekvivalenciaosztályok** (az egyformán kezelt bemenetekből egyet próbálunk), **határérték-elemzés** (a határokon és mellettük, pl. 17, 18, 19 év).
+- **Teszteset** részei:
+    - **előfeltételek**
+    - **bemenetek**
+    - **tevékenységek**
+    - **elvárt eredmény**
+    - **utófeltételek**
+- **A teszteset szintje** lehet:
+    - **magas szintű:** absztrakt, pl. „hibás jelszó”
+    - **alacsony szintű:** konkrét, pl. „alma123”
+- A tesztadat előállítása és a végrehajtás automatizálható.
+- Az elvárt eredményt meg kell határozni.
+- **Technikák:** [kiegészítés]{.kieg}
+    - **Ekvivalenciaosztályok** (az egyformán kezelt bemenetekből egyet próbálunk)
+    - **Határérték-elemzés** (a határokon és mellettük, pl. 17, 18, 19 év).
 
 ## Objektum orientált tervezési alapelvek: GoF, SOLID
 
 ### OO tervezési alapelvek, GoF {j="objektum-orientált-tervezési-alapelvek"}
 A cél: könnyen módosítható, bővíthető, újrafelhasználható kód.
 
-- **DRY:** ne ismételd magad. **KISS:** tartsd egyszerűen. **YAGNI:** csak azt írd meg, ami most kell.
+- **DRY:** ne ismételd magad.
+- **KISS:** tartsd egyszerűen.
+- **YAGNI:** csak azt írd meg, ami most kell.
 - **Laza csatoltság:** a modulok minél kevésbé függjenek egymástól.
-- **Demeter-törvény:** „ne beszélj idegenekkel”: egy metódus csak a saját objektumát, annak adattagjait, a paramétereit és az általa létrehozott objektumokat használja.
+- **Demeter-törvény:** „ne beszélj idegenekkel”. Egy metódus csak ezeket használja:
+    - a saját objektumát és annak adattagjait
+    - a paramétereit
+    - az általa létrehozott objektumokat
 
 **GoF (Gang of Four) két alapelve:**
 
 - **Interfészre programozz, ne implementációra.** Így a megvalósítás cserélhető.
 - **Objektum-összetétel az öröklődés helyett**, ha lehet.
     - **Öröklődés:** egyszerű, de fordítási időben rögzül, és a leszármazott erősen függ az ős belsejétől.
-    - **Összetétel:** az objektum más objektumokra hivatkozik; futásidőben is cserélhető, nem sérti a bezárást, cserébe több objektum van.
+    - **Összetétel:** az objektum más objektumokra hivatkozik.
+        - futásidőben is cserélhető
+        - nem sérti a bezárást
+        - cserébe több objektum van
 
 ### SOLID {j="solid"}
 - **S, egyszeres felelősség:** egy osztálynak **egy feladata** legyen, egyetlen oka a változásra. (A számla kiszámítása és kinyomtatása két osztály.)
@@ -84,9 +132,18 @@ class Rendeles {
 }
 ```
 
-- **Fogalmak:** *függőség* (a szolgáltatás), *függő / kliens* (aki használja), *DI-konténer* (könyvtár, amely összerakja, pl. Spring).
-- **Módjai:** konstruktorral, setterrel, interfésszel.
-- **Előnyei:** laza csatolás, könnyű csere és karbantartás, **tesztelhetőség** (tesztben ál-objektumot adunk be).
+- **Fogalmak:**
+    - *függőség:* a szolgáltatás
+    - *függő / kliens:* aki használja
+    - *DI-konténer:* könyvtár, amely összerakja, pl. Spring
+- **Módjai:**
+    - konstruktorral
+    - setterrel
+    - interfésszel
+- **Előnyei:**
+    - laza csatolás
+    - könnyű csere és karbantartás
+    - **tesztelhetőség** (tesztben ál-objektumot adunk be)
 
 ## Architektúrális minták {j="architektúrális-minták"}
 Az **egész rendszer** alapszerkezetét írják le: milyen részekből áll, melyiknek mi a felelőssége.
@@ -97,14 +154,27 @@ Az **egész rendszer** alapszerkezetét írják le: milyen részekből áll, mel
 - **View:** megjeleníti a modellt.
 - **Controller:** fogadja a felhasználó bemenetét, és ez alapján utasítja a modellt.
 
-Más példák: rétegelt architektúra, kliens–szerver, mikroszolgáltatások. [kiegészítés]{.kieg}
+Más példák: [kiegészítés]{.kieg}
+
+- rétegelt architektúra
+- kliens–szerver
+- mikroszolgáltatások
 
 ## Tervezési minták {j="tervezési-minták-1"}
 Gyakori tervezési problémák bevált megoldásai, osztályok és objektumok szintjén. **Kisebb léptékűek**, mint az architekturális minták. A GoF három csoportja (a példák kiegészítések):
 
-- **Létrehozási:** hogyan keletkeznek az objektumok. *Singleton* (egyetlen példány), *gyártó metódus*, *építő*.
-- **Szerkezeti:** hogyan állnak össze nagyobb egésszé. *Illesztő* (Adapter), *díszítő* (Decorator), *helyettes* (Proxy).
-- **Viselkedési:** hogyan működnek együtt. *Megfigyelő* (Observer: értesít a változásról), *stratégia* (cserélhető algoritmus), *sablonfüggvény*.
+- **Létrehozási:** hogyan keletkeznek az objektumok.
+    - *Singleton* (egyetlen példány)
+    - *Gyártó metódus*
+    - *Építő*
+- **Szerkezeti:** hogyan állnak össze nagyobb egésszé.
+    - *Illesztő* (Adapter)
+    - *Díszítő* (Decorator)
+    - *Helyettes* (Proxy)
+- **Viselkedési:** hogyan működnek együtt.
+    - *Megfigyelő* (Observer: értesít a változásról)
+    - *Stratégia* (cserélhető algoritmus)
+    - *Sablonfüggvény*
 
 ## Szabad és nem szabad szoftverek {j="szabad-és-nem-szabad-szoftverek-licenszek-chatgpt"}
 **Szabad szoftver:** itt a szabadság számít, nem az ár. Pl. Linux, LibreOffice, GIMP. Négy szabadság:
@@ -114,7 +184,11 @@ Gyakori tervezési problémák bevált megoldásai, osztályok és objektumok sz
 - **terjeszthető**
 - a **módosított változat is közzétehető**
 
-**Nem szabad (tulajdonosi) szoftver:** általában zárt forráskód, korlátozott használat, tilos terjeszteni. Pl. Microsoft Office, Photoshop.
+**Nem szabad (tulajdonosi) szoftver**, pl. Microsoft Office, Photoshop:
+
+- általában zárt forráskód
+- korlátozott használat
+- tilos terjeszteni
 
 A **nyílt forráskód** (open source) nagyrészt ugyanazokat a szoftvereket jelenti, mint a szabad szoftver, de a hangsúly a fejlesztési modell gyakorlati előnyein van, nem az etikai elveken. [kiegészítés]{.kieg}
 
@@ -126,4 +200,6 @@ A **szoftverlicenc** jogi feltételrendszer: mire és hogyan használható a pro
 - **Copyleft** (GPL): a módosított, továbbadott változatnak is ugyanilyen licencűnek kell lennie.
 - **Megengedő** (MIT, Apache): zárt termékben is felhasználható, a szerző feltüntetésével.
 
-**Nem szabad szoftvernél** a feltételeket az **EULA** (végfelhasználói szerződés) rögzíti. A **SaaS** előfizetéses szolgáltatás: a program a szolgáltatónál fut, mi csak használjuk.
+**Nem szabad szoftvernél** a feltételeket az **EULA** (végfelhasználói szerződés) rögzíti.
+
+**SaaS:** előfizetéses szolgáltatás, a program a szolgáltatónál fut, mi csak használjuk.

@@ -445,7 +445,15 @@ physical memory</td>
 <li><strong>A programoknak absztrakciót ad:</strong> nem kell tudniuk, hogyan működik a lemez, elég annyi, hogy „nyisd meg a fájlt”.</li>
 <li><strong>Erőforráskezelő:</strong> elosztja a processzort, a memóriát és az eszközöket a programok között.</li>
 </ul>
-<p><strong>Feladatai:</strong> folyamat-, memória-, tárhely-, I/O- és fájlkezelés, biztonság.</p>
+<p><strong>Feladatai:</strong></p>
+<ul>
+<li>folyamatkezelés</li>
+<li>memóriakezelés</li>
+<li>tárhelykezelés</li>
+<li>I/O-kezelés</li>
+<li>fájlkezelés</li>
+<li>biztonság</li>
+</ul>
 <h3 id="o-felépítése">Felépítése <a class="j-link" href="#operációs-rendszer-felépítése" data-to-jegyzet>jegyzet →</a></h3>
 <p>Rétegek, belülről kifelé:</p>
 <ul>
@@ -476,11 +484,36 @@ physical memory</td>
 <h2 id="o-fájlok-fájlrendszerek">Fájlok, fájlrendszerek <a class="j-link" href="#fájlok" data-to-jegyzet>jegyzet →</a></h2>
 <p><strong>Fájl:</strong> névvel ellátott, összetartozó adat a háttértáron; az OS szemében folytonos logikai címtér.</p>
 <ul>
-<li><strong>Attribútumai:</strong> név, azonosító, típus, hely, méret, jogosultságok, időpontok.</li>
-<li><strong>Műveletek:</strong> létrehozás, törlés, megnyitás, bezárás, olvasás, írás, pozicionálás (seek), csonkolás (truncate).</li>
-<li><strong>Típusok:</strong> futtatható (exe), forráskód (c, java), szkript (sh, bat), könyvtár (dll, so), tömörített (zip), multimédia.</li>
+<li><strong>Attribútumai:</strong>
+<ul>
+<li>név, azonosító, típus</li>
+<li>hely, méret</li>
+<li>jogosultságok, időpontok</li>
+</ul></li>
+<li><strong>Műveletek:</strong>
+<ul>
+<li>létrehozás, törlés</li>
+<li>megnyitás, bezárás</li>
+<li>olvasás, írás</li>
+<li>pozicionálás (seek)</li>
+<li>csonkolás (truncate)</li>
+</ul></li>
+<li><strong>Típusok:</strong>
+<ul>
+<li>futtatható (exe)</li>
+<li>forráskód (c, java)</li>
+<li>szkript (sh, bat)</li>
+<li>könyvtár (dll, so)</li>
+<li>tömörített (zip)</li>
+<li>multimédia</li>
+</ul></li>
 </ul>
-<p><strong>Fájlrendszer:</strong> a háttértár csak számozott, fix méretű <strong>blokkokat (szektorokat)</strong> ismer. A fájlrendszer ezekből szervez <strong>fájlokat és könyvtárakat</strong>, és nyilvántartja, melyik blokk melyik fájlé, és melyik szabad. Példák: FAT32, NTFS (Windows), ext4 (Linux).</p>
+<p><strong>Fájlrendszer:</strong> a háttértár csak számozott, fix méretű <strong>blokkokat (szektorokat)</strong> ismer. A fájlrendszer ezekből szervez <strong>fájlokat és könyvtárakat</strong>, és nyilvántartja, melyik blokk melyik fájlé, és melyik szabad. Példák:</p>
+<ul>
+<li>FAT32</li>
+<li>NTFS (Windows)</li>
+<li>ext4 (Linux)</li>
+</ul>
 <h2 id="o-speciális-fájlok-unix-alatt">Speciális fájlok UNIX alatt <a class="j-link" href="#speciális-fájlok-unix-alatt" data-to-jegyzet>jegyzet →</a></h2>
 <p>UNIX-ban „<strong>minden fájl</strong>”: az eszközök és kommunikációs csatornák is fájlként látszanak.</p>
 <ul>
@@ -492,11 +525,18 @@ physical memory</td>
 <li><strong>Nevesített csővezeték (FIFO):</strong> két folyamat kommunikál rajta: az egyik beleír, a másik olvassa.</li>
 <li><strong>Socket:</strong> hasonló, kliens–szerver kommunikációra, hálózaton is.</li>
 <li><strong>Eszközfájl:</strong> egy hardvert képvisel, a <code>/dev</code> alatt (pl. <code>/dev/sda</code>).</li>
-<li><code>/dev/null</code>: mindent elnyel. <code>/dev/random</code>: véletlen bájtokat ad.</li>
+<li><code>/dev/null</code>: mindent elnyel.</li>
+<li><code>/dev/random</code>: véletlen bájtokat ad.</li>
 </ul>
 <h2 id="o-átirányítás-csővezetékbehugyozok-folyamatkezelés">Átirányítás, csővezeték(behugyozok), folyamatkezelés</h2>
 <h3 id="o-átirányítás">Átirányítás <a class="j-link" href="#átirányítás" data-to-jegyzet>jegyzet →</a></h3>
-<p>Minden folyamat három csatornát kap: <strong>stdin</strong> (0, bemenet, alapból billentyűzet), <strong>stdout</strong> (1, kimenet, képernyő), <strong>stderr</strong> (2, hibaüzenetek, képernyő). Ezek átirányíthatók:</p>
+<p>Minden folyamat három csatornát kap:</p>
+<ul>
+<li><strong>stdin</strong> (0): bemenet, alapból a billentyűzet</li>
+<li><strong>stdout</strong> (1): kimenet, a képernyő</li>
+<li><strong>stderr</strong> (2): hibaüzenetek, a képernyő</li>
+</ul>
+<p>Ezek átirányíthatók:</p>
 <ul>
 <li><code>&lt; fájl</code>: a bemenet fájlból jön</li>
 <li><code>&gt; fájl</code>: a kimenet fájlba megy, <strong>felülírja</strong></li>
@@ -510,37 +550,91 @@ physical memory</td>
 <h3 id="o-folyamatkezelés">Folyamatkezelés <a class="j-link" href="#folyamatkezelés" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Folyamat:</strong> végrehajtás alatt álló program. A program a lemezen <strong>passzív</strong>, a folyamat <strong>aktív</strong>; egy programból több folyamat is futhat.</p>
 <ul>
-<li><strong>Részei:</strong> programkód, utasításszámláló, adatszegmens, <strong>stack</strong> (függvényhívások, lokális változók), <strong>heap</strong> (dinamikus memória).</li>
-<li><strong>PCB (Process Control Block):</strong> itt tárolja róla az OS az adatokat: PID, állapot, regiszterek, memória.</li>
-<li><strong>Állapotok:</strong> létrejövő → <strong>futásra kész</strong> → <strong>futó</strong> → terminált; a futó <strong>várakozó</strong> lesz, ha pl. I/O-ra vár, utána újra futásra kész.</li>
+<li><strong>Részei:</strong>
+<ul>
+<li>programkód</li>
+<li>utasításszámláló</li>
+<li>adatszegmens</li>
+<li><strong>stack</strong> (függvényhívások, lokális változók)</li>
+<li><strong>heap</strong> (dinamikus memória)</li>
+</ul></li>
+<li><strong>PCB (Process Control Block):</strong> itt tárolja róla az OS az adatokat:
+<ul>
+<li>PID</li>
+<li>állapot</li>
+<li>regiszterek</li>
+<li>memória</li>
+</ul></li>
+<li><strong>Állapotok:</strong>
+<ul>
+<li><strong>létrejövő:</strong> most indul</li>
+<li><strong>futásra kész:</strong> a CPU-ra vár</li>
+<li><strong>futó:</strong> épp végrehajtódik</li>
+<li><strong>várakozó:</strong> pl. I/O-ra vár, utána újra futásra kész</li>
+<li><strong>terminált:</strong> befejeződött</li>
+</ul></li>
 <li><strong>Hierarchia:</strong> minden folyamatnak egy szülője van; a gyökér az <strong>init</strong> (PID 1).</li>
-<li><strong>Árva:</strong> a szülője előbb ért véget, az init örökbe fogadja. <strong>Zombi:</strong> már befejeződött, de a szülője még nem olvasta ki a kilépési állapotát, ezért a bejegyzése megmaradt.</li>
+<li><strong>Árva:</strong> a szülője előbb ért véget, az init örökbe fogadja.</li>
+<li><strong>Zombi:</strong> már befejeződött, de a szülője még nem olvasta ki a kilépési állapotát, ezért a bejegyzése megmaradt.</li>
 <li>Futhat <strong>előtérben</strong> vagy <strong>háttérben</strong> (<code>parancs &amp;</code>).</li>
 </ul>
 <h2 id="o-jelzések-szignálok-ütemezett-végrehajtás">Jelzések, szignálok, ütemezett végrehajtás</h2>
 <h3 id="o-jelzések-szignálok">Jelzések, szignálok <a class="j-link" href="#jelzések-szignálok" data-to-jegyzet>jegyzet →</a></h3>
-<p>A <strong>szignál</strong> rövid üzenet egy folyamatnak, hogy történt valami. A folyamat kezelheti, figyelmen kívül hagyhatja, vagy az alapértelmezett művelet hajtódik végre.</p>
+<p>A <strong>szignál</strong> rövid üzenet egy folyamatnak, hogy történt valami. A folyamat háromféleképp reagálhat:</p>
+<ul>
+<li>kezeli</li>
+<li>figyelmen kívül hagyja</li>
+<li>az alapértelmezett művelet hajtódik végre</li>
+</ul>
+<p>Küldés és a fontosabb szignálok:</p>
 <ul>
 <li><code>kill -szignál PID</code>: <strong>bármilyen</strong> szignált küld, nem csak leállítót.</li>
-<li><strong>SIGTERM (15):</strong> kérés a leállásra, ez a <code>kill</code> alapértelmezése. <strong>SIGKILL (9):</strong> azonnali leállítás, nem hárítható el.</li>
-<li><strong>SIGINT:</strong> Ctrl+C, megszakítás. <strong>SIGTSTP:</strong> Ctrl+Z, felfüggesztés (<code>fg</code> / <code>bg</code> folytatja).</li>
+<li><strong>SIGTERM (15):</strong> kérés a leállásra, ez a <code>kill</code> alapértelmezése.</li>
+<li><strong>SIGKILL (9):</strong> azonnali leállítás, nem hárítható el.</li>
+<li><strong>SIGINT:</strong> Ctrl+C, megszakítás.</li>
+<li><strong>SIGTSTP:</strong> Ctrl+Z, felfüggesztés (<code>fg</code> / <code>bg</code> folytatja).</li>
 </ul>
 <h3 id="o-ütemezett-végrehajtás">Ütemezett végrehajtás <a class="j-link" href="#ütemezett-végrehajtás" data-to-jegyzet>jegyzet →</a></h3>
-<p>Több folyamat verseng a CPU-ért. Amíg az egyik I/O-ra vár, a másik futhat, így a CPU nem áll üresen (<strong>multiprogramozás</strong>). Az <strong>ütemező</strong> dönt, ki következik; a <strong>dispatcher</strong> hajtja végre a <strong>kontextusváltást</strong>.</p>
+<p>Több folyamat verseng a CPU-ért. Amíg az egyik I/O-ra vár, a másik futhat, így a CPU nem áll üresen (<strong>multiprogramozás</strong>).</p>
 <ul>
-<li><strong>Preemptív:</strong> a futó folyamattól elvehető a CPU (minden modern rendszer). <strong>Nem preemptív:</strong> addig fut, amíg le nem mond róla.</li>
-<li><strong>Szempontok:</strong> legyen <strong>nagy</strong> a CPU-kihasználtság és az átbocsátás (kész feladat / idő); legyen <strong>kicsi</strong> a körülfordulási idő (indulástól a végéig), a várakozási idő és a válaszidő.</li>
+<li><strong>Ütemező:</strong> dönt, ki következik.</li>
+<li><strong>Dispatcher:</strong> végrehajtja a <strong>kontextusváltást</strong>.</li>
+<li><strong>Preemptív:</strong> a futó folyamattól elvehető a CPU (minden modern rendszer).</li>
+<li><strong>Nem preemptív:</strong> addig fut, amíg le nem mond róla.</li>
+<li><strong>Legyen nagy:</strong>
+<ul>
+<li>a CPU-kihasználtság</li>
+<li>az átbocsátás (kész feladat / idő)</li>
+</ul></li>
+<li><strong>Legyen kicsi:</strong>
+<ul>
+<li>a körülfordulási idő (indulástól a végéig)</li>
+<li>a várakozási idő</li>
+<li>a válaszidő</li>
+</ul></li>
 </ul>
 <p><strong>Algoritmusok:</strong></p>
 <ul>
 <li><strong>FCFS:</strong> érkezési sorrendben. Egyszerű, de egy hosszú feladat mindenkit feltart (<strong>konvojhatás</strong>).</li>
 <li><strong>SJF:</strong> a legrövidebb előre. Minimális átlagos várakozás, de a hosszt csak becsülni lehet.</li>
 <li><strong>Prioritásos:</strong> a legfontosabb előre. Veszélye az <strong>éhezés</strong>; megoldás az <strong>öregítés</strong> (aging): a várakozással nő a prioritás.</li>
-<li><strong>Round Robin:</strong> mindenki kap egy időszeletet (kb. 10–100 ms), aztán a sor végére áll. Túl nagy szelet: olyan, mint az FCFS; túl kicsi: sok a kontextusváltás.</li>
+<li><strong>Round Robin:</strong> mindenki kap egy időszeletet (kb. 10–100 ms), aztán a sor végére áll.
+<ul>
+<li>Túl nagy szelet: olyan, mint az FCFS</li>
+<li>Túl kicsi: sok a kontextusváltás</li>
+</ul></li>
 <li><strong>Többszintű sorok:</strong> külön sorok más-más szabállyal; a visszacsatolásos változatban a folyamat át is kerülhet.</li>
-<li><strong>Több processzor:</strong> <strong>affinitás</strong> (maradjon lehetőleg ugyanazon a CPU-n) és <strong>terheléselosztás</strong>.</li>
+<li><strong>Több processzor:</strong>
+<ul>
+<li><strong>affinitás</strong> (maradjon lehetőleg ugyanazon a CPU-n)</li>
+<li><strong>terheléselosztás</strong></li>
+</ul></li>
 </ul>
-<p><strong>Időzített futtatás UNIX-ban:</strong> <span class="kieg">kiegészítés</span> <code>at</code>: egyszer, adott időpontban. <code>cron</code>: ismétlődően, a <code>crontab</code>-ban megadva; pl. <code>0 3 * * * mentes.sh</code> minden nap 3:00-kor fut.</p>
+<p><strong>Időzített futtatás UNIX-ban:</strong> <span class="kieg">kiegészítés</span></p>
+<ul>
+<li><code>at</code>: egyszer, adott időpontban.</li>
+<li><code>cron</code>: ismétlődően, a <code>crontab</code>-ban megadva; pl. <code>0 3 * * * mentes.sh</code> minden nap 3:00-kor fut.</li>
+</ul>
 
     </article>
     <div class="tetel-end">

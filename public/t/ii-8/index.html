@@ -1193,9 +1193,20 @@ F</td>
 <p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
 <h2 id="o-számítógép-hálózatok-osztályozási-szempontjai">Számítógép hálózatok osztályozási szempontjai</h2>
 <h3 id="o-alapfogalmak">Alapfogalmak <a class="j-link" href="#hálózati-alapfogalmak" data-to-jegyzet>jegyzet →</a></h3>
-<p><strong>Számítógép-hálózat:</strong> önálló gépek összekapcsolt rendszere. <strong>Célja:</strong> kommunikáció, erőforrások megosztása, takarékosság, bővíthetőség.</p>
+<p><strong>Számítógép-hálózat:</strong> önálló gépek összekapcsolt rendszere.</p>
 <ul>
-<li><strong>Csomópont:</strong> saját hálózati címmel rendelkező eszköz. Lehet <strong>végpont</strong> (laptop, szerver) vagy <strong>köztes</strong> (switch, router).</li>
+<li><strong>Célja:</strong>
+<ul>
+<li>kommunikáció</li>
+<li>erőforrások megosztása</li>
+<li>takarékosság</li>
+<li>bővíthetőség</li>
+</ul></li>
+<li><strong>Csomópont:</strong> saját hálózati címmel rendelkező eszköz. Két fajtája:
+<ul>
+<li><strong>végpont</strong> (laptop, szerver)</li>
+<li><strong>köztes</strong> (switch, router)</li>
+</ul></li>
 <li><strong>Kapcsolási módok:</strong>
 <ul>
 <li><strong>vonalkapcsolt:</strong> végig lefoglalt vonal (régi telefon)</li>
@@ -1206,12 +1217,23 @@ F</td>
 <h3 id="o-osztályozási-szempontok">Osztályozási szempontok <a class="j-link" href="#hálózatok-osztályozási-szempontjai" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Lefedett terület szerint</strong> (növekvő sorrend):</p>
 <ul>
-<li><strong>BAN:</strong> az emberi testen (okosóra). <strong>PAN:</strong> személyes, pár méter (Bluetooth). <strong>SOHO:</strong> otthoni, kisirodai.</li>
+<li><strong>BAN:</strong> az emberi testen (okosóra).</li>
+<li><strong>PAN:</strong> személyes, pár méter (Bluetooth).</li>
+<li><strong>SOHO:</strong> otthoni, kisirodai.</li>
 <li><strong>LAN:</strong> helyi, egy épület vagy intézmény; gyors, saját kezelésű.</li>
 <li><strong>MAN:</strong> városi; több LAN összekapcsolása, gyakran bérelt vonalon.</li>
 <li><strong>WAN:</strong> országok, kontinensek; a legnagyobb az internet.</li>
 </ul>
-<p><strong>Más szempontok:</strong> átviteli sebesség (klasszikus: kbps–Mbps, nagysebességű: Gbps–Tbps), tulajdonjog (magán / nyilvános), mobilitás (rögzített / mobil).</p>
+<p><strong>Más szempontok:</strong></p>
+<ul>
+<li><strong>átviteli sebesség:</strong>
+<ul>
+<li>klasszikus: kbps–Mbps</li>
+<li>nagysebességű: Gbps–Tbps</li>
+</ul></li>
+<li><strong>tulajdonjog:</strong> magán / nyilvános</li>
+<li><strong>mobilitás:</strong> rögzített / mobil</li>
+</ul>
 <h2 id="o-hálózati-rétegmodellek">Hálózati rétegmodellek <a class="j-link" href="#hálózati-rétegmodellek" data-to-jegyzet>jegyzet →</a></h2>
 <p>A hálózati kommunikáció bonyolult, ezért <strong>rétegekre</strong> bontjuk. Minden réteg egy feladatot old meg saját <strong>protokollal</strong>, és az alatta lévő szolgáltatásaira épít. Így egy réteg a többi módosítása nélkül cserélhető.</p>
 <ul>
@@ -1274,36 +1296,87 @@ F</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>TCP/IP-modell, 4 réteg:</strong> ez van a gyakorlatban. <strong>Alkalmazási</strong> (az OSI 5–7), <strong>szállítási</strong> (4), <strong>hálózati</strong> (3), <strong>gép a hálózathoz</strong> (1–2). A tanuláshoz gyakran 5 rétegű <strong>hibrid</strong> modellt használnak, amelyben a két alsó réteg külön van.</p>
+<p><strong>TCP/IP-modell, 4 réteg:</strong> ez van a gyakorlatban (zárójelben az OSI-rétegek).</p>
+<ul>
+<li><strong>Alkalmazási</strong> (5–7)</li>
+<li><strong>Szállítási</strong> (4)</li>
+<li><strong>Hálózati</strong> (3)</li>
+<li><strong>Gép a hálózathoz</strong> (1–2)</li>
+</ul>
+<p>A tanuláshoz gyakran 5 rétegű <strong>hibrid</strong> modellt használnak, amelyben a két alsó réteg külön van.</p>
 <h2 id="o-ip-technológia-címzési-rendszere-és-vezérelve">IP technológia címzési rendszere és vezérelve</h2>
 <h3 id="o-ip-a-protokoll-és-a-csomag">IP: a protokoll és a csomag <a class="j-link" href="#ip-technológia" data-to-jegyzet>jegyzet →</a></h3>
 <p>Az <strong>IP</strong> a hálózati réteg protokollja: csomagokat juttat el a forrástól a célig, hálózatokon át.</p>
 <ul>
 <li><strong>Összeköttetés-mentes:</strong> előzetes kapcsolat nélkül küld, minden csomag (<strong>datagram</strong>) önálló.</li>
 <li><strong>Nem megbízható („best effort”):</strong> a csomag elveszhet, sorrendet cserélhet; ezt a felsőbb réteg (TCP) javítja.</li>
-<li><strong>Fejléc</strong> (20–60 bájt): verzió, teljes hossz, <strong>TTL</strong>, a szállítási protokoll azonosítója, ellenőrző összeg, <strong>forrás- és cél-IP</strong>.</li>
+<li><strong>Fejléc</strong> (20–60 bájt) fontosabb mezői:
+<ul>
+<li>verzió</li>
+<li>teljes hossz</li>
+<li><strong>TTL</strong></li>
+<li>a szállítási protokoll azonosítója</li>
+<li>ellenőrző összeg</li>
+<li><strong>forrás- és cél-IP</strong></li>
+</ul></li>
 <li><strong>TTL:</strong> minden router eggyel csökkenti, 0-nál eldobja, hogy ne keringjen örökké.</li>
 <li><strong>Darabolás:</strong> ha a csomag nagyobb, mint amit a következő szakasz elbír, a router feldarabolja; a cél rakja össze.</li>
 </ul>
 <h3 id="o-ip-címzés">IP-címzés <a class="j-link" href="#ip-címzés" data-to-jegyzet>jegyzet →</a></h3>
-<p>Az <strong>IP-cím</strong> egy hálózati <strong>interfészt</strong> azonosít. Az IPv4-cím 32 bites, pl. <code>192.168.1.10</code>. Két része van: <strong>hálózat</strong> (melyik utca) és <strong>hoszt</strong> (melyik ház).</p>
+<p>Az <strong>IP-cím</strong> egy hálózati <strong>interfészt</strong> azonosít. Az IPv4-cím 32 bites, pl. <code>192.168.1.10</code>.</p>
 <ul>
+<li><strong>Két része:</strong>
+<ul>
+<li><strong>hálózat</strong> (melyik utca)</li>
+<li><strong>hoszt</strong> (melyik ház)</li>
+</ul></li>
 <li><strong>Hálózati maszk:</strong> megmondja, hol a határ. <code>/24</code> = <code>255.255.255.0</code>: az első 24 bit a hálózat.</li>
-<li><strong>Osztályok:</strong> <strong>A</strong> (<code>/8</code>, kezdő bit 0), <strong>B</strong> (<code>/16</code>, kezdő bitek 10), <strong>C</strong> (<code>/24</code>, kezdő bitek 110). Ma helyette osztály nélküli címzés (<strong>CIDR</strong>, tetszőleges <code>/n</code>) van.</li>
-<li><strong>Példa:</strong> <code>192.168.1.10/24</code>: a hálózat <code>192.168.1.0</code>, a broadcast <code>192.168.1.255</code>, kiosztható <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>−</mo><mn>2</mn><mo>=</mo><mn>254</mn></mrow><annotation encoding="application/x-tex">2^8 - 2 = 254</annotation></semantics></math> cím.</li>
+<li><strong>Osztályok:</strong>
+<ul>
+<li><strong>A</strong> (<code>/8</code>, kezdő bit 0)</li>
+<li><strong>B</strong> (<code>/16</code>, kezdő bitek 10)</li>
+<li><strong>C</strong> (<code>/24</code>, kezdő bitek 110)</li>
+</ul></li>
+<li>Ma helyette osztály nélküli címzés (<strong>CIDR</strong>, tetszőleges <code>/n</code>) van.</li>
+<li><strong>Példa:</strong> <code>192.168.1.10/24</code>:
+<ul>
+<li>a hálózat <code>192.168.1.0</code></li>
+<li>a broadcast <code>192.168.1.255</code></li>
+<li>kiosztható <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>−</mo><mn>2</mn><mo>=</mo><mn>254</mn></mrow><annotation encoding="application/x-tex">2^8 - 2 = 254</annotation></semantics></math> cím</li>
+</ul></li>
 <li>A címeket az <strong>IANA</strong> osztja ki.</li>
 <li><strong>IPv6:</strong> 128 bites cím, mert az IPv4-címek elfogytak. <span class="kieg">kiegészítés</span></li>
 </ul>
 <h3 id="o-az-ip-vezérlése-icmp">Az IP vezérlése: ICMP <a class="j-link" href="#ip-vezérlő-mechanizmusok-icmp" data-to-jegyzet>jegyzet →</a></h3>
 <p>Az IP maga nem jelzi a hibákat, erre való az <strong>ICMP</strong>: hiba- és vezérlőüzeneteket küld, de a hibát nem javítja ki. IP-csomagban utazik, mégis a hálózati réteghez soroljuk.</p>
 <ul>
-<li><strong>Felépítése:</strong> típus, kód (a típus pontosítása), ellenőrző összeg, típusfüggő adat.</li>
-<li><strong>Példák:</strong> <em>destination unreachable</em> (a cél nem elérhető), <em>redirect</em> (van jobb út), <em>time exceeded</em> (lejárt a TTL), <em>echo request / reply</em> (ezt használja a <strong>ping</strong>).</li>
+<li><strong>Felépítése:</strong>
+<ul>
+<li>típus</li>
+<li>kód (a típus pontosítása)</li>
+<li>ellenőrző összeg</li>
+<li>típusfüggő adat</li>
+</ul></li>
+<li><strong>Példák:</strong>
+<ul>
+<li><em>destination unreachable</em> (a cél nem elérhető)</li>
+<li><em>redirect</em> (van jobb út)</li>
+<li><em>time exceeded</em> (lejárt a TTL)</li>
+<li><em>echo request / reply</em> (ezt használja a <strong>ping</strong>)</li>
+</ul></li>
 </ul>
 <h2 id="o-forgalomirányítás-elve-és-az-útválasztási-kategóriák-jellemzése">Forgalomirányítás elve és az útválasztási kategóriák jellemzése</h2>
 <h3 id="o-a-forgalomirányítás-elve">A forgalomirányítás elve <a class="j-link" href="#forgalomirányítás" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Routing:</strong> annak eldöntése, merre menjen tovább a csomag. Minden router csak a <strong>következő ugrást</strong> (next hop) határozza meg.</p>
-<p><strong>Routing tábla:</strong> célhálózat, maszk, kimenő interfész, következő csomópont, <strong>metrika</strong> (az út költsége). Ha több sor is illik, a <strong>leghosszabb egyező előtag</strong> (a legpontosabb) nyer; ha egyik sem, az <strong>alapértelmezett útvonal</strong>.</p>
+<p><strong>Routing tábla</strong> oszlopai:</p>
+<ul>
+<li>célhálózat</li>
+<li>maszk</li>
+<li>kimenő interfész</li>
+<li>következő csomópont</li>
+<li><strong>metrika</strong> (az út költsége)</li>
+</ul>
+<p>Ha több sor is illik, a <strong>leghosszabb egyező előtag</strong> (a legpontosabb) nyer. Ha egyik sem, az <strong>alapértelmezett útvonal</strong>.</p>
 <p><strong>Kategóriák:</strong></p>
 <ul>
 <li><strong>Minimális:</strong> elszigetelt hálózat, nincs router.</li>
@@ -1333,13 +1406,40 @@ F</td>
 <p>Gyorsan reagál, nagy hálózatra jó, de több memória és számítás kell hozzá.</p>
 <h2 id="o-tcp-és-udp-mechanizmusok">TCP és UDP mechanizmusok</h2>
 <h3 id="o-a-szállítási-réteg">A szállítási réteg <a class="j-link" href="#transzport-protokollok-ip-felett" data-to-jegyzet>jegyzet →</a></h3>
-<p>Az IP a <strong>gépig</strong> viszi az adatot, a szállítási réteg a gépen belül a megfelelő <strong>programig</strong>. Ezt a <strong>portszám</strong> azonosítja (HTTP: 80, HTTPS: 443). <strong>Socket</strong> = IP-cím + port.</p>
-<p>Feladatai: címzés portokkal, kapcsolat kezelése, adatfolyam szabályozása, multiplexelés (sok program egy hálózaton).</p>
-<h3 id="o-udp">UDP <a class="j-link" href="#udp-user-datagram-protocol" data-to-jegyzet>jegyzet →</a></h3>
-<p><strong>Összeköttetés nélküli, nem megbízható, de gyors.</strong> Csak elküldi az adatot: nincs kapcsolatfelépítés, nyugta, sorrend, újraküldés.</p>
+<p>Az IP a <strong>gépig</strong> viszi az adatot, a szállítási réteg a gépen belül a megfelelő <strong>programig</strong>.</p>
 <ul>
-<li><strong>Fejléc 8 bájt:</strong> forrásport, célport, hossz, ellenőrző összeg.</li>
-<li><strong>Mikor jó?</strong> Ha a gyorsaság fontosabb, mint egy-egy elveszett csomag, vagy rövid kérdés–válasznál: <strong>DNS, DHCP, VoIP, élő videó, játékok</strong>.</li>
+<li><strong>Portszám:</strong> a programot azonosítja (HTTP: 80, HTTPS: 443).</li>
+<li><strong>Socket:</strong> IP-cím + port.</li>
+</ul>
+<p>Feladatai:</p>
+<ul>
+<li>címzés portokkal</li>
+<li>kapcsolat kezelése</li>
+<li>adatfolyam szabályozása</li>
+<li>multiplexelés (sok program egy hálózaton)</li>
+</ul>
+<h3 id="o-udp">UDP <a class="j-link" href="#udp-user-datagram-protocol" data-to-jegyzet>jegyzet →</a></h3>
+<p><strong>Összeköttetés nélküli, nem megbízható, de gyors.</strong> Csak elküldi az adatot.</p>
+<ul>
+<li><strong>Nincs benne:</strong>
+<ul>
+<li>kapcsolatfelépítés</li>
+<li>nyugta</li>
+<li>sorrend</li>
+<li>újraküldés</li>
+</ul></li>
+<li><strong>Fejléc 8 bájt:</strong>
+<ul>
+<li>forrásport</li>
+<li>célport</li>
+<li>hossz</li>
+<li>ellenőrző összeg</li>
+</ul></li>
+<li><strong>Mikor jó?</strong> Pl. <strong>DNS, DHCP, VoIP, élő videó, játékok</strong>:
+<ul>
+<li>ha a gyorsaság fontosabb, mint egy-egy elveszett csomag</li>
+<li>rövid kérdés–válasznál</li>
+</ul></li>
 </ul>
 <h3 id="o-tcp">TCP <a class="j-link" href="#tcp-transmission-control-protocol" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Összeköttetés-alapú, megbízható:</strong> minden adat hibátlanul és sorrendben érkezik meg. Használja: HTTP, FTP, SMTP, SSH.</p>
@@ -1349,7 +1449,8 @@ F</td>
 <li>Szerver → kliens: <strong>SYN + ACK</strong> („igen”, SEQ = 1450, ACK = 201)</li>
 <li>Kliens → szerver: <strong>ACK</strong> („rendben”, ACK = 1451)</li>
 </ol>
-<p>A nyugta mindig a következő várt sorszám. <strong>Bontás:</strong> négyutas, mindkét fél FIN-t küld, és a másik nyugtázza.</p>
+<p>A nyugta mindig a következő várt sorszám.</p>
+<p><strong>Bontás:</strong> négyutas, mindkét fél FIN-t küld, és a másik nyugtázza.</p>
 <p><strong>Mechanizmusok:</strong></p>
 <ul>
 <li><strong>Sorszámozás:</strong> minden bájtnak sorszáma van, így helyreállítható a sorrend.</li>
@@ -1357,7 +1458,14 @@ F</td>
 <li><strong>Áramlásszabályozás:</strong> az <strong>ablakméret</strong> megmondja, mennyit küldhet nyugta nélkül, hogy a vevőt ne árassza el.</li>
 <li><strong>Torlódáskezelés:</strong> ha a hálózat túlterhelt, lassít.</li>
 </ul>
-<p><strong>Fejléc 20–60 bájt:</strong> portok, SEQ, ACK, jelzőbitek (SYN, ACK, FIN, RST, PSH, URG), ablakméret, ellenőrző összeg.</p>
+<p><strong>Fejléc 20–60 bájt:</strong></p>
+<ul>
+<li>portok</li>
+<li>SEQ, ACK</li>
+<li>jelzőbitek (SYN, ACK, FIN, RST, PSH, URG)</li>
+<li>ablakméret</li>
+<li>ellenőrző összeg</li>
+</ul>
 <h3 id="o-tcp-és-udp-összehasonlítása">TCP és UDP összehasonlítása <a class="j-link" href="#protokollok-összehasonlítása" data-to-jegyzet>jegyzet →</a></h3>
 <div class="table-wrap"><table>
 <thead>
@@ -1410,7 +1518,13 @@ F</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Ellenőrző összeg:</strong> mindkettő <strong>álfejrésszel</strong> számolja: ebben a forrás- és cél-IP, a protokollazonosító és a szegmens hossza van. Így az is kiderül, ha a szegmens rossz géphez érkezett. Az álfejrészt nem küldik el, csak a számításhoz kell.</p>
+<p><strong>Ellenőrző összeg:</strong> mindkettő <strong>álfejrésszel</strong> számolja. Ebben van:</p>
+<ul>
+<li>a forrás- és cél-IP</li>
+<li>a protokollazonosító</li>
+<li>a szegmens hossza</li>
+</ul>
+<p>Így az is kiderül, ha a szegmens rossz géphez érkezett. Az álfejrészt nem küldik el, csak a számításhoz kell.</p>
 
     </article>
     <div class="tetel-end">

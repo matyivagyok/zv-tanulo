@@ -1,13 +1,28 @@
 ## Hagyományos szoftverfejlesztési módszertanok: Vízesés modell, V-modell, Spirális fejlesztési modell, prototípus alapú fejlesztés
 
 ### Mi a módszertan? {j="vízesés-modell"}
-A **szoftverfejlesztési módszertan** leírja, milyen lépésekben, milyen szerepekkel és szabályokkal készüljön el a szoftver. Az alaplépések mindenhol hasonlóak: **követelmények, tervezés, megvalósítás, tesztelés, üzemeltetés**. Az a különbség, milyen sorrendben és hányszor megyünk végig rajtuk.
+A **szoftverfejlesztési módszertan** leírja, milyen lépésekben, milyen szerepekkel és szabályokkal készüljön el a szoftver. Az alaplépések mindenhol hasonlóak:
+
+1. **követelmények**
+2. **tervezés**
+3. **megvalósítás**
+4. **tesztelés**
+5. **üzemeltetés**
+
+Az a különbség, milyen sorrendben és hányszor megyünk végig rajtuk.
 
 ### Vízesés modell {j="vízesés-modell"}
 A legrégebbi, **lineáris** modell: a következő fázis akkor kezdődik, ha az előző lezárult.
 
-- **Előny:** egyszerű, jól tervezhető, jól dokumentált.
-- **Hátrány:** mindent előre kell tudni, nehezen reagál a változásra, az ügyfél csak a végén látja az eredményt, és a hibák későn derülnek ki.
+- **Előny:**
+    - egyszerű
+    - jól tervezhető
+    - jól dokumentált
+- **Hátrány:**
+    - mindent előre kell tudni
+    - nehezen reagál a változásra
+    - az ügyfél csak a végén látja az eredményt
+    - a hibák későn derülnek ki
 - **Mikor jó?** Ha a követelmények biztosak és nem változnak.
 
 ### V-modell {j="v-modell"}
@@ -28,14 +43,18 @@ Az első **iteratív** modell, középpontjában a **kockázatelemzés** áll. K
 3. fejlesztés és tesztelés, a kör végén **prototípus**
 4. értékelés, a következő kör tervezése
 
-Nagy, bonyolult, kockázatos rendszerekhez ajánlott. Hátránya, hogy drága, és szakértő kell a kockázatelemzéshez.
+- **Mikor jó?** Nagy, bonyolult, kockázatos rendszerekhez.
+- **Hátrány:** drága, és szakértő kell a kockázatelemzéshez.
 
 ### Prototípus alapú fejlesztés {j="spirális-fejlesztési-modell-1"}
 A végleges termék előtt **egy vagy több prototípust** mutatunk az ügyfélnek, mert akkor tud igazán visszajelzést adni, **ha ki is próbálja**. (A jegyzetben ez a rész tévesen „Spirális” címmel szerepel.)
 
-- **Eldobható prototípus:** csak a követelmények tisztázására való. **Evolúciós:** ebből fejlődik ki a termék. [kiegészítés]{.kieg}
+- **Eldobható prototípus:** csak a követelmények tisztázására való. [kiegészítés]{.kieg}
+- **Evolúciós prototípus:** ebből fejlődik ki a termék. [kiegészítés]{.kieg}
 - **Előny:** hamar kiderülnek a félreértések.
-- **Hátrány:** az ügyfél késznek hiheti a prototípust, és könnyen elhúzódik a módosítgatás.
+- **Hátrány:**
+    - az ügyfél késznek hiheti a prototípust
+    - könnyen elhúzódik a módosítgatás
 
 ## Iteratív és inkrementális módszertanok, gyors alkalmazásfejlesztés
 
@@ -44,16 +63,30 @@ A munkát kis részekre bontjuk, és **rendszeres visszajelzés** alapján halad
 
 - **Inkrementális:** **darabonként** készül el, minden lépésben új funkció kerül hozzá.
 - **Iteratív:** ismétlésekben **finomítjuk**, ami már megvan.
-- Példa egy festményre: inkrementálisan a sarkától kezdve kész részeket festesz; iteratívan először vázlat, aztán egyre részletesebb.
+- Példa egy festményre:
+    - inkrementálisan a sarkától kezdve kész részeket festesz
+    - iteratívan először vázlat, aztán egyre részletesebb
 
-A gyakorlatban együtt használják őket. **Előny:** hamar van működő változat, könnyű változtatni. **Hátrány:** a teljes költség és határidő nehezebben látszik előre. A vízeséssel keverhető (hibrid).
+A gyakorlatban együtt használják őket. A vízeséssel keverhető (hibrid).
+
+- **Előny:** hamar van működő változat, könnyű változtatni.
+- **Hátrány:** a teljes költség és határidő nehezebben látszik előre.
 
 ### Gyors alkalmazásfejlesztés (RAD) {j="gyors-alkalmazásfejlesztés-rapid-app-development-rad"}
 Hosszú tervezés helyett **gyors prototípusok**, amelyeket a felhasználóval addig alakítunk, amíg jók nem lesznek. A jó prototípusból **lesz a végtermék**.
 
-- **Lépések:** követelmények → felhasználói tervezés prototípusokkal (ismétlődik) → megvalósítás → átadás.
-- **Előny:** gyors, korai visszajelzés, kevés integrációs gond, újrafelhasználható elemek.
-- **Hátrány:** jó modellezők kellenek hozzá, ami drága, és csak **modulokra bontható** rendszernél működik.
+- **Lépések:**
+    1. követelmények
+    2. felhasználói tervezés prototípusokkal (ismétlődik)
+    3. megvalósítás
+    4. átadás
+- **Előny:**
+    - gyors, korai visszajelzés
+    - kevés integrációs gond
+    - újrafelhasználható elemek
+- **Hátrány:**
+    - jó modellezők kellenek hozzá, ami drága
+    - csak **modulokra bontható** rendszernél működik
 
 ## Agilis szoftverfejlesztési módszertanok: agilis szoftverfejlesztés alapjai, az agilis kiáltvány, széles körben elterjedt agilis módszertan bemutatása: SCRUM
 
@@ -62,8 +95,12 @@ Az agilis **szemlélet**, nem egyetlen módszer: iteratív és inkrementális, a
 
 - Rövid ciklusok, mindegyik végén **működő szoftver**.
 - Folyamatos kommunikáció az ügyféllel.
-- Kevés felesleges adminisztráció, önszerveződő csapat.
-- Ilyen módszertan a **Scrum**, a Kanban és az XP (extrém programozás).
+- Kevés felesleges adminisztráció.
+- Önszerveződő csapat.
+- Ilyen módszertan:
+    - a **Scrum**
+    - a Kanban
+    - az XP (extrém programozás)
 
 ### Az agilis kiáltvány {j="agile-manifesto"}
 2001-ben fogalmazták meg. A **bal oldalt fontosabbnak tartja**, de a jobb oldal is értékes:
@@ -73,7 +110,20 @@ Az agilis **szemlélet**, nem egyetlen módszer: iteratív és inkrementális, a
 - **együttműködés az ügyféllel**, szemben a szerződéses egyeztetéssel
 - **reagálás a változásra**, szemben a terv követésével
 
-**A 12 alapelv lényege:** korai és folyamatos szállítás; a változás késő is jöhet; néhány hetente működő szoftver; üzleti emberek és fejlesztők napi együttműködése; motivált egyének, bizalom; személyes beszélgetés; a haladás mércéje a működő szoftver; fenntartható tempó; műszaki kiválóság; egyszerűség; önszerveződő csapat; rendszeres visszatekintés és javítás.
+**A 12 alapelv lényege:**
+
+1. korai és folyamatos szállítás
+2. a változás késő is jöhet
+3. néhány hetente működő szoftver
+4. üzleti emberek és fejlesztők napi együttműködése
+5. motivált egyének, bizalom
+6. személyes beszélgetés
+7. a haladás mércéje a működő szoftver
+8. fenntartható tempó
+9. műszaki kiválóság
+10. egyszerűség
+11. önszerveződő csapat
+12. rendszeres visszatekintés és javítás
 
 ### SCRUM {j="scrum"}
 A legelterjedtebb agilis keretrendszer. A munka rövid, fix hosszú (1–4 hetes) **sprintekben** folyik, és minden sprint végén van egy használható termékváltozat (**inkrementum**).
@@ -92,6 +142,9 @@ A legelterjedtebb agilis keretrendszer. A munka rövid, fix hosszú (1–4 hetes
 **A sprint menete:**
 
 1. **Tervezés (Sprint Planning):** mi kerül a sprintbe.
-2. **Daily Scrum:** napi kb. 15 perc: mit csináltam tegnap, mit fogok ma, mi akadályoz?
+2. **Daily Scrum:** napi kb. 15 perc, három kérdés:
+    - mit csináltam tegnap?
+    - mit fogok ma?
+    - mi akadályoz?
 3. **Sprint Review:** bemutatjuk az eredményt, visszajelzést kérünk.
 4. **Retrospektív:** mit csináljunk jobban legközelebb? [kiegészítés]{.kieg}
