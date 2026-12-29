@@ -386,7 +386,14 @@
     const toc = document.getElementById("toc");
     const tocBtn = document.querySelector(".toc-toggle");
     const topbar = document.querySelector(".topbar");
-    const setTopbarH = () => document.documentElement.style.setProperty("--topbar-h", topbar.offsetHeight + "px");
+    const tabs = document.querySelector(".view-tabs");
+    let TOP = 60; // az olvasási vonal: a felső sáv és az alatta megtapadó fülek alja
+    const setTopbarH = () => {
+      const root = document.documentElement.style;
+      TOP = topbar.offsetHeight + (tabs ? tabs.offsetHeight : 0) + 15;
+      root.setProperty("--topbar-h", topbar.offsetHeight + "px");
+      root.setProperty("--read-top", TOP + 4 + "px");
+    };
     setTopbarH();
     addEventListener("resize", setTopbarH);
     function setToc(open) {
@@ -406,9 +413,7 @@
     });
 
     // olvasási pozíció: az első látható blokk indexe + eltolás
-    const TOP = 60;
-    function currentPos() {
-      const bs = blocks();
+    function currentPos(bs = blocks()) {
       let i = 0;
       for (; i < bs.length; i++) {
         const r = bs[i].getBoundingClientRect();
@@ -420,8 +425,8 @@
       const pct = max > 0 ? Math.min(100, Math.round((scrollY / max) * 100)) : 100;
       return { i, o: Math.round(TOP - r.top), pct };
     }
-    function restore(pos) {
-      const b = blocks()[pos.i];
+    function restore(pos, bs = blocks()) {
+      const b = bs[pos.i];
       if (!b) return;
       const y = b.getBoundingClientRect().top + scrollY - TOP + (pos.o || 0);
       scrollTo({ top: Math.max(0, y), behavior: "instant" });
@@ -440,8 +445,15 @@
     // a ?nezet=osszegzes (napi terv utolsó napjai, húzás utáni összevetés) csak erre a megnyitásra szól.
     const summary = document.getElementById("summary");
     let view = "jegyzet";
+    // melyik fülön hol jártál: visszaváltáskor ugyanott folytatod. Blokkhoz kötve, mert a később betöltődő képek eltolják a lapot
+    const places = {};
+    const viewBlocks = () => (view === "osszegzes" ? summary.querySelectorAll(":scope > :not(.pontok)") : blocks());
+    // eddig görgetve tapadnak meg a fülek
+    const tabsStick = () => Math.ceil(document.querySelector(".tetel-head").getBoundingClientRect().bottom + scrollY - topbar.offsetHeight);
     function setView(v, { remember = false, scroll = true } = {}) {
       if (!summary) return;
+      clearTimeout(posTimer); // a jegyzet helyét elrejtve már nem lehet kimérni
+      places[view] = scrollY > tabsStick() + 1 ? currentPos(viewBlocks()) : null;
       view = v;
       const sum = v === "osszegzes";
       content.hidden = sum;
@@ -453,13 +465,14 @@
       collectToc();
       if (remember) try { localStorage.setItem("zv.nezet", v); } catch (e) { /* nem baj */ }
       if (scroll) {
-        const head = document.querySelector(".tetel-head");
-        if (scrollY > head.offsetTop + head.offsetHeight) scrollTo({ top: head.offsetTop + head.offsetHeight - 70, behavior: "instant" });
+        const top = tabsStick();
+        if (places[v]) restore(places[v], viewBlocks());
+        else if (scrollY > top) scrollTo({ top, behavior: "instant" });
       }
       onScroll();
     }
     if (summary) {
-      document.querySelector(".view-tabs").addEventListener("click", (e) => {
+      tabs.addEventListener("click", (e) => {
         const b = e.target.closest("[data-view]");
         if (b && b.dataset.view !== view) setView(b.dataset.view, { remember: true });
       });
@@ -1443,7 +1456,8 @@
       else if (!["PageUp", "PageDown", "Home", "End"].includes(e.key)) return;
       e.preventDefault(); // a háttérben lévő jegyzet ne gördüljön
     });
-    dlg.addEventListener("close", () => { pts.clear(); lastTap = null; stage.replaceChildren(); pic = null; });
+    // a close esemény késve jön: ha közben újra megnyitották, az új képet ne törölje
+    dlg.addEventListener("close", () => { if (dlg.open) return; pts.clear(); lastTap = null; stage.replaceChildren(); pic = null; });
     addEventListener("resize", () => { if (dlg.open) refit(); });
   }
 

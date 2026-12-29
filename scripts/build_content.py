@@ -28,7 +28,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "21"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "23"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -331,8 +331,8 @@ def main() -> int:
         <button type="button" id="resume-btn" class="btn">Folytatás</button>
         <button type="button" id="resume-x" class="btn ghost" aria-label="Bezár">✕</button>
       </div>
-      {tabs}
     </div>
+    {tabs}
     <article class="content" id="content"{' role="tabpanel" aria-labelledby="tab-jegyzet"' if summary else ""}>
 {body}
     </article>
