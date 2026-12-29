@@ -290,7 +290,10 @@ def main() -> int:
             tabs = ('<div class="view-tabs" role="tablist" aria-label="Nézet">'
                     '<button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button>'
                     '<button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>')
-            summary_block = (f'<article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>\n'
+            # a tételpontok doboza ugyanaz, mint a jegyzet elején
+            pontok = re.search(r'<section class="pontok".*?</section>', body, re.S)
+            assert pontok, f"{t['slug']}: nincs tételpont-doboz a jegyzetben"
+            summary_block = (f'<article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>\n{pontok.group(0)}\n'
                              f'<p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>\n'
                              f'{summary}\n    </article>')
         else:
