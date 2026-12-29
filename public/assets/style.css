@@ -378,6 +378,26 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
   color: inherit; text-decoration: underline; text-underline-offset: .15em; cursor: pointer;
 }
 
+/* ---------- képnagyító ---------- */
+.zoomable { cursor: zoom-in; }
+.zoom {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: rgb(22 21 19 / .9); overflow: hidden; overscroll-behavior: contain;
+}
+.zoom::backdrop { background: none; }
+.zoom-stage { position: absolute; inset: 0; bottom: calc(4rem + env(safe-area-inset-bottom)); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.zoom-stage.can-pan { cursor: grab; }
+.zoom-stage.can-pan:active { cursor: grabbing; }
+/* az átlátszó hátterű képek fekete vonalai is látsszanak: mindig világos lap van alattuk */
+.zoom-pic { position: absolute; left: 50%; top: 50%; max-width: none; margin: 0; background: #fff; -webkit-touch-callout: none; }
+svg.zoom-pic { background: var(--paper); }
+.zoom-bar {
+  position: absolute; left: 0; right: 0; bottom: env(safe-area-inset-bottom); height: 4rem;
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+}
+.zoom-bar .btn { min-width: 2.75rem; min-height: 2.75rem; }
+.zoom-bar .btn[aria-disabled="true"] { background: var(--paper); color: var(--faint); }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* ---------- tételhúzás ---------- */
