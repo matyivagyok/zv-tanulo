@@ -16,6 +16,8 @@ A tételek szövege a Word jegyzetből változatlanul került át (képletek, k�
 |---|---|
 | `content/tetelek/` | A forrás: tételenkénti `.docx` fájlok és a `00_Tételjegyzék.md` |
 | `scripts/build_content.py` | A `.docx` fájlokból legenerálja a `public/` oldalait (pandoc kell hozzá) |
+| `content/abrak/` | Az elmosódott képek élesre újrarajzolt SVG-változatai; a build ezeket teszi az eredeti képek helyére |
+| `scripts/abrak/` | Az SVG-ket rajzoló kód (`rajzol.py`); csak akkor kell futtatni, ha egy ábra változik |
 | `public/` | A kész statikus oldal, ezt szolgálja ki a Cloudflare Pages (`index.html`, `t/<tétel>/`, `assets/`) |
 | `lib/sync.js` | Szinkron API logika (KV-ban tárolva) |
 | `src/worker.js`, `wrangler.jsonc` | Cloudflare Worker belépési pont és beállítás |
@@ -32,6 +34,8 @@ Ha módosul egy tétel Word fájlja:
 python3 scripts/build_content.py
 git add -A && git commit -m "Tétel frissítése" && git push
 ```
+
+Ha a build azt írja, hogy egy ábra helyén már más kép van, akkor a képek átszámozódtak vagy kicserélődtek a Wordben: nevezd át vagy töröld a megfelelő `content/abrak/<tétel>/imageN.svg` fájlt, illetve igazítsd a számát a `scripts/abrak/` alatt.
 
 A push után a Cloudflare magától frissíti az oldalt. Ha a `style.css` vagy `app.js` változik, növeld az `ASSET_VER` értékét a build scriptben.
 

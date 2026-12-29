@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 83" width="510" height="166" data-eredeti="a06527d6608d4813b829e356a6e91963e43e5ed3">
+<title>E/K-diagram: összetett attribútum jele (részattribútumokra bomló ellipszis)</title>
+<rect width="255" height="83" fill="#fff"/>
+<ellipse cx="31.3" cy="16.8" rx="29" ry="14.6" fill="none" stroke="#222" stroke-width="1"/>
+<ellipse cx="103.6" cy="16.8" rx="29" ry="14.6" fill="none" stroke="#222" stroke-width="1"/>
+<ellipse cx="224.3" cy="16.8" rx="29" ry="14.6" fill="none" stroke="#222" stroke-width="1"/>
+<ellipse cx="155" cy="16.8" rx="0.9" ry="0.9" fill="#222"/>
+<ellipse cx="162.6" cy="16.8" rx="0.9" ry="0.9" fill="#222"/>
+<ellipse cx="170.2" cy="16.8" rx="0.9" ry="0.9" fill="#222"/>
+<path d="M52 27L107.5 55.5" fill="none" stroke="#222" stroke-width="1"/>
+<path d="M110.5 31L120.5 51.5" fill="none" stroke="#222" stroke-width="1"/>
+<path d="M203.8 27L148.5 55.5" fill="none" stroke="#222" stroke-width="1"/>
+<ellipse cx="128" cy="65.7" rx="29" ry="14.6" fill="none" stroke="#222" stroke-width="1"/>
+<path d="M55 65.7L99 65.7" fill="none" stroke="#222" stroke-width="1"/>
+</svg>
