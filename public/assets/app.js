@@ -413,9 +413,15 @@
     });
 
     // olvasási pozíció: az első látható blokk indexe + eltolás
+    // széles képernyőn a tételpontok doboza a margón a képernyővel együtt mozog, ezért nem jelöl olvasási helyet
+    const inSideBox = (b) => {
+      const box = b.closest(".pontok");
+      return !!box && getComputedStyle(box).position === "sticky";
+    };
     function currentPos(bs = blocks()) {
       let i = 0;
       for (; i < bs.length; i++) {
+        if (inSideBox(bs[i])) continue;
         const r = bs[i].getBoundingClientRect();
         if (r.bottom > TOP) break;
       }
@@ -426,9 +432,10 @@
       return { i, o: Math.round(TOP - r.top), pct };
     }
     function restore(pos, bs = blocks()) {
-      const b = bs[pos.i];
+      let b = bs[pos.i], o = pos.o || 0;
       if (!b) return;
-      const y = b.getBoundingClientRect().top + scrollY - TOP + (pos.o || 0);
+      if (inSideBox(b)) { b = [...bs].find((x) => !inSideBox(x)); o = 0; }
+      const y = b.getBoundingClientRect().top + scrollY - TOP + o;
       scrollTo({ top: Math.max(0, y), behavior: "instant" });
     }
 
