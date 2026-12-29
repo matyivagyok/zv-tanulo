@@ -5,7 +5,7 @@ A content/tetelek/*.docx fájlokból pandoc-kal HTML-t készít (képletek MathM
 képek változatlanul), és legenerálja a public/ mappába:
   - public/index.html            tétellista
   - public/t/<slug>/index.html   egy-egy tétel oldala
-  - public/t/<slug>/media/...    a tétel képei
+  - public/t/<slug>/media/...    a tétel képei; amihez van content/abrak/<slug>/<kép>.svg, ott az újrarajzolt ábra
   - public/huzas/index.html      tételhúzás (vizsgagyakorlás)
   - public/assets/tetelek.json   tétellista adatai a JS-nek
 
@@ -14,6 +14,7 @@ Futtatás:  python3 scripts/build_content.py   (kell hozzá: pandoc)
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -120,6 +121,26 @@ def sort_key(code: str):
     return (len(part), [int(x) for x in num.split(".")])
 
 
+ABRAK = SRC.parent / "abrak"
+
+
+def swap_figures(outdir: Path, body: str) -> str:
+    """Az elmosódott képek helyére az újrarajzolt SVG kerül (content/abrak/<slug>/imageN.svg, rajzolja: scripts/abrak/).
+    Az SVG data-eredeti attribútuma a lecserélt kép SHA-1-e: ha a jegyzet változik, és a képek átszámozódnak, itt megállunk."""
+    for svg in sorted((ABRAK / outdir.name).glob("*.svg")):
+        text = svg.read_text(encoding="utf-8")
+        old = next(outdir.glob(f"media/{svg.stem}.*"), None)
+        assert old, f"{svg}: nincs ilyen kép a jegyzetben"
+        assert f'data-eredeti="{hashlib.sha1(old.read_bytes()).hexdigest()}"' in text, f"{svg}: a jegyzetben már más kép van ezen a néven"
+        alt = re.search(r"<title>(.*?)</title>", text, re.S).group(1).replace('"', "&quot;")
+        body, n = re.subn(rf'<img src="\./media/{re.escape(old.name)}"((?:(?! alt=)[^>])*?)(?: alt="[^"]*")?((?:(?! alt=)[^>])*?)\s*/>',
+                          lambda m: f'<img src="./media/{svg.name}"{m.group(1)}{m.group(2)} alt="{alt}" />', body)
+        assert n, f"{svg}: a kép nem szerepel a szövegben"
+        old.unlink()
+        shutil.copyfile(svg, old.with_suffix(".svg"))
+    return body
+
+
 def convert(docx: Path, outdir: Path) -> str:
     """A forrás Word (.docx) vagy Markdown (.md; pl. a kézírásos jegyzetből pótolt I-6.1, LaTeX-képletekkel, SVG-ábrákkal)."""
     if outdir.exists():
@@ -130,7 +151,7 @@ def convert(docx: Path, outdir: Path) -> str:
          "--extract-media=.", "--wrap=none"],
         cwd=outdir, check=True, capture_output=True, text=True,
     )
-    body = res.stdout
+    body = swap_figures(outdir, res.stdout)
     # képek: nem lusta betöltés, hogy az olvasási pozíció visszaállításakor ne ugráljon az oldal;
     # alt szöveg nélkül is legyen alt attribútum
     body = re.sub(r"<img (?![^>]*decoding=)", '<img decoding="async" ', body)

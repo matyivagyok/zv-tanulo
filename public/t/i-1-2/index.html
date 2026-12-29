@@ -595,7 +595,7 @@ Ha meg van adva milyen elemeink lehetnek, nagyon hatékony a tárolás.</p>
 <p>Kétdimenziós tömböt mátrixnak hívunk, minden elemet 2 index azonosít.<br />
 Mátrix reprezentációja lehet sor/oszlopfolytonos.<br />
 Mindkét esetben megmarad a közvetlen hozzáférés.</p>
-<p><img decoding="async" src="./media/image2.png" style="width:2.97661in;height:1.67826in" alt="A white paper with black numbers and a black text Description automatically generated with medium confidence" /> <img decoding="async" src="./media/image3.png" style="width:2.94783in;height:1.67869in" alt="A white sheet with black numbers and a black text Description automatically generated with medium confidence" /></p>
+<p><img decoding="async" src="./media/image2.svg" style="width:2.97661in;height:1.67826in" alt="Az M mátrix sorfolytonos tárolása: 6 11 8 5 22 | 12 9 2 21 6 | 1 5 24 2 9" /> <img decoding="async" src="./media/image3.svg" style="width:2.94783in;height:1.67869in" alt="Az M mátrix oszlopfolytonos tárolása: 6 12 1 | 11 9 5 | 8 2 24 | 5 21 2 | 22 6 9" /></p>
 <p><em>Sorfolytonos mátrix reprezentáció Oszlopfolytonos mátrix reprezentáció</em></p>
 <h5 id="ritka-mátrix">Ritka mátrix</h5>
 <p>Olyan mátrix, melyben az elemek nagyrészének értéke 0. Ezek tárolása hagyományosan felesleges memóriahasználat.<br />
@@ -760,7 +760,7 @@ Elveszlik a közvetlen hozzáférés az elemekhez.</p>
 </ul>
 <p>Bármely csúcsa közt pontosan 1 út vezet. Létezik <strong>gyökér</strong> csúcs<br />
 Folytonos reprezentáció – Hierarchikus lista</p>
-<p><img decoding="async" src="./media/image4.png" style="width:3.00833in;height:2.74861in" alt="A diagram of a tree Description automatically generated" />(1 (2 (3) (4 (5) (6) (7) (8)))(9)(10(11)))</p>
+<p><img decoding="async" src="./media/image4.svg" style="width:3.00833in;height:2.74861in" alt="Gyökeres fa: 1 gyerekei 2, 9, 10; 2 gyerekei 3, 4; 10 gyereke 11; 4 gyerekei 5, 6, 7, 8" />(1 (2 (3) (4 (5) (6) (7) (8)))(9)(10(11)))</p>
 <p>[</p>
 <p>1 [</p>
 <p>2 [</p>
@@ -786,12 +786,12 @@ Folytonos reprezentáció – Hierarchikus lista</p>
 <li><p>Inorder: Left – Eval – Right</p></li>
 <li><p>Postorder: Left – Right – Eval</p></li>
 </ul>
-<p><img decoding="async" src="./media/image5.png" style="width:0.98019in;height:2.02362in" alt=""><strong>Preorder</strong>: 1, 2, 3, 4, 5, 6, 7, 8, 9</p>
+<p><img decoding="async" src="./media/image5.svg" style="width:0.98019in;height:2.02362in" alt="Bináris fa: 1 gyerekei 2, 3; 3 gyerekei 4, 9; 4 gyerekei 5, 6; 6 gyerekei 7, 8" /><strong>Preorder</strong>: 1, 2, 3, 4, 5, 6, 7, 8, 9</p>
 <p><strong>Inorder</strong>: 2, 1, 5, 4, 7, 6, 8, 3, 9</p>
 <p><strong>Postorder</strong>: 2, 5, 7, 8, 6, 4, 9, 3, 1</p>
 <p>A bejárás nem tekinthető <strong>folytonos reprezentációnak</strong> mivel nem egyértelmű.</p>
 <h4 id="kifejezésfa">Kifejezésfa</h4>
-<p><img decoding="async" src="./media/image6.png" style="width:0.96736in;height:2.00833in" alt="A screenshot of a computer Description automatically generated" />Minden csúcs műveleti jel/szám. Csak az infix nem egyértelmű</p>
+<p><img decoding="async" src="./media/image6.svg" style="width:0.96736in;height:2.00833in" alt="Kifejezésfa: 5 + ((2 * (7 − 4)) / 3)" />Minden csúcs műveleti jel/szám. Csak az infix nem egyértelmű</p>
 <p><strong>Prefix</strong>: + 5 / * 2 – 7 4 3</p>
 <p><strong>Infix</strong>: 5 + 2 * 7 – 4 / 3</p>
 <p><strong>Postfix</strong>: 5 2 7 4 – * 3 / +</p>
@@ -811,7 +811,7 @@ Folytonos reprezentáció – Hierarchikus lista</p>
 <p>Bináris keresőfa kiegyensúlyozatlan fák esetén nem hatékony</p>
 <p><img decoding="async" src="./media/image7.png" style="width:5.51247in;height:2.48324in" alt="A diagram of a tree Description automatically generated" /></p>
 <h4 id="kiegyensúlyozott-keresőfa">Kiegyensúlyozott keresőfa</h4>
-<p><img decoding="async" src="./media/image8.png" style="width:2.97569in;height:1.91944in" alt="A diagram of a network Description automatically generated" />Olyan fa, melyben bármely csúcs esetén a baloldali és jobboldali részfa magassága közötti különbség 1.</p>
+<p><img decoding="async" src="./media/image8.svg" style="width:2.97569in;height:1.91944in" alt="AVL-fa a csúcsok egyensúlyi értékeivel" />Olyan fa, melyben bármely csúcs esetén a baloldali és jobboldali részfa magassága közötti különbség 1.</p>
 <p>Kiegyensúlyozott bináris keresőfa esetén a keresés, beszúrás és törlés művelet is logaritmus időben (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ỽ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Ỽ(\log_{2}n)</annotation></semantics></math>) megvalósítható.</p>
 <p>Elem hozzáadása / törlése elronthatja a kiegyensúlyozottságot.</p>
 <h5 id="avl-fa-önkielégítő-fa-bináris-keresőfa">AVL fa – Önkielégítő fa (bináris keresőfa)</h5>
