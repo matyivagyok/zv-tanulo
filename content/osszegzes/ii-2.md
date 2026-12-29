@@ -1,19 +1,101 @@
-## Adattípusok, változók, műveletek {j="adattípusok"}
-- **Adattípus:** tartomány + műveletek + reprezentáció; egyszerű (int, float, char, boolean, pointer) és összetett (tömb, osztály).
-- **Változó:** név, típus, érték; deklaráció explicit, implicit vagy automatikus. Műveletek: aritmetikai, logikai, összehasonlító.
+## Adattípusok {j="adattípusok"}
+Az **adattípus** megmondja, mit tárolunk és mit lehet vele csinálni. Három dolog határozza meg:
 
-## Kifejezések, vezérlés {j="kifejezések"}
-- **Kifejezés:** operandusok, operátorok, zárójelek; prefix, infix, postfix alak.
-- Utasítások: deklarációs és végrehajtható. **Vezérlés:** elágazás (if, switch), ciklus (while, do–while, for), hívás, break.
+- **tartomány:** milyen értékeket vehet fel
+- **műveletek:** mit végezhetünk vele
+- **reprezentáció:** hogyan tárolódik a memóriában
 
-## Programegységek {j="programegységek"}
-- **Alprogram:** procedurális absztrakció, újrafelhasználás; név, formális paraméterlista, törzs, környezet. Eljárás (nincs visszatérési érték) / függvény (van).
-- **Blokk:** paraméter nélkül, másik egységen belül. **Csomag:** eszközök gyűjteménye, bezárással.
+**Egyszerű típusok:** egész (int), valós (float, double), karakter, logikai (boolean), mutató. **Összetett típusok:** más típusokból épülnek fel: tömb, rekord, osztály.
 
-## Hatáskör, paraméterek {j="hatáskörkezelés-láthatóság"}
-- **Hatáskör:** ahol egy név ugyanazt jelenti (= láthatóság); befelé terjed, kifelé soha; lokális és globális név.
-- **Paraméterkiértékelés:** formális és aktuális paraméterek összerendelése (sorrend vagy név szerint). **Átadás:** érték, cím, eredmény, név szerint.
+**Típusos nyelvben** (Java, C) minden változónak rögzített típusa van; nem típusosban nincs ilyen megkötés.
 
-## ADT, kivételkezelés {j="absztrakt-adattípus"}
-- **ADT:** bezárás és információrejtés, csak interfészen át érhető el.
-- **Kivételkezelés:** a megszakításokat a program kezeli; a kivételkezelő a kivételre reagál.
+## Változók {j="változó"}
+Nevesített tároló, amelynek értéke futás közben változhat. Részei: **név, típus, érték, memóriacím**.
+
+- **Deklaráció:** megadjuk a nevét és típusát: `int x;`. Értéket is adhatunk neki: `int x = 5;`.
+- A deklaráció lehet **explicit** (kiírjuk a típust), **implicit** (pl. a név utal rá) vagy **automatikus** (a fordító rendeli hozzá, az első értékadásból).
+- **Tárkiosztás:** statikus (futás előtt eldől), dinamikus (futás közben, automatikusan) vagy a programozó által vezérelt.
+
+## Kifejezések, operátorok, operandusok {j="kifejezések"}
+A **kifejezés** ismert értékekből új értéket számol ki. Minden kifejezésnek van **értéke és típusa**. Részei:
+
+- **Operandus:** az érték, amivel dolgozunk: literál (`3`), változó, konstans, függvényhívás.
+- **Operátor:** a műveleti jel:
+    - aritmetikai: `+ - * / %`
+    - összehasonlító: `== != < >`
+    - logikai: `&& || !`
+    - értékadó, léptető: `= += ++ --`
+- **Zárójel:** a végrehajtás sorrendjét szabja meg. Zárójel nélkül a **precedencia** (erősség) dönt: `3 + 4 * 2` értéke 11.
+
+**Három alak:** infix `3 * 5`, prefix `* 3 5`, postfix `3 5 *`. Az infixhez zárójel és precedencia kell, a másik kettő anélkül is egyértelmű.
+
+## Utasítások, vezérlési szerkezetek {j="vezérlési-szerkezetek"}
+- **Deklarációs utasítás:** a fordítónak szól, nem készül belőle gépi kód.
+- **Végrehajtható utasítás:** ebből lesz a futó kód (értékadás, hívás, ugrás, üres utasítás).
+
+A **vezérlési szerkezetek** szabják meg a végrehajtás sorrendjét:
+
+- **Elágazás:** `if – else if – else`: feltétel szerint; `switch`: egy érték alapján több ág közül.
+- **Ciklus:**
+    - `while`: **elöl tesztelő**, lehet, hogy egyszer sem fut le
+    - `do–while`: **hátul tesztelő**, egyszer biztosan lefut
+    - `for`: **előírt lépésszámú**
+- **Vezérlésátadás:** `break` (kilép), `continue` (következő kör), `return` (visszatér).
+
+## Programegységek, blokk {j="programegységek"}
+A programot kisebb, önálló részekre bontjuk, így átlátható és **újrafelhasználható**.
+
+**Alprogram:** egyszer megírjuk, sokszor meghívjuk. Részei: **név, formális paraméterlista, törzs, környezet** (az elérhető globális változók).
+
+- **Eljárás:** elvégez valamit, nincs visszatérési értéke (`void`).
+- **Függvény:** egy értéket ad vissza (`return`).
+
+**Blokk:** másik programegység belsejében álló, határolt kódrész (pl. `{ … }`). **Nincs paramétere**, és ahol áll, ott hajtódik végre. Lehetnek saját, lokális változói.
+
+**Csomag:** összetartozó típusok, változók, alprogramok gyűjteménye. Megvalósítja a bezárást.
+
+## Paraméterkiértékelés és paraméterátadás {j="paraméterkiértékelés-paraméteradás"}
+**Formális** paraméter: ami az alprogram fejében áll: `f(int a)`. **Aktuális** paraméter: amit híváskor beírunk: `f(5)`.
+
+**Paraméterkiértékelés:** a kettő egymáshoz rendelése. Lehet **sorrendi** (első az elsőhöz) vagy **név szerinti** kötés (`f(b=2, a=1)`).
+
+**Paraméterátadás:** hogyan jut át az adat a **hívó** és a **hívott** között:
+
+- **Érték szerint:** a hívott **másolatot** kap; ha módosítja, az eredeti nem változik.
+- **Cím szerint:** a memóriacímet kapja; a módosítás az **eredetit** változtatja meg.
+- **Eredmény szerint:** a hívott a végén visszamásolja az eredményt a hívónak.
+- **Név szerint:** a paraméter szövegszerűen behelyettesítődik, és minden használatkor újra kiértékelődik.
+
+## Hatáskör, láthatóság {j="hatáskörkezelés-láthatóság"}
+Egy név **hatásköre (scope)** a programszöveg azon része, ahol a név ugyanazt az eszközt jelenti. Szinonimája a **láthatóság**.
+
+- **Lokális név:** az adott egységben deklaráltuk, csak ott látszik.
+- **Globális név:** az adott egységen kívülről jön, belül is látszik.
+- A hatáskör **befelé terjed, kifelé soha**: a függvény látja a külső változót, de a külvilág nem látja a függvényét.
+- **Elfedés:** ha belül ugyanolyan néven deklarálunk valamit, ott a belső érvényes.
+- **Statikus** hatáskörkezelés: a kód szerkezete alapján, fordításkor dől el (a legtöbb nyelv). **Dinamikus:** a hívási lánc alapján, futáskor. [kiegészítés]{.kieg}
+
+## Absztrakt adattípus {j="absztrakt-adattípus"}
+Olyan típus, amelynél csak azt tudjuk, **mit** lehet vele csinálni, azt nem, hogy belül **hogyan** működik. Csak a megadott műveleteken (**interfészen**) át érhető el.
+
+- Megvalósítja a **bezárást** és az **információrejtést**.
+- Példa: verem `push` és `pop` művelettel; mindegy, hogy tömb vagy lista van mögötte.
+- Előnye: biztonságosabb, és a belseje a használó kód módosítása nélkül cserélhető.
+
+## Kivételkezelés {j="kivételkezelés"}
+A **kivétel** olyan rendkívüli esemény, amely megszakítja a normál futást (nullával osztás, hiányzó fájl). A **kivételkezelés** lehetővé teszi, hogy ezt ne az operációs rendszer, hanem **a program** kezelje, összeomlás helyett.
+
+```
+try {
+  // kockázatos kód
+} catch (IOException e) {
+  // mit tegyünk hiba esetén
+} finally {
+  // mindenképp lefut
+}
+```
+
+- A **kivételkezelő** a kivétel bekövetkeztekor lép működésbe.
+- Ha helyben nincs kezelő, a kivétel **továbbterjed a hívóhoz**.
+- Kivételt mi is kiválthatunk (`throw`).
+- Előnye: a hibakezelés elválik a program fő logikájától.

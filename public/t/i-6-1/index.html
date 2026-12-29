@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-6.1 Gráf fogalma, megadásának módjai – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=19">
+<link rel="stylesheet" href="../../assets/style.css?v=20">
 </head>
 <body data-page="tetel" data-slug="i-6-1" data-diff-tier="easy" data-diff-rank="24" data-diff-of="24" data-ev="D">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul data-toc="jegyzet"><li class="lvl2"><a href="#gráf-fogalma">Gráf fogalma</a></li><li class="lvl2"><a href="#gráf-megadása">Gráf megadása</a></li><li class="lvl2"><a href="#irányítatlan-gráf">Irányítatlan gráf</a></li><li class="lvl2"><a href="#irányított-gráf">Irányított gráf</a></li><li class="lvl2"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#séta">Séta</a></li><li class="lvl3"><a href="#út">Út</a></li><li class="lvl3"><a href="#összefüggőség">Összefüggőség</a></li><li class="lvl3"><a href="#kör">Kör</a></li><li class="lvl2"><a href="#nevezetes-gráfok">Nevezetes gráfok</a></li><li class="lvl3"><a href="#egyszerű-gráf">Egyszerű gráf</a></li><li class="lvl3"><a href="#páros-gráf">Páros gráf</a></li><li class="lvl3"><a href="#teljes-gráf">Teljes gráf</a></li><li class="lvl3"><a href="#fa">Fa</a></li><li class="lvl3"><a href="#súlyozott-gráf">Súlyozott gráf</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-gráf-fogalma-megadása">Gráf fogalma, megadása</a></li><li class="lvl2"><a href="#o-fogalmak">Fogalmak</a></li><li class="lvl2"><a href="#o-nevezetes-gráfok">Nevezetes gráfok</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#gráf-fogalma">Gráf fogalma</a></li><li class="lvl2"><a href="#gráf-megadása">Gráf megadása</a></li><li class="lvl2"><a href="#irányítatlan-gráf">Irányítatlan gráf</a></li><li class="lvl2"><a href="#irányított-gráf">Irányított gráf</a></li><li class="lvl2"><a href="#fogalmak">Fogalmak</a></li><li class="lvl3"><a href="#séta">Séta</a></li><li class="lvl3"><a href="#út">Út</a></li><li class="lvl3"><a href="#összefüggőség">Összefüggőség</a></li><li class="lvl3"><a href="#kör">Kör</a></li><li class="lvl2"><a href="#nevezetes-gráfok">Nevezetes gráfok</a></li><li class="lvl3"><a href="#egyszerű-gráf">Egyszerű gráf</a></li><li class="lvl3"><a href="#páros-gráf">Páros gráf</a></li><li class="lvl3"><a href="#teljes-gráf">Teljes gráf</a></li><li class="lvl3"><a href="#fa">Fa</a></li><li class="lvl3"><a href="#súlyozott-gráf">Súlyozott gráf</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-gráf-fogalma">Gráf fogalma</a></li><li class="lvl2"><a href="#o-gráf-megadása">Gráf megadása</a></li><li class="lvl2"><a href="#o-irányítatlan-és-irányított-gráf">Irányítatlan és irányított gráf</a></li><li class="lvl2"><a href="#o-séta-út-kör">Séta, út, kör</a></li><li class="lvl2"><a href="#o-összefüggőség">Összefüggőség</a></li><li class="lvl2"><a href="#o-nevezetes-gráfok">Nevezetes gráfok</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -103,27 +103,61 @@
 
     </article>
     <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
-<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
-<h2 id="o-gráf-fogalma-megadása">Gráf fogalma, megadása <a class="j-link" href="#gráf-fogalma" data-to-jegyzet>jegyzet →</a></h2>
+<p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-gráf-fogalma">Gráf fogalma <a class="j-link" href="#gráf-fogalma" data-to-jegyzet>jegyzet →</a></h2>
+<p>A gráf <strong>csúcsok</strong> (pontok) és az őket összekötő <strong>élek</strong> halmaza: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G = (V, E)</annotation></semantics></math>. Kapcsolatok leírására való: városok és utak, emberek és ismeretségek.</p>
 <ul>
-<li>Pontok és élek halmaza; minden élre legalább egy, legfeljebb két pont illeszkedik. Hálós adatszerkezet: tetszőleges számú megelőző és rákövetkező.</li>
-<li>Megadás: pontok és pontpárok halmazával, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G = (V, E)</annotation></semantics></math>, vagy ábrával.</li>
-<li><strong>Irányítatlan:</strong> az élek rendezetlen párok, nincs irány. <strong>Irányított:</strong> rendezett párok, meghatározott irány.</li>
+<li>Minden élre legalább egy, legfeljebb két csúcs illeszkedik. Ha csak egy, az <strong>hurok</strong> (önmagába visszatérő él).</li>
+<li><strong>Fokszám:</strong> hány él csatlakozik egy csúcshoz (a hurok kettőnek számít).</li>
+<li>Hálós adatszerkezet: egy elemnek akárhány megelőzője és rákövetkezője lehet.</li>
 </ul>
-<h2 id="o-fogalmak">Fogalmak <a class="j-link" href="#fogalmak" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-gráf-megadása">Gráf megadása <a class="j-link" href="#gráf-megadása" data-to-jegyzet>jegyzet →</a></h2>
 <ul>
-<li><strong>Séta:</strong> csúcsok és élek sorozata, élen többször is áthaladhat. Hossz = élek száma; zárt (kezdő = vég) / nyílt; egyszerű séta (vonal): minden élen egyszer.</li>
-<li><strong>Út:</strong> minden csúcsot legfeljebb egyszer érint; zárt út → kör.</li>
-<li><strong>Összefüggő:</strong> bármely két csúcs között van út (az irányítás nem számít).</li>
-<li><strong>Kör:</strong> zárt út, minden ponton egyszer.</li>
+<li><strong>Halmazokkal:</strong> felsoroljuk a csúcsokat és a csúcspárokat, pl. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">V = \{1, 2, 3\}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">E = \{(1,2), (2,3)\}</annotation></semantics></math>.</li>
+<li><strong>Ábrával:</strong> pontok és vonalak.</li>
+<li><strong>Szomszédsági lista:</strong> minden csúcs mellé felírjuk a szomszédait. Kevés élnél takarékos.</li>
+<li><strong>Szomszédsági mátrix:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n \times n</annotation></semantics></math>-es táblázat, 1, ha van él az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>-edik és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>-edik csúcs között, különben 0. Irányítatlan gráfnál szimmetrikus.</li>
+</ul>
+<h2 id="o-irányítatlan-és-irányított-gráf">Irányítatlan és irányított gráf <a class="j-link" href="#irányítatlan-gráf" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Irányítatlan:</strong> az élek <strong>rendezetlen</strong> párok, mindkét irányba járhatók; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math> ugyanaz, mint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math>. Pl. ismeretség.</li>
+<li><strong>Irányított:</strong> az élek <strong>rendezett</strong> párok, nyíllal jelöljük; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math> nem ugyanaz, mint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math>. Pl. egyirányú utca, követés egy közösségi oldalon. Itt külön van <strong>befok</strong> és <strong>kifok</strong>.</li>
+</ul>
+<h2 id="o-séta-út-kör">Séta, út, kör <a class="j-link" href="#fogalmak" data-to-jegyzet>jegyzet →</a></h2>
+<p>Egyre szigorúbb fogalmak:</p>
+<ul>
+<li><strong>Séta:</strong> csúcsok és élek egymáshoz csatlakozó sorozata. Csúcs és él is <strong>ismétlődhet</strong>.
+<ul>
+<li>Hossza az élek száma.</li>
+<li><strong>Zárt</strong>, ha ugyanott ér véget, ahol kezdődött, különben <strong>nyílt</strong>.</li>
+</ul></li>
+<li><strong>Vonal</strong> (a jegyzetben egyszerű séta): minden <strong>élen</strong> legfeljebb egyszer megy át.</li>
+<li><strong>Út:</strong> minden <strong>csúcsot</strong> legfeljebb egyszer érint.</li>
+<li><strong>Kör:</strong> olyan zárt út, amelyben csak a kezdő- és végpont egyezik meg, minden mást egyszer érint.</li>
+</ul>
+<p>Példa az 1–2–3–1 háromszögön: 1–2–3 út, 1–2–3–1 kör, 1–2–1–2 séta, de nem út.</p>
+<h2 id="o-összefüggőség">Összefüggőség <a class="j-link" href="#összefüggőség" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li>Egy gráf <strong>összefüggő</strong>, ha <strong>bármely két csúcsa között van út</strong>, vagyis egy darabból áll. Ha nem, <strong>komponensekre</strong> esik szét.</li>
+<li>A jegyzet szerint az irányítás itt nem számít. Irányított gráfnál ezt <strong>gyenge</strong> összefüggőségnek hívják; <strong>erősen</strong> összefüggő, ha a nyilak mentén is bárhonnan bárhova el lehet jutni. <span class="kieg">kiegészítés</span></li>
 </ul>
 <h2 id="o-nevezetes-gráfok">Nevezetes gráfok <a class="j-link" href="#nevezetes-gráfok" data-to-jegyzet>jegyzet →</a></h2>
 <ul>
-<li><strong>Egyszerű:</strong> bármely két csúcs között legfeljebb egy él, nincs hurok.</li>
-<li><strong>Páros</strong> (a jegyzet szerint): minden csúcs fokszáma páros.</li>
-<li><strong>Teljes:</strong> bármely két csúcs között van él.</li>
-<li><strong>Fa:</strong> összefüggő, körmentes; csúcsok száma = élek száma + 1.</li>
-<li><strong>Súlyozott:</strong> minden élhez számérték (költség, fontosság).</li>
+<li><strong>Egyszerű gráf:</strong> nincs benne hurok, és két csúcs között legfeljebb egy él fut.</li>
+<li><strong>Páros gráf:</strong> <span class="kieg">javítva</span> a csúcsai <strong>két csoportra</strong> oszthatók úgy, hogy él <strong>csak a két csoport között</strong> fut, csoporton belül nem. Pl. diákok és kurzusok, ahol az él azt jelenti, ki mit vett fel.
+<ul>
+<li>Pontosan akkor páros, ha <strong>nincs benne páratlan hosszú kör</strong>. Két színnel kiszínezhető.</li>
+<li>Vigyázat: a jegyzet szerint „minden csúcs fokszáma páros”. Az egy másik fogalom, az Euler-körhöz kapcsolódik, erre a tételre nem ezt kell írni.</li>
+</ul></li>
+<li><strong>Teljes gráf</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>n</mi></msub><annotation encoding="application/x-tex">K_n</annotation></semantics></math>): bármely két csúcsa össze van kötve. Éleinek száma <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac{n(n-1)}{2}</annotation></semantics></math>; pl. 5 csúcsnál 10.</li>
+<li><strong>Fa:</strong> összefüggő és <strong>körmentes</strong>.
+<ul>
+<li>Élek száma = csúcsok száma <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">- 1</annotation></semantics></math>.</li>
+<li>Bármely két csúcs között <strong>pontosan egy</strong> út van.</li>
+<li>Bármelyik élét elhagyva szétesik, új élt behúzva kör keletkezik.</li>
+</ul></li>
+<li><strong>Kör</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>n</mi></msub><annotation encoding="application/x-tex">C_n</annotation></semantics></math>): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> csúcs körben összekötve, minden csúcs foka 2.</li>
+<li><strong>Súlyozott gráf:</strong> minden élhez tartozik egy <strong>szám</strong> (távolság, költség, idő). Pl. térkép kilométerekkel; ilyenen keresünk legrövidebb utat.</li>
 </ul>
 
     </article>
@@ -135,6 +169,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=19"></script>
+<script src="../../assets/app.js?v=20"></script>
 </body>
 </html>

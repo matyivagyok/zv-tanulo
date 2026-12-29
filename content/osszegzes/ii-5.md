@@ -1,24 +1,122 @@
 ## Verziókezelés {j="verziókezelés-verziókezelő-rendszerek"}
-- Egy adathalmaz (forráskód) változatainak együttes kezelése, párhuzamos munkához. A verziókezelő rendszerrel minden korábbi változat visszakereshető és összehasonlítható; commit, merge (konfliktus), branch.
+Egy adathalmaz (jellemzően forráskód) **változatainak nyilvántartása**. Azért kell, mert többen, párhuzamosan dolgoznak rajta.
 
-## Szoftvertesztelés {j="szoftvertesztelési-alapfogalmak"}
-- **ISTQB:** a minőség megállapítása, a meghibásodás kockázatának csökkentése; csak a hibák jelenlétét mutatja, a hiányukat nem.
-- **7 alapelv:** jelenlét, nem hiány · kimerítő tesztelés lehetetlen · korai tesztelés megtérül · hibák csoportosulnak · kártevőirtó-paradoxon · környezetfüggő · hibamentesség tévhit.
-- **Verifikáció:** követelményeknek megfelel-e; **validáció:** az ügyfél elvárásainak. **Error → bug → failure.**
-- **Szintek:** egység → komponensintegrációs → rendszer → rendszerintegrációs → elfogadási (alfa, béta).
-- **Típusok:** funkcionális / nem funkcionális · fehér / fekete dobozos · változással kapcsolatos (megerősítő, regressziós).
+A **verziókezelő rendszer** (pl. Git, SVN) segítségével minden korábbi változat visszakereshető, két változat összehasonlítható, és látszik, ki mikor mit módosított.
 
-## Tervezési alapelvek: GoF, SOLID {j="objektum-orientált-tervezési-alapelvek"}
-- **DRY, KISS, YAGNI;** laza csatoltság; **Demeter-törvény** (csak „ismerősökkel” beszélj).
-- **GoF:** interfészre programozz, ne implementációra; objektum-összetétel az öröklődés előtt.
-- **SOLID:** egy felelősség · nyitott bővítésre, zárt módosításra · Liskov-helyettesítés · interfészek szétválasztása · függőség az absztrakciótól.
+- **Repository:** a tároló az összes változattal. **Commit:** egy elmentett változtatás.
+- **Branch:** külön fejlesztési ág, hogy ne zavarjuk egymást. **Merge:** ágak összefésülése.
+- **Konfliktus:** ketten ugyanazt a részt módosították, kézzel kell dönteni.
+- **Központosított** (SVN): egy szerveren van a történet. **Elosztott** (Git): mindenkinél teljes másolat van. [kiegészítés]{.kieg}
+
+## Tesztelési alapfogalmak {j="szoftvertesztelési-alapfogalmak"}
+**Szoftvertesztelés (ISTQB):** a szoftver minőségének megállapítása és a működés közbeni meghibásodás kockázatának csökkentése.
+
+- **Verifikáció:** jól építjük-e? Megfelel-e a **követelményeknek**?
+- **Validáció:** a jót építjük-e? Megfelel-e az **ügyfél elvárásainak**?
+- **Error → bug → failure:** az ember **téved**, ettől **hiba** kerül a kódba, ami futáskor **meghibásodást** okozhat.
+
+**A tesztelés 7 alapelve:**
+
+1. A hibák jelenlétét mutatja meg, a hiányukat nem.
+2. Nem lehet mindent kitesztelni.
+3. A korai tesztelés időt és pénzt spórol.
+4. A hibák csoportosulnak.
+5. Kártevőirtó-paradoxon: ugyanazok a tesztek egy idő után nem találnak új hibát.
+6. A tesztelés környezetfüggő (más kell egy játékhoz, mint egy repülőgéphez).
+7. A hibamentesség tévhit: a hibátlan, de használhatatlan szoftver sem jó.
+
+## Tesztszintek {j="szoftvertesztelési-szintek"}
+A legkisebb egységtől a kész rendszerig:
+
+- **Egységteszt:** egy osztály vagy metódus önállóan; a fejlesztő írja, általában automatikus.
+- **Komponensintegrációs:** a komponensek együttműködése, interfészei; a fejlesztők végzik.
+- **Rendszerteszt:** a teljes rendszer viselkedése; független tesztelők, a specifikáció alapján.
+- **Rendszerintegrációs:** kapcsolat más rendszerekkel, külső szolgáltatásokkal.
+- **Elfogadási:** kész-e a használatra; az ügyfél végzi. **Alfa:** a fejlesztő cégnél, **béta:** a felhasználóknál, saját környezetben.
+
+## Teszttípusok {j="teszttípusok"}
+- **Funkcionális:** **mit** csinál a rendszer, jól működnek-e a funkciók.
+- **Nem funkcionális:** **mennyire jól**: teljesítmény, használhatóság, biztonság.
+- **Fehér dobozos:** ismerjük a belső felépítést, a kódot (pl. minden ág lefutott-e).
+- **Fekete dobozos:** csak a bemenetet és kimenetet nézzük.
+- **Változással kapcsolatos:** **megerősítő** (tényleg kijavult-e a hiba) és **regressziós** (nem romlott-e el más).
+
+## Teszttervezés {j="teszteset-istqb"}
+A **tesztfolyamat** lépései: tervezés (planning) → felügyelet → elemzés → **teszttervezés (design)** → megvalósítás → végrehajtás → lezárás.
+
+- **Tesztfeltétel:** amit tesztelni akarunk (pl. a bejelentkezés).
+- **Teszteset:** **előfeltételek, bemenetek, tevékenységek, elvárt eredmény, utófeltételek**. Lehet **magas szintű** (absztrakt: „hibás jelszó”) vagy **alacsony szintű** (konkrét: „alma123”).
+- A tesztadat előállítása és a végrehajtás automatizálható; az elvárt eredményt meg kell határozni.
+- **Technikák:** [kiegészítés]{.kieg} **ekvivalenciaosztályok** (az egyformán kezelt bemenetekből egyet próbálunk), **határérték-elemzés** (a határokon és mellettük, pl. 17, 18, 19 év).
+
+## OO tervezési alapelvek, GoF {j="objektum-orientált-tervezési-alapelvek"}
+A cél: könnyen módosítható, bővíthető, újrafelhasználható kód.
+
+- **DRY:** ne ismételd magad. **KISS:** tartsd egyszerűen. **YAGNI:** csak azt írd meg, ami most kell.
+- **Laza csatoltság:** a modulok minél kevésbé függjenek egymástól.
+- **Demeter-törvény:** „ne beszélj idegenekkel”: egy metódus csak a saját objektumát, annak adattagjait, a paramétereit és az általa létrehozott objektumokat használja.
+
+**GoF (Gang of Four) két alapelve:**
+
+- **Interfészre programozz, ne implementációra.** Így a megvalósítás cserélhető.
+- **Objektum-összetétel az öröklődés helyett**, ha lehet.
+    - **Öröklődés:** egyszerű, de fordítási időben rögzül, és a leszármazott erősen függ az ős belsejétől.
+    - **Összetétel:** az objektum más objektumokra hivatkozik; futásidőben is cserélhető, nem sérti a bezárást, cserébe több objektum van.
+
+## SOLID {j="solid"}
+- **S, egyszeres felelősség:** egy osztálynak **egy feladata** legyen, egyetlen oka a változásra. (A számla kiszámítása és kinyomtatása két osztály.)
+- **O, nyitva–zárt:** **bővítésre nyitott, módosításra zárt**. Új funkciót új osztállyal adjunk hozzá, ne a régi átírásával.
+- **L, Liskov-helyettesítés:** az ős helyére bármikor betehető a leszármazott, és a program továbbra is **helyesen működik**.
+- **I, interfész-szétválasztás:** több kicsi, célzott interfész jobb, mint egy **vastag**. Senki ne függjön olyan metódustól, amit nem használ.
+- **D, függőségmegfordítás:** a magas szintű modul ne az alacsony szintűtől függjön, hanem **mindkettő absztrakciótól**.
 
 ## Függőség befecskendezés {j="függőség-befecskendezés"}
-- Az IoC speciális esete, lazán csatolt kódért; konstruktorral, setterrel vagy interfésszel. Kiterjeszthető, karbantartható, tesztelhető.
+Az objektum nem maga hozza létre, amire szüksége van, hanem **kívülről kapja meg**. Az Inversion of Control speciális esete.
 
-## Minták {j="architektúrális-minták"}
-- **Architekturális:** a rendszer alapszerkezete, pl. **MVC** (Model, View, Controller).
-- **Tervezési:** létrehozási, szerkezeti, viselkedési (GoF).
+```
+class Rendeles {
+  private Fizetes f;
+  Rendeles(Fizetes f) { this.f = f; }  // nem new BankkartyaFizetes()
+}
+```
 
-## Szabad szoftver, licencek {j="szabad-és-nem-szabad-szoftverek-licenszek-chatgpt"}
-- **Szabad:** futtatás, tanulmányozás és módosítás, terjesztés, közreműködés (GPL, MIT, Apache). **Nem szabad:** zárt forráskód, korlátozott használat (EULA, SaaS).
+- **Fogalmak:** *függőség* (a szolgáltatás), *függő / kliens* (aki használja), *DI-konténer* (könyvtár, amely összerakja, pl. Spring).
+- **Módjai:** konstruktorral, setterrel, interfésszel.
+- **Előnyei:** laza csatolás, könnyű csere és karbantartás, **tesztelhetőség** (tesztben ál-objektumot adunk be).
+
+## Architekturális minták, MVC {j="architektúrális-minták"}
+Az **egész rendszer** alapszerkezetét írják le: milyen részekből áll, melyiknek mi a felelőssége.
+
+**MVC:** a logika és a megjelenítés szétválasztása, hogy a felület a logika módosítása nélkül cserélhető legyen.
+
+- **Model:** adatok és üzleti logika; nem tud a megjelenítésről.
+- **View:** megjeleníti a modellt.
+- **Controller:** fogadja a felhasználó bemenetét, és ez alapján utasítja a modellt.
+
+Más példák: rétegelt architektúra, kliens–szerver, mikroszolgáltatások. [kiegészítés]{.kieg}
+
+## Tervezési minták {j="tervezési-minták-1"}
+Gyakori tervezési problémák bevált megoldásai, osztályok és objektumok szintjén. **Kisebb léptékűek**, mint az architekturális minták. A GoF három csoportja (a példák kiegészítések):
+
+- **Létrehozási:** hogyan keletkeznek az objektumok. *Singleton* (egyetlen példány), *gyártó metódus*, *építő*.
+- **Szerkezeti:** hogyan állnak össze nagyobb egésszé. *Illesztő* (Adapter), *díszítő* (Decorator), *helyettes* (Proxy).
+- **Viselkedési:** hogyan működnek együtt. *Megfigyelő* (Observer: értesít a változásról), *stratégia* (cserélhető algoritmus), *sablonfüggvény*.
+
+## Szabad és nem szabad szoftver, licencek {j="szabad-és-nem-szabad-szoftverek-licenszek-chatgpt"}
+A **szoftverlicenc** jogi feltételrendszer: mire és hogyan használható a program.
+
+**Szabad szoftver:** itt a szabadság számít, nem az ár. Négy szabadság:
+
+- bármilyen célra **futtatható**
+- a forráskódja **tanulmányozható és módosítható**
+- **terjeszthető**
+- a **módosított változat is közzétehető**
+
+**Nem szabad (tulajdonosi) szoftver:** általában zárt forráskód, korlátozott használat, tilos terjeszteni. Pl. Microsoft Office, Photoshop. Feltételeit az **EULA** (végfelhasználói szerződés) rögzíti.
+
+**Szabad és nyílt licencek két fajtája:** [kiegészítés]{.kieg}
+
+- **Copyleft** (GPL): a módosított, továbbadott változatnak is ugyanilyen licencűnek kell lennie.
+- **Megengedő** (MIT, Apache): zárt termékben is felhasználható, a szerző feltüntetésével.
+
+A **nyílt forráskód** (open source) nagyrészt ugyanezeket a szoftvereket jelenti, de a hangsúly a fejlesztési modell gyakorlati előnyein van, nem az etikai elveken.

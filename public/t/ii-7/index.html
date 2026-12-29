@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>II-7 Web alapjai – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=19">
+<link rel="stylesheet" href="../../assets/style.css?v=20">
 </head>
 <body data-page="tetel" data-slug="ii-7" data-diff-tier="hard" data-diff-rank="7" data-diff-of="24" data-ev="D">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul data-toc="jegyzet"><li class="lvl2"><a href="#alapfogalmak">Alapfogalmak</a></li><li class="lvl2"><a href="#web-szabványok">Web szabványok</a></li><li class="lvl3"><a href="#szabványtípusok">Szabványtípusok</a></li><li class="lvl2"><a href="#szabványokért-felelő-szervezetek">Szabványokért felelő szervezetek</a></li><li class="lvl3"><a href="#iana-internet-assigned-numbers-authority">IANA – Internet Assigned Numbers Authority</a></li><li class="lvl3"><a href="#ietf-internet-engineering-task-force">IETF – Internet Engineering Task Force</a></li><li class="lvl3"><a href="#w3c-world-wide-web-consortium">W3C – World Wide Web Consortium</a></li><li class="lvl3"><a href="#whatwg-web-hypertext-application-technology-working-group">WHATWG – Web Hypertext Application Technology Working Group</a></li><li class="lvl2"><a href="#uri-k-felépítéseik">URI-k, felépítéseik</a></li><li class="lvl3"><a href="#uri-két-fajtája">URI két fajtája</a></li><li class="lvl3"><a href="#uri-felépítés-szintaxis">URI felépítés, szintaxis</a></li><li class="lvl2"><a href="#http">HTTP</a></li><li class="lvl3"><a href="#http-metódusok">HTTP Metódusok</a></li><li class="lvl3"><a href="#állapotkódok">Állapotkódok</a></li><li class="lvl3"><a href="#tartalomegyeztetés">Tartalomegyeztetés</a></li><li class="lvl3"><a href="#sütik">Sütik</a></li><li class="lvl2"><a href="#web-jelölőnyelvei">Web jelölőnyelvei</a></li><li class="lvl3"><a href="#xml">XML</a></li><li class="lvl3"><a href="#html-1">HTML</a></li><li class="lvl3"><a href="#dom-document-object-model">DOM – Document Object Model</a></li><li class="lvl3"><a href="#stíluslap-nyelvek-css">Stíluslap nyelvek – CSS</a></li><li class="lvl2"><a href="#json-javascript-object-notation">JSON – JavaScript Object Notation</a></li><li class="lvl3"><a href="#json-vs-xml">JSON vs XML</a></li><li class="lvl3"><a href="#típusok">Típusok</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-alapfogalmak-szabványok">Alapfogalmak, szabványok</a></li><li class="lvl2"><a href="#o-uri">URI</a></li><li class="lvl2"><a href="#o-http">HTTP</a></li><li class="lvl2"><a href="#o-jelölőnyelvek-css-json">Jelölőnyelvek, CSS, JSON</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#alapfogalmak">Alapfogalmak</a></li><li class="lvl2"><a href="#web-szabványok">Web szabványok</a></li><li class="lvl3"><a href="#szabványtípusok">Szabványtípusok</a></li><li class="lvl2"><a href="#szabványokért-felelő-szervezetek">Szabványokért felelő szervezetek</a></li><li class="lvl3"><a href="#iana-internet-assigned-numbers-authority">IANA – Internet Assigned Numbers Authority</a></li><li class="lvl3"><a href="#ietf-internet-engineering-task-force">IETF – Internet Engineering Task Force</a></li><li class="lvl3"><a href="#w3c-world-wide-web-consortium">W3C – World Wide Web Consortium</a></li><li class="lvl3"><a href="#whatwg-web-hypertext-application-technology-working-group">WHATWG – Web Hypertext Application Technology Working Group</a></li><li class="lvl2"><a href="#uri-k-felépítéseik">URI-k, felépítéseik</a></li><li class="lvl3"><a href="#uri-két-fajtája">URI két fajtája</a></li><li class="lvl3"><a href="#uri-felépítés-szintaxis">URI felépítés, szintaxis</a></li><li class="lvl2"><a href="#http">HTTP</a></li><li class="lvl3"><a href="#http-metódusok">HTTP Metódusok</a></li><li class="lvl3"><a href="#állapotkódok">Állapotkódok</a></li><li class="lvl3"><a href="#tartalomegyeztetés">Tartalomegyeztetés</a></li><li class="lvl3"><a href="#sütik">Sütik</a></li><li class="lvl2"><a href="#web-jelölőnyelvei">Web jelölőnyelvei</a></li><li class="lvl3"><a href="#xml">XML</a></li><li class="lvl3"><a href="#html-1">HTML</a></li><li class="lvl3"><a href="#dom-document-object-model">DOM – Document Object Model</a></li><li class="lvl3"><a href="#stíluslap-nyelvek-css">Stíluslap nyelvek – CSS</a></li><li class="lvl2"><a href="#json-javascript-object-notation">JSON – JavaScript Object Notation</a></li><li class="lvl3"><a href="#json-vs-xml">JSON vs XML</a></li><li class="lvl3"><a href="#típusok">Típusok</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-a-web-működésének-alapjai">A web működésének alapjai</a></li><li class="lvl2"><a href="#o-webszabványok-szervezetek">Webszabványok, szervezetek</a></li><li class="lvl2"><a href="#o-uri-k-és-felépítésük">URI-k és felépítésük</a></li><li class="lvl2"><a href="#o-http-kérés-és-válasz">HTTP: kérés és válasz</a></li><li class="lvl2"><a href="#o-http-metódusok">HTTP-metódusok</a></li><li class="lvl2"><a href="#o-állapotkódok">Állapotkódok</a></li><li class="lvl2"><a href="#o-tartalomegyeztetés">Tartalomegyeztetés</a></li><li class="lvl2"><a href="#o-sütik">Sütik</a></li><li class="lvl2"><a href="#o-xml-dokumentumok">XML-dokumentumok</a></li><li class="lvl2"><a href="#o-html-dokumentumok-dom">HTML-dokumentumok, DOM</a></li><li class="lvl2"><a href="#o-stíluslapnyelv-css">Stíluslapnyelv: CSS</a></li><li class="lvl2"><a href="#o-json">JSON</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -448,30 +448,143 @@
 
     </article>
     <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
-<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
-<h2 id="o-alapfogalmak-szabványok">Alapfogalmak, szabványok <a class="j-link" href="#alapfogalmak" data-to-jegyzet>jegyzet →</a></h2>
+<p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-a-web-működésének-alapjai">A web működésének alapjai <a class="j-link" href="#alapfogalmak" data-to-jegyzet>jegyzet →</a></h2>
+<p>A <strong>web</strong> olyan információs tér, amelynek elemeit <strong>URI-k</strong> azonosítják. (Nem ugyanaz, mint az internet: a web az interneten futó egyik szolgáltatás.) Három pillére:</p>
 <ul>
-<li><strong>URI</strong> azonosítja az <strong>erőforrást</strong>; a <strong>web</strong> az URI-kkal azonosított információs tér. Reprezentáció, tartalomegyeztetés, dereferencing; user agent.</li>
-<li>Szabványok: de facto, de jure, önkéntes. Szervezetek: <strong>IANA</strong> (DNS-gyökér, IP-címek), <strong>IETF</strong> (RFC-k, TCP/IP), <strong>W3C</strong> (webszabványok, ajánlási szintek), <strong>WHATWG</strong> (HTML, DOM, URL).</li>
+<li><strong>Azonosítás:</strong> minden <strong>erőforrásnak</strong> (oldal, kép, bármi) van URI-ja.</li>
+<li><strong>Kölcsönhatás:</strong> a kliens és a szerver <strong>protokollal</strong> (HTTP) kommunikál.</li>
+<li><strong>Adatformátumok:</strong> az erőforrás állapotát egy <strong>reprezentáció</strong> írja le (HTML, JSON, kép).</li>
 </ul>
-<h2 id="o-uri">URI <a class="j-link" href="#uri-k-felépítéseik" data-to-jegyzet>jegyzet →</a></h2>
+<p><strong>Mi történik, ha megnyitsz egy oldalt?</strong> A böngésző az URI-ból kiolvassa a szerver nevét, DNS-sel megkeresi az IP-címét, HTTP-kérést küld, a szerver visszaadja a reprezentációt, a böngésző megjeleníti.</p>
 <ul>
-<li><strong>URL:</strong> elérés módjával azonosít; <strong>URN:</strong> helytől független név.</li>
-<li><code>séma ":" hierarchikus rész ["?" lekérdezés] ["#" erőforrásrész]</code>, ahol <code>"//" [userinfo "@"] host [":" port] útvonal</code>.</li>
+<li><strong>User agent:</strong> a felhasználó nevében eljáró szoftver, pl. a böngésző.</li>
+<li><strong>Dereferencing (feloldás):</strong> az URI használata az erőforrás elérésére.</li>
 </ul>
-<h2 id="o-http">HTTP <a class="j-link" href="#http" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-webszabványok-szervezetek">Webszabványok, szervezetek <a class="j-link" href="#web-szabványok" data-to-jegyzet>jegyzet →</a></h2>
+<p>A <strong>szabvány</strong> közös követelményrendszer, hogy minden mindennel együttműködjön.</p>
 <ul>
-<li>Állapot nélküli kliens–szerver kérés/válasz protokoll; üzenet: vezérlő adatok, fejléc, tartalom.</li>
-<li><strong>GET</strong> (lekérés), <strong>HEAD</strong> (csak metaadat), <strong>POST</strong> (feldolgozás, űrlap), <strong>PUT</strong> (állapot cseréje), DELETE, OPTIONS.</li>
-<li><strong>Állapotkódok:</strong> 1xx információ, 2xx siker, 3xx átirányítás, 4xx kliens-, 5xx szerverhiba.</li>
-<li><strong>Tartalomegyeztetés:</strong> proaktív (szerver, Accept-* fejlécek) / reaktív (a user agent választ).</li>
-<li><strong>Sütik:</strong> <code>Set-Cookie</code> → <code>Cookie</code>; munkamenet, testreszabás, követés.</li>
+<li><strong>De facto:</strong> a gyakorlatban terjedt el (QWERTY).</li>
+<li><strong>De jure:</strong> hivatalosan előírt (SI-mértékegységek).</li>
+<li><strong>Önkéntes közmegegyezés:</strong> szakmai szervezetek alkotják (webszabványok).</li>
 </ul>
-<h2 id="o-jelölőnyelvek-css-json">Jelölőnyelvek, CSS, JSON <a class="j-link" href="#web-jelölőnyelvei" data-to-jegyzet>jegyzet →</a></h2>
+<p><strong>Szervezetek:</strong></p>
 <ul>
-<li><strong>XML:</strong> adatleírás, saját címkék, jól formált (egy gyökér, helyes egymásba ágyazás). <strong>HTML:</strong> előre definiált címkék, megjelenítés (HTML5). <strong>DOM:</strong> a dokumentum fája és API-ja.</li>
-<li><strong>CSS:</strong> tartalom és megjelenés szétválasztása; dobozmodell, szelektorok (típus, osztály, ID, attribútum, pszeudo; kombinátorok szóköz, <code>&gt;</code>, <code>+</code>, <code>~</code>), specifikusság.</li>
-<li><strong>JSON:</strong> könnyű, adatorientált csereformátum; string, szám, logikai, null, tömb, objektum.</li>
+<li><strong>IANA:</strong> kiosztja az <strong>IP-címeket</strong>, kezeli a DNS gyökérzónát és a protokollazonosítókat (portszámok).</li>
+<li><strong>IETF:</strong> az internet protokolljai (<strong>TCP/IP, HTTP</strong>), dokumentumaik az <strong>RFC-k</strong>. Nincs hivatalos tagság.</li>
+<li><strong>W3C:</strong> webszabványok (<strong>CSS, XML</strong>). Szintek: munkaterv → javaslattervezet → javaslat → <strong>ajánlás</strong>.</li>
+<li><strong>WHATWG:</strong> a <strong>HTML</strong>, a DOM és az URL élő szabványa.</li>
+</ul>
+<h2 id="o-uri-k-és-felépítésük">URI-k és felépítésük <a class="j-link" href="#uri-k-felépítéseik" data-to-jegyzet>jegyzet →</a></h2>
+<p><strong>URI:</strong> erőforrást azonosító karaktersorozat. Két fajtája:</p>
+<ul>
+<li><strong>URL (Locator):</strong> megmondja, <strong>hol és hogyan</strong> érhető el. Pl. <code>https://zv.karancsi.eu/</code></li>
+<li><strong>URN (Name):</strong> helytől független, tartós <strong>név</strong>. Pl. <code>urn:isbn:0451450523</code></li>
+</ul>
+<p><strong>Szintaxis:</strong> <code>séma:hierarchikus-rész[?lekérdezés][#erőforrásrész]</code>, ahol az autoritás <code>[felhasználó@]host[:port]</code>.</p>
+<p>Példa: <code>https://pelda.hu:443/bolt/cipo?meret=42#leiras</code></p>
+<ul>
+<li><strong>séma:</strong> <code>https</code> (mások: <code>http</code>, <code>file</code>, <code>mailto</code>)</li>
+<li><strong>host és port:</strong> <code>pelda.hu</code>, <code>443</code></li>
+<li><strong>útvonal:</strong> <code>/bolt/cipo</code></li>
+<li><strong>lekérdezés:</strong> <code>meret=42</code></li>
+<li><strong>erőforrásrész (fragment):</strong> <code>leiras</code>, az oldalon belüli hely; a böngésző nem küldi el a szervernek</li>
+</ul>
+<h2 id="o-http-kérés-és-válasz">HTTP: kérés és válasz <a class="j-link" href="#http" data-to-jegyzet>jegyzet →</a></h2>
+<p>Alkalmazásszintű, <strong>kliens–szerver, kérés–válasz</strong> protokoll. <strong>Állapot nélküli:</strong> minden kérés önálló, a szerver nem emlékszik az előzőre (ezért kellenek a sütik).</p>
+<p><strong>Üzenet részei:</strong> kezdősor (vezérlő adatok), fejlécmezők (metaadatok), üres sor, opcionális törzs (tartalom).</p>
+<p>Kérés: <strong>metódus, cél, verzió</strong>, majd fejlécek:</p>
+<pre><code>GET /tetelek HTTP/1.1
+Host: pelda.hu
+Accept: text/html</code></pre>
+<p>Válasz: <strong>verzió, állapotkód</strong>, majd fejlécek és a tartalom:</p>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/html
+
+&lt;html&gt;...&lt;/html&gt;</code></pre>
+<h2 id="o-http-metódusok">HTTP-metódusok <a class="j-link" href="#http-metódusok" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>GET:</strong> lekér egy reprezentációt; nem változtat semmit.</li>
+<li><strong>HEAD:</strong> mint a GET, de csak a fejlécek jönnek vissza.</li>
+<li><strong>POST:</strong> adatot küld <strong>feldolgozásra</strong> (űrlap, új elem létrehozása).</li>
+<li><strong>PUT:</strong> az erőforrás állapotát a küldöttel <strong>lecseréli</strong> (vagy létrehozza).</li>
+<li><strong>DELETE:</strong> töröl. <strong>OPTIONS:</strong> mit támogat a szerver. <strong>CONNECT:</strong> alagút (proxy). <strong>TRACE:</strong> hibakeresés.</li>
+</ul>
+<p><strong>Biztonságos</strong>, ami nem módosít (GET, HEAD, OPTIONS, TRACE). <strong>Idempotens</strong>, ami többször küldve is ugyanazt eredményezi (ezek + PUT, DELETE). A POST egyik sem: kétszer elküldve két rendelés lehet belőle. <span class="kieg">kiegészítés</span></p>
+<h2 id="o-állapotkódok">Állapotkódok <a class="j-link" href="#állapotkódok" data-to-jegyzet>jegyzet →</a></h2>
+<p>Háromjegyű szám, az első jegy adja a csoportot:</p>
+<ul>
+<li><strong>1xx:</strong> tájékoztató, folyamatban</li>
+<li><strong>2xx:</strong> siker (<strong>200</strong> OK, <strong>201</strong> létrejött)</li>
+<li><strong>3xx:</strong> átirányítás (<strong>301</strong> végleg elköltözött, <strong>304</strong> nem változott)</li>
+<li><strong>4xx:</strong> a <strong>kliens</strong> hibázott (<strong>400</strong> rossz kérés, <strong>403</strong> tilos, <strong>404</strong> nem található)</li>
+<li><strong>5xx:</strong> a <strong>szerver</strong> hibázott (<strong>500</strong> belső hiba, <strong>503</strong> nem elérhető)</li>
+</ul>
+<h2 id="o-tartalomegyeztetés">Tartalomegyeztetés <a class="j-link" href="#tartalomegyeztetés" data-to-jegyzet>jegyzet →</a></h2>
+<p>Egy erőforrásnak <strong>több reprezentációja</strong> is lehet (magyar / angol, HTML / JSON). A tartalomegyeztetés kiválasztja a megfelelőt.</p>
+<ul>
+<li><strong>Proaktív (szervervezérelt):</strong> a kliens elküldi, mit szeret, és a <strong>szerver választ</strong>. Fejlécek: <code>Accept</code> (típus), <code>Accept-Language</code> (nyelv), <code>Accept-Encoding</code> (tömörítés), <code>Accept-Charset</code>. Egy kéréssel megvan, de a szerver csak tippel, és minden kérés hosszabb.</li>
+<li><strong>Reaktív (ágensvezérelt):</strong> a szerver <strong>listát ad</strong>, a kliens választ. Pontosabb, de plusz egy kérés.</li>
+</ul>
+<h2 id="o-sütik">Sütik <a class="j-link" href="#sütik" data-to-jegyzet>jegyzet →</a></h2>
+<p>Kis <strong>név–érték pár</strong>, amellyel az állapot nélküli HTTP mégis „emlékezni” tud.</p>
+<ol type="1">
+<li>A szerver a válaszban küldi: <code>Set-Cookie: id=abc123</code></li>
+<li>A böngésző eltárolja, és minden további kérésnél visszaküldi: <code>Cookie: id=abc123</code></li>
+</ol>
+<ul>
+<li><strong>Mire jó?</strong> Munkamenet (bejelentkezve maradás, kosár), testreszabás (nyelv), követés (reklám).</li>
+<li><strong>Attribútumok:</strong> <code>Expires</code> / <code>Max-Age</code> (lejárat), <code>Domain</code> és <code>Path</code> (hova küldje), <code>Secure</code> (csak HTTPS-en), <code>HttpOnly</code> (JavaScriptből nem olvasható).</li>
+</ul>
+<h2 id="o-xml-dokumentumok">XML-dokumentumok <a class="j-link" href="#xml" data-to-jegyzet>jegyzet →</a></h2>
+<p><strong>Jelölőnyelv:</strong> a szöveget címkékkel (tagekkel) látja el, hogy géppel feldolgozható legyen. Az <strong>XML</strong> általános célú, <strong>adatok leírására és cseréjére</strong> való; a címkéket mi találjuk ki.</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;konyv isbn=&quot;123&quot;&gt;
+  &lt;cim&gt;Egri csillagok&lt;/cim&gt;
+&lt;/konyv&gt;</code></pre>
+<ul>
+<li><strong>Jólformált:</strong> egyetlen <strong>gyökérelem</strong>, minden nyitó címkének van zárója, az elemek szabályosan <strong>egymásba ágyazódnak</strong>.</li>
+<li><strong>Érvényes:</strong> jólformált, és megfelel egy előírt szerkezetnek is, amit pl. <strong>DTD</strong> ír le.</li>
+</ul>
+<h2 id="o-html-dokumentumok-dom">HTML-dokumentumok, DOM <a class="j-link" href="#html" data-to-jegyzet>jegyzet →</a></h2>
+<p>A <strong>HTML</strong> a weboldalak nyelve: <strong>előre definiált</strong> címkékkel írja le az oldal szerkezetét és tartalmát. Jelenlegi változata a HTML5.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;hu&quot;&gt;
+  &lt;head&gt;&lt;title&gt;Cím&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Szia!&lt;/h1&gt;
+    &lt;p&gt;Szöveg&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul>
+<li><strong>head:</strong> metaadatok (cím, karakterkódolás, CSS). <strong>body:</strong> a látható tartalom.</li>
+<li>Minden elemnek <strong>jelentése</strong> van (<code>h1</code> főcím, <code>p</code> bekezdés, <code>a</code> hivatkozás), eszerint kell használni.</li>
+<li><strong>XML vagy HTML:</strong> az XML adatot ír le saját címkékkel, a HTML megjelenítendő dokumentumot kötött címkékkel. Az <strong>XHTML</strong> a HTML szigorú, XML-szabályokat követő változata.</li>
+<li><strong>DOM:</strong> a dokumentum <strong>fája a memóriában</strong> és a hozzá tartozó API; ezen át módosítja a JavaScript az oldalt.</li>
+</ul>
+<h2 id="o-stíluslapnyelv-css">Stíluslapnyelv: CSS <a class="j-link" href="#stíluslap-nyelvek-css" data-to-jegyzet>jegyzet →</a></h2>
+<p>A dokumentum <strong>megjelenését</strong> írja le. Célja a <strong>tartalom és a megjelenés szétválasztása</strong>: egy stíluslap sok oldalhoz jó.</p>
+<p>Egy szabály: <strong>szelektor { tulajdonság: érték; }</strong>, pl. <code>p { color: red; }</code></p>
+<p><strong>Szelektorok:</strong></p>
+<ul>
+<li><code>p</code> típus, <code>.menu</code> osztály, <code>#fejlec</code> azonosító, <code>*</code> minden, <code>[href]</code> attribútum, <code>:hover</code> pszeudoosztály, <code>::first-letter</code> pszeudoelem</li>
+<li><strong>Kombinátorok:</strong> <code>nav a</code> leszármazott, <code>nav &gt; a</code> közvetlen gyerek, <code>h1 + p</code> közvetlenül utána álló testvér, <code>h1 ~ p</code> bármely későbbi testvér</li>
+</ul>
+<p><strong>Specifikusság:</strong> ha több szabály ütközik, a pontosabb nyer: <strong>azonosító &gt; osztály, attribútum, pszeudoosztály &gt; típus</strong>. Egyenlőségnél a később megadott.</p>
+<p><strong>Dobozmodell:</strong> minden elem egy doboz, belülről kifelé: <strong>tartalom, padding</strong> (belső margó), <strong>border</strong> (szegély), <strong>margin</strong> (külső margó).</p>
+<h2 id="o-json">JSON <a class="j-link" href="#json-javascript-object-notation" data-to-jegyzet>jegyzet →</a></h2>
+<p>Könnyű, <strong>szöveges, nyelvfüggetlen adatcsere-formátum</strong>. Embernek is olvasható, géppel könnyen feldolgozható; a webes API-k fő formátuma.</p>
+<pre><code>{
+  &quot;nev&quot;: &quot;Anna&quot;,
+  &quot;kor&quot;: 22,
+  &quot;aktiv&quot;: true,
+  &quot;targyak&quot;: [&quot;analízis&quot;, &quot;web&quot;],
+  &quot;cim&quot;: null
+}</code></pre>
+<ul>
+<li><strong>Primitív típusok:</strong> string, szám, logikai (<code>true</code> / <code>false</code>), <code>null</code>.</li>
+<li><strong>Strukturált típusok:</strong> <strong>objektum</strong> <code>{ }</code> (név–érték párok) és <strong>tömb</strong> <code>[ ]</code> (rendezett lista).</li>
+<li><strong>JSON vagy XML:</strong> a JSON <strong>adatorientált</strong>, tömörebb, egyszerűbb. Az XML <strong>dokumentumorientált</strong>, bőbeszédűbb, de van benne attribútum, névtér. Mindkettő önleíró, nyílt, platformfüggetlen.</li>
 </ul>
 
     </article>
@@ -483,6 +596,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=19"></script>
+<script src="../../assets/app.js?v=20"></script>
 </body>
 </html>

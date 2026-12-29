@@ -32,8 +32,8 @@ git checkout -b <új-ág>         # minden munka saját ágon és PR-ban
 | Hely | Mi |
 |---|---|
 | `content/tetelek/*.docx`, `*.md` | A forrás: tételenkénti Word fájlok, szó szerint kivágva a nagy jegyzetből. Az I-6.1 Markdown (LaTeX, SVG-ábrák). Mellette a `00_Tételjegyzék.md` (címek, tételpontok). |
-| `content/osszegzes/<slug>.md` | Tételösszegzések (mind a 24), a jegyzetből írt rövid váz. A címsorokban lévő `{j=<horgony>}` a jegyzet megfelelő helyére mutat, és a build ellenőrzi, hogy ez a hely létezik. |
-| `scripts/build_content.py` | pandoc → `public/`: tételoldalak, `assets/tetelek.json`, nehézségi pontszám, évfolyam-tierlist (`ev`), `POINT_FIXES` (tételpont-javítások, a Word változatlan). Ha a CSS vagy a JS változik, az **`ASSET_VER`** értékét növelni kell (most **19**). |
+| `content/osszegzes/<slug>.md` | Tételösszegzések (mind a 24), a jegyzetből írt, magyarázó összegzés, tételpontonként. Ami nincs a jegyzetben, de a tételpont kéri, az `[kiegészítés]{.kieg}` jelet kap. A címsorokban lévő `{j=<horgony>}` a jegyzet megfelelő helyére mutat, és a build ellenőrzi, hogy ez a hely létezik. |
+| `scripts/build_content.py` | pandoc → `public/`: tételoldalak, `assets/tetelek.json`, nehézségi pontszám, évfolyam-tierlist (`ev`), `POINT_FIXES` (tételpont-javítások, a Word változatlan). Ha a CSS vagy a JS változik, az **`ASSET_VER`** értékét növelni kell (most **20**). |
 | `public/` | Generált statikus oldal, commitolva. A Cloudflare-en nincs build. |
 | `public/assets/app.js` | Minden kliensoldali logika: főoldal + napi terv, tételoldal + fülek, `/huzas`. |
 | `public/assets/style.css` | Papírszerű stílus. A tokenek a `:root`-ban vannak, sötét mód is van. |

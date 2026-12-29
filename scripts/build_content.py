@@ -28,7 +28,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "19"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "20"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -182,8 +182,9 @@ OSSZ = SRC.parent / "osszegzes"
 
 
 def convert_summary(slug: str, jegyzet: str) -> str | None:
-    """Tételösszegzés: content/osszegzes/<slug>.md (a jegyzetből írt rövid váz). A címsorok `{j=<jegyzet-horgony>}`
+    """Tételösszegzés: content/osszegzes/<slug>.md (a jegyzetből írt magyarázó összegzés). A címsorok `{j=<jegyzet-horgony>}`
     attribútuma a jegyzet megfelelő helyére mutat: ellenőrizzük, hogy létezik, és „jegyzet →” linket teszünk mellé.
+     A `[kiegészítés]{.kieg}` jel azt mutatja, ami nincs a jegyzetben.
     Az összegzés címsorai „o-” előtagot kapnak, hogy ne ütközzenek a jegyzet azonosítóival."""
     src = OSSZ / f"{slug}.md"
     if not src.exists():
@@ -202,6 +203,8 @@ def convert_summary(slug: str, jegyzet: str) -> str | None:
             assert f'id="{anchor}"' in jegyzet, f"összegzés {slug}: nincs ilyen jegyzet-horgony: {anchor}"
             link = f' <a class="j-link" href="#{anchor}" data-to-jegyzet>jegyzet →</a>'
         return f'<h{lvl} id="o-{hid}">{inner}{link}</h{lvl}>'
+    out = re.sub(r"<colgroup>.*?</colgroup>", "", out, flags=re.S)  # az oszlopszélességet a tartalom adja
+    out = out.replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
     return re.sub(r'<h([2-4])(\s[^>]*)>(.*?)</h\1>', head, out, flags=re.S)
 
 
@@ -279,7 +282,7 @@ def main() -> int:
                     '<button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button>'
                     '<button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>')
             summary_block = (f'<article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>\n'
-                             f'<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>\n'
+                             f'<p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>\n'
                              f'{summary}\n    </article>')
         else:
             toc_block, tabs, summary_block = f"<ul>{toc_html}</ul>", "", ""
