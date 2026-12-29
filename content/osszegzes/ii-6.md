@@ -1,14 +1,16 @@
-## Mi a módszertan? {j="vízesés-modell"}
+## Hagyományos szoftverfejlesztési módszertanok: Vízesés modell, V-modell, Spirális fejlesztési modell, prototípus alapú fejlesztés
+
+### Mi a módszertan? {j="vízesés-modell"}
 A **szoftverfejlesztési módszertan** leírja, milyen lépésekben, milyen szerepekkel és szabályokkal készüljön el a szoftver. Az alaplépések mindenhol hasonlóak: **követelmények, tervezés, megvalósítás, tesztelés, üzemeltetés**. Az a különbség, milyen sorrendben és hányszor megyünk végig rajtuk.
 
-## Vízesés modell {j="vízesés-modell"}
+### Vízesés modell {j="vízesés-modell"}
 A legrégebbi, **lineáris** modell: a következő fázis akkor kezdődik, ha az előző lezárult.
 
 - **Előny:** egyszerű, jól tervezhető, jól dokumentált.
 - **Hátrány:** mindent előre kell tudni, nehezen reagál a változásra, az ügyfél csak a végén látja az eredményt, és a hibák későn derülnek ki.
 - **Mikor jó?** Ha a követelmények biztosak és nem változnak.
 
-## V-modell {j="v-modell"}
+### V-modell {j="v-modell"}
 A vízesés továbbfejlesztése: **minden fejlesztési lépéshez tartozik egy tesztelési szint**. A V bal szára a tervezés, a jobb a tesztelés, alul a kódolás.
 
 - Követelmények ↔ elfogadási teszt
@@ -18,7 +20,7 @@ A vízesés továbbfejlesztése: **minden fejlesztési lépéshez tartozik egy t
 
 A teszteket már a tervezéskor elő lehet készíteni, így hamarabb derül ki a hiba. A változásra ez is lassan reagál.
 
-## Spirális modell {j="spirális-fejlesztési-modell"}
+### Spirális modell {j="spirális-fejlesztési-modell"}
 Az első **iteratív** modell, középpontjában a **kockázatelemzés** áll. Körökben haladunk, minden körben négy lépés:
 
 1. célok meghatározása
@@ -28,14 +30,16 @@ Az első **iteratív** modell, középpontjában a **kockázatelemzés** áll. K
 
 Nagy, bonyolult, kockázatos rendszerekhez ajánlott. Hátránya, hogy drága, és szakértő kell a kockázatelemzéshez.
 
-## Prototípus alapú fejlesztés {j="spirális-fejlesztési-modell-1"}
+### Prototípus alapú fejlesztés {j="spirális-fejlesztési-modell-1"}
 A végleges termék előtt **egy vagy több prototípust** mutatunk az ügyfélnek, mert akkor tud igazán visszajelzést adni, **ha ki is próbálja**. (A jegyzetben ez a rész tévesen „Spirális” címmel szerepel.)
 
 - **Eldobható prototípus:** csak a követelmények tisztázására való. **Evolúciós:** ebből fejlődik ki a termék. [kiegészítés]{.kieg}
 - **Előny:** hamar kiderülnek a félreértések.
 - **Hátrány:** az ügyfél késznek hiheti a prototípust, és könnyen elhúzódik a módosítgatás.
 
-## Iteratív és inkrementális fejlesztés {j="inkrementális-iteratív-modell"}
+## Iteratív és inkrementális módszertanok, gyors alkalmazásfejlesztés
+
+### Iteratív és inkrementális fejlesztés {j="inkrementális-iteratív-modell"}
 A munkát kis részekre bontjuk, és **rendszeres visszajelzés** alapján haladunk. A két szó nem ugyanaz:
 
 - **Inkrementális:** **darabonként** készül el, minden lépésben új funkció kerül hozzá.
@@ -44,14 +48,16 @@ A munkát kis részekre bontjuk, és **rendszeres visszajelzés** alapján halad
 
 A gyakorlatban együtt használják őket. **Előny:** hamar van működő változat, könnyű változtatni. **Hátrány:** a teljes költség és határidő nehezebben látszik előre. A vízeséssel keverhető (hibrid).
 
-## Gyors alkalmazásfejlesztés (RAD) {j="gyors-alkalmazásfejlesztés-rapid-app-development-rad"}
+### Gyors alkalmazásfejlesztés (RAD) {j="gyors-alkalmazásfejlesztés-rapid-app-development-rad"}
 Hosszú tervezés helyett **gyors prototípusok**, amelyeket a felhasználóval addig alakítunk, amíg jók nem lesznek. A jó prototípusból **lesz a végtermék**.
 
 - **Lépések:** követelmények → felhasználói tervezés prototípusokkal (ismétlődik) → megvalósítás → átadás.
 - **Előny:** gyors, korai visszajelzés, kevés integrációs gond, újrafelhasználható elemek.
 - **Hátrány:** jó modellezők kellenek hozzá, ami drága, és csak **modulokra bontható** rendszernél működik.
 
-## Az agilis fejlesztés alapjai {j="agilis-szoftverfejlesztés-alapjai"}
+## Agilis szoftverfejlesztési módszertanok: agilis szoftverfejlesztés alapjai, az agilis kiáltvány, széles körben elterjedt agilis módszertan bemutatása: SCRUM
+
+### Az agilis fejlesztés alapjai {j="agilis-szoftverfejlesztés-alapjai"}
 Az agilis **szemlélet**, nem egyetlen módszer: iteratív és inkrementális, a középpontban az **ügyfél és a változás**.
 
 - Rövid ciklusok, mindegyik végén **működő szoftver**.
@@ -59,7 +65,7 @@ Az agilis **szemlélet**, nem egyetlen módszer: iteratív és inkrementális, a
 - Kevés felesleges adminisztráció, önszerveződő csapat.
 - Ilyen módszertan a **Scrum**, a Kanban és az XP (extrém programozás).
 
-## Az agilis kiáltvány {j="agile-manifesto"}
+### Az agilis kiáltvány {j="agile-manifesto"}
 2001-ben fogalmazták meg. A **bal oldalt fontosabbnak tartja**, de a jobb oldal is értékes:
 
 - **egyének és interakciók**, szemben a folyamatokkal és eszközökkel
@@ -69,7 +75,7 @@ Az agilis **szemlélet**, nem egyetlen módszer: iteratív és inkrementális, a
 
 **A 12 alapelv lényege:** korai és folyamatos szállítás; a változás késő is jöhet; néhány hetente működő szoftver; üzleti emberek és fejlesztők napi együttműködése; motivált egyének, bizalom; személyes beszélgetés; a haladás mércéje a működő szoftver; fenntartható tempó; műszaki kiválóság; egyszerűség; önszerveződő csapat; rendszeres visszatekintés és javítás.
 
-## SCRUM {j="scrum"}
+### SCRUM {j="scrum"}
 A legelterjedtebb agilis keretrendszer. A munka rövid, fix hosszú (1–4 hetes) **sprintekben** folyik, és minden sprint végén van egy használható termékváltozat (**inkrementum**).
 
 **Szerepek:**

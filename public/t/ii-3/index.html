@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul data-toc="jegyzet"><li class="lvl2"><a href="#programozási-paradigma">Programozási paradigma</a></li><li class="lvl2"><a href="#objektum-orientált-programozás">Objektum orientált programozás</a></li><li class="lvl2"><a href="#osztály">Osztály</a></li><li class="lvl2"><a href="#objektum-példány">Objektum / példány</a></li><li class="lvl2"><a href="#példányosítás">Példányosítás</a></li><li class="lvl2"><a href="#öröklődés-osztályhierarchia">Öröklődés, osztályhierarchia</a></li><li class="lvl3"><a href="#öröklődés">Öröklődés</a></li><li class="lvl3"><a href="#osztályhierarchia">Osztályhierarchia</a></li><li class="lvl2"><a href="#polimorfizmus-többalakúság">Polimorfizmus – többalakúság</a></li><li class="lvl2"><a href="#metódus-túlterhelés">Metódus túlterhelés</a></li><li class="lvl2"><a href="#egységbezárás">Egységbezárás</a></li><li class="lvl2"><a href="#absztrakt-osztály">Absztrakt Osztály</a></li><li class="lvl2"><a href="#interfész">Interfész</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-az-oop-alapfogalmai">Az OOP alapfogalmai</a></li><li class="lvl2"><a href="#o-osztály-objektum-példányosítás">Osztály, objektum, példányosítás</a></li><li class="lvl2"><a href="#o-öröklődés-osztályhierarchia">Öröklődés, osztályhierarchia</a></li><li class="lvl2"><a href="#o-polimorfizmus">Polimorfizmus</a></li><li class="lvl2"><a href="#o-metódustúlterhelés">Metódustúlterhelés</a></li><li class="lvl2"><a href="#o-a-bezárási-eszközrendszer">A bezárási eszközrendszer</a></li><li class="lvl2"><a href="#o-absztrakt-osztály-és-interfész">Absztrakt osztály és interfész</a></li><li class="lvl2"><a href="#o-típustagok">Típustagok</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#programozási-paradigma">Programozási paradigma</a></li><li class="lvl2"><a href="#objektum-orientált-programozás">Objektum orientált programozás</a></li><li class="lvl2"><a href="#osztály">Osztály</a></li><li class="lvl2"><a href="#objektum-példány">Objektum / példány</a></li><li class="lvl2"><a href="#példányosítás">Példányosítás</a></li><li class="lvl2"><a href="#öröklődés-osztályhierarchia">Öröklődés, osztályhierarchia</a></li><li class="lvl3"><a href="#öröklődés">Öröklődés</a></li><li class="lvl3"><a href="#osztályhierarchia">Osztályhierarchia</a></li><li class="lvl2"><a href="#polimorfizmus-többalakúság">Polimorfizmus – többalakúság</a></li><li class="lvl2"><a href="#metódus-túlterhelés">Metódus túlterhelés</a></li><li class="lvl2"><a href="#egységbezárás">Egységbezárás</a></li><li class="lvl2"><a href="#absztrakt-osztály">Absztrakt Osztály</a></li><li class="lvl2"><a href="#interfész">Interfész</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-az-objektumorientált-paradigma-alapfogalmai">Az objektumorientált paradigma alapfogalmai</a></li><li class="lvl2"><a href="#o-osztály-objektum-példányosítás">Osztály, objektum, példányosítás</a></li><li class="lvl2"><a href="#o-öröklődés-osztályhierarchia">Öröklődés, osztályhierarchia</a></li><li class="lvl2"><a href="#o-polimorfizmus-metódustúlterhelés">Polimorfizmus, metódustúlterhelés</a></li><li class="lvl3"><a href="#o-polimorfizmus">Polimorfizmus</a></li><li class="lvl3"><a href="#o-metódustúlterhelés">Metódustúlterhelés</a></li><li class="lvl2"><a href="#o-a-bezárási-eszközrendszer">A bezárási eszközrendszer</a></li><li class="lvl2"><a href="#o-absztrakt-osztályok-és-interfészek">Absztrakt osztályok és interfészek</a></li><li class="lvl2"><a href="#o-típustagok">Típustagok</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -90,7 +90,7 @@
     </article>
     <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
 <p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
-<h2 id="o-az-oop-alapfogalmai">Az OOP alapfogalmai <a class="j-link" href="#programozási-paradigma" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-az-objektumorientált-paradigma-alapfogalmai">Az objektumorientált paradigma alapfogalmai <a class="j-link" href="#programozási-paradigma" data-to-jegyzet>jegyzet →</a></h2>
 <p><strong>Programozási paradigma:</strong> a programok felépítésének szemlélete és eszközkészlete. Az <strong>objektumorientált</strong> szemléletben a program <strong>egymással kommunikáló objektumokból</strong> áll, ahogy a valóságban is dolgok hatnak egymásra.</p>
 <p>Négy alappillére:</p>
 <ul>
@@ -121,14 +121,15 @@ Kutya k = new Kutya(&quot;Bodri&quot;);</code></pre>
 <li>Előnye az újrafelhasználás. <strong>Lezárt</strong> (<code>final</code>) osztályból nem lehet származtatni, lezárt metódust nem lehet felülírni.</li>
 <li><strong>Egyszeres</strong> öröklődés: egy közvetlen ős (Java). <strong>Többszörös:</strong> több is lehet (C++).</li>
 </ul>
-<h2 id="o-polimorfizmus">Polimorfizmus <a class="j-link" href="#polimorfizmus-többalakúság" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-polimorfizmus-metódustúlterhelés">Polimorfizmus, metódustúlterhelés</h2>
+<h3 id="o-polimorfizmus">Polimorfizmus <a class="j-link" href="#polimorfizmus-többalakúság" data-to-jegyzet>jegyzet →</a></h3>
 <p>„<strong>Többalakúság</strong>”: egy objektum több típusként is kezelhető. Egy <code>Kutya</code> objektum használható <code>Allat</code>-ként is: <code>Allat a = new Kutya("Bodri");</code></p>
 <ul>
 <li><strong>Metódusfelüldefiniálás (overriding):</strong> a leszármazott <strong>ugyanolyan szignatúrájú</strong> metódust ír, mint az ősé. Az <code>a.hang()</code> hívásnál az objektum <strong>valódi típusa</strong> számít, tehát ugat.</li>
 <li>Ez <strong>futásidőben</strong> dől el: <strong>dinamikus (késői) kötés</strong>. <span class="kieg">kiegészítés</span></li>
 <li>Haszna: az <code>Allat</code>-okkal dolgozó kód változtatás nélkül működik egy új <code>Macska</code> osztállyal is.</li>
 </ul>
-<h2 id="o-metódustúlterhelés">Metódustúlterhelés <a class="j-link" href="#metódus-túlterhelés" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-metódustúlterhelés">Metódustúlterhelés <a class="j-link" href="#metódus-túlterhelés" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Overloading:</strong> egy osztályban több metódusnak <strong>azonos a neve, de eltérő a szignatúrája</strong> (paramétereinek száma vagy típusa). Pl. <code>osszead(int, int)</code> és <code>osszead(double, double)</code>.</p>
 <ul>
 <li>A megadott paraméterek alapján választódik ki a megfelelő.</li>
@@ -144,7 +145,7 @@ Kutya k = new Kutya(&quot;Bodri&quot;);</code></pre>
 <li><strong>public:</strong> bárhonnan</li>
 </ul>
 <p><strong>Getter / setter:</strong> metódusok az adat olvasására és ellenőrzött módosítására. A <code>setKor(int k)</code> például visszautasíthatja a negatív kort. Előny az is, hogy a belső megvalósítás a használók zavarása nélkül cserélhető.</p>
-<h2 id="o-absztrakt-osztály-és-interfész">Absztrakt osztály és interfész <a class="j-link" href="#absztrakt-osztály" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-absztrakt-osztályok-és-interfészek">Absztrakt osztályok és interfészek <a class="j-link" href="#absztrakt-osztály" data-to-jegyzet>jegyzet →</a></h2>
 <p><strong>Absztrakt osztály:</strong> van benne absztrakt metódus, amelyet csak <strong>deklaráltunk, de nem írtunk meg</strong>.</p>
 <ul>
 <li><strong>Nem példányosítható</strong>, arra való, hogy származtassanak belőle.</li>

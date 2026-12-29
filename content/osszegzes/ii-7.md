@@ -1,4 +1,6 @@
-## A web működésének alapjai {j="alapfogalmak"}
+## Web működésének alapjai. Web szabványok, szabványügyi szervezetek
+
+### A web működésének alapjai {j="alapfogalmak"}
 A **web** olyan információs tér, amelynek elemeit **URI-k** azonosítják. (Nem ugyanaz, mint az internet: a web az interneten futó egyik szolgáltatás.) Három pillére:
 
 - **Azonosítás:** minden **erőforrásnak** (oldal, kép, bármi) van URI-ja.
@@ -10,7 +12,7 @@ A **web** olyan információs tér, amelynek elemeit **URI-k** azonosítják. (N
 - **User agent:** a felhasználó nevében eljáró szoftver, pl. a böngésző.
 - **Dereferencing (feloldás):** az URI használata az erőforrás elérésére.
 
-## Webszabványok, szervezetek {j="web-szabványok"}
+### Webszabványok, szervezetek {j="web-szabványok"}
 A **szabvány** közös követelményrendszer, hogy minden mindennel együttműködjön.
 
 - **De facto:** a gyakorlatban terjedt el (QWERTY).
@@ -24,7 +26,7 @@ A **szabvány** közös követelményrendszer, hogy minden mindennel együttműk
 - **W3C:** webszabványok (**CSS, XML**). Szintek: munkaterv → javaslattervezet → javaslat → **ajánlás**.
 - **WHATWG:** a **HTML**, a DOM és az URL élő szabványa.
 
-## URI-k és felépítésük {j="uri-k-felépítéseik"}
+## URI-k, felépítésük {j="uri-k-felépítéseik"}
 **URI:** erőforrást azonosító karaktersorozat. Két fajtája:
 
 - **URL (Locator):** megmondja, **hol és hogyan** érhető el. Pl. `https://zv.karancsi.eu/`
@@ -40,7 +42,9 @@ Példa: `https://pelda.hu:443/bolt/cipo?meret=42#leiras`
 - **lekérdezés:** `meret=42`
 - **erőforrásrész (fragment):** `leiras`, az oldalon belüli hely; a böngésző nem küldi el a szervernek
 
-## HTTP: kérés és válasz {j="http"}
+## HTTP kérések és válaszok felépítése, metódusok, állapotkódok, tartalomegyeztetés
+
+### HTTP: kérés és válasz {j="http"}
 Alkalmazásszintű, **kliens–szerver, kérés–válasz** protokoll. **Állapot nélküli:** minden kérés önálló, a szerver nem emlékszik az előzőre (ezért kellenek a sütik).
 
 **Üzenet részei:** kezdősor (vezérlő adatok), fejlécmezők (metaadatok), üres sor, opcionális törzs (tartalom).
@@ -62,7 +66,7 @@ Content-Type: text/html
 <html>...</html>
 ```
 
-## HTTP-metódusok {j="http-metódusok"}
+### HTTP-metódusok {j="http-metódusok"}
 - **GET:** lekér egy reprezentációt; nem változtat semmit.
 - **HEAD:** mint a GET, de csak a fejlécek jönnek vissza.
 - **POST:** adatot küld **feldolgozásra** (űrlap, új elem létrehozása).
@@ -71,7 +75,7 @@ Content-Type: text/html
 
 **Biztonságos**, ami nem módosít (GET, HEAD, OPTIONS, TRACE). **Idempotens**, ami többször küldve is ugyanazt eredményezi (ezek + PUT, DELETE). A POST egyik sem: kétszer elküldve két rendelés lehet belőle. [kiegészítés]{.kieg}
 
-## Állapotkódok {j="állapotkódok"}
+### Állapotkódok {j="állapotkódok"}
 Háromjegyű szám, az első jegy adja a csoportot:
 
 - **1xx:** tájékoztató, folyamatban
@@ -80,13 +84,15 @@ Háromjegyű szám, az első jegy adja a csoportot:
 - **4xx:** a **kliens** hibázott (**400** rossz kérés, **403** tilos, **404** nem található)
 - **5xx:** a **szerver** hibázott (**500** belső hiba, **503** nem elérhető)
 
-## Tartalomegyeztetés {j="tartalomegyeztetés"}
+### Tartalomegyeztetés {j="tartalomegyeztetés"}
 Egy erőforrásnak **több reprezentációja** is lehet (magyar / angol, HTML / JSON). A tartalomegyeztetés kiválasztja a megfelelőt.
 
 - **Proaktív (szervervezérelt):** a kliens elküldi, mit szeret, és a **szerver választ**. Fejlécek: `Accept` (típus), `Accept-Language` (nyelv), `Accept-Encoding` (tömörítés), `Accept-Charset`. Egy kéréssel megvan, de a szerver csak tippel, és minden kérés hosszabb.
 - **Reaktív (ágensvezérelt):** a szerver **listát ad**, a kliens választ. Pontosabb, de plusz egy kérés.
 
-## Sütik {j="sütik"}
+## Sütik, A web jelölőnyelvei: XML / HTML dokumentumok felépítése
+
+### Sütik {j="sütik"}
 Kis **név–érték pár**, amellyel az állapot nélküli HTTP mégis „emlékezni” tud.
 
 1. A szerver a válaszban küldi: `Set-Cookie: id=abc123`
@@ -95,7 +101,7 @@ Kis **név–érték pár**, amellyel az állapot nélküli HTTP mégis „emlé
 - **Mire jó?** Munkamenet (bejelentkezve maradás, kosár), testreszabás (nyelv), követés (reklám).
 - **Attribútumok:** `Expires` / `Max-Age` (lejárat), `Domain` és `Path` (hova küldje), `Secure` (csak HTTPS-en), `HttpOnly` (JavaScriptből nem olvasható).
 
-## XML-dokumentumok {j="xml"}
+### XML-dokumentumok {j="xml"}
 **Jelölőnyelv:** a szöveget címkékkel (tagekkel) látja el, hogy géppel feldolgozható legyen. Az **XML** általános célú, **adatok leírására és cseréjére** való; a címkéket mi találjuk ki.
 
 ```
@@ -108,7 +114,7 @@ Kis **név–érték pár**, amellyel az állapot nélküli HTTP mégis „emlé
 - **Jólformált:** egyetlen **gyökérelem**, minden nyitó címkének van zárója, az elemek szabályosan **egymásba ágyazódnak**.
 - **Érvényes:** jólformált, és megfelel egy előírt szerkezetnek is, amit pl. **DTD** ír le.
 
-## HTML-dokumentumok, DOM {j="html"}
+### HTML-dokumentumok, DOM {j="html"}
 A **HTML** a weboldalak nyelve: **előre definiált** címkékkel írja le az oldal szerkezetét és tartalmát. Jelenlegi változata a HTML5.
 
 ```
@@ -127,7 +133,7 @@ A **HTML** a weboldalak nyelve: **előre definiált** címkékkel írja le az ol
 - **XML vagy HTML:** az XML adatot ír le saját címkékkel, a HTML megjelenítendő dokumentumot kötött címkékkel. Az **XHTML** a HTML szigorú, XML-szabályokat követő változata.
 - **DOM:** a dokumentum **fája a memóriában** és a hozzá tartozó API; ezen át módosítja a JavaScript az oldalt.
 
-## Stíluslapnyelv: CSS {j="stíluslap-nyelvek-css"}
+## Stíluslap nyelvek {j="stíluslap-nyelvek-css"}
 A dokumentum **megjelenését** írja le. Célja a **tartalom és a megjelenés szétválasztása**: egy stíluslap sok oldalhoz jó.
 
 Egy szabály: **szelektor { tulajdonság: érték; }**, pl. `p { color: red; }`

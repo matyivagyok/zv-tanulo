@@ -1,4 +1,6 @@
-## Az operációs rendszer fogalma {j="operációs-rendszerek-fogalma"}
+## Operációs rendszerek fogalma, felépítése, osztályozások
+
+### Az operációs rendszer fogalma {j="operációs-rendszerek-fogalma"}
 Szoftver, amely **közvetít a felhasználó (és a programjai) és a hardver között**. Két szemszögből:
 
 - **A programoknak absztrakciót ad:** nem kell tudniuk, hogyan működik a lemez, elég annyi, hogy „nyisd meg a fájlt”.
@@ -6,7 +8,7 @@ Szoftver, amely **közvetít a felhasználó (és a programjai) és a hardver k�
 
 **Feladatai:** folyamat-, memória-, tárhely-, I/O- és fájlkezelés, biztonság.
 
-## Felépítése {j="operációs-rendszer-felépítése"}
+### Felépítése {j="operációs-rendszer-felépítése"}
 Rétegek, belülről kifelé:
 
 - **Kernel (mag):** közvetlenül a hardverrel beszél, ütemez, memóriát és I/O-t kezel. Induláskor a bootstrap program tölti be, és végig fut.
@@ -24,7 +26,7 @@ A programok **rendszerhívásokkal** kérnek szolgáltatást a kerneltől.
 - **Moduláris:** a kernelhez igény szerint tölthetők be modulok (mai Linux).
 - **Hibrid:** ezek keveréke (Windows, macOS; a jegyzet a macOS-t a mikrokernelhez sorolja).
 
-## Osztályozás {j="operációs-rendszerek-osztályozása"}
+### Osztályozás {j="operációs-rendszerek-osztályozása"}
 - **Felhasználók száma:** egy- (DOS) / többfelhasználós (Linux, Windows)
 - **Hardver mérete:** mikrogépes, kisgépes, nagygépes (mainframe)
 - **Processzorkezelés:** egyfeladatos (DOS) / többfeladatos (UNIX)
@@ -53,7 +55,9 @@ UNIX-ban „**minden fájl**”: az eszközök és kommunikációs csatornák is
 - **Eszközfájl:** egy hardvert képvisel, a `/dev` alatt (pl. `/dev/sda`).
 - `/dev/null`: mindent elnyel. `/dev/random`: véletlen bájtokat ad.
 
-## Átirányítás, csővezeték {j="átirányítás"}
+## Átirányítás, csővezeték, folyamatkezelés
+
+### Átirányítás {j="átirányítás"}
 Minden folyamat három csatornát kap: **stdin** (0, bemenet, alapból billentyűzet), **stdout** (1, kimenet, képernyő), **stderr** (2, hibaüzenetek, képernyő). Ezek átirányíthatók:
 
 - `< fájl`: a bemenet fájlból jön
@@ -63,9 +67,10 @@ Minden folyamat három csatornát kap: **stdin** (0, bemenet, alapból billenty�
 - `&> fájl`: a kimenet és a hiba együtt
 - `2>&1`: a stderr oda megy, ahova a stdout
 
-**Csővezeték ( | ):** az egyik parancs kimenete a következő bemenete. Pl. `ls | sort | more`: listáz, rendez, oldalanként mutat.
+### Csővezeték ( | ) {j="csővezeték-névtelen"}
+Az egyik parancs kimenete a következő bemenete. Pl. `ls | sort | more`: listáz, rendez, oldalanként mutat.
 
-## Folyamatkezelés {j="folyamatkezelés"}
+### Folyamatkezelés {j="folyamatkezelés"}
 **Folyamat:** végrehajtás alatt álló program. A program a lemezen **passzív**, a folyamat **aktív**; egy programból több folyamat is futhat.
 
 - **Részei:** programkód, utasításszámláló, adatszegmens, **stack** (függvényhívások, lokális változók), **heap** (dinamikus memória).
@@ -75,14 +80,16 @@ Minden folyamat három csatornát kap: **stdin** (0, bemenet, alapból billenty�
 - **Árva:** a szülője előbb ért véget, az init örökbe fogadja. **Zombi:** már befejeződött, de a szülője még nem olvasta ki a kilépési állapotát, ezért a bejegyzése megmaradt.
 - Futhat **előtérben** vagy **háttérben** (`parancs &`).
 
-## Jelzések, szignálok {j="jelzések-szignálok"}
+## Jelzések, szignálok, ütemezett végrehajtás
+
+### Jelzések, szignálok {j="jelzések-szignálok"}
 A **szignál** rövid üzenet egy folyamatnak, hogy történt valami. A folyamat kezelheti, figyelmen kívül hagyhatja, vagy az alapértelmezett művelet hajtódik végre.
 
 - `kill -szignál PID`: **bármilyen** szignált küld, nem csak leállítót.
 - **SIGTERM (15):** kérés a leállásra, ez a `kill` alapértelmezése. **SIGKILL (9):** azonnali leállítás, nem hárítható el.
 - **SIGINT:** Ctrl+C, megszakítás. **SIGTSTP:** Ctrl+Z, felfüggesztés (`fg` / `bg` folytatja).
 
-## Ütemezett végrehajtás {j="ütemezett-végrehajtás"}
+### Ütemezett végrehajtás {j="ütemezett-végrehajtás"}
 Több folyamat verseng a CPU-ért. Amíg az egyik I/O-ra vár, a másik futhat, így a CPU nem áll üresen (**multiprogramozás**). Az **ütemező** dönt, ki következik; a **dispatcher** hajtja végre a **kontextusváltást**.
 
 - **Preemptív:** a futó folyamattól elvehető a CPU (minden modern rendszer). **Nem preemptív:** addig fut, amíg le nem mond róla.

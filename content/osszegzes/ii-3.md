@@ -1,4 +1,4 @@
-## Az OOP alapfogalmai {j="programozási-paradigma"}
+## Az objektumorientált paradigma alapfogalmai {j="programozási-paradigma"}
 **Programozási paradigma:** a programok felépítésének szemlélete és eszközkészlete. Az **objektumorientált** szemléletben a program **egymással kommunikáló objektumokból** áll, ahogy a valóságban is dolgok hatnak egymásra.
 
 Négy alappillére:
@@ -33,14 +33,16 @@ Meglévő osztályból származtatunk újat. A **leszármazott** megkapja az **�
 - Előnye az újrafelhasználás. **Lezárt** (`final`) osztályból nem lehet származtatni, lezárt metódust nem lehet felülírni.
 - **Egyszeres** öröklődés: egy közvetlen ős (Java). **Többszörös:** több is lehet (C++).
 
-## Polimorfizmus {j="polimorfizmus-többalakúság"}
+## Polimorfizmus, metódustúlterhelés
+
+### Polimorfizmus {j="polimorfizmus-többalakúság"}
 „**Többalakúság**”: egy objektum több típusként is kezelhető. Egy `Kutya` objektum használható `Allat`-ként is: `Allat a = new Kutya("Bodri");`
 
 - **Metódusfelüldefiniálás (overriding):** a leszármazott **ugyanolyan szignatúrájú** metódust ír, mint az ősé. Az `a.hang()` hívásnál az objektum **valódi típusa** számít, tehát ugat.
 - Ez **futásidőben** dől el: **dinamikus (késői) kötés**. [kiegészítés]{.kieg}
 - Haszna: az `Allat`-okkal dolgozó kód változtatás nélkül működik egy új `Macska` osztállyal is.
 
-## Metódustúlterhelés {j="metódus-túlterhelés"}
+### Metódustúlterhelés {j="metódus-túlterhelés"}
 **Overloading:** egy osztályban több metódusnak **azonos a neve, de eltérő a szignatúrája** (paramétereinek száma vagy típusa). Pl. `osszead(int, int)` és `osszead(double, double)`.
 
 - A megadott paraméterek alapján választódik ki a megfelelő.
@@ -58,7 +60,7 @@ Az adatokat és a rajtuk dolgozó műveleteket egybe zárjuk, és a **belső ál
 
 **Getter / setter:** metódusok az adat olvasására és ellenőrzött módosítására. A `setKor(int k)` például visszautasíthatja a negatív kort. Előny az is, hogy a belső megvalósítás a használók zavarása nélkül cserélhető.
 
-## Absztrakt osztály és interfész {j="absztrakt-osztály"}
+## Absztrakt osztályok és interfészek {j="absztrakt-osztály"}
 **Absztrakt osztály:** van benne absztrakt metódus, amelyet csak **deklaráltunk, de nem írtunk meg**.
 
 - **Nem példányosítható**, arra való, hogy származtassanak belőle.

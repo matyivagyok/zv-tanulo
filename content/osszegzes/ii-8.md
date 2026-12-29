@@ -1,4 +1,6 @@
-## Alapfogalmak {j="hálózati-alapfogalmak"}
+## Számítógép hálózatok osztályozási szempontjai
+
+### Alapfogalmak {j="hálózati-alapfogalmak"}
 **Számítógép-hálózat:** önálló gépek összekapcsolt rendszere. **Célja:** kommunikáció, erőforrások megosztása, takarékosság, bővíthetőség.
 
 - **Csomópont:** saját hálózati címmel rendelkező eszköz. Lehet **végpont** (laptop, szerver) vagy **köztes** (switch, router).
@@ -7,7 +9,7 @@
     - **üzenetkapcsolt:** az egész üzenet egyben halad csomópontról csomópontra
     - **csomagkapcsolt:** az üzenet kis csomagokban, akár külön úton (internet)
 
-## Osztályozási szempontok {j="hálózatok-osztályozási-szempontjai"}
+### Osztályozási szempontok {j="hálózatok-osztályozási-szempontjai"}
 **Lefedett terület szerint** (növekvő sorrend):
 
 - **BAN:** az emberi testen (okosóra). **PAN:** személyes, pár méter (Bluetooth). **SOHO:** otthoni, kisirodai.
@@ -17,7 +19,7 @@
 
 **Más szempontok:** átviteli sebesség (klasszikus: kbps–Mbps, nagysebességű: Gbps–Tbps), tulajdonjog (magán / nyilvános), mobilitás (rögzített / mobil).
 
-## Rétegmodellek {j="hálózati-rétegmodellek"}
+## Hálózati rétegmodellek {j="hálózati-rétegmodellek"}
 A hálózati kommunikáció bonyolult, ezért **rétegekre** bontjuk. Minden réteg egy feladatot old meg saját **protokollal**, és az alatta lévő szolgáltatásaira épít. Így egy réteg a többi módosítása nélkül cserélhető.
 
 - **Enkapszuláció:** küldéskor lefelé haladva minden réteg hozzáteszi a saját **fejlécét** (mint a levél a borítékban).
@@ -37,7 +39,9 @@ A hálózati kommunikáció bonyolult, ezért **rétegekre** bontjuk. Minden ré
 
 **TCP/IP-modell, 4 réteg:** ez van a gyakorlatban. **Alkalmazási** (az OSI 5–7), **szállítási** (4), **hálózati** (3), **gép a hálózathoz** (1–2). A tanuláshoz gyakran 5 rétegű **hibrid** modellt használnak, amelyben a két alsó réteg külön van.
 
-## IP: a protokoll és a csomag {j="ip-technológia"}
+## IP technológia címzési rendszere és vezérelve
+
+### IP: a protokoll és a csomag {j="ip-technológia"}
 Az **IP** a hálózati réteg protokollja: csomagokat juttat el a forrástól a célig, hálózatokon át.
 
 - **Összeköttetés-mentes:** előzetes kapcsolat nélkül küld, minden csomag (**datagram**) önálló.
@@ -46,7 +50,7 @@ Az **IP** a hálózati réteg protokollja: csomagokat juttat el a forrástól a 
 - **TTL:** minden router eggyel csökkenti, 0-nál eldobja, hogy ne keringjen örökké.
 - **Darabolás:** ha a csomag nagyobb, mint amit a következő szakasz elbír, a router feldarabolja; a cél rakja össze.
 
-## IP-címzés {j="ip-címzés"}
+### IP-címzés {j="ip-címzés"}
 Az **IP-cím** egy hálózati **interfészt** azonosít. Az IPv4-cím 32 bites, pl. `192.168.1.10`. Két része van: **hálózat** (melyik utca) és **hoszt** (melyik ház).
 
 - **Hálózati maszk:** megmondja, hol a határ. `/24` = `255.255.255.0`: az első 24 bit a hálózat.
@@ -55,13 +59,15 @@ Az **IP-cím** egy hálózati **interfészt** azonosít. Az IPv4-cím 32 bites, 
 - A címeket az **IANA** osztja ki.
 - **IPv6:** 128 bites cím, mert az IPv4-címek elfogytak. [kiegészítés]{.kieg}
 
-## Az IP vezérlése: ICMP {j="ip-vezérlő-mechanizmusok-icmp"}
+### Az IP vezérlése: ICMP {j="ip-vezérlő-mechanizmusok-icmp"}
 Az IP maga nem jelzi a hibákat, erre való az **ICMP**: hiba- és vezérlőüzeneteket küld, de a hibát nem javítja ki. IP-csomagban utazik, mégis a hálózati réteghez soroljuk.
 
 - **Felépítése:** típus, kód (a típus pontosítása), ellenőrző összeg, típusfüggő adat.
 - **Példák:** *destination unreachable* (a cél nem elérhető), *redirect* (van jobb út), *time exceeded* (lejárt a TTL), *echo request / reply* (ezt használja a **ping**).
 
-## A forgalomirányítás elve {j="forgalomirányítás"}
+## Forgalomirányítás elve és az útválasztási kategóriák jellemzése
+
+### A forgalomirányítás elve {j="forgalomirányítás"}
 **Routing:** annak eldöntése, merre menjen tovább a csomag. Minden router csak a **következő ugrást** (next hop) határozza meg.
 
 **Routing tábla:** célhálózat, maszk, kimenő interfész, következő csomópont, **metrika** (az út költsége). Ha több sor is illik, a **leghosszabb egyező előtag** (a legpontosabb) nyer; ha egyik sem, az **alapértelmezett útvonal**.
@@ -74,7 +80,7 @@ Az IP maga nem jelzi a hibákat, erre való az **ICMP**: hiba- és vezérlőüze
     - **Belső:** egy autonóm rendszeren (egy szervezet hálózatán) belül: RIP, EIGRP, OSPF, IS-IS.
     - **Külső:** autonóm rendszerek között: **BGP**, útvonalvektor alapú; ez köti össze az internetet.
 
-## Távolságvektor és link-állapot {j="távolságvektor-alapú-forgalomirányítás"}
+### Távolságvektor és link-állapot {j="távolságvektor-alapú-forgalomirányítás"}
 **Távolságvektor alapú (RIP, EIGRP):** a router csak a **szomszédaitól** hallja, milyen messze vannak a célok. Algoritmusa a **Bellman–Ford**:
 
 1. Megkapja a szomszédok távolságtábláját.
@@ -93,18 +99,20 @@ Egyszerű, de lassan követi a változásokat; hibája a **végtelenig számlál
 
 Gyorsan reagál, nagy hálózatra jó, de több memória és számítás kell hozzá.
 
-## A szállítási réteg {j="transzport-protokollok-ip-felett"}
+## TCP és UDP mechanizmusok
+
+### A szállítási réteg {j="transzport-protokollok-ip-felett"}
 Az IP a **gépig** viszi az adatot, a szállítási réteg a gépen belül a megfelelő **programig**. Ezt a **portszám** azonosítja (HTTP: 80, HTTPS: 443). **Socket** = IP-cím + port.
 
 Feladatai: címzés portokkal, kapcsolat kezelése, adatfolyam szabályozása, multiplexelés (sok program egy hálózaton).
 
-## UDP {j="udp-user-datagram-protocol"}
+### UDP {j="udp-user-datagram-protocol"}
 **Összeköttetés nélküli, nem megbízható, de gyors.** Csak elküldi az adatot: nincs kapcsolatfelépítés, nyugta, sorrend, újraküldés.
 
 - **Fejléc 8 bájt:** forrásport, célport, hossz, ellenőrző összeg.
 - **Mikor jó?** Ha a gyorsaság fontosabb, mint egy-egy elveszett csomag, vagy rövid kérdés–válasznál: **DNS, DHCP, VoIP, élő videó, játékok**.
 
-## TCP {j="tcp-transmission-control-protocol"}
+### TCP {j="tcp-transmission-control-protocol"}
 **Összeköttetés-alapú, megbízható:** minden adat hibátlanul és sorrendben érkezik meg. Használja: HTTP, FTP, SMTP, SSH.
 
 **Kapcsolat felépítése, háromutas kézfogás:**
@@ -124,7 +132,7 @@ A nyugta mindig a következő várt sorszám. **Bontás:** négyutas, mindkét f
 
 **Fejléc 20–60 bájt:** portok, SEQ, ACK, jelzőbitek (SYN, ACK, FIN, RST, PSH, URG), ablakméret, ellenőrző összeg.
 
-## TCP és UDP összehasonlítása {j="protokollok-összehasonlítása"}
+### TCP és UDP összehasonlítása {j="protokollok-összehasonlítása"}
 | | TCP | UDP |
 |---|---|---|
 | Kapcsolat | összeköttetés-alapú | összeköttetés-mentes |

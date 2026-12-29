@@ -1,4 +1,4 @@
-## Verziókezelés {j="verziókezelés-verziókezelő-rendszerek"}
+## Verziókezelés, verziókezelő rendszerek {j="verziókezelés-verziókezelő-rendszerek"}
 Egy adathalmaz (jellemzően forráskód) **változatainak nyilvántartása**. Azért kell, mert többen, párhuzamosan dolgoznak rajta.
 
 A **verziókezelő rendszer** (pl. Git, SVN) segítségével minden korábbi változat visszakereshető, két változat összehasonlítható, és látszik, ki mikor mit módosított.
@@ -8,7 +8,9 @@ A **verziókezelő rendszer** (pl. Git, SVN) segítségével minden korábbi vá
 - **Konfliktus:** ketten ugyanazt a részt módosították, kézzel kell dönteni.
 - **Központosított** (SVN): egy szerveren van a történet. **Elosztott** (Git): mindenkinél teljes másolat van. [kiegészítés]{.kieg}
 
-## Tesztelési alapfogalmak {j="szoftvertesztelési-alapfogalmak"}
+## Szoftvertesztelési alapfogalmak, tesztszintek, teszttípusok, teszttervezés
+
+### Tesztelési alapfogalmak {j="szoftvertesztelési-alapfogalmak"}
 **Szoftvertesztelés (ISTQB):** a szoftver minőségének megállapítása és a működés közbeni meghibásodás kockázatának csökkentése.
 
 - **Verifikáció:** jól építjük-e? Megfelel-e a **követelményeknek**?
@@ -25,7 +27,7 @@ A **verziókezelő rendszer** (pl. Git, SVN) segítségével minden korábbi vá
 6. A tesztelés környezetfüggő (más kell egy játékhoz, mint egy repülőgéphez).
 7. A hibamentesség tévhit: a hibátlan, de használhatatlan szoftver sem jó.
 
-## Tesztszintek {j="szoftvertesztelési-szintek"}
+### Tesztszintek {j="szoftvertesztelési-szintek"}
 A legkisebb egységtől a kész rendszerig:
 
 - **Egységteszt:** egy osztály vagy metódus önállóan; a fejlesztő írja, általában automatikus.
@@ -34,14 +36,14 @@ A legkisebb egységtől a kész rendszerig:
 - **Rendszerintegrációs:** kapcsolat más rendszerekkel, külső szolgáltatásokkal.
 - **Elfogadási:** kész-e a használatra; az ügyfél végzi. **Alfa:** a fejlesztő cégnél, **béta:** a felhasználóknál, saját környezetben.
 
-## Teszttípusok {j="teszttípusok"}
+### Teszttípusok {j="teszttípusok"}
 - **Funkcionális:** **mit** csinál a rendszer, jól működnek-e a funkciók.
 - **Nem funkcionális:** **mennyire jól**: teljesítmény, használhatóság, biztonság.
 - **Fehér dobozos:** ismerjük a belső felépítést, a kódot (pl. minden ág lefutott-e).
 - **Fekete dobozos:** csak a bemenetet és kimenetet nézzük.
 - **Változással kapcsolatos:** **megerősítő** (tényleg kijavult-e a hiba) és **regressziós** (nem romlott-e el más).
 
-## Teszttervezés {j="teszteset-istqb"}
+### Teszttervezés {j="teszteset-istqb"}
 A **tesztfolyamat** lépései: tervezés (planning) → felügyelet → elemzés → **teszttervezés (design)** → megvalósítás → végrehajtás → lezárás.
 
 - **Tesztfeltétel:** amit tesztelni akarunk (pl. a bejelentkezés).
@@ -49,7 +51,9 @@ A **tesztfolyamat** lépései: tervezés (planning) → felügyelet → elemzés
 - A tesztadat előállítása és a végrehajtás automatizálható; az elvárt eredményt meg kell határozni.
 - **Technikák:** [kiegészítés]{.kieg} **ekvivalenciaosztályok** (az egyformán kezelt bemenetekből egyet próbálunk), **határérték-elemzés** (a határokon és mellettük, pl. 17, 18, 19 év).
 
-## OO tervezési alapelvek, GoF {j="objektum-orientált-tervezési-alapelvek"}
+## Objektum orientált tervezési alapelvek: GoF, SOLID
+
+### OO tervezési alapelvek, GoF {j="objektum-orientált-tervezési-alapelvek"}
 A cél: könnyen módosítható, bővíthető, újrafelhasználható kód.
 
 - **DRY:** ne ismételd magad. **KISS:** tartsd egyszerűen. **YAGNI:** csak azt írd meg, ami most kell.
@@ -63,7 +67,7 @@ A cél: könnyen módosítható, bővíthető, újrafelhasználható kód.
     - **Öröklődés:** egyszerű, de fordítási időben rögzül, és a leszármazott erősen függ az ős belsejétől.
     - **Összetétel:** az objektum más objektumokra hivatkozik; futásidőben is cserélhető, nem sérti a bezárást, cserébe több objektum van.
 
-## SOLID {j="solid"}
+### SOLID {j="solid"}
 - **S, egyszeres felelősség:** egy osztálynak **egy feladata** legyen, egyetlen oka a változásra. (A számla kiszámítása és kinyomtatása két osztály.)
 - **O, nyitva–zárt:** **bővítésre nyitott, módosításra zárt**. Új funkciót új osztállyal adjunk hozzá, ne a régi átírásával.
 - **L, Liskov-helyettesítés:** az ős helyére bármikor betehető a leszármazott, és a program továbbra is **helyesen működik**.
@@ -84,7 +88,7 @@ class Rendeles {
 - **Módjai:** konstruktorral, setterrel, interfésszel.
 - **Előnyei:** laza csatolás, könnyű csere és karbantartás, **tesztelhetőség** (tesztben ál-objektumot adunk be).
 
-## Architekturális minták, MVC {j="architektúrális-minták"}
+## Architektúrális minták {j="architektúrális-minták"}
 Az **egész rendszer** alapszerkezetét írják le: milyen részekből áll, melyiknek mi a felelőssége.
 
 **MVC:** a logika és a megjelenítés szétválasztása, hogy a felület a logika módosítása nélkül cserélhető legyen.
@@ -102,21 +106,24 @@ Gyakori tervezési problémák bevált megoldásai, osztályok és objektumok sz
 - **Szerkezeti:** hogyan állnak össze nagyobb egésszé. *Illesztő* (Adapter), *díszítő* (Decorator), *helyettes* (Proxy).
 - **Viselkedési:** hogyan működnek együtt. *Megfigyelő* (Observer: értesít a változásról), *stratégia* (cserélhető algoritmus), *sablonfüggvény*.
 
-## Szabad és nem szabad szoftver, licencek {j="szabad-és-nem-szabad-szoftverek-licenszek-chatgpt"}
-A **szoftverlicenc** jogi feltételrendszer: mire és hogyan használható a program.
-
-**Szabad szoftver:** itt a szabadság számít, nem az ár. Négy szabadság:
+## Szabad és nem szabad szoftverek {j="szabad-és-nem-szabad-szoftverek-licenszek-chatgpt"}
+**Szabad szoftver:** itt a szabadság számít, nem az ár. Pl. Linux, LibreOffice, GIMP. Négy szabadság:
 
 - bármilyen célra **futtatható**
 - a forráskódja **tanulmányozható és módosítható**
 - **terjeszthető**
 - a **módosított változat is közzétehető**
 
-**Nem szabad (tulajdonosi) szoftver:** általában zárt forráskód, korlátozott használat, tilos terjeszteni. Pl. Microsoft Office, Photoshop. Feltételeit az **EULA** (végfelhasználói szerződés) rögzíti.
+**Nem szabad (tulajdonosi) szoftver:** általában zárt forráskód, korlátozott használat, tilos terjeszteni. Pl. Microsoft Office, Photoshop.
 
-**Szabad és nyílt licencek két fajtája:** [kiegészítés]{.kieg}
+A **nyílt forráskód** (open source) nagyrészt ugyanazokat a szoftvereket jelenti, mint a szabad szoftver, de a hangsúly a fejlesztési modell gyakorlati előnyein van, nem az etikai elveken. [kiegészítés]{.kieg}
+
+## Szoftverlicenszek, szabad és nyílt licenszek {j="licenszek"}
+A **szoftverlicenc** jogi feltételrendszer: mire és hogyan használható a program.
+
+**Szabad és nyílt licencek**, két fajtájuk van: [kiegészítés]{.kieg}
 
 - **Copyleft** (GPL): a módosított, továbbadott változatnak is ugyanilyen licencűnek kell lennie.
 - **Megengedő** (MIT, Apache): zárt termékben is felhasználható, a szerző feltüntetésével.
 
-A **nyílt forráskód** (open source) nagyrészt ugyanezeket a szoftvereket jelenti, de a hangsúly a fejlesztési modell gyakorlati előnyein van, nem az etikai elveken.
+**Nem szabad szoftvernél** a feltételeket az **EULA** (végfelhasználói szerződés) rögzíti. A **SaaS** előfizetéses szolgáltatás: a program a szolgáltatónál fut, mi csak használjuk.

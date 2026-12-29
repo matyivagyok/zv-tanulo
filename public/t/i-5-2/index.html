@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul data-toc="jegyzet"><li class="lvl2"><a href="#ágens">Ágens</a></li><li class="lvl3"><a href="#intelligens-racionális-ágens">Intelligens / racionális ágens</a></li><li class="lvl3"><a href="#ágensek-környezetét-leíró-tulajdonságok">Ágensek környezetét leíró tulajdonságok</a></li><li class="lvl3"><a href="#ágensek-típusai">Ágensek típusai</a></li><li class="lvl2"><a href="#megerősítéses-tanulás">Megerősítéses tanulás</a></li><li class="lvl3"><a href="#építőkövei">Építőkövei:</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl3"><a href="#markov-döntési-folyamat">Markov döntési folyamat</a></li><li class="lvl2"><a href="#adaptív-dinamikus-programozás">Adaptív dinamikus programozás</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-intelligens-ágens">Intelligens ágens</a></li><li class="lvl2"><a href="#o-a-környezet-tulajdonságai">A környezet tulajdonságai</a></li><li class="lvl2"><a href="#o-ágensek-típusai">Ágensek típusai</a></li><li class="lvl2"><a href="#o-megerősítéses-tanulás-markov-döntési-folyamat">Megerősítéses tanulás, Markov döntési folyamat</a></li><li class="lvl2"><a href="#o-mit-tanuljon-az-ágens">Mit tanuljon az ágens?</a></li><li class="lvl2"><a href="#o-adaptív-dinamikus-programozás">Adaptív dinamikus programozás</a></li><li class="lvl2"><a href="#o-td-időbeli-különbség-alapú-ágens">TD (időbeli különbség) alapú ágens</a></li><li class="lvl2"><a href="#o-aktív-ágens-felfedezés-és-kihasználás">Aktív ágens, felfedezés és kihasználás</a></li><li class="lvl2"><a href="#o-q-tanuló-ágens">Q-tanuló ágens</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#ágens">Ágens</a></li><li class="lvl3"><a href="#intelligens-racionális-ágens">Intelligens / racionális ágens</a></li><li class="lvl3"><a href="#ágensek-környezetét-leíró-tulajdonságok">Ágensek környezetét leíró tulajdonságok</a></li><li class="lvl3"><a href="#ágensek-típusai">Ágensek típusai</a></li><li class="lvl2"><a href="#megerősítéses-tanulás">Megerősítéses tanulás</a></li><li class="lvl3"><a href="#építőkövei">Építőkövei:</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl3"><a href="#markov-döntési-folyamat">Markov döntési folyamat</a></li><li class="lvl2"><a href="#adaptív-dinamikus-programozás">Adaptív dinamikus programozás</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-intelligens-ágensek-ágensek-típusai-ágensek-környezetét-leíró-tulajdonságok">Intelligens ágensek, ágensek típusai, ágensek környezetét leíró tulajdonságok</a></li><li class="lvl3"><a href="#o-intelligens-ágens">Intelligens ágens</a></li><li class="lvl3"><a href="#o-ágensek-típusai">Ágensek típusai</a></li><li class="lvl3"><a href="#o-a-környezet-tulajdonságai">A környezet tulajdonságai</a></li><li class="lvl2"><a href="#o-markov-döntési-folyamatok-és-adaptív-dinamikus-programozás-alapú-ágens">Markov döntési folyamatok és adaptív dinamikus programozás alapú ágens</a></li><li class="lvl3"><a href="#o-megerősítéses-tanulás-markov-döntési-folyamat">Megerősítéses tanulás, Markov döntési folyamat</a></li><li class="lvl3"><a href="#o-mit-tanuljon-az-ágens">Mit tanuljon az ágens?</a></li><li class="lvl3"><a href="#o-adaptív-dinamikus-programozás">Adaptív dinamikus programozás</a></li><li class="lvl2"><a href="#o-td-temporal-difference-alapon-hasznosságot-tanuló-ágens">TD (temporal difference) alapon hasznosságot tanuló ágens</a></li><li class="lvl2"><a href="#o-aktív-megerősítéses-tanuló-ágens-exploration-exploitation-módszere">Aktív megerősítéses tanuló ágens, exploration-exploitation módszere</a></li><li class="lvl2"><a href="#o-q-tanuló-ágens">Q-tanuló ágens</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -183,7 +183,8 @@
     </article>
     <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
 <p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
-<h2 id="o-intelligens-ágens">Intelligens ágens <a class="j-link" href="#ágens" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-intelligens-ágensek-ágensek-típusai-ágensek-környezetét-leíró-tulajdonságok">Intelligens ágensek, ágensek típusai, ágensek környezetét leíró tulajdonságok</h2>
+<h3 id="o-intelligens-ágens">Intelligens ágens <a class="j-link" href="#ágens" data-to-jegyzet>jegyzet →</a></h3>
 <p>Az <strong>ágens</strong> érzékelőkkel figyeli a környezetét, és beavatkozókkal cselekszik benne. Formálisan függvény, amely az eddigi érzékelések sorozatához cselekvést rendel: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><msup><mi>P</mi><mo>*</mo></msup><mo>→</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">f: P^* \to A</annotation></semantics></math>.</p>
 <ul>
 <li><strong>Racionális ágens:</strong> azt a cselekvést választja, amely az eddigi érzékelései alapján <strong>maximalizálja a várható teljesítményértéket</strong>.</li>
@@ -191,16 +192,7 @@
 <li>Szükséges hozzá: <strong>felfedezés, tanulás, autonómia</strong>.</li>
 <li>Tervezéskor négy dolgot kell megadni: <strong>teljesítményérték, környezet, beavatkozók, érzékelők</strong>. Önvezető autónál: biztonságos és gyors út; utak és forgalom; kormány, fék; kamera, GPS.</li>
 </ul>
-<h2 id="o-a-környezet-tulajdonságai">A környezet tulajdonságai <a class="j-link" href="#ágensek-környezetét-leíró-tulajdonságok" data-to-jegyzet>jegyzet →</a></h2>
-<ul>
-<li><strong>Teljesen / részben megfigyelhető:</strong> látja-e az ágens a teljes állapotot? (sakk / póker)</li>
-<li><strong>Determinisztikus / sztochasztikus:</strong> a mostani állapot és a cselekvés egyértelműen meghatározza-e a következőt? <strong>Stratégiai:</strong> csak a többi ágens miatt bizonytalan.</li>
-<li><strong>Epizódszerű / sorozatszerű:</strong> független epizódokból áll, vagy a mostani döntés kihat a későbbiekre?</li>
-<li><strong>Statikus / dinamikus:</strong> változik-e a környezet, amíg az ágens gondolkodik? <strong>Szemidinamikus:</strong> a környezet nem, de a teljesítményérték igen (sakkóra).</li>
-<li><strong>Diszkrét / folytonos:</strong> véges sok jól elkülönülő állapot és lépés, vagy folyamatos értékek?</li>
-<li><strong>Egy- / többágenses:</strong> egyedül van, vagy mások is (versengve vagy együttműködve)?</li>
-</ul>
-<h2 id="o-ágensek-típusai">Ágensek típusai <a class="j-link" href="#ágensek-típusai" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-ágensek-típusai">Ágensek típusai <a class="j-link" href="#ágensek-típusai" data-to-jegyzet>jegyzet →</a></h3>
 <p>Egyre okosabb sorrendben:</p>
 <ol type="1">
 <li><strong>Egyszerű reflex:</strong> csak az aktuális érzékelésre reagál ha–akkor szabályokkal. (termosztát)</li>
@@ -215,7 +207,17 @@
 <li><strong>problémagenerátor:</strong> új, kipróbálandó cselekvéseket javasol</li>
 </ul></li>
 </ol>
-<h2 id="o-megerősítéses-tanulás-markov-döntési-folyamat">Megerősítéses tanulás, Markov döntési folyamat <a class="j-link" href="#markov-döntési-folyamat" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-a-környezet-tulajdonságai">A környezet tulajdonságai <a class="j-link" href="#ágensek-környezetét-leíró-tulajdonságok" data-to-jegyzet>jegyzet →</a></h3>
+<ul>
+<li><strong>Teljesen / részben megfigyelhető:</strong> látja-e az ágens a teljes állapotot? (sakk / póker)</li>
+<li><strong>Determinisztikus / sztochasztikus:</strong> a mostani állapot és a cselekvés egyértelműen meghatározza-e a következőt? <strong>Stratégiai:</strong> csak a többi ágens miatt bizonytalan.</li>
+<li><strong>Epizódszerű / sorozatszerű:</strong> független epizódokból áll, vagy a mostani döntés kihat a későbbiekre?</li>
+<li><strong>Statikus / dinamikus:</strong> változik-e a környezet, amíg az ágens gondolkodik? <strong>Szemidinamikus:</strong> a környezet nem, de a teljesítményérték igen (sakkóra).</li>
+<li><strong>Diszkrét / folytonos:</strong> véges sok jól elkülönülő állapot és lépés, vagy folyamatos értékek?</li>
+<li><strong>Egy- / többágenses:</strong> egyedül van, vagy mások is (versengve vagy együttműködve)?</li>
+</ul>
+<h2 id="o-markov-döntési-folyamatok-és-adaptív-dinamikus-programozás-alapú-ágens">Markov döntési folyamatok és adaptív dinamikus programozás alapú ágens</h2>
+<h3 id="o-megerősítéses-tanulás-markov-döntési-folyamat">Megerősítéses tanulás, Markov döntési folyamat <a class="j-link" href="#markov-döntési-folyamat" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Megerősítéses tanulás:</strong> senki nem mondja meg a helyes lépést, az ágens <strong>jutalmakból</strong> tanul. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>t</mi></msub><annotation encoding="application/x-tex">s_t</annotation></semantics></math> állapotban <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>t</mi></msub><annotation encoding="application/x-tex">a_t</annotation></semantics></math> cselekvést tesz, erre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">r_{t+1}</annotation></semantics></math> jutalmat és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">s_{t+1}</annotation></semantics></math> új állapotot kap. Célja az <strong>összjutalom</strong> maximalizálása.</p>
 <p><strong>Markov-tulajdonság:</strong> a következő állapot csak a mostani állapottól (és cselekvéstől) függ, a korábbi múlttól nem.</p>
 <p>A <strong>Markov döntési folyamat (MDP)</strong> részei:</p>
@@ -228,19 +230,19 @@
 </ul>
 <p>A <strong>stratégia</strong> (policy, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>) megmondja, melyik állapotban mit tegyen az ágens. Az MDP megoldása az optimális stratégia.</p>
 <p><strong>Bellman-egyenlet:</strong> egy állapot értéke = az azonnali jutalom + a következő állapot diszkontált értéke: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub><mo>=</mo><mi>s</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">V(s) = E[r_{t+1} + \gamma V(s_{t+1}) \mid s_t = s]</annotation></semantics></math>.</p>
-<h2 id="o-mit-tanuljon-az-ágens">Mit tanuljon az ágens? <a class="j-link" href="#megerősítéses-tanuláson-alapuló-algoritmusok" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-mit-tanuljon-az-ágens">Mit tanuljon az ágens? <a class="j-link" href="#megerősítéses-tanuláson-alapuló-algoritmusok" data-to-jegyzet>jegyzet →</a></h3>
 <ul>
 <li><strong>Policy based:</strong> közvetlenül a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> stratégiát.</li>
 <li><strong>Model based:</strong> a világ modelljét, és abból tervez.</li>
 <li><strong>Value based:</strong> értékeket: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(s)</annotation></semantics></math> egy <strong>állapot</strong> jósága, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(s, a)</annotation></semantics></math> egy <strong>cselekvés</strong> jósága az adott állapotban.</li>
 </ul>
-<h2 id="o-adaptív-dinamikus-programozás">Adaptív dinamikus programozás <a class="j-link" href="#adaptív-dinamikus-programozás" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-adaptív-dinamikus-programozás">Adaptív dinamikus programozás <a class="j-link" href="#adaptív-dinamikus-programozás" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Modellalapú</strong> módszer: az ágens menet közben megtanulja az átmenet-valószínűségeket és a jutalmakat, majd ezeket behelyettesíti a <strong>Bellman-egyenletbe</strong>, és <strong>dinamikus programozással</strong> megoldja az MDP-t.</p>
 <ul>
 <li><strong>Passzív ágensnél</strong> a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> stratégia <strong>rögzített</strong>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>-ben mindig <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi(s)</annotation></semantics></math>-t teszi. Csak azt tanulja meg, mennyire jók az állapotok.</li>
 <li>Előnye, hogy kevés tapasztalatból is jól tanul. Hátránya, hogy sok állapotnál nagyon számításigényes.</li>
 </ul>
-<h2 id="o-td-időbeli-különbség-alapú-ágens">TD (időbeli különbség) alapú ágens <a class="j-link" href="#temporal-difference-időbeli-különbség-alapú-ágens" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-td-temporal-difference-alapon-hasznosságot-tanuló-ágens">TD (temporal difference) alapon hasznosságot tanuló ágens <a class="j-link" href="#temporal-difference-időbeli-különbség-alapú-ágens" data-to-jegyzet>jegyzet →</a></h2>
 <p><strong>Nem kell hozzá modell.</strong> Minden lépés után egy kicsit kijavítja az állapot becsült értékét a tapasztalat felé:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>←</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">V(s_t) \leftarrow V(s_t) + \alpha\,[\,r_{t+1} + \gamma V(s_{t+1}) - V(s_t)\,]</annotation></semantics></math></p>
 <ul>
@@ -248,7 +250,7 @@
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> a <strong>tanulási ráta</strong>: mekkorát javítunk egyszerre.</li>
 <li>Az ADP-hez képest lépésenként olcsóbb, de több tapasztalat kell neki.</li>
 </ul>
-<h2 id="o-aktív-ágens-felfedezés-és-kihasználás">Aktív ágens, felfedezés és kihasználás <a class="j-link" href="#aktív-megerősítéses-tanuló-ágens" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-aktív-megerősítéses-tanuló-ágens-exploration-exploitation-módszere">Aktív megerősítéses tanuló ágens, exploration-exploitation módszere <a class="j-link" href="#aktív-megerősítéses-tanuló-ágens" data-to-jegyzet>jegyzet →</a></h2>
 <p>Az <strong>aktív</strong> ágensnek nincs rögzített stratégiája, <strong>maga dönti el</strong>, mit tegyen. Ezért minden cselekvés következményét meg kell tanulnia.</p>
 <ul>
 <li><strong>Kihasználás (exploitation):</strong> az eddigi tudás szerinti legjobb lépés.</li>

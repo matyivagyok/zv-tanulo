@@ -181,7 +181,14 @@ def wrap_points(body: str) -> str:
 OSSZ = SRC.parent / "osszegzes"
 
 
-def convert_summary(slug: str, jegyzet: str) -> str | None:
+def point_title(point: str) -> str:
+    """A tételpont neve címsorként: a jegyzet viccei és a záró pont nélkül."""
+    for joke in ("(Dragon Ball Movement Speed)", "(behugyozok)", "(XDDDD)"):
+        point = point.replace(joke, "")
+    return point.strip().rstrip(".")
+
+
+def convert_summary(slug: str, jegyzet: str, points: list[str]) -> str | None:
     """Tételösszegzés: content/osszegzes/<slug>.md (a jegyzetből írt magyarázó összegzés). A címsorok `{j=<jegyzet-horgony>}`
     attribútuma a jegyzet megfelelő helyére mutat: ellenőrizzük, hogy létezik, és „jegyzet →” linket teszünk mellé.
      A `[kiegészítés]{.kieg}` jel azt mutatja, ami nincs a jegyzetben.
@@ -189,6 +196,10 @@ def convert_summary(slug: str, jegyzet: str) -> str | None:
     src = OSSZ / f"{slug}.md"
     if not src.exists():
         return None
+    # a főcímek pontosan a tétel tételpontjai, ugyanabban a sorrendben; a kisebb egységek alcímek (###)
+    heads = [re.sub(r"\s*\{j=.*\}$", "", ln[3:]).strip() for ln in src.read_text(encoding="utf-8").splitlines() if ln.startswith("## ")]
+    want = [point_title(p) for p in points]
+    assert heads == want, f"összegzés {slug}: a főcímek nem egyeznek a tételpontokkal: {heads} != {want}"
     res = subprocess.run(["pandoc", str(src), "-f", "markdown", "-t", "html5", "--mathml", "--wrap=none"],
                          check=True, capture_output=True, text=True)
     out = res.stdout
@@ -273,7 +284,7 @@ def main() -> int:
         toc_html = "".join(
             f'<li class="lvl{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in toc
         )
-        summary = convert_summary(t["slug"], body)
+        summary = convert_summary(t["slug"], body, t["points"])
         if summary:
             stoc = [(lvl, hid, re.sub(r"\s*jegyzet →$", "", text)) for lvl, hid, text in build_toc(summary)]
             stoc_html = "".join(f'<li class="lvl{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in stoc)

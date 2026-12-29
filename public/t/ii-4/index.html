@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul data-toc="jegyzet"><li class="lvl2"><a href="#operációs-rendszerek-fogalma">Operációs rendszerek fogalma</a></li><li class="lvl3"><a href="#számitógépes-rendszer-felépítése">Számitógépes rendszer felépítése</a></li><li class="lvl2"><a href="#operációs-rendszer-felépítése">Operációs rendszer felépítése</a></li><li class="lvl3"><a href="#különböző-operációs-rendszer-felépítések">Különböző operációs rendszer felépítések</a></li><li class="lvl2"><a href="#operációs-rendszerek-osztályozása">Operációs rendszerek osztályozása</a></li><li class="lvl2"><a href="#fájlok">Fájlok</a></li><li class="lvl3"><a href="#fájlrendszer">Fájlrendszer</a></li><li class="lvl2"><a href="#speciális-fájlok-unix-alatt">Speciális fájlok Unix alatt</a></li><li class="lvl2"><a href="#folyamatkezelés">Folyamatkezelés</a></li><li class="lvl2"><a href="#jelzések-szignálok">Jelzések / szignálok</a></li><li class="lvl3"><a href="#kill">kill</a></li><li class="lvl2"><a href="#ütemezett-végrehajtás">Ütemezett végrehajtás</a></li><li class="lvl3"><a href="#cpu-ütemezés">CPU ütemezés</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-az-operációs-rendszer-fogalma">Az operációs rendszer fogalma</a></li><li class="lvl2"><a href="#o-felépítése">Felépítése</a></li><li class="lvl2"><a href="#o-osztályozás">Osztályozás</a></li><li class="lvl2"><a href="#o-fájlok-fájlrendszerek">Fájlok, fájlrendszerek</a></li><li class="lvl2"><a href="#o-speciális-fájlok-unix-alatt">Speciális fájlok UNIX alatt</a></li><li class="lvl2"><a href="#o-átirányítás-csővezeték">Átirányítás, csővezeték</a></li><li class="lvl2"><a href="#o-folyamatkezelés">Folyamatkezelés</a></li><li class="lvl2"><a href="#o-jelzések-szignálok">Jelzések, szignálok</a></li><li class="lvl2"><a href="#o-ütemezett-végrehajtás">Ütemezett végrehajtás</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#operációs-rendszerek-fogalma">Operációs rendszerek fogalma</a></li><li class="lvl3"><a href="#számitógépes-rendszer-felépítése">Számitógépes rendszer felépítése</a></li><li class="lvl2"><a href="#operációs-rendszer-felépítése">Operációs rendszer felépítése</a></li><li class="lvl3"><a href="#különböző-operációs-rendszer-felépítések">Különböző operációs rendszer felépítések</a></li><li class="lvl2"><a href="#operációs-rendszerek-osztályozása">Operációs rendszerek osztályozása</a></li><li class="lvl2"><a href="#fájlok">Fájlok</a></li><li class="lvl3"><a href="#fájlrendszer">Fájlrendszer</a></li><li class="lvl2"><a href="#speciális-fájlok-unix-alatt">Speciális fájlok Unix alatt</a></li><li class="lvl2"><a href="#folyamatkezelés">Folyamatkezelés</a></li><li class="lvl2"><a href="#jelzések-szignálok">Jelzések / szignálok</a></li><li class="lvl3"><a href="#kill">kill</a></li><li class="lvl2"><a href="#ütemezett-végrehajtás">Ütemezett végrehajtás</a></li><li class="lvl3"><a href="#cpu-ütemezés">CPU ütemezés</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-operációs-rendszerek-fogalma-felépítése-osztályozások">Operációs rendszerek fogalma, felépítése, osztályozások</a></li><li class="lvl3"><a href="#o-az-operációs-rendszer-fogalma">Az operációs rendszer fogalma</a></li><li class="lvl3"><a href="#o-felépítése">Felépítése</a></li><li class="lvl3"><a href="#o-osztályozás">Osztályozás</a></li><li class="lvl2"><a href="#o-fájlok-fájlrendszerek">Fájlok, fájlrendszerek</a></li><li class="lvl2"><a href="#o-speciális-fájlok-unix-alatt">Speciális fájlok UNIX alatt</a></li><li class="lvl2"><a href="#o-átirányítás-csővezeték-folyamatkezelés">Átirányítás, csővezeték, folyamatkezelés</a></li><li class="lvl3"><a href="#o-átirányítás">Átirányítás</a></li><li class="lvl3"><a href="#o-csővezeték">Csővezeték ( | )</a></li><li class="lvl3"><a href="#o-folyamatkezelés">Folyamatkezelés</a></li><li class="lvl2"><a href="#o-jelzések-szignálok-ütemezett-végrehajtás">Jelzések, szignálok, ütemezett végrehajtás</a></li><li class="lvl3"><a href="#o-jelzések-szignálok">Jelzések, szignálok</a></li><li class="lvl3"><a href="#o-ütemezett-végrehajtás">Ütemezett végrehajtás</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -431,14 +431,15 @@ physical memory</td>
     </article>
     <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
 <p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
-<h2 id="o-az-operációs-rendszer-fogalma">Az operációs rendszer fogalma <a class="j-link" href="#operációs-rendszerek-fogalma" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-operációs-rendszerek-fogalma-felépítése-osztályozások">Operációs rendszerek fogalma, felépítése, osztályozások</h2>
+<h3 id="o-az-operációs-rendszer-fogalma">Az operációs rendszer fogalma <a class="j-link" href="#operációs-rendszerek-fogalma" data-to-jegyzet>jegyzet →</a></h3>
 <p>Szoftver, amely <strong>közvetít a felhasználó (és a programjai) és a hardver között</strong>. Két szemszögből:</p>
 <ul>
 <li><strong>A programoknak absztrakciót ad:</strong> nem kell tudniuk, hogyan működik a lemez, elég annyi, hogy „nyisd meg a fájlt”.</li>
 <li><strong>Erőforráskezelő:</strong> elosztja a processzort, a memóriát és az eszközöket a programok között.</li>
 </ul>
 <p><strong>Feladatai:</strong> folyamat-, memória-, tárhely-, I/O- és fájlkezelés, biztonság.</p>
-<h2 id="o-felépítése">Felépítése <a class="j-link" href="#operációs-rendszer-felépítése" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-felépítése">Felépítése <a class="j-link" href="#operációs-rendszer-felépítése" data-to-jegyzet>jegyzet →</a></h3>
 <p>Rétegek, belülről kifelé:</p>
 <ul>
 <li><strong>Kernel (mag):</strong> közvetlenül a hardverrel beszél, ütemez, memóriát és I/O-t kezel. Induláskor a bootstrap program tölti be, és végig fut.</li>
@@ -455,7 +456,7 @@ physical memory</td>
 <li><strong>Moduláris:</strong> a kernelhez igény szerint tölthetők be modulok (mai Linux).</li>
 <li><strong>Hibrid:</strong> ezek keveréke (Windows, macOS; a jegyzet a macOS-t a mikrokernelhez sorolja).</li>
 </ul>
-<h2 id="o-osztályozás">Osztályozás <a class="j-link" href="#operációs-rendszerek-osztályozása" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-osztályozás">Osztályozás <a class="j-link" href="#operációs-rendszerek-osztályozása" data-to-jegyzet>jegyzet →</a></h3>
 <ul>
 <li><strong>Felhasználók száma:</strong> egy- (DOS) / többfelhasználós (Linux, Windows)</li>
 <li><strong>Hardver mérete:</strong> mikrogépes, kisgépes, nagygépes (mainframe)</li>
@@ -486,7 +487,8 @@ physical memory</td>
 <li><strong>Eszközfájl:</strong> egy hardvert képvisel, a <code>/dev</code> alatt (pl. <code>/dev/sda</code>).</li>
 <li><code>/dev/null</code>: mindent elnyel. <code>/dev/random</code>: véletlen bájtokat ad.</li>
 </ul>
-<h2 id="o-átirányítás-csővezeték">Átirányítás, csővezeték <a class="j-link" href="#átirányítás" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-átirányítás-csővezeték-folyamatkezelés">Átirányítás, csővezeték, folyamatkezelés</h2>
+<h3 id="o-átirányítás">Átirányítás <a class="j-link" href="#átirányítás" data-to-jegyzet>jegyzet →</a></h3>
 <p>Minden folyamat három csatornát kap: <strong>stdin</strong> (0, bemenet, alapból billentyűzet), <strong>stdout</strong> (1, kimenet, képernyő), <strong>stderr</strong> (2, hibaüzenetek, képernyő). Ezek átirányíthatók:</p>
 <ul>
 <li><code>&lt; fájl</code>: a bemenet fájlból jön</li>
@@ -496,8 +498,9 @@ physical memory</td>
 <li><code>&amp;&gt; fájl</code>: a kimenet és a hiba együtt</li>
 <li><code>2&gt;&amp;1</code>: a stderr oda megy, ahova a stdout</li>
 </ul>
-<p><strong>Csővezeték ( | ):</strong> az egyik parancs kimenete a következő bemenete. Pl. <code>ls | sort | more</code>: listáz, rendez, oldalanként mutat.</p>
-<h2 id="o-folyamatkezelés">Folyamatkezelés <a class="j-link" href="#folyamatkezelés" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-csővezeték">Csővezeték ( | ) <a class="j-link" href="#csővezeték-névtelen" data-to-jegyzet>jegyzet →</a></h3>
+<p>Az egyik parancs kimenete a következő bemenete. Pl. <code>ls | sort | more</code>: listáz, rendez, oldalanként mutat.</p>
+<h3 id="o-folyamatkezelés">Folyamatkezelés <a class="j-link" href="#folyamatkezelés" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Folyamat:</strong> végrehajtás alatt álló program. A program a lemezen <strong>passzív</strong>, a folyamat <strong>aktív</strong>; egy programból több folyamat is futhat.</p>
 <ul>
 <li><strong>Részei:</strong> programkód, utasításszámláló, adatszegmens, <strong>stack</strong> (függvényhívások, lokális változók), <strong>heap</strong> (dinamikus memória).</li>
@@ -507,14 +510,15 @@ physical memory</td>
 <li><strong>Árva:</strong> a szülője előbb ért véget, az init örökbe fogadja. <strong>Zombi:</strong> már befejeződött, de a szülője még nem olvasta ki a kilépési állapotát, ezért a bejegyzése megmaradt.</li>
 <li>Futhat <strong>előtérben</strong> vagy <strong>háttérben</strong> (<code>parancs &amp;</code>).</li>
 </ul>
-<h2 id="o-jelzések-szignálok">Jelzések, szignálok <a class="j-link" href="#jelzések-szignálok" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-jelzések-szignálok-ütemezett-végrehajtás">Jelzések, szignálok, ütemezett végrehajtás</h2>
+<h3 id="o-jelzések-szignálok">Jelzések, szignálok <a class="j-link" href="#jelzések-szignálok" data-to-jegyzet>jegyzet →</a></h3>
 <p>A <strong>szignál</strong> rövid üzenet egy folyamatnak, hogy történt valami. A folyamat kezelheti, figyelmen kívül hagyhatja, vagy az alapértelmezett művelet hajtódik végre.</p>
 <ul>
 <li><code>kill -szignál PID</code>: <strong>bármilyen</strong> szignált küld, nem csak leállítót.</li>
 <li><strong>SIGTERM (15):</strong> kérés a leállásra, ez a <code>kill</code> alapértelmezése. <strong>SIGKILL (9):</strong> azonnali leállítás, nem hárítható el.</li>
 <li><strong>SIGINT:</strong> Ctrl+C, megszakítás. <strong>SIGTSTP:</strong> Ctrl+Z, felfüggesztés (<code>fg</code> / <code>bg</code> folytatja).</li>
 </ul>
-<h2 id="o-ütemezett-végrehajtás">Ütemezett végrehajtás <a class="j-link" href="#ütemezett-végrehajtás" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-ütemezett-végrehajtás">Ütemezett végrehajtás <a class="j-link" href="#ütemezett-végrehajtás" data-to-jegyzet>jegyzet →</a></h3>
 <p>Több folyamat verseng a CPU-ért. Amíg az egyik I/O-ra vár, a másik futhat, így a CPU nem áll üresen (<strong>multiprogramozás</strong>). Az <strong>ütemező</strong> dönt, ki következik; a <strong>dispatcher</strong> hajtja végre a <strong>kontextusváltást</strong>.</p>
 <ul>
 <li><strong>Preemptív:</strong> a futó folyamattól elvehető a CPU (minden modern rendszer). <strong>Nem preemptív:</strong> addig fut, amíg le nem mond róla.</li>
