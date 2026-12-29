@@ -28,7 +28,7 @@ SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "19"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "20"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -181,13 +181,23 @@ def wrap_points(body: str) -> str:
 OSSZ = SRC.parent / "osszegzes"
 
 
-def convert_summary(slug: str, jegyzet: str) -> str | None:
-    """Tételösszegzés: content/osszegzes/<slug>.md (a jegyzetből írt rövid váz). A címsorok `{j=<jegyzet-horgony>}`
+def point_title(point: str) -> str:
+    """A tételpont neve címsorként, a viccekkel együtt, csak a záró pont nélkül."""
+    return point.strip().rstrip(".")
+
+
+def convert_summary(slug: str, jegyzet: str, points: list[str]) -> str | None:
+    """Tételösszegzés: content/osszegzes/<slug>.md (a jegyzetből írt magyarázó összegzés). A címsorok `{j=<jegyzet-horgony>}`
     attribútuma a jegyzet megfelelő helyére mutat: ellenőrizzük, hogy létezik, és „jegyzet →” linket teszünk mellé.
+     A `[kiegészítés]{.kieg}` jel azt mutatja, ami nincs a jegyzetben.
     Az összegzés címsorai „o-” előtagot kapnak, hogy ne ütközzenek a jegyzet azonosítóival."""
     src = OSSZ / f"{slug}.md"
     if not src.exists():
         return None
+    # a főcímek pontosan a tétel tételpontjai, ugyanabban a sorrendben; a kisebb egységek alcímek (###)
+    heads = [re.sub(r"\s*\{j=.*\}$", "", ln[3:]).strip() for ln in src.read_text(encoding="utf-8").splitlines() if ln.startswith("## ")]
+    want = [point_title(p) for p in points]
+    assert heads == want, f"összegzés {slug}: a főcímek nem egyeznek a tételpontokkal: {heads} != {want}"
     res = subprocess.run(["pandoc", str(src), "-f", "markdown", "-t", "html5", "--mathml", "--wrap=none"],
                          check=True, capture_output=True, text=True)
     out = res.stdout
@@ -202,6 +212,8 @@ def convert_summary(slug: str, jegyzet: str) -> str | None:
             assert f'id="{anchor}"' in jegyzet, f"összegzés {slug}: nincs ilyen jegyzet-horgony: {anchor}"
             link = f' <a class="j-link" href="#{anchor}" data-to-jegyzet>jegyzet →</a>'
         return f'<h{lvl} id="o-{hid}">{inner}{link}</h{lvl}>'
+    out = re.sub(r"<colgroup>.*?</colgroup>", "", out, flags=re.S)  # az oszlopszélességet a tartalom adja
+    out = out.replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
     return re.sub(r'<h([2-4])(\s[^>]*)>(.*?)</h\1>', head, out, flags=re.S)
 
 
@@ -270,7 +282,7 @@ def main() -> int:
         toc_html = "".join(
             f'<li class="lvl{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in toc
         )
-        summary = convert_summary(t["slug"], body)
+        summary = convert_summary(t["slug"], body, t["points"])
         if summary:
             stoc = [(lvl, hid, re.sub(r"\s*jegyzet →$", "", text)) for lvl, hid, text in build_toc(summary)]
             stoc_html = "".join(f'<li class="lvl{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in stoc)
@@ -278,8 +290,14 @@ def main() -> int:
             tabs = ('<div class="view-tabs" role="tablist" aria-label="Nézet">'
                     '<button type="button" role="tab" id="tab-jegyzet" aria-controls="content" aria-selected="true" data-view="jegyzet">Jegyzet</button>'
                     '<button type="button" role="tab" id="tab-osszegzes" aria-controls="summary" aria-selected="false" data-view="osszegzes">Összegzés</button></div>')
-            summary_block = (f'<article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>\n'
-                             f'<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>\n'
+            # a tételpontok doboza ugyanaz, mint a jegyzet elején, de itt minden pont a saját főcímére visz
+            pontok = re.search(r'<section class="pontok".*?</section>', body, re.S)
+            assert pontok, f"{t['slug']}: nincs tételpont-doboz a jegyzetben"
+            h2_ids = iter([hid for lvl, hid, _ in stoc if lvl == 2])
+            pont_links, n = re.subn(r"<p>(.*?)</p>", lambda m: f'<p><a href="#{next(h2_ids)}">{m.group(1)}</a></p>', pontok.group(0), flags=re.S)
+            assert n == len(t["points"]), f"{t['slug']}: a doboz és a tételpontok száma eltér"
+            summary_block = (f'<article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>\n{pont_links}\n'
+                             f'<p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>\n'
                              f'{summary}\n    </article>')
         else:
             toc_block, tabs, summary_block = f"<ul>{toc_html}</ul>", "", ""

@@ -485,18 +485,33 @@
     const MIN_READ_MS = 60000; // az aljára ugrás magában még nem olvasás
     const MIN_POS_MS = 20000; // az első 20 mp-ben (belepillantás, lapozgatás) még nem mentünk új olvasási helyet
 
+    // kattintás után a választott rész marad kiemelve, amíg a felhasználó maga nem görget tovább
+    let jump = null;
+    [toc, summary].forEach((box) => box && box.addEventListener("click", (e) => {
+      const a = e.target.closest(".toc a, .pontok a");
+      if (!a) return;
+      jump = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      requestAnimationFrame(onScroll);
+    }));
+    ["wheel", "touchmove", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, () => { jump = null; }, { passive: true }));
+
     function onScroll() {
       const max = document.documentElement.scrollHeight - innerHeight;
       const pct = max > 0 ? Math.min(100, (scrollY / max) * 100) : 100;
       bar.style.width = pct + "%";
       // aktuális fejezet kiemelése
       let cur = null;
-      for (const h of heads) { if (h.getBoundingClientRect().top <= TOP + 10) cur = h; else break; }
+      // az összegzés utolsó, rövid részei nem érnek fel a lap tetejéig: az alja felé a figyelt vonal lejjebb csúszik
+      const span = Math.min(max, innerHeight / 2);
+      const near = view === "osszegzes" && span > 0 ? Math.max(0, 1 - (max - scrollY) / span) : 0;
+      const line = TOP + 10 + near * (innerHeight - TOP - 10);
+      for (const h of heads) { if (h.getBoundingClientRect().top <= line) cur = h; else break; }
+      if (jump && heads.includes(jump)) cur = jump;
       tocLinks.forEach((a) => a.classList.toggle("current", cur && a.hash === "#" + encodeURIComponent(cur.id) || cur && a.hash === "#" + cur.id));
       // keskeny képernyőn a fejlécben látszik, melyik fejezetben jársz
       let sec = cur;
       while (sec && sec.tagName !== "H2") sec = heads[heads.indexOf(sec) - 1];
-      const secText = sec ? sec.textContent.trim() : "";
+      const secText = sec ? sec.textContent.replace(/\s*jegyzet →\s*$/, "").trim() : "";
       if (secEl.textContent !== secText) secEl.textContent = secText;
       if (!ready || view !== "jegyzet") return; // olvasási hely és „Olvastam” csak a jegyzet nézetben
       clearTimeout(posTimer);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-7.2 Turing-gépek, eldönthetőség – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=19">
+<link rel="stylesheet" href="../../assets/style.css?v=20">
 </head>
 <body data-page="tetel" data-slug="i-7-2" data-diff-tier="easy" data-diff-rank="19" data-diff-of="24" data-ev="E">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul data-toc="jegyzet"><li class="lvl2"><a href="#turing-gépek">Turing gépek</a></li><li class="lvl3"><a href="#naivan">Naivan</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl3"><a href="#konfiguráció">Konfiguráció</a></li><li class="lvl3"><a href="#elfogadás">Elfogadás</a></li><li class="lvl3"><a href="#példa">Példa</a></li><li class="lvl3"><a href="#többszalagos-turing-gépek">Többszalagos turing gépek</a></li><li class="lvl3"><a href="#nemdeterminisztikus-turing-gépek">Nemdeterminisztikus Turing gépek</a></li><li class="lvl3"><a href="#univerzális-turing-gép">Univerzális Turing gép</a></li><li class="lvl2"><a href="#nevezetes-nyelvosztályok">Nevezetes nyelvosztályok</a></li><li class="lvl3"><a href="#reguláris-nyelvek-6.-tétel">Reguláris nyelvek (6. tétel)</a></li><li class="lvl3"><a href="#környezetfüggetlen-nyelvek-6.-tétel">Környezetfüggetlen nyelvek (6. tétel)</a></li><li class="lvl3"><a href="#rekurzív-nyelvek">Rekurzív nyelvek</a></li><li class="lvl3"><a href="#rekurzívan-felsorolható-nyelvek">Rekurzívan felsorolható nyelvek</a></li><li class="lvl2"><a href="#chomsky-hierarchia">Chomsky-hierarchia</a></li><li class="lvl2"><a href="#algoritmus-eldönthetőség-eldönthetetlen-problémák">Algoritmus eldönthetőség, eldönthetetlen problémák</a></li><li class="lvl3"><a href="#eldöntési-problémák">Eldöntési problémák</a></li><li class="lvl3"><a href="#eldönthetetlen-problémák">Eldönthetetlen problémák</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-turing-gép">Turing-gép</a></li><li class="lvl2"><a href="#o-nevezetes-nyelvosztályok">Nevezetes nyelvosztályok</a></li><li class="lvl2"><a href="#o-chomsky-hierarchia">Chomsky-hierarchia</a></li><li class="lvl2"><a href="#o-eldönthetőség">Eldönthetőség</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#turing-gépek">Turing gépek</a></li><li class="lvl3"><a href="#naivan">Naivan</a></li><li class="lvl3"><a href="#formálisan">Formálisan</a></li><li class="lvl3"><a href="#konfiguráció">Konfiguráció</a></li><li class="lvl3"><a href="#elfogadás">Elfogadás</a></li><li class="lvl3"><a href="#példa">Példa</a></li><li class="lvl3"><a href="#többszalagos-turing-gépek">Többszalagos turing gépek</a></li><li class="lvl3"><a href="#nemdeterminisztikus-turing-gépek">Nemdeterminisztikus Turing gépek</a></li><li class="lvl3"><a href="#univerzális-turing-gép">Univerzális Turing gép</a></li><li class="lvl2"><a href="#nevezetes-nyelvosztályok">Nevezetes nyelvosztályok</a></li><li class="lvl3"><a href="#reguláris-nyelvek-6.-tétel">Reguláris nyelvek (6. tétel)</a></li><li class="lvl3"><a href="#környezetfüggetlen-nyelvek-6.-tétel">Környezetfüggetlen nyelvek (6. tétel)</a></li><li class="lvl3"><a href="#rekurzív-nyelvek">Rekurzív nyelvek</a></li><li class="lvl3"><a href="#rekurzívan-felsorolható-nyelvek">Rekurzívan felsorolható nyelvek</a></li><li class="lvl2"><a href="#chomsky-hierarchia">Chomsky-hierarchia</a></li><li class="lvl2"><a href="#algoritmus-eldönthetőség-eldönthetetlen-problémák">Algoritmus eldönthetőség, eldönthetetlen problémák</a></li><li class="lvl3"><a href="#eldöntési-problémák">Eldöntési problémák</a></li><li class="lvl3"><a href="#eldönthetetlen-problémák">Eldönthetetlen problémák</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-turing-gépek-algoritmus-eldönthetősége-eldönthetetlen-problémák">Turing gépek, algoritmus eldönthetősége, eldönthetetlen problémák</a></li><li class="lvl3"><a href="#o-turing-gép">Turing-gép</a></li><li class="lvl3"><a href="#o-eldönthetőség">Eldönthetőség</a></li><li class="lvl3"><a href="#o-eldönthetetlen-problémák">Eldönthetetlen problémák</a></li><li class="lvl2"><a href="#o-rekurzív-és-rekurzívan-felsorolható-nyelvek">Rekurzív és rekurzívan felsorolható nyelvek</a></li><li class="lvl2"><a href="#o-generatív-grammatikák-nevezetes-nyelvosztályok">Generatív grammatikák, nevezetes nyelvosztályok</a></li><li class="lvl3"><a href="#o-generatív-grammatikák">Generatív grammatikák</a></li><li class="lvl3"><a href="#o-nevezetes-nyelvosztályok">Nevezetes nyelvosztályok</a></li><li class="lvl2"><a href="#o-chomsky-hierarchia">Chomsky-hierarchia</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -116,30 +116,110 @@
 
     </article>
     <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
-<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
-<h2 id="o-turing-gép">Turing-gép <a class="j-link" href="#turing-gépek" data-to-jegyzet>jegyzet →</a></h2>
+<section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>7.2</span></p>
+<p><a href="#o-turing-gépek-algoritmus-eldönthetősége-eldönthetetlen-problémák">Turing gépek, algoritmus eldönthetősége, eldönthetetlen problémák</a></p>
+<p><a href="#o-rekurzív-és-rekurzívan-felsorolható-nyelvek">Rekurzív és rekurzívan felsorolható nyelvek</a></p>
+<p><a href="#o-generatív-grammatikák-nevezetes-nyelvosztályok">Generatív grammatikák, nevezetes nyelvosztályok</a></p>
+<p><a href="#o-chomsky-hierarchia">Chomsky-hierarchia</a></p>
+</section>
+<p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-turing-gépek-algoritmus-eldönthetősége-eldönthetetlen-problémák">Turing gépek, algoritmus eldönthetősége, eldönthetetlen problémák</h2>
+<h3 id="o-turing-gép">Turing-gép <a class="j-link" href="#turing-gépek" data-to-jegyzet>jegyzet →</a></h3>
+<p>A számítógép <strong>matematikailag pontos, egyszerű modellje</strong>. Van egy végtelen szalagja (memória) és egy író-olvasó feje, amely jobbra-balra mozog. Egy lépésben: elolvassa a jelet a fej alatt, ír a helyére egyet, lép, és állapotot vált.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>Σ</mi><mo>,</mo><mi>Γ</mi><mo>,</mo><msub><mi>q</mi><mn>0</mn></msub><mo>,</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T = (Q, \Sigma, \Gamma, q_0, \delta)</annotation></semantics></math>:</p>
 <ul>
-<li>Általános célú, programozható, matematikailag precíz számítási modell: végtelen szalag, rajta balra-jobbra mozgó író-olvasó fej.</li>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>Σ</mi><mo>,</mo><mi>Γ</mi><mo>,</mo><msub><mi>q</mi><mn>0</mn></msub><mo>,</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T = (Q, \Sigma, \Gamma, q_0, \delta)</annotation></semantics></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Σ</mi><mo>⊆</mo><mi>Γ</mi></mrow><annotation encoding="application/x-tex">\Sigma \subseteq \Gamma</annotation></semantics></math> szalagábécé. <strong>Konfiguráció:</strong> állapot, szalagtartalom, fejpozíció.</li>
-<li>Elfogadja <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>-t, ha van konfigurációsorozat <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>0</mn></msub><mi>Δ</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">q_0\Delta w</annotation></semantics></math>-ből elfogadó konfigurációba. Nem fogad el: nem elfogadó állapotban áll meg, vagy <strong>nem áll meg</strong>.</li>
-<li>Többszalagos és nemdeterminisztikus Turing-gép átalakítható 1 szalagos, determinisztikus gépre ugyanazzal a nyelvvel. <strong>Univerzális Turing-gép:</strong> bármely másikat szimulálni tudja.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> állapotok, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math> kezdőállapot</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math> bemeneti ábécé, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>⊇</mo><mi>Σ</mi></mrow><annotation encoding="application/x-tex">\Gamma \supseteq \Sigma</annotation></semantics></math> szalagábécé, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> az üres cella jele</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> az átmenetfüggvény: (állapot, olvasott jel) → (új állapot, írt jel, fejmozgás: jobbra, balra, helyben). A jegyzetben itt kérdőjelek állnak. <span class="kieg">kiegészítés</span></li>
 </ul>
-<h2 id="o-nevezetes-nyelvosztályok">Nevezetes nyelvosztályok <a class="j-link" href="#nevezetes-nyelvosztályok" data-to-jegyzet>jegyzet →</a></h2>
+<p><strong>Konfiguráció:</strong> a gép pillanatnyi helyzete: állapot, szalagtartalom, a fej helye.</p>
+<p><strong>Három kimenetel</strong> egy szóra: <strong>elfogadja</strong> (elfogadó állapotban áll meg), <strong>elutasítja</strong> (nem elfogadóban áll meg), vagy <strong>sosem áll meg</strong> (végtelen ciklus). <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(T)</annotation></semantics></math> az elfogadott szavak nyelve.</p>
+<p><strong>Változatok, amelyek nem tudnak többet:</strong></p>
 <ul>
-<li><strong>Reguláris:</strong> véges automatával; <strong>környezetfüggetlen:</strong> veremautomatával elfogadható.</li>
-<li><strong>Rekurzív:</strong> van Turing-gép, amely <strong>minden</strong> bemeneten megáll (elfogad, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">w \in L</annotation></semantics></math>, elutasít, ha nem) → eldönti <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>-t.</li>
-<li><strong>Rekurzívan felsorolható:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">w \in L</annotation></semantics></math> esetén elfogad, különben elutasít <strong>vagy nem áll meg</strong>. A különbség: nem tudjuk, végtelen-e a ciklus, vagy csak sokáig tart.</li>
+<li><strong>Többszalagos:</strong> minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> szalagos géphez van azonos nyelvű 1 szalagos.</li>
+<li><strong>Nemdeterminisztikus:</strong> átalakítható determinisztikussá, a nyelv nem változik.</li>
+<li><strong>Univerzális Turing-gép:</strong> bármely másik Turing-gépet <strong>szimulálni</strong> tud, ha megkapja a leírását. Ez a programozható számítógép elve.</li>
+</ul>
+<h3 id="o-eldönthetőség">Eldönthetőség <a class="j-link" href="#algoritmus-eldönthetőség-eldönthetetlen-problémák" data-to-jegyzet>jegyzet →</a></h3>
+<p><strong>Eldöntési probléma:</strong> olyan kérdés, amelyre <strong>igen vagy nem</strong> a válasz, pl. „páros-e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>?”, „prím-e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>?”.</p>
+<ul>
+<li><strong>Eldönthető</strong>, ha van algoritmus, amely minden bemenetre véges időben helyesen válaszol. Vagyis a hozzá tartozó nyelv <strong>rekurzív</strong> (lásd a következő tételpontot).</li>
+<li><strong>Church–Turing-tézis</strong> (a jegyzetben „Chomsky-tézis”): ami algoritmussal egyáltalán kiszámítható, az Turing-géppel is. Nem bizonyított tétel, de általánosan elfogadott.</li>
+</ul>
+<h3 id="o-eldönthetetlen-problémák">Eldönthetetlen problémák <a class="j-link" href="#eldönthetetlen-problémák" data-to-jegyzet>jegyzet →</a></h3>
+<p>A leghíresebb a <strong>megállási probléma</strong>: adott egy program és egy bemenet; megáll-e valaha? Erre <strong>nincs</strong> általános algoritmus.</p>
+<ul>
+<li><strong>Miért nincs?</strong> <span class="kieg">kiegészítés</span> Tegyük fel, hogy van egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> program, amely mindig helyesen megmondja. Írjunk egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> programot, amely megkérdezi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>-t önmagáról, és az <strong>ellenkezőjét</strong> teszi: ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> szerint megáll, végtelen ciklusba lép, ha szerinte nem, megáll. Így <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> biztosan téved <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-ről, ami ellentmondás.</li>
+<li>A megállási probléma <strong>rekurzívan felsorolható, de nem rekurzív</strong>: lefuttathatjuk a programot, és ha megáll, igent mondunk, de „nemet” sosem mondhatunk biztosan.</li>
+<li>Következmény: a programok helyessége sem ellenőrizhető általánosan, automatikusan.</li>
+</ul>
+<h2 id="o-rekurzív-és-rekurzívan-felsorolható-nyelvek">Rekurzív és rekurzívan felsorolható nyelvek <a class="j-link" href="#rekurzív-nyelvek" data-to-jegyzet>jegyzet →</a></h2>
+<ul>
+<li><strong>Rekurzív (eldönthető):</strong> van olyan Turing-gép, amely <strong>minden bemeneten megáll</strong>, és helyesen mond igent vagy nemet.</li>
+<li><strong>Rekurzívan felsorolható (felismerhető):</strong> a gép a nyelvbeli szavakat elfogadja, de a többinél vagy elutasít, <strong>vagy sosem áll meg</strong>.</li>
+<li><strong>A különbség:</strong> az utóbbinál, ha a gép még fut, nem tudjuk, hogy végtelen ciklusban van, vagy csak sokáig tart. Az „igen” biztos, a „nem” nem.</li>
+<li>Minden rekurzív nyelv rekurzívan felsorolható, fordítva nem igaz.</li>
+<li>Egy nyelv pontosan akkor rekurzív, ha ő és a komplementere is rekurzívan felsorolható. <span class="kieg">kiegészítés</span></li>
+</ul>
+<h2 id="o-generatív-grammatikák-nevezetes-nyelvosztályok">Generatív grammatikák, nevezetes nyelvosztályok</h2>
+<h3 id="o-generatív-grammatikák">Generatív grammatikák <a class="j-link" href="#nevezetes-nyelvosztályok" data-to-jegyzet>jegyzet →</a></h3>
+<p>A <strong>generatív grammatika</strong> szabályokkal állítja elő egy nyelv szavait: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>Σ</mi><mo>,</mo><mi>S</mi><mo>,</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G = (N, \Sigma, S, P)</annotation></semantics></math>, ahol <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> a nemterminálisok (segédjelek), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math> a terminálisok (a szavak betűi), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> a kezdőszimbólum, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> a helyettesítési szabályok. A nyelv azokból a szavakból áll, amelyek <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>-ből levezethetők.</p>
+<p>Példa: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>→</mo><mi>a</mi><mi>S</mi><mi>b</mi><mo>∣</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">S \to aSb \mid \lambda</annotation></semantics></math> az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>n</mi></msup><msup><mi>b</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">a^nb^n</annotation></semantics></math> alakú szavakat adja.</p>
+<p>Minél <strong>szigorúbb</strong> a szabályok alakja, annál egyszerűbb a nyelv, és annál egyszerűbb gép is felismeri. Ezen alapul a Chomsky-hierarchia.</p>
+<h3 id="o-nevezetes-nyelvosztályok">Nevezetes nyelvosztályok <a class="j-link" href="#nevezetes-nyelvosztályok" data-to-jegyzet>jegyzet →</a></h3>
+<ul>
+<li><strong>Reguláris:</strong> véges automatával felismerhető. Pl. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mo>*</mo></msup><msup><mi>b</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">a^*b^*</annotation></semantics></math>.</li>
+<li><strong>Környezetfüggetlen:</strong> veremautomatával felismerhető. Pl. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>n</mi></msup><msup><mi>b</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">a^nb^n</annotation></semantics></math>, a programnyelvek szintaxisa.</li>
+<li><strong>Környezetfüggő:</strong> a szabályok a környezettől is függhetnek. Pl. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>n</mi></msup><msup><mi>b</mi><mi>n</mi></msup><msup><mi>c</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">a^nb^nc^n</annotation></semantics></math>.</li>
+<li><strong>Rekurzív:</strong> Turing-gép minden bemeneten megállva eldönti.</li>
+<li><strong>Rekurzívan felsorolható:</strong> Turing-gép felismeri, de nem biztos, hogy mindig megáll.</li>
 </ul>
 <h2 id="o-chomsky-hierarchia">Chomsky-hierarchia <a class="j-link" href="#chomsky-hierarchia" data-to-jegyzet>jegyzet →</a></h2>
-<ul>
-<li>REG ⊂ CF (környezetfüggetlen) ⊂ CS (környezetfüggő) ⊂ RE (rekurzívan felsorolható).</li>
-</ul>
-<h2 id="o-eldönthetőség">Eldönthetőség <a class="j-link" href="#algoritmus-eldönthetőség-eldönthetetlen-problémák" data-to-jegyzet>jegyzet →</a></h2>
-<ul>
-<li><strong>Eldöntési probléma:</strong> igen-nem válasz (pl. páros-e, prím-e → eldönthető).</li>
-<li>Az algoritmikusan megoldható feladatok pontosan a Turing-géppel eldönthetők, azaz a nyelvük rekurzív.</li>
-<li><strong>Eldönthetetlen:</strong> pl. programok helyessége, hogy megáll-e egy bemeneten; a csak rekurzívan felsorolható nyelvű problémák nem eldönthetők.</li>
-</ul>
+<p>Noam Chomsky a grammatikákat a szabályaik alakja szerint <strong>négy típusba</strong> sorolta:</p>
+<div class="table-wrap"><table>
+
+<thead>
+<tr class="header">
+<th>Típus</th>
+<th>Nyelvosztály</th>
+<th>Szabályok alakja</th>
+<th>Felismerő gép</th>
+<th>Példa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>reguláris (REG)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>a</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">A \to aB</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">A \to a</annotation></semantics></math></td>
+<td>véges automata</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mo>*</mo></msup><msup><mi>b</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">a^*b^*</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>környezetfüggetlen (CF)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">A \to \alpha</annotation></semantics></math></td>
+<td>veremautomata</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>n</mi></msup><msup><mi>b</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">a^nb^n</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>környezetfüggő (CS)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mi>A</mi><mi>γ</mi><mo>→</mo><mi>β</mi><mi>α</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">\beta A \gamma \to \beta\alpha\gamma</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≠</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\alpha \ne \lambda</annotation></semantics></math></td>
+<td>lineárisan korlátolt automata</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>n</mi></msup><msup><mi>b</mi><mi>n</mi></msup><msup><mi>c</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">a^nb^nc^n</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>rekurzívan felsorolható (RE)</td>
+<td>bármilyen</td>
+<td>Turing-gép</td>
+<td>megállási probléma</td>
+</tr>
+</tbody>
+</table></div>
+<p>(A szabályok és gépek egy része <span class="kieg">kiegészítés</span>.)</p>
+<p>Az osztályok egymásba ágyazódnak, és mindegyik <strong>valódi része</strong> a következőnek: <strong>REG ⊂ CF ⊂ CS ⊂ RE</strong>. A rekurzív nyelvek a CS és az RE között helyezkednek el.</p>
 
     </article>
     <div class="tetel-end">
@@ -150,6 +230,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=19"></script>
+<script src="../../assets/app.js?v=20"></script>
 </body>
 </html>

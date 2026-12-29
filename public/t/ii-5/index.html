@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>II-5 Verziókezelés, tesztelés, tervezési elvek – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=19">
+<link rel="stylesheet" href="../../assets/style.css?v=20">
 </head>
 <body data-page="tetel" data-slug="ii-5" data-diff-tier="hard" data-diff-rank="4" data-diff-of="24" data-ev="C">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul data-toc="jegyzet"><li class="lvl2"><a href="#verziókezelés-verziókezelő-rendszerek">Verziókezelés, verziókezelő rendszerek</a></li><li class="lvl3"><a href="#verziókövetéskezelés">Verziókövetés/kezelés</a></li><li class="lvl3"><a href="#verziókezelő-rendszerek">Verziókezelő rendszerek</a></li><li class="lvl2"><a href="#szoftvertesztelési-alapfogalmak">Szoftvertesztelési alapfogalmak</a></li><li class="lvl3"><a href="#crying-hamsterszoftvertesztelés-fogalma-istqb">Szoftvertesztelés fogalma – ISTQB</a></li><li class="lvl3"><a href="#v-v">V &amp; V</a></li><li class="lvl3"><a href="#hibák-típusai">Hibák típusai</a></li><li class="lvl3"><a href="#teszteset-istqb">Teszteset – ISTQB</a></li><li class="lvl3"><a href="#tesztadat">Tesztadat</a></li><li class="lvl3"><a href="#tesztfolyamat">Tesztfolyamat</a></li><li class="lvl2"><a href="#szoftvertesztelési-szintek">Szoftvertesztelési szintek</a></li><li class="lvl3"><a href="#egységtesztek-unit-test">Egységtesztek (Unit test)</a></li><li class="lvl3"><a href="#integrációs-tesztelés">Integrációs tesztelés</a></li><li class="lvl2"><a href="#teszttípusok">Teszttípusok</a></li><li class="lvl3"><a href="#funkcionális-tesztelés">Funkcionális tesztelés</a></li><li class="lvl3"><a href="#nem-funkcionális-tesztelés">Nem funkcionális tesztelés</a></li><li class="lvl3"><a href="#fehér-dobozos-tesztelés">Fehér dobozos tesztelés</a></li><li class="lvl3"><a href="#fekete-dobozos-tesztelés">Fekete dobozos tesztelés</a></li><li class="lvl3"><a href="#változással-kapcsolatos-tesztelés">Változással kapcsolatos tesztelés</a></li><li class="lvl2"><a href="#objektum-orientált-tervezési-alapelvek">Objektum orientált tervezési alapelvek</a></li><li class="lvl3"><a href="#dry-dont-repeat-yourself">DRY – Don’t Repeat Yourself</a></li><li class="lvl3"><a href="#kiss-keep-it-simple-stupid">KISS – Keep It Simple Stupid</a></li><li class="lvl3"><a href="#yagni-you-arent-gonna-need-it">YAGNI – You Aren’t Gonna Need It</a></li><li class="lvl3"><a href="#csatoltság">Csatoltság</a></li><li class="lvl3"><a href="#demeter-törvénye-dont-talk-to-strangers">Demeter törvénye – Don’t talk to strangers</a></li><li class="lvl3"><a href="#gof-gang-of-four-alapelvek">GoF / Gang of Four alapelvek</a></li><li class="lvl3"><a href="#objektum-összetétel">Objektum összetétel</a></li><li class="lvl2"><a href="#solid">SOLID</a></li><li class="lvl3"><a href="#single-responsibility-principle-egyszeres-felelősség-elve">Single Responsibility Principle – Egyszeres felelősség elve</a></li><li class="lvl3"><a href="#open-closed-principle-nyitva-zárt-elv">Open-Closed Principle – Nyitva zárt elv</a></li><li class="lvl3"><a href="#liskov-substitution-principle-liskov-féle-helyettesítési-elv">Liskov Substitution Principle – Liskov féle helyettesítési elv</a></li><li class="lvl3"><a href="#interface-segmentation-principle-interfész-szétválasztási-elv">Interface Segmentation Principle – Interfész szétválasztási elv</a></li><li class="lvl3"><a href="#dependency-inversion-principle-függőség-megfordítási-elv">Dependency Inversion Principle – Függőség megfordítási elv</a></li><li class="lvl2"><a href="#függőség-befecskendezés">Függőség befecskendezés</a></li><li class="lvl2"><a href="#architektúrális-minták">Architektúrális minták</a></li><li class="lvl3"><a href="#mvc-model-view-controller">MVC – Model-View-Controller</a></li><li class="lvl3"><a href="#tervezési-minták-1">Tervezési minták</a></li><li class="lvl2"><a href="#szabad-és-nem-szabad-szoftverek-licenszek-chatgpt">Szabad és nem szabad szoftverek / licenszek (ChatGPT)</a></li><li class="lvl3"><a href="#szabad-szoftverek-free-software">Szabad szoftverek (Free Software)</a></li><li class="lvl3"><a href="#nem-szabad-szoftverek-proprietary-software">Nem szabad szoftverek (Proprietary Software)</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-verziókezelés">Verziókezelés</a></li><li class="lvl2"><a href="#o-szoftvertesztelés">Szoftvertesztelés</a></li><li class="lvl2"><a href="#o-tervezési-alapelvek-gof-solid">Tervezési alapelvek: GoF, SOLID</a></li><li class="lvl2"><a href="#o-függőség-befecskendezés">Függőség befecskendezés</a></li><li class="lvl2"><a href="#o-minták">Minták</a></li><li class="lvl2"><a href="#o-szabad-szoftver-licencek">Szabad szoftver, licencek</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#verziókezelés-verziókezelő-rendszerek">Verziókezelés, verziókezelő rendszerek</a></li><li class="lvl3"><a href="#verziókövetéskezelés">Verziókövetés/kezelés</a></li><li class="lvl3"><a href="#verziókezelő-rendszerek">Verziókezelő rendszerek</a></li><li class="lvl2"><a href="#szoftvertesztelési-alapfogalmak">Szoftvertesztelési alapfogalmak</a></li><li class="lvl3"><a href="#crying-hamsterszoftvertesztelés-fogalma-istqb">Szoftvertesztelés fogalma – ISTQB</a></li><li class="lvl3"><a href="#v-v">V &amp; V</a></li><li class="lvl3"><a href="#hibák-típusai">Hibák típusai</a></li><li class="lvl3"><a href="#teszteset-istqb">Teszteset – ISTQB</a></li><li class="lvl3"><a href="#tesztadat">Tesztadat</a></li><li class="lvl3"><a href="#tesztfolyamat">Tesztfolyamat</a></li><li class="lvl2"><a href="#szoftvertesztelési-szintek">Szoftvertesztelési szintek</a></li><li class="lvl3"><a href="#egységtesztek-unit-test">Egységtesztek (Unit test)</a></li><li class="lvl3"><a href="#integrációs-tesztelés">Integrációs tesztelés</a></li><li class="lvl2"><a href="#teszttípusok">Teszttípusok</a></li><li class="lvl3"><a href="#funkcionális-tesztelés">Funkcionális tesztelés</a></li><li class="lvl3"><a href="#nem-funkcionális-tesztelés">Nem funkcionális tesztelés</a></li><li class="lvl3"><a href="#fehér-dobozos-tesztelés">Fehér dobozos tesztelés</a></li><li class="lvl3"><a href="#fekete-dobozos-tesztelés">Fekete dobozos tesztelés</a></li><li class="lvl3"><a href="#változással-kapcsolatos-tesztelés">Változással kapcsolatos tesztelés</a></li><li class="lvl2"><a href="#objektum-orientált-tervezési-alapelvek">Objektum orientált tervezési alapelvek</a></li><li class="lvl3"><a href="#dry-dont-repeat-yourself">DRY – Don’t Repeat Yourself</a></li><li class="lvl3"><a href="#kiss-keep-it-simple-stupid">KISS – Keep It Simple Stupid</a></li><li class="lvl3"><a href="#yagni-you-arent-gonna-need-it">YAGNI – You Aren’t Gonna Need It</a></li><li class="lvl3"><a href="#csatoltság">Csatoltság</a></li><li class="lvl3"><a href="#demeter-törvénye-dont-talk-to-strangers">Demeter törvénye – Don’t talk to strangers</a></li><li class="lvl3"><a href="#gof-gang-of-four-alapelvek">GoF / Gang of Four alapelvek</a></li><li class="lvl3"><a href="#objektum-összetétel">Objektum összetétel</a></li><li class="lvl2"><a href="#solid">SOLID</a></li><li class="lvl3"><a href="#single-responsibility-principle-egyszeres-felelősség-elve">Single Responsibility Principle – Egyszeres felelősség elve</a></li><li class="lvl3"><a href="#open-closed-principle-nyitva-zárt-elv">Open-Closed Principle – Nyitva zárt elv</a></li><li class="lvl3"><a href="#liskov-substitution-principle-liskov-féle-helyettesítési-elv">Liskov Substitution Principle – Liskov féle helyettesítési elv</a></li><li class="lvl3"><a href="#interface-segmentation-principle-interfész-szétválasztási-elv">Interface Segmentation Principle – Interfész szétválasztási elv</a></li><li class="lvl3"><a href="#dependency-inversion-principle-függőség-megfordítási-elv">Dependency Inversion Principle – Függőség megfordítási elv</a></li><li class="lvl2"><a href="#függőség-befecskendezés">Függőség befecskendezés</a></li><li class="lvl2"><a href="#architektúrális-minták">Architektúrális minták</a></li><li class="lvl3"><a href="#mvc-model-view-controller">MVC – Model-View-Controller</a></li><li class="lvl3"><a href="#tervezési-minták-1">Tervezési minták</a></li><li class="lvl2"><a href="#szabad-és-nem-szabad-szoftverek-licenszek-chatgpt">Szabad és nem szabad szoftverek / licenszek (ChatGPT)</a></li><li class="lvl3"><a href="#szabad-szoftverek-free-software">Szabad szoftverek (Free Software)</a></li><li class="lvl3"><a href="#nem-szabad-szoftverek-proprietary-software">Nem szabad szoftverek (Proprietary Software)</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-verziókezelés-verziókezelő-rendszerek">Verziókezelés, verziókezelő rendszerek</a></li><li class="lvl2"><a href="#o-szoftvertesztelési-alapfogalmak-tesztszintek-teszttípusok-teszttervezés">Szoftvertesztelési alapfogalmak, tesztszintek, teszttípusok, teszttervezés</a></li><li class="lvl3"><a href="#o-tesztelési-alapfogalmak">Tesztelési alapfogalmak</a></li><li class="lvl3"><a href="#o-tesztszintek">Tesztszintek</a></li><li class="lvl3"><a href="#o-teszttípusok">Teszttípusok</a></li><li class="lvl3"><a href="#o-teszttervezés">Teszttervezés</a></li><li class="lvl2"><a href="#o-objektum-orientált-tervezési-alapelvek-gof-solid">Objektum orientált tervezési alapelvek: GoF, SOLID</a></li><li class="lvl3"><a href="#o-oo-tervezési-alapelvek-gof">OO tervezési alapelvek, GoF</a></li><li class="lvl3"><a href="#o-solid">SOLID</a></li><li class="lvl2"><a href="#o-függőség-befecskendezés">Függőség befecskendezés</a></li><li class="lvl2"><a href="#o-architektúrális-minták">Architektúrális minták</a></li><li class="lvl2"><a href="#o-tervezési-minták">Tervezési minták</a></li><li class="lvl2"><a href="#o-szabad-és-nem-szabad-szoftverek">Szabad és nem szabad szoftverek</a></li><li class="lvl2"><a href="#o-szoftverlicenszek-szabad-és-nyílt-licenszek">Szoftverlicenszek, szabad és nyílt licenszek</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -351,38 +351,139 @@
 
     </article>
     <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
-<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
-<h2 id="o-verziókezelés">Verziókezelés <a class="j-link" href="#verziókezelés-verziókezelő-rendszerek" data-to-jegyzet>jegyzet →</a></h2>
+<section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>5.</span></p>
+<p><a href="#o-verziókezelés-verziókezelő-rendszerek">Verziókezelés, verziókezelő rendszerek</a></p>
+<p><a href="#o-szoftvertesztelési-alapfogalmak-tesztszintek-teszttípusok-teszttervezés">Szoftvertesztelési alapfogalmak, tesztszintek, teszttípusok, teszttervezés</a></p>
+<p><a href="#o-objektum-orientált-tervezési-alapelvek-gof-solid">Objektum orientált tervezési alapelvek: GoF, SOLID</a></p>
+<p><a href="#o-függőség-befecskendezés">Függőség befecskendezés</a></p>
+<p><a href="#o-architektúrális-minták">Architektúrális minták</a></p>
+<p><a href="#o-tervezési-minták">Tervezési minták</a></p>
+<p><a href="#o-szabad-és-nem-szabad-szoftverek">Szabad és nem szabad szoftverek</a></p>
+<p><a href="#o-szoftverlicenszek-szabad-és-nyílt-licenszek">Szoftverlicenszek, szabad és nyílt licenszek</a></p>
+</section>
+<p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-verziókezelés-verziókezelő-rendszerek">Verziókezelés, verziókezelő rendszerek <a class="j-link" href="#verziókezelés-verziókezelő-rendszerek" data-to-jegyzet>jegyzet →</a></h2>
+<p>Egy adathalmaz (jellemzően forráskód) <strong>változatainak nyilvántartása</strong>. Azért kell, mert többen, párhuzamosan dolgoznak rajta.</p>
+<p>A <strong>verziókezelő rendszer</strong> (pl. Git, SVN) segítségével minden korábbi változat visszakereshető, két változat összehasonlítható, és látszik, ki mikor mit módosított.</p>
 <ul>
-<li>Egy adathalmaz (forráskód) változatainak együttes kezelése, párhuzamos munkához. A verziókezelő rendszerrel minden korábbi változat visszakereshető és összehasonlítható; commit, merge (konfliktus), branch.</li>
+<li><strong>Repository:</strong> a tároló az összes változattal. <strong>Commit:</strong> egy elmentett változtatás.</li>
+<li><strong>Branch:</strong> külön fejlesztési ág, hogy ne zavarjuk egymást. <strong>Merge:</strong> ágak összefésülése.</li>
+<li><strong>Konfliktus:</strong> ketten ugyanazt a részt módosították, kézzel kell dönteni.</li>
+<li><strong>Központosított</strong> (SVN): egy szerveren van a történet. <strong>Elosztott</strong> (Git): mindenkinél teljes másolat van. <span class="kieg">kiegészítés</span></li>
 </ul>
-<h2 id="o-szoftvertesztelés">Szoftvertesztelés <a class="j-link" href="#szoftvertesztelési-alapfogalmak" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-szoftvertesztelési-alapfogalmak-tesztszintek-teszttípusok-teszttervezés">Szoftvertesztelési alapfogalmak, tesztszintek, teszttípusok, teszttervezés</h2>
+<h3 id="o-tesztelési-alapfogalmak">Tesztelési alapfogalmak <a class="j-link" href="#szoftvertesztelési-alapfogalmak" data-to-jegyzet>jegyzet →</a></h3>
+<p><strong>Szoftvertesztelés (ISTQB):</strong> a szoftver minőségének megállapítása és a működés közbeni meghibásodás kockázatának csökkentése.</p>
 <ul>
-<li><strong>ISTQB:</strong> a minőség megállapítása, a meghibásodás kockázatának csökkentése; csak a hibák jelenlétét mutatja, a hiányukat nem.</li>
-<li><strong>7 alapelv:</strong> jelenlét, nem hiány · kimerítő tesztelés lehetetlen · korai tesztelés megtérül · hibák csoportosulnak · kártevőirtó-paradoxon · környezetfüggő · hibamentesség tévhit.</li>
-<li><strong>Verifikáció:</strong> követelményeknek megfelel-e; <strong>validáció:</strong> az ügyfél elvárásainak. <strong>Error → bug → failure.</strong></li>
-<li><strong>Szintek:</strong> egység → komponensintegrációs → rendszer → rendszerintegrációs → elfogadási (alfa, béta).</li>
-<li><strong>Típusok:</strong> funkcionális / nem funkcionális · fehér / fekete dobozos · változással kapcsolatos (megerősítő, regressziós).</li>
+<li><strong>Verifikáció:</strong> jól építjük-e? Megfelel-e a <strong>követelményeknek</strong>?</li>
+<li><strong>Validáció:</strong> a jót építjük-e? Megfelel-e az <strong>ügyfél elvárásainak</strong>?</li>
+<li><strong>Error → bug → failure:</strong> az ember <strong>téved</strong>, ettől <strong>hiba</strong> kerül a kódba, ami futáskor <strong>meghibásodást</strong> okozhat.</li>
 </ul>
-<h2 id="o-tervezési-alapelvek-gof-solid">Tervezési alapelvek: GoF, SOLID <a class="j-link" href="#objektum-orientált-tervezési-alapelvek" data-to-jegyzet>jegyzet →</a></h2>
+<p><strong>A tesztelés 7 alapelve:</strong></p>
+<ol type="1">
+<li>A hibák jelenlétét mutatja meg, a hiányukat nem.</li>
+<li>Nem lehet mindent kitesztelni.</li>
+<li>A korai tesztelés időt és pénzt spórol.</li>
+<li>A hibák csoportosulnak.</li>
+<li>Kártevőirtó-paradoxon: ugyanazok a tesztek egy idő után nem találnak új hibát.</li>
+<li>A tesztelés környezetfüggő (más kell egy játékhoz, mint egy repülőgéphez).</li>
+<li>A hibamentesség tévhit: a hibátlan, de használhatatlan szoftver sem jó.</li>
+</ol>
+<h3 id="o-tesztszintek">Tesztszintek <a class="j-link" href="#szoftvertesztelési-szintek" data-to-jegyzet>jegyzet →</a></h3>
+<p>A legkisebb egységtől a kész rendszerig:</p>
 <ul>
-<li><strong>DRY, KISS, YAGNI;</strong> laza csatoltság; <strong>Demeter-törvény</strong> (csak „ismerősökkel” beszélj).</li>
-<li><strong>GoF:</strong> interfészre programozz, ne implementációra; objektum-összetétel az öröklődés előtt.</li>
-<li><strong>SOLID:</strong> egy felelősség · nyitott bővítésre, zárt módosításra · Liskov-helyettesítés · interfészek szétválasztása · függőség az absztrakciótól.</li>
+<li><strong>Egységteszt:</strong> egy osztály vagy metódus önállóan; a fejlesztő írja, általában automatikus.</li>
+<li><strong>Komponensintegrációs:</strong> a komponensek együttműködése, interfészei; a fejlesztők végzik.</li>
+<li><strong>Rendszerteszt:</strong> a teljes rendszer viselkedése; független tesztelők, a specifikáció alapján.</li>
+<li><strong>Rendszerintegrációs:</strong> kapcsolat más rendszerekkel, külső szolgáltatásokkal.</li>
+<li><strong>Elfogadási:</strong> kész-e a használatra; az ügyfél végzi. <strong>Alfa:</strong> a fejlesztő cégnél, <strong>béta:</strong> a felhasználóknál, saját környezetben.</li>
+</ul>
+<h3 id="o-teszttípusok">Teszttípusok <a class="j-link" href="#teszttípusok" data-to-jegyzet>jegyzet →</a></h3>
+<ul>
+<li><strong>Funkcionális:</strong> <strong>mit</strong> csinál a rendszer, jól működnek-e a funkciók.</li>
+<li><strong>Nem funkcionális:</strong> <strong>mennyire jól</strong>: teljesítmény, használhatóság, biztonság.</li>
+<li><strong>Fehér dobozos:</strong> ismerjük a belső felépítést, a kódot (pl. minden ág lefutott-e).</li>
+<li><strong>Fekete dobozos:</strong> csak a bemenetet és kimenetet nézzük.</li>
+<li><strong>Változással kapcsolatos:</strong> <strong>megerősítő</strong> (tényleg kijavult-e a hiba) és <strong>regressziós</strong> (nem romlott-e el más).</li>
+</ul>
+<h3 id="o-teszttervezés">Teszttervezés <a class="j-link" href="#teszteset-istqb" data-to-jegyzet>jegyzet →</a></h3>
+<p>A <strong>tesztfolyamat</strong> lépései: tervezés (planning) → felügyelet → elemzés → <strong>teszttervezés (design)</strong> → megvalósítás → végrehajtás → lezárás.</p>
+<ul>
+<li><strong>Tesztfeltétel:</strong> amit tesztelni akarunk (pl. a bejelentkezés).</li>
+<li><strong>Teszteset:</strong> <strong>előfeltételek, bemenetek, tevékenységek, elvárt eredmény, utófeltételek</strong>. Lehet <strong>magas szintű</strong> (absztrakt: „hibás jelszó”) vagy <strong>alacsony szintű</strong> (konkrét: „alma123”).</li>
+<li>A tesztadat előállítása és a végrehajtás automatizálható; az elvárt eredményt meg kell határozni.</li>
+<li><strong>Technikák:</strong> <span class="kieg">kiegészítés</span> <strong>ekvivalenciaosztályok</strong> (az egyformán kezelt bemenetekből egyet próbálunk), <strong>határérték-elemzés</strong> (a határokon és mellettük, pl. 17, 18, 19 év).</li>
+</ul>
+<h2 id="o-objektum-orientált-tervezési-alapelvek-gof-solid">Objektum orientált tervezési alapelvek: GoF, SOLID</h2>
+<h3 id="o-oo-tervezési-alapelvek-gof">OO tervezési alapelvek, GoF <a class="j-link" href="#objektum-orientált-tervezési-alapelvek" data-to-jegyzet>jegyzet →</a></h3>
+<p>A cél: könnyen módosítható, bővíthető, újrafelhasználható kód.</p>
+<ul>
+<li><strong>DRY:</strong> ne ismételd magad. <strong>KISS:</strong> tartsd egyszerűen. <strong>YAGNI:</strong> csak azt írd meg, ami most kell.</li>
+<li><strong>Laza csatoltság:</strong> a modulok minél kevésbé függjenek egymástól.</li>
+<li><strong>Demeter-törvény:</strong> „ne beszélj idegenekkel”: egy metódus csak a saját objektumát, annak adattagjait, a paramétereit és az általa létrehozott objektumokat használja.</li>
+</ul>
+<p><strong>GoF (Gang of Four) két alapelve:</strong></p>
+<ul>
+<li><strong>Interfészre programozz, ne implementációra.</strong> Így a megvalósítás cserélhető.</li>
+<li><strong>Objektum-összetétel az öröklődés helyett</strong>, ha lehet.
+<ul>
+<li><strong>Öröklődés:</strong> egyszerű, de fordítási időben rögzül, és a leszármazott erősen függ az ős belsejétől.</li>
+<li><strong>Összetétel:</strong> az objektum más objektumokra hivatkozik; futásidőben is cserélhető, nem sérti a bezárást, cserébe több objektum van.</li>
+</ul></li>
+</ul>
+<h3 id="o-solid">SOLID <a class="j-link" href="#solid" data-to-jegyzet>jegyzet →</a></h3>
+<ul>
+<li><strong>S, egyszeres felelősség:</strong> egy osztálynak <strong>egy feladata</strong> legyen, egyetlen oka a változásra. (A számla kiszámítása és kinyomtatása két osztály.)</li>
+<li><strong>O, nyitva–zárt:</strong> <strong>bővítésre nyitott, módosításra zárt</strong>. Új funkciót új osztállyal adjunk hozzá, ne a régi átírásával.</li>
+<li><strong>L, Liskov-helyettesítés:</strong> az ős helyére bármikor betehető a leszármazott, és a program továbbra is <strong>helyesen működik</strong>.</li>
+<li><strong>I, interfész-szétválasztás:</strong> több kicsi, célzott interfész jobb, mint egy <strong>vastag</strong>. Senki ne függjön olyan metódustól, amit nem használ.</li>
+<li><strong>D, függőségmegfordítás:</strong> a magas szintű modul ne az alacsony szintűtől függjön, hanem <strong>mindkettő absztrakciótól</strong>.</li>
 </ul>
 <h2 id="o-függőség-befecskendezés">Függőség befecskendezés <a class="j-link" href="#függőség-befecskendezés" data-to-jegyzet>jegyzet →</a></h2>
+<p>Az objektum nem maga hozza létre, amire szüksége van, hanem <strong>kívülről kapja meg</strong>. Az Inversion of Control speciális esete.</p>
+<pre><code>class Rendeles {
+  private Fizetes f;
+  Rendeles(Fizetes f) { this.f = f; }  // nem new BankkartyaFizetes()
+}</code></pre>
 <ul>
-<li>Az IoC speciális esete, lazán csatolt kódért; konstruktorral, setterrel vagy interfésszel. Kiterjeszthető, karbantartható, tesztelhető.</li>
+<li><strong>Fogalmak:</strong> <em>függőség</em> (a szolgáltatás), <em>függő / kliens</em> (aki használja), <em>DI-konténer</em> (könyvtár, amely összerakja, pl. Spring).</li>
+<li><strong>Módjai:</strong> konstruktorral, setterrel, interfésszel.</li>
+<li><strong>Előnyei:</strong> laza csatolás, könnyű csere és karbantartás, <strong>tesztelhetőség</strong> (tesztben ál-objektumot adunk be).</li>
 </ul>
-<h2 id="o-minták">Minták <a class="j-link" href="#architektúrális-minták" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-architektúrális-minták">Architektúrális minták <a class="j-link" href="#architektúrális-minták" data-to-jegyzet>jegyzet →</a></h2>
+<p>Az <strong>egész rendszer</strong> alapszerkezetét írják le: milyen részekből áll, melyiknek mi a felelőssége.</p>
+<p><strong>MVC:</strong> a logika és a megjelenítés szétválasztása, hogy a felület a logika módosítása nélkül cserélhető legyen.</p>
 <ul>
-<li><strong>Architekturális:</strong> a rendszer alapszerkezete, pl. <strong>MVC</strong> (Model, View, Controller).</li>
-<li><strong>Tervezési:</strong> létrehozási, szerkezeti, viselkedési (GoF).</li>
+<li><strong>Model:</strong> adatok és üzleti logika; nem tud a megjelenítésről.</li>
+<li><strong>View:</strong> megjeleníti a modellt.</li>
+<li><strong>Controller:</strong> fogadja a felhasználó bemenetét, és ez alapján utasítja a modellt.</li>
 </ul>
-<h2 id="o-szabad-szoftver-licencek">Szabad szoftver, licencek <a class="j-link" href="#szabad-és-nem-szabad-szoftverek-licenszek-chatgpt" data-to-jegyzet>jegyzet →</a></h2>
+<p>Más példák: rétegelt architektúra, kliens–szerver, mikroszolgáltatások. <span class="kieg">kiegészítés</span></p>
+<h2 id="o-tervezési-minták">Tervezési minták <a class="j-link" href="#tervezési-minták-1" data-to-jegyzet>jegyzet →</a></h2>
+<p>Gyakori tervezési problémák bevált megoldásai, osztályok és objektumok szintjén. <strong>Kisebb léptékűek</strong>, mint az architekturális minták. A GoF három csoportja (a példák kiegészítések):</p>
 <ul>
-<li><strong>Szabad:</strong> futtatás, tanulmányozás és módosítás, terjesztés, közreműködés (GPL, MIT, Apache). <strong>Nem szabad:</strong> zárt forráskód, korlátozott használat (EULA, SaaS).</li>
+<li><strong>Létrehozási:</strong> hogyan keletkeznek az objektumok. <em>Singleton</em> (egyetlen példány), <em>gyártó metódus</em>, <em>építő</em>.</li>
+<li><strong>Szerkezeti:</strong> hogyan állnak össze nagyobb egésszé. <em>Illesztő</em> (Adapter), <em>díszítő</em> (Decorator), <em>helyettes</em> (Proxy).</li>
+<li><strong>Viselkedési:</strong> hogyan működnek együtt. <em>Megfigyelő</em> (Observer: értesít a változásról), <em>stratégia</em> (cserélhető algoritmus), <em>sablonfüggvény</em>.</li>
 </ul>
+<h2 id="o-szabad-és-nem-szabad-szoftverek">Szabad és nem szabad szoftverek <a class="j-link" href="#szabad-és-nem-szabad-szoftverek-licenszek-chatgpt" data-to-jegyzet>jegyzet →</a></h2>
+<p><strong>Szabad szoftver:</strong> itt a szabadság számít, nem az ár. Pl. Linux, LibreOffice, GIMP. Négy szabadság:</p>
+<ul>
+<li>bármilyen célra <strong>futtatható</strong></li>
+<li>a forráskódja <strong>tanulmányozható és módosítható</strong></li>
+<li><strong>terjeszthető</strong></li>
+<li>a <strong>módosított változat is közzétehető</strong></li>
+</ul>
+<p><strong>Nem szabad (tulajdonosi) szoftver:</strong> általában zárt forráskód, korlátozott használat, tilos terjeszteni. Pl. Microsoft Office, Photoshop.</p>
+<p>A <strong>nyílt forráskód</strong> (open source) nagyrészt ugyanazokat a szoftvereket jelenti, mint a szabad szoftver, de a hangsúly a fejlesztési modell gyakorlati előnyein van, nem az etikai elveken. <span class="kieg">kiegészítés</span></p>
+<h2 id="o-szoftverlicenszek-szabad-és-nyílt-licenszek">Szoftverlicenszek, szabad és nyílt licenszek <a class="j-link" href="#licenszek" data-to-jegyzet>jegyzet →</a></h2>
+<p>A <strong>szoftverlicenc</strong> jogi feltételrendszer: mire és hogyan használható a program.</p>
+<p><strong>Szabad és nyílt licencek</strong>, két fajtájuk van: <span class="kieg">kiegészítés</span></p>
+<ul>
+<li><strong>Copyleft</strong> (GPL): a módosított, továbbadott változatnak is ugyanilyen licencűnek kell lennie.</li>
+<li><strong>Megengedő</strong> (MIT, Apache): zárt termékben is felhasználható, a szerző feltüntetésével.</li>
+</ul>
+<p><strong>Nem szabad szoftvernél</strong> a feltételeket az <strong>EULA</strong> (végfelhasználói szerződés) rögzíti. A <strong>SaaS</strong> előfizetéses szolgáltatás: a program a szolgáltatónál fut, mi csak használjuk.</p>
 
     </article>
     <div class="tetel-end">
@@ -393,6 +494,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=19"></script>
+<script src="../../assets/app.js?v=20"></script>
 </body>
 </html>

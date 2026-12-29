@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-1.2 Adatszerkezetek – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=19">
+<link rel="stylesheet" href="../../assets/style.css?v=20">
 </head>
 <body data-page="tetel" data-slug="i-1-2" data-diff-tier="hard" data-diff-rank="3" data-diff-of="24" data-ev="C">
 
@@ -18,7 +18,7 @@
 <div class="layout">
   <nav id="toc" class="toc" aria-label="Tartalomjegyzék">
     <p class="toc-head">Tartalom</p>
-    <ul data-toc="jegyzet"><li class="lvl2"><a href="#absztrakció">Absztrakció</a></li><li class="lvl3"><a href="#absztrakt-adatszerkezetek">Absztrakt adatszerkezetek</a></li><li class="lvl2"><a href="#szükséges-alapfogalmak">Szükséges alapfogalmak</a></li><li class="lvl3"><a href="#adatszerkezetek-részei">Adatszerkezetek részei</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl3"><a href="#adatszerkezetek-osztályozása">Adatszerkezetek osztályozása</a></li><li class="lvl2"><a href="#elemi-adatszerkezetek">Elemi adatszerkezetek</a></li><li class="lvl3"><a href="#listaa-diagram-of-a-number-description-automatically-generated">Lista</a></li><li class="lvl3"><a href="#verem">Verem</a></li><li class="lvl3"><a href="#sor">Sor</a></li><li class="lvl3"><a href="#halmaz-multihalmaz">Halmaz / Multihalmaz</a></li><li class="lvl3"><a href="#multihalmaz">Multihalmaz</a></li><li class="lvl3"><a href="#fák">Fák</a></li><li class="lvl3"><a href="#fa-bejárás-bináris">Fa bejárás – Bináris</a></li><li class="lvl3"><a href="#keresőfák">Keresőfák</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-absztrakció-alapfogalmak">Absztrakció, alapfogalmak</a></li><li class="lvl2"><a href="#o-elemi-adatszerkezetek">Elemi adatszerkezetek</a></li><li class="lvl2"><a href="#o-fák-bejárások">Fák, bejárások</a></li><li class="lvl2"><a href="#o-keresőfák">Keresőfák</a></li></ul>
+    <ul data-toc="jegyzet"><li class="lvl2"><a href="#absztrakció">Absztrakció</a></li><li class="lvl3"><a href="#absztrakt-adatszerkezetek">Absztrakt adatszerkezetek</a></li><li class="lvl2"><a href="#szükséges-alapfogalmak">Szükséges alapfogalmak</a></li><li class="lvl3"><a href="#adatszerkezetek-részei">Adatszerkezetek részei</a></li><li class="lvl3"><a href="#műveletek">Műveletek</a></li><li class="lvl3"><a href="#adatszerkezetek-osztályozása">Adatszerkezetek osztályozása</a></li><li class="lvl2"><a href="#elemi-adatszerkezetek">Elemi adatszerkezetek</a></li><li class="lvl3"><a href="#listaa-diagram-of-a-number-description-automatically-generated">Lista</a></li><li class="lvl3"><a href="#verem">Verem</a></li><li class="lvl3"><a href="#sor">Sor</a></li><li class="lvl3"><a href="#halmaz-multihalmaz">Halmaz / Multihalmaz</a></li><li class="lvl3"><a href="#multihalmaz">Multihalmaz</a></li><li class="lvl3"><a href="#fák">Fák</a></li><li class="lvl3"><a href="#fa-bejárás-bináris">Fa bejárás – Bináris</a></li><li class="lvl3"><a href="#keresőfák">Keresőfák</a></li></ul><ul data-toc="osszegzes" hidden><li class="lvl2"><a href="#o-adatszerkezetekkel-kapcsolatos-alapfogalmak">Adatszerkezetekkel kapcsolatos alapfogalmak</a></li><li class="lvl3"><a href="#o-részek-műveletek">Részek, műveletek</a></li><li class="lvl3"><a href="#o-osztályozás">Osztályozás</a></li><li class="lvl2"><a href="#o-absztrakció-absztrakt-adatszerkezetek">Absztrakció, absztrakt adatszerkezetek</a></li><li class="lvl2"><a href="#o-elemi-adatszerkezetek-lista-verem-sor-halmaz-multihalmaz-tömb">Elemi adatszerkezetek: lista, verem, sor, halmaz, multihalmaz, tömb</a></li><li class="lvl3"><a href="#o-lista">Lista</a></li><li class="lvl3"><a href="#o-verem">Verem</a></li><li class="lvl3"><a href="#o-sor">Sor</a></li><li class="lvl3"><a href="#o-halmaz">Halmaz</a></li><li class="lvl3"><a href="#o-multihalmaz">Multihalmaz</a></li><li class="lvl3"><a href="#o-tömb">Tömb</a></li><li class="lvl2"><a href="#o-fák-ábrázolása-bejárások-keresés-beszúrás-törlés">Fák ábrázolása, bejárások, keresés, beszúrás, törlés</a></li><li class="lvl3"><a href="#o-fák-ábrázolása">Fák ábrázolása</a></li><li class="lvl3"><a href="#o-bejárások">Bejárások</a></li><li class="lvl3"><a href="#o-bináris-keresőfa-keresés-beszúrás-törlés">Bináris keresőfa: keresés, beszúrás, törlés</a></li><li class="lvl3"><a href="#o-kiegyensúlyozott-fák">Kiegyensúlyozott fák</a></li></ul>
   </nav>
   <main class="tetel">
     <div class="tetel-head">
@@ -868,26 +868,114 @@ Folytonos reprezentáció – Hierarchikus lista</p>
 
     </article>
     <article class="content summary" id="summary" role="tabpanel" aria-labelledby="tab-osszegzes" hidden>
-<p class="summary-note">Rövid összegzés a jegyzetből: a lényeg, tételpontonként. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
-<h2 id="o-absztrakció-alapfogalmak">Absztrakció, alapfogalmak <a class="j-link" href="#absztrakció" data-to-jegyzet>jegyzet →</a></h2>
+<section class="pontok" aria-label="Tételpontok"><p class="pontok-head">Tételpontok <span>1.2</span></p>
+<p><a href="#o-adatszerkezetekkel-kapcsolatos-alapfogalmak">Adatszerkezetekkel kapcsolatos alapfogalmak</a></p>
+<p><a href="#o-absztrakció-absztrakt-adatszerkezetek">Absztrakció, absztrakt adatszerkezetek.</a></p>
+<p><a href="#o-elemi-adatszerkezetek-lista-verem-sor-halmaz-multihalmaz-tömb">Elemi adatszerkezetek: lista, verem, sor, halmaz, multihalmaz, tömb</a></p>
+<p><a href="#o-fák-ábrázolása-bejárások-keresés-beszúrás-törlés">Fák ábrázolása, bejárások, keresés, beszúrás, törlés</a></p>
+</section>
+<p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
+<h2 id="o-adatszerkezetekkel-kapcsolatos-alapfogalmak">Adatszerkezetekkel kapcsolatos alapfogalmak</h2>
+<h3 id="o-részek-műveletek">Részek, műveletek <a class="j-link" href="#szükséges-alapfogalmak" data-to-jegyzet>jegyzet →</a></h3>
 <ul>
-<li><strong>Absztrakció:</strong> az implementációs részletek elrejtése egy logikai modellel. <strong>Absztrakt adatszerkezet:</strong> elemek és kapcsolataik logikai modellje, független a tárolástól.</li>
-<li>Részei: elemek, műveletek, kapcsolatok, reprezentáció. Osztályozás: homogén / heterogén · statikus / dinamikus · struktúra nélküli, asszociatív, szekvenciális, hierarchikus, hálós · folytonos / szétszórt.</li>
+<li>Egy adatszerkezet részei: <strong>adatelemek, műveletek, kapcsolatok, reprezentáció</strong> (hogyan tároljuk).</li>
+<li>Szokásos műveletek: létrehozás, módosítás (hozzáadás, csere, törlés), és opcionálisan rendezés, keresés, bejárás.</li>
 </ul>
-<h2 id="o-elemi-adatszerkezetek">Elemi adatszerkezetek <a class="j-link" href="#elemi-adatszerkezetek" data-to-jegyzet>jegyzet →</a></h2>
+<h3 id="o-osztályozás">Osztályozás <a class="j-link" href="#adatszerkezetek-osztályozása" data-to-jegyzet>jegyzet →</a></h3>
 <ul>
-<li><strong>Lista:</strong> dinamikus, szétszórt; érték + mutató. <strong>Verem:</strong> LIFO, Push / Pop. <strong>Sor:</strong> FIFO, Enqueue / Dequeue (naív, sétáló, ciklikus).</li>
-<li><strong>Halmaz:</strong> bitvektor; unió = VAGY, metszet = ÉS. <strong>Multihalmaz:</strong> előfordulások száma.</li>
-<li><strong>Tömb:</strong> statikus, indexelt; vektor, mátrix (sor- / oszlopfolytonos); <strong>ritka mátrix:</strong> csak a nem 0 elemek (sor, oszlop, érték).</li>
+<li><strong>Elemtípus:</strong> homogén (azonos típusú elemek) vagy heterogén (különbözők is).</li>
+<li><strong>Elemszám:</strong> statikus (előre rögzített) vagy dinamikus (változhat).</li>
+<li><strong>Kapcsolat az elemek között:</strong>
+<ul>
+<li>struktúra nélküli: nincs kapcsolat (halmaz)</li>
+<li>asszociatív: kulcs–érték párok (tömb, táblázat)</li>
+<li>szekvenciális: egymás után jönnek (lista, verem, sor)</li>
+<li>hierarchikus: szülő–gyermek (fa)</li>
+<li>hálós: bármi bármivel (gráf)</li>
+</ul></li>
+<li><strong>Tárolás:</strong> folytonos (egymás mellett a memóriában) vagy szétszórt (láncolt, mutatókkal).</li>
 </ul>
-<h2 id="o-fák-bejárások">Fák, bejárások <a class="j-link" href="#fák" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-absztrakció-absztrakt-adatszerkezetek">Absztrakció, absztrakt adatszerkezetek <a class="j-link" href="#absztrakció" data-to-jegyzet>jegyzet →</a></h2>
 <ul>
-<li>Bármely két csúcs között pontosan egy út, van gyökér. Bejárás: preorder, inorder, postorder; kifejezésfánál a prefix és postfix egyértelmű.</li>
+<li><strong>Absztrakció:</strong> elrejtjük a megvalósítás részleteit, és csak a lényeget mutató logikai modellel dolgozunk.</li>
+<li><strong>Absztrakt adatszerkezet:</strong> az elemek és kapcsolataik logikai modellje, függetlenül attól, hogyan tároljuk a memóriában. Azt írja le, <strong>mit</strong> tud, nem azt, hogy <strong>hogyan</strong>.</li>
 </ul>
-<h2 id="o-keresőfák">Keresőfák <a class="j-link" href="#keresőfák" data-to-jegyzet>jegyzet →</a></h2>
+<h2 id="o-elemi-adatszerkezetek-lista-verem-sor-halmaz-multihalmaz-tömb">Elemi adatszerkezetek: lista, verem, sor, halmaz, multihalmaz, tömb</h2>
+<h3 id="o-lista">Lista <a class="j-link" href="#elemi-adatszerkezetek" data-to-jegyzet>jegyzet →</a></h3>
+<p>Dinamikus, szétszórt. Minden elem egy <strong>értékből</strong> és a következőre mutató <strong>mutatóból</strong> áll.</p>
 <ul>
-<li><strong>Bináris keresőfa:</strong> balra kisebb, jobbra nagyobb; törlés 2 gyereknél: a bal részfa maximuma lép a helyére. Kiegyensúlyozatlanul lassú.</li>
-<li><strong>Kiegyensúlyozott:</strong> keresés, beszúrás, törlés <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log_2 n)</annotation></semantics></math>. <strong>AVL:</strong> egyensúlyfaktor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1, 1]</annotation></semantics></math>-en kívül → forgatás. <strong>Piros-fekete:</strong> színszabályok, magasság <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>2</mn><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\le 2\log_2(n+1)</annotation></semantics></math>. <strong>B-fa:</strong> háttértárhoz, kevés lapozás, minden levél egy szinten.</li>
+<li>Keresés: elölről végig, lineárisan; ha nincs meg, NIL.</li>
+<li>Beszúrás az elejére, törlés: csak a mutatókat kell átállítani.</li>
+</ul>
+<h3 id="o-verem">Verem <a class="j-link" href="#verem" data-to-jegyzet>jegyzet →</a></h3>
+<p><strong>LIFO</strong>, azaz ami utoljára ment be, az jön ki először (mint egy tányérhalom).</p>
+<ul>
+<li><strong>Push</strong>: rátesz a tetejére. <strong>Pop</strong>: leveszi a tetejét. Csak a legfelső elem érhető el.</li>
+</ul>
+<h3 id="o-sor">Sor <a class="j-link" href="#sor" data-to-jegyzet>jegyzet →</a></h3>
+<p><strong>FIFO</strong>, azaz ami először ment be, az jön ki először (mint a boltban).</p>
+<ul>
+<li><strong>Enqueue</strong>: a végére (farok) szúr be. <strong>Dequeue</strong>: az elejéről (fej) vesz ki.</li>
+<li>Típusai: <strong>naív</strong> (fix helyen maradnak az elemek, pazarló), <strong>sétáló</strong> (törléskor léptetjük az elemeket), <strong>ciklikus</strong> (a tömb végéről az elejére fordulunk, ez a leghatékonyabb).</li>
+</ul>
+<h3 id="o-halmaz">Halmaz <a class="j-link" href="#halmaz-multihalmaz" data-to-jegyzet>jegyzet →</a></h3>
+<p>Egymástól különböző elemek, sorrend nélkül. Ha ismerjük a lehetséges elemeket, <strong>bitvektorral</strong> tároljuk: 1, ha benne van, 0, ha nincs.</p>
+<ul>
+<li>Unió = bitenkénti <strong>VAGY</strong>, metszet = <strong>ÉS</strong>, különbség = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∧</mo><mo>¬</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \wedge \neg B</annotation></semantics></math>.</li>
+<li>Beszúrás: unió egyelemű halmazzal. Törlés: különbség egyelemű halmazzal.</li>
+</ul>
+<h3 id="o-multihalmaz">Multihalmaz <a class="j-link" href="#multihalmaz" data-to-jegyzet>jegyzet →</a></h3>
+<p>Egy elem többször is szerepelhet, ezért bit helyett <strong>darabszámot</strong> tárolunk.</p>
+<h3 id="o-tömb">Tömb <a class="j-link" href="#tömb" data-to-jegyzet>jegyzet →</a></h3>
+<p>Statikus, folytonos, az elemeket <strong>index</strong> azonosítja, ezért bármelyik azonnal elérhető.</p>
+<ul>
+<li><strong>Vektor:</strong> egydimenziós. <strong>Mátrix:</strong> kétdimenziós, két index; sor- vagy oszlopfolytonosan tároljuk.</li>
+<li><strong>Ritka mátrix:</strong> majdnem minden eleme 0, ezért csak a nem nullákat tároljuk (sor, oszlop, érték). Kevesebb hely, cserébe elvész a közvetlen elérés.</li>
+</ul>
+<h2 id="o-fák-ábrázolása-bejárások-keresés-beszúrás-törlés">Fák ábrázolása, bejárások, keresés, beszúrás, törlés</h2>
+<h3 id="o-fák-ábrázolása">Fák ábrázolása <a class="j-link" href="#fák" data-to-jegyzet>jegyzet →</a></h3>
+<p><strong>Fa:</strong> csúcsok és élek, bármely két csúcs között <strong>pontosan egy út</strong> van. Van kitüntetett <strong>gyökere</strong>; a gyerek nélküli csúcs a <strong>levél</strong>. Bináris fában egy csúcsnak legfeljebb 2 gyereke van.</p>
+<p>Tárolhatjuk <strong>folytonosan</strong> (hierarchikus lista, tömb) vagy <strong>szétszórtan</strong> (csúcs + mutatók a gyerekekre).</p>
+<h3 id="o-bejárások">Bejárások <a class="j-link" href="#fa-bejárás-bináris" data-to-jegyzet>jegyzet →</a></h3>
+<ul>
+<li>Minden csúcsot pontosan egyszer látogatunk meg. A név azt mondja meg, mikor kerül sorra a <strong>gyökér</strong>:
+<ul>
+<li><strong>preorder:</strong> gyökér, bal, jobb</li>
+<li><strong>inorder:</strong> bal, gyökér, jobb</li>
+<li><strong>postorder:</strong> bal, jobb, gyökér</li>
+</ul></li>
+<li><strong>Kifejezésfa:</strong> a belső csúcsok műveletek, a levelek számok. A <strong>prefix és postfix</strong> alak zárójel nélkül is egyértelmű, az infix nem.</li>
+</ul>
+<h3 id="o-bináris-keresőfa-keresés-beszúrás-törlés">Bináris keresőfa: keresés, beszúrás, törlés <a class="j-link" href="#bináris-keresőfa" data-to-jegyzet>jegyzet →</a></h3>
+<p>Szabály: minden csúcstól <strong>balra kisebb, jobbra nagyobb</strong> értékek vannak. (Ezért az inorder bejárás rendezett sorrendet ad.)</p>
+<ul>
+<li><strong>Keresés:</strong> ha a keresett szám kisebb a csúcsnál, balra megyünk, ha nagyobb, jobbra.</li>
+<li><strong>Beszúrás:</strong> ugyanígy lemegyünk, és az első üres helyre tesszük.</li>
+<li><strong>Törlés</strong>, három eset:
+<ol type="1">
+<li>nincs gyereke: egyszerűen töröljük</li>
+<li>egy gyereke van: a gyerek lép a helyére</li>
+<li>két gyereke van: a <strong>bal részfa legnagyobb</strong> eleme lép a helyére</li>
+</ol></li>
+<li>A lépésszám a fa magasságától függ. Ha a fa „elfajul” (szinte láncolt lista), lassú: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>.</li>
+</ul>
+<h3 id="o-kiegyensúlyozott-fák">Kiegyensúlyozott fák <a class="j-link" href="#kiegyensúlyozott-keresőfa" data-to-jegyzet>jegyzet →</a></h3>
+<p>Ha a fa alacsony marad, a keresés, beszúrás és törlés is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log_2 n)</annotation></semantics></math>. Beszúrás és törlés után helyre kell állítani az egyensúlyt.</p>
+<ul>
+<li><strong>AVL-fa:</strong> minden csúcsnál a két részfa magasságának különbsége (<strong>egyensúlyfaktor</strong>) csak <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> vagy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> lehet. Ha kilép ebből, <strong>forgatunk</strong>.</li>
+<li><strong>Piros-fekete fa:</strong> minden csúcs kap egy színt (+1 bit). Szabályok:
+<ul>
+<li>a gyökér és a NIL levelek feketék</li>
+<li>piros csúcs mindkét gyereke fekete</li>
+<li>bármely csúcsból a levelekig minden úton ugyanannyi fekete csúcs van</li>
+<li>Magassága így legfeljebb <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\log_2(n+1)</annotation></semantics></math>. Pirosat szúrunk be, aztán <strong>átszínezéssel és forgatással</strong> javítunk.</li>
+</ul></li>
+<li><strong>B-fa:</strong> <strong>nem bináris</strong>, háttértárra tervezték. Egy csúcsban sok kulcs van, ezért a fa nagyon alacsony, és kevés lemezolvasás kell.
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> fokszámnál egy csúcsban legalább <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math> (kivéve a gyökeret), legfeljebb <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2t-1</annotation></semantics></math> kulcs van.</li>
+<li>A belső csúcsnak eggyel több gyereke van, mint kulcsa. Minden levél <strong>egy szinten</strong> van.</li>
+<li>Magassága: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≤</mo><msub><mo>log</mo><mi>t</mi></msub><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">h \le \log_t \frac{n+1}{2}</annotation></semantics></math>.</li>
+</ul></li>
 </ul>
 
     </article>
@@ -899,6 +987,6 @@ Folytonos reprezentáció – Hierarchikus lista</p>
   </main>
 </div>
 
-<script src="../../assets/app.js?v=19"></script>
+<script src="../../assets/app.js?v=20"></script>
 </body>
 </html>
