@@ -70,6 +70,9 @@ E = ("12", "13", "23", "24", "34", "45")
 abra("iranyitatlan", "Irányítatlan gráf: a csúcsokat nyíl nélküli vonalak kötik össze", "Irányítatlan: (1,2) = (2,1)", P, E)
 abra("iranyitott", "Irányított gráf: az élek nyilak", "Irányított: (1,2) ≠ (2,1)", P, ("12", "31", "23", "24", "43", "45"), nyil=True)
 
+abra("fokszam", "Fokszámok: 1-es csúcs 2, 2-es 3, 3-as 3, 4-es 3, 5-ös 1", "<b>Fokszámok</b> a csúcsok mellett: 2 + 3 + 3 + 3 + 1 = 12, a 6 él kétszerese.", P, E,
+     extra="".join(f'<text class="g-suly" x="{x}" y="{y}">{v}</text>' for v, x, y in ((2, 16, 44), (3, 91, 14), (3, 91, 121), (3, 124, 44), (1, 166, 44))))
+
 abra("seta", "Nyílt séta: 1, 2, 4, 5, 4; a 4–5 élen kétszer halad át", "<b>Séta</b> (nyílt): 1–2–4–5–4, a 4–5 élen kétszer megy át. Hossza 4.", P, E, "12454")
 abra("zart-seta", "Zárt séta: 1, 2, 4, 5, 4, 3, 1", "<b>Zárt séta:</b> 1–2–4–5–4–3–1, visszaér a kezdőpontba. Hossza 6.", P, E, "1245431")
 abra("vonal", "Egyszerű séta (vonal): 1, 2, 4, 3, 2; minden él egyszer, a 2-es csúcs kétszer",
@@ -89,8 +92,11 @@ O = {"1": (18, 30), "2": (68, 18), "3": (43, 108), "4": (118, 108), "5": (166, 3
 abra("osszefuggo", "Összefüggő gráf: bármely két csúcs között van út", "<b>Összefüggő:</b> bárhonnan bárhová vezet út.", O, ("12", "13", "23", "24", "45"))
 abra("nem-osszefuggo", "Nem összefüggő gráf két komponenssel: 1, 2, 3 és 4, 5", "<b>Nem összefüggő:</b> két különálló komponens, pl. 3 és 4 között nincs út.",
      O, ("12", "13", "23", "45"))
-abra("osszefuggo-ir", "Irányított összefüggő gráf: az irányokat figyelmen kívül hagyva bármely két csúcs között van út",
-     "<b>Irányítva is összefüggő:</b> az irány nem számít.", O, ("21", "13", "23", "42", "45"), nyil=True)
+abra("gyenge", "Gyengén összefüggő irányított gráf: a 3-as csúcsból nem indul él",
+     "<b>Gyengén összefüggő:</b> irányok nélkül összefüggő, de a 3‑asból nem vezet út sehova.", O, ("21", "13", "23", "42", "45"), nyil=True)
+abra("eros", "Erősen összefüggő irányított gráf: a nyilak mentén bármely csúcsból bármelyikbe el lehet jutni",
+     "<b>Erősen összefüggő:</b> a nyilak mentén is bárhonnan bárhova el lehet jutni.", P, ("12", "24", "43", "31"), nyil=True,
+     extra=el(P["4"], P["5"], nyil=True, iv=7) + el(P["5"], P["4"], nyil=True, iv=7))
 
 N = {"1": (42, 24), "2": (142, 24), "3": (42, 110), "4": (142, 110)}
 abra("egyszeru", "Egyszerű gráf: nincs többszörös él és hurok", "<b>Egyszerű gráf</b>", N, ("12", "13", "24", "34", "14"))

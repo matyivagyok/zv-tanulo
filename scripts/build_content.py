@@ -124,6 +124,26 @@ def sort_key(code: str):
     return (len(part), [int(x) for x in num.split(".")])
 
 
+# Tartalmi javítások a jegyzet szövegében, Matyi kérésére (a Word fájl változatlan). A „javítva” jel mutatja őket az oldalon.
+BODY_FIXES = [
+    ("I-2.2", "<p>Minden csúcsának fokszáma – Páros számú él csatlakozik hozzá</p>",
+     """<p><span class="kieg">javítva</span> Csúcsai két diszjunkt halmazra (<em>A</em> és <em>B</em>) oszthatók úgy, hogy minden él egy <em>A</em>-beli és egy <em>B</em>-beli csúcsot köt össze – Egy halmazon belül nincs él</p>
+<ul>
+<li><strong>Ellenőrzés:</strong> Pontosan akkor páros, ha nincs benne páratlan hosszú kör, vagyis két színnel színezhető úgy, hogy a szomszédos csúcsok különböző színűek</li>
+<li><strong>Nem ugyanaz</strong>, mint amikor minden csúcs fokszáma páros: utóbbi az Euler-körhöz kell</li>
+</ul>
+<!-- gráf: paros nem-paros -->"""),
+]
+
+
+def fix_body(code: str, body: str) -> str:
+    for c, old, new in BODY_FIXES:
+        if c == code:
+            assert body.count(old) == 1, f"BODY_FIXES: nem található ({code}): {old}"
+            body = body.replace(old, new)
+    return body
+
+
 ABRAK = SRC.parent / "abrak"
 
 
@@ -154,7 +174,7 @@ def convert(docx: Path, outdir: Path) -> str:
          "--extract-media=.", "--wrap=none"],
         cwd=outdir, check=True, capture_output=True, text=True,
     )
-    body = beilleszt(swap_figures(outdir, res.stdout))
+    body = beilleszt(fix_body(docx.stem.split(" ", 1)[0], swap_figures(outdir, res.stdout)))
     # képek: nem lusta betöltés, hogy az olvasási pozíció visszaállításakor ne ugráljon az oldal;
     # alt szöveg nélkül is legyen alt attribútum
     body = re.sub(r"<img (?![^>]*decoding=)", '<img decoding="async" ', body)

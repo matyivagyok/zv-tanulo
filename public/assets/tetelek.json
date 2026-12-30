@@ -9,9 +9,9 @@
    "Nevezetes eloszlások: binomiális, Poisson, egyenletes, exponenciális, normális"
   ],
   "diff": {
-   "rank": 23,
+   "rank": 24,
    "tier": "easy",
-   "score": -1.025
+   "score": -1.036
   },
   "ev": "C",
   "summary": true
@@ -48,7 +48,7 @@
   "diff": {
    "rank": 17,
    "tier": "mid",
-   "score": -0.356
+   "score": -0.365
   },
   "ev": "D",
   "summary": true
@@ -68,7 +68,7 @@
   "diff": {
    "rank": 6,
    "tier": "hard",
-   "score": 0.575
+   "score": 0.617
   },
   "ev": "D",
   "summary": true
@@ -86,7 +86,7 @@
   "diff": {
    "rank": 8,
    "tier": "hard",
-   "score": 0.427
+   "score": 0.421
   },
   "ev": "F",
   "summary": true
@@ -108,7 +108,7 @@
   "diff": {
    "rank": 12,
    "tier": "mid",
-   "score": -0.066
+   "score": -0.073
   },
   "ev": "F",
   "summary": true
@@ -124,7 +124,7 @@
   "diff": {
    "rank": 15,
    "tier": "mid",
-   "score": -0.119
+   "score": -0.126
   },
   "ev": "D",
   "summary": true
@@ -142,7 +142,7 @@
   "diff": {
    "rank": 16,
    "tier": "mid",
-   "score": -0.165
+   "score": -0.169
   },
   "ev": "D",
   "summary": true
@@ -161,7 +161,7 @@
   "diff": {
    "rank": 11,
    "tier": "mid",
-   "score": 0.149
+   "score": 0.143
   },
   "ev": "F",
   "summary": true
@@ -181,7 +181,7 @@
   "diff": {
    "rank": 13,
    "tier": "mid",
-   "score": -0.112
+   "score": -0.117
   },
   "ev": "F",
   "summary": true
@@ -196,9 +196,9 @@
    "Nevezetes gráfok: Páros gráf, teljes gráf, fa, kör, súlyozott gráf"
   ],
   "diff": {
-   "rank": 24,
+   "rank": 23,
    "tier": "easy",
-   "score": -1.059
+   "score": -0.986
   },
   "ev": "D",
   "summary": true
@@ -217,7 +217,7 @@
   "diff": {
    "rank": 10,
    "tier": "mid",
-   "score": 0.163
+   "score": 0.159
   },
   "ev": "D",
   "summary": true
@@ -233,7 +233,7 @@
   "diff": {
    "rank": 22,
    "tier": "easy",
-   "score": -0.783
+   "score": -0.791
   },
   "ev": "E",
   "summary": true
@@ -252,7 +252,7 @@
   "diff": {
    "rank": 19,
    "tier": "easy",
-   "score": -0.62
+   "score": -0.627
   },
   "ev": "E",
   "summary": true
@@ -271,7 +271,7 @@
   "diff": {
    "rank": 14,
    "tier": "mid",
-   "score": -0.117
+   "score": -0.125
   },
   "ev": "C",
   "summary": true
@@ -291,7 +291,7 @@
   "diff": {
    "rank": 2,
    "tier": "hard",
-   "score": 0.792
+   "score": 0.79
   },
   "ev": "C",
   "summary": true
@@ -312,7 +312,7 @@
   "diff": {
    "rank": 1,
    "tier": "hard",
-   "score": 1.262
+   "score": 1.264
   },
   "ev": "D",
   "summary": true
@@ -332,7 +332,7 @@
   "diff": {
    "rank": 18,
    "tier": "easy",
-   "score": -0.564
+   "score": -0.572
   },
   "ev": "B",
   "summary": true
@@ -354,7 +354,7 @@
   "diff": {
    "rank": 21,
    "tier": "easy",
-   "score": -0.677
+   "score": -0.687
   },
   "ev": "A",
   "summary": true
@@ -374,7 +374,7 @@
   "diff": {
    "rank": 9,
    "tier": "mid",
-   "score": 0.344
+   "score": 0.341
   },
   "ev": "C",
   "summary": true
@@ -397,7 +397,7 @@
   "diff": {
    "rank": 4,
    "tier": "hard",
-   "score": 0.712
+   "score": 0.709
   },
   "ev": "C",
   "summary": true
@@ -415,7 +415,7 @@
   "diff": {
    "rank": 20,
    "tier": "easy",
-   "score": -0.645
+   "score": -0.652
   },
   "ev": "E",
   "summary": true
@@ -436,7 +436,7 @@
   "diff": {
    "rank": 7,
    "tier": "hard",
-   "score": 0.442
+   "score": 0.439
   },
   "ev": "D",
   "summary": true
@@ -456,7 +456,7 @@
   "diff": {
    "rank": 5,
    "tier": "hard",
-   "score": 0.681
+   "score": 0.68
   },
   "ev": "E",
   "summary": true
