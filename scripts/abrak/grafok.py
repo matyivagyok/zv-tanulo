@@ -104,6 +104,11 @@ B = {"A": (30, 20), "B": (30, 67), "C": (30, 114), "1": (154, 20), "2": (154, 67
 abra("paros", "Páros gráf: az A, B, C és az 1, 2, 3 csúcsok két csoportja, él csak a két csoport között fut",
      "<b>Páros gráf:</b> két csoport, él csak a kettő között fut, csoporton belül nem. (A fokszám párossága nem számít.)", B, ("A1", "A2", "B2", "C2", "C3"), masik="123")
 
+abra("teljes-paros", "Teljes páros gráf két és három csúccsal, hat éllel", "<b>Teljes páros gráf</b> (K<sub>2,3</sub>): 2 · 3 = 6 él.",
+     {"A": (30, 40), "B": (30, 94), "1": (154, 20), "2": (154, 67), "3": (154, 114)}, ("A1", "A2", "A3", "B1", "B2", "B3"), masik="123")
+abra("nem-paros", "Háromszög: nem páros gráf, mert páratlan hosszú kör", "<b>Nem páros gráf:</b> a háromszög 3 hosszú, azaz páratlan kör.",
+     {"1": (92, 22), "2": (147, 112), "3": (37, 112)}, ("12", "23", "13"))
+
 abra("teljes-4", "Teljes gráf négy csúccsal, hat éllel", "<b>Teljes gráf</b> (K<sub>4</sub>): 4 csúcs, 6 él.",
      {"1": (47, 22), "2": (137, 22), "3": (137, 112), "4": (47, 112)}, ("12", "13", "14", "23", "24", "34"))
 abra("teljes-5", "Teljes gráf öt csúccsal, tíz éllel", "<b>Teljes gráf</b> (K<sub>5</sub>): 5 csúcs, 10 él.", korben("12345"),
