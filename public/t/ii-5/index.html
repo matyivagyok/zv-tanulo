@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>II-5 Verziókezelés, tesztelés, tervezési elvek – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=23">
+<link rel="stylesheet" href="../../assets/style.css?v=24">
 </head>
 <body data-page="tetel" data-slug="ii-5" data-diff-tier="hard" data-diff-rank="4" data-diff-of="24" data-ev="C">
 
@@ -364,12 +364,21 @@
 <p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
 <h2 id="o-verziókezelés-verziókezelő-rendszerek">Verziókezelés, verziókezelő rendszerek <a class="j-link" href="#verziókezelés-verziókezelő-rendszerek" data-to-jegyzet>jegyzet →</a></h2>
 <p>Egy adathalmaz (jellemzően forráskód) <strong>változatainak nyilvántartása</strong>. Azért kell, mert többen, párhuzamosan dolgoznak rajta.</p>
-<p>A <strong>verziókezelő rendszer</strong> (pl. Git, SVN) segítségével minden korábbi változat visszakereshető, két változat összehasonlítható, és látszik, ki mikor mit módosított.</p>
+<p>A <strong>verziókezelő rendszer</strong> (pl. Git, SVN) segítségével</p>
 <ul>
-<li><strong>Repository:</strong> a tároló az összes változattal. <strong>Commit:</strong> egy elmentett változtatás.</li>
-<li><strong>Branch:</strong> külön fejlesztési ág, hogy ne zavarjuk egymást. <strong>Merge:</strong> ágak összefésülése.</li>
+<li>minden korábbi változat visszakereshető</li>
+<li>két változat összehasonlítható</li>
+<li>látszik, ki mikor mit módosított</li>
+</ul>
+<p>Alapfogalmak:</p>
+<ul>
+<li><strong>Repository:</strong> a tároló az összes változattal.</li>
+<li><strong>Commit:</strong> egy elmentett változtatás.</li>
+<li><strong>Branch:</strong> külön fejlesztési ág, hogy ne zavarjuk egymást.</li>
+<li><strong>Merge:</strong> ágak összefésülése.</li>
 <li><strong>Konfliktus:</strong> ketten ugyanazt a részt módosították, kézzel kell dönteni.</li>
-<li><strong>Központosított</strong> (SVN): egy szerveren van a történet. <strong>Elosztott</strong> (Git): mindenkinél teljes másolat van. <span class="kieg">kiegészítés</span></li>
+<li><strong>Központosított</strong> (SVN): egy szerveren van a történet. <span class="kieg">kiegészítés</span></li>
+<li><strong>Elosztott</strong> (Git): mindenkinél teljes másolat van. <span class="kieg">kiegészítés</span></li>
 </ul>
 <h2 id="o-szoftvertesztelési-alapfogalmak-tesztszintek-teszttípusok-teszttervezés">Szoftvertesztelési alapfogalmak, tesztszintek, teszttípusok, teszttervezés</h2>
 <h3 id="o-tesztelési-alapfogalmak">Tesztelési alapfogalmak <a class="j-link" href="#szoftvertesztelési-alapfogalmak" data-to-jegyzet>jegyzet →</a></h3>
@@ -377,7 +386,12 @@
 <ul>
 <li><strong>Verifikáció:</strong> jól építjük-e? Megfelel-e a <strong>követelményeknek</strong>?</li>
 <li><strong>Validáció:</strong> a jót építjük-e? Megfelel-e az <strong>ügyfél elvárásainak</strong>?</li>
-<li><strong>Error → bug → failure:</strong> az ember <strong>téved</strong>, ettől <strong>hiba</strong> kerül a kódba, ami futáskor <strong>meghibásodást</strong> okozhat.</li>
+<li><strong>Error → bug → failure:</strong>
+<ul>
+<li><strong>error:</strong> az ember <strong>téved</strong></li>
+<li><strong>bug:</strong> ettől <strong>hiba</strong> kerül a kódba</li>
+<li><strong>failure:</strong> a hiba futáskor <strong>meghibásodást</strong> okozhat</li>
+</ul></li>
 </ul>
 <p><strong>A tesztelés 7 alapelve:</strong></p>
 <ol type="1">
@@ -396,31 +410,78 @@
 <li><strong>Komponensintegrációs:</strong> a komponensek együttműködése, interfészei; a fejlesztők végzik.</li>
 <li><strong>Rendszerteszt:</strong> a teljes rendszer viselkedése; független tesztelők, a specifikáció alapján.</li>
 <li><strong>Rendszerintegrációs:</strong> kapcsolat más rendszerekkel, külső szolgáltatásokkal.</li>
-<li><strong>Elfogadási:</strong> kész-e a használatra; az ügyfél végzi. <strong>Alfa:</strong> a fejlesztő cégnél, <strong>béta:</strong> a felhasználóknál, saját környezetben.</li>
+<li><strong>Elfogadási:</strong> kész-e a használatra; az ügyfél végzi.
+<ul>
+<li><strong>Alfa:</strong> a fejlesztő cégnél</li>
+<li><strong>Béta:</strong> a felhasználóknál, saját környezetben</li>
+</ul></li>
 </ul>
 <h3 id="o-teszttípusok">Teszttípusok <a class="j-link" href="#teszttípusok" data-to-jegyzet>jegyzet →</a></h3>
 <ul>
 <li><strong>Funkcionális:</strong> <strong>mit</strong> csinál a rendszer, jól működnek-e a funkciók.</li>
-<li><strong>Nem funkcionális:</strong> <strong>mennyire jól</strong>: teljesítmény, használhatóság, biztonság.</li>
+<li><strong>Nem funkcionális:</strong> <strong>mennyire jól</strong>:
+<ul>
+<li>teljesítmény</li>
+<li>használhatóság</li>
+<li>biztonság</li>
+</ul></li>
 <li><strong>Fehér dobozos:</strong> ismerjük a belső felépítést, a kódot (pl. minden ág lefutott-e).</li>
 <li><strong>Fekete dobozos:</strong> csak a bemenetet és kimenetet nézzük.</li>
-<li><strong>Változással kapcsolatos:</strong> <strong>megerősítő</strong> (tényleg kijavult-e a hiba) és <strong>regressziós</strong> (nem romlott-e el más).</li>
+<li><strong>Változással kapcsolatos:</strong>
+<ul>
+<li><strong>megerősítő</strong> (tényleg kijavult-e a hiba)</li>
+<li><strong>regressziós</strong> (nem romlott-e el más)</li>
+</ul></li>
 </ul>
 <h3 id="o-teszttervezés">Teszttervezés <a class="j-link" href="#teszteset-istqb" data-to-jegyzet>jegyzet →</a></h3>
-<p>A <strong>tesztfolyamat</strong> lépései: tervezés (planning) → felügyelet → elemzés → <strong>teszttervezés (design)</strong> → megvalósítás → végrehajtás → lezárás.</p>
+<p>A <strong>tesztfolyamat</strong> lépései:</p>
+<ol type="1">
+<li>tervezés (planning)</li>
+<li>felügyelet</li>
+<li>elemzés</li>
+<li><strong>teszttervezés (design)</strong></li>
+<li>megvalósítás</li>
+<li>végrehajtás</li>
+<li>lezárás</li>
+</ol>
+<p>A teszttervezés fogalmai:</p>
 <ul>
 <li><strong>Tesztfeltétel:</strong> amit tesztelni akarunk (pl. a bejelentkezés).</li>
-<li><strong>Teszteset:</strong> <strong>előfeltételek, bemenetek, tevékenységek, elvárt eredmény, utófeltételek</strong>. Lehet <strong>magas szintű</strong> (absztrakt: „hibás jelszó”) vagy <strong>alacsony szintű</strong> (konkrét: „alma123”).</li>
-<li>A tesztadat előállítása és a végrehajtás automatizálható; az elvárt eredményt meg kell határozni.</li>
-<li><strong>Technikák:</strong> <span class="kieg">kiegészítés</span> <strong>ekvivalenciaosztályok</strong> (az egyformán kezelt bemenetekből egyet próbálunk), <strong>határérték-elemzés</strong> (a határokon és mellettük, pl. 17, 18, 19 év).</li>
+<li><strong>Teszteset</strong> részei:
+<ul>
+<li><strong>előfeltételek</strong></li>
+<li><strong>bemenetek</strong></li>
+<li><strong>tevékenységek</strong></li>
+<li><strong>elvárt eredmény</strong></li>
+<li><strong>utófeltételek</strong></li>
+</ul></li>
+<li><strong>A teszteset szintje</strong> lehet:
+<ul>
+<li><strong>magas szintű:</strong> absztrakt, pl. „hibás jelszó”</li>
+<li><strong>alacsony szintű:</strong> konkrét, pl. „alma123”</li>
+</ul></li>
+<li>A tesztadat előállítása és a végrehajtás automatizálható.</li>
+<li>Az elvárt eredményt meg kell határozni.</li>
+<li><strong>Technikák:</strong> <span class="kieg">kiegészítés</span>
+<ul>
+<li><strong>Ekvivalenciaosztályok</strong> (az egyformán kezelt bemenetekből egyet próbálunk)</li>
+<li><strong>Határérték-elemzés</strong> (a határokon és mellettük, pl. 17, 18, 19 év).</li>
+</ul></li>
 </ul>
 <h2 id="o-objektum-orientált-tervezési-alapelvek-gof-solid">Objektum orientált tervezési alapelvek: GoF, SOLID</h2>
 <h3 id="o-oo-tervezési-alapelvek-gof">OO tervezési alapelvek, GoF <a class="j-link" href="#objektum-orientált-tervezési-alapelvek" data-to-jegyzet>jegyzet →</a></h3>
 <p>A cél: könnyen módosítható, bővíthető, újrafelhasználható kód.</p>
 <ul>
-<li><strong>DRY:</strong> ne ismételd magad. <strong>KISS:</strong> tartsd egyszerűen. <strong>YAGNI:</strong> csak azt írd meg, ami most kell.</li>
+<li><strong>DRY:</strong> ne ismételd magad.</li>
+<li><strong>KISS:</strong> tartsd egyszerűen.</li>
+<li><strong>YAGNI:</strong> csak azt írd meg, ami most kell.</li>
 <li><strong>Laza csatoltság:</strong> a modulok minél kevésbé függjenek egymástól.</li>
-<li><strong>Demeter-törvény:</strong> „ne beszélj idegenekkel”: egy metódus csak a saját objektumát, annak adattagjait, a paramétereit és az általa létrehozott objektumokat használja.</li>
+<li><strong>Demeter-törvény:</strong> „ne beszélj idegenekkel”. Egy metódus csak ezeket használja:
+<ul>
+<li>a saját objektumát és annak adattagjait</li>
+<li>a paramétereit</li>
+<li>az általa létrehozott objektumokat</li>
+</ul></li>
 </ul>
 <p><strong>GoF (Gang of Four) két alapelve:</strong></p>
 <ul>
@@ -428,7 +489,12 @@
 <li><strong>Objektum-összetétel az öröklődés helyett</strong>, ha lehet.
 <ul>
 <li><strong>Öröklődés:</strong> egyszerű, de fordítási időben rögzül, és a leszármazott erősen függ az ős belsejétől.</li>
-<li><strong>Összetétel:</strong> az objektum más objektumokra hivatkozik; futásidőben is cserélhető, nem sérti a bezárást, cserébe több objektum van.</li>
+<li><strong>Összetétel:</strong> az objektum más objektumokra hivatkozik.
+<ul>
+<li>futásidőben is cserélhető</li>
+<li>nem sérti a bezárást</li>
+<li>cserébe több objektum van</li>
+</ul></li>
 </ul></li>
 </ul>
 <h3 id="o-solid">SOLID <a class="j-link" href="#solid" data-to-jegyzet>jegyzet →</a></h3>
@@ -446,9 +512,24 @@
   Rendeles(Fizetes f) { this.f = f; }  // nem new BankkartyaFizetes()
 }</code></pre>
 <ul>
-<li><strong>Fogalmak:</strong> <em>függőség</em> (a szolgáltatás), <em>függő / kliens</em> (aki használja), <em>DI-konténer</em> (könyvtár, amely összerakja, pl. Spring).</li>
-<li><strong>Módjai:</strong> konstruktorral, setterrel, interfésszel.</li>
-<li><strong>Előnyei:</strong> laza csatolás, könnyű csere és karbantartás, <strong>tesztelhetőség</strong> (tesztben ál-objektumot adunk be).</li>
+<li><strong>Fogalmak:</strong>
+<ul>
+<li><em>függőség:</em> a szolgáltatás</li>
+<li><em>függő / kliens:</em> aki használja</li>
+<li><em>DI-konténer:</em> könyvtár, amely összerakja, pl. Spring</li>
+</ul></li>
+<li><strong>Módjai:</strong>
+<ul>
+<li>konstruktorral</li>
+<li>setterrel</li>
+<li>interfésszel</li>
+</ul></li>
+<li><strong>Előnyei:</strong>
+<ul>
+<li>laza csatolás</li>
+<li>könnyű csere és karbantartás</li>
+<li><strong>tesztelhetőség</strong> (tesztben ál-objektumot adunk be)</li>
+</ul></li>
 </ul>
 <h2 id="o-architektúrális-minták">Architektúrális minták <a class="j-link" href="#architektúrális-minták" data-to-jegyzet>jegyzet →</a></h2>
 <p>Az <strong>egész rendszer</strong> alapszerkezetét írják le: milyen részekből áll, melyiknek mi a felelőssége.</p>
@@ -458,13 +539,33 @@
 <li><strong>View:</strong> megjeleníti a modellt.</li>
 <li><strong>Controller:</strong> fogadja a felhasználó bemenetét, és ez alapján utasítja a modellt.</li>
 </ul>
-<p>Más példák: rétegelt architektúra, kliens–szerver, mikroszolgáltatások. <span class="kieg">kiegészítés</span></p>
+<p>Más példák: <span class="kieg">kiegészítés</span></p>
+<ul>
+<li>rétegelt architektúra</li>
+<li>kliens–szerver</li>
+<li>mikroszolgáltatások</li>
+</ul>
 <h2 id="o-tervezési-minták">Tervezési minták <a class="j-link" href="#tervezési-minták-1" data-to-jegyzet>jegyzet →</a></h2>
 <p>Gyakori tervezési problémák bevált megoldásai, osztályok és objektumok szintjén. <strong>Kisebb léptékűek</strong>, mint az architekturális minták. A GoF három csoportja (a példák kiegészítések):</p>
 <ul>
-<li><strong>Létrehozási:</strong> hogyan keletkeznek az objektumok. <em>Singleton</em> (egyetlen példány), <em>gyártó metódus</em>, <em>építő</em>.</li>
-<li><strong>Szerkezeti:</strong> hogyan állnak össze nagyobb egésszé. <em>Illesztő</em> (Adapter), <em>díszítő</em> (Decorator), <em>helyettes</em> (Proxy).</li>
-<li><strong>Viselkedési:</strong> hogyan működnek együtt. <em>Megfigyelő</em> (Observer: értesít a változásról), <em>stratégia</em> (cserélhető algoritmus), <em>sablonfüggvény</em>.</li>
+<li><strong>Létrehozási:</strong> hogyan keletkeznek az objektumok.
+<ul>
+<li><em>Singleton</em> (egyetlen példány)</li>
+<li><em>Gyártó metódus</em></li>
+<li><em>Építő</em></li>
+</ul></li>
+<li><strong>Szerkezeti:</strong> hogyan állnak össze nagyobb egésszé.
+<ul>
+<li><em>Illesztő</em> (Adapter)</li>
+<li><em>Díszítő</em> (Decorator)</li>
+<li><em>Helyettes</em> (Proxy)</li>
+</ul></li>
+<li><strong>Viselkedési:</strong> hogyan működnek együtt.
+<ul>
+<li><em>Megfigyelő</em> (Observer: értesít a változásról)</li>
+<li><em>Stratégia</em> (cserélhető algoritmus)</li>
+<li><em>Sablonfüggvény</em></li>
+</ul></li>
 </ul>
 <h2 id="o-szabad-és-nem-szabad-szoftverek">Szabad és nem szabad szoftverek <a class="j-link" href="#szabad-és-nem-szabad-szoftverek-licenszek-chatgpt" data-to-jegyzet>jegyzet →</a></h2>
 <p><strong>Szabad szoftver:</strong> itt a szabadság számít, nem az ár. Pl. Linux, LibreOffice, GIMP. Négy szabadság:</p>
@@ -474,7 +575,12 @@
 <li><strong>terjeszthető</strong></li>
 <li>a <strong>módosított változat is közzétehető</strong></li>
 </ul>
-<p><strong>Nem szabad (tulajdonosi) szoftver:</strong> általában zárt forráskód, korlátozott használat, tilos terjeszteni. Pl. Microsoft Office, Photoshop.</p>
+<p><strong>Nem szabad (tulajdonosi) szoftver</strong>, pl. Microsoft Office, Photoshop:</p>
+<ul>
+<li>általában zárt forráskód</li>
+<li>korlátozott használat</li>
+<li>tilos terjeszteni</li>
+</ul>
 <p>A <strong>nyílt forráskód</strong> (open source) nagyrészt ugyanazokat a szoftvereket jelenti, mint a szabad szoftver, de a hangsúly a fejlesztési modell gyakorlati előnyein van, nem az etikai elveken. <span class="kieg">kiegészítés</span></p>
 <h2 id="o-szoftverlicenszek-szabad-és-nyílt-licenszek">Szoftverlicenszek, szabad és nyílt licenszek <a class="j-link" href="#licenszek" data-to-jegyzet>jegyzet →</a></h2>
 <p>A <strong>szoftverlicenc</strong> jogi feltételrendszer: mire és hogyan használható a program.</p>
@@ -483,7 +589,8 @@
 <li><strong>Copyleft</strong> (GPL): a módosított, továbbadott változatnak is ugyanilyen licencűnek kell lennie.</li>
 <li><strong>Megengedő</strong> (MIT, Apache): zárt termékben is felhasználható, a szerző feltüntetésével.</li>
 </ul>
-<p><strong>Nem szabad szoftvernél</strong> a feltételeket az <strong>EULA</strong> (végfelhasználói szerződés) rögzíti. A <strong>SaaS</strong> előfizetéses szolgáltatás: a program a szolgáltatónál fut, mi csak használjuk.</p>
+<p><strong>Nem szabad szoftvernél</strong> a feltételeket az <strong>EULA</strong> (végfelhasználói szerződés) rögzíti.</p>
+<p><strong>SaaS:</strong> előfizetéses szolgáltatás, a program a szolgáltatónál fut, mi csak használjuk.</p>
 
     </article>
     <div class="tetel-end">
@@ -494,6 +601,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=23"></script>
+<script src="../../assets/app.js?v=24"></script>
 </body>
 </html>

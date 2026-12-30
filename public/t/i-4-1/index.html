@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-4.1 Függvények, görbék, felületek – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=23">
+<link rel="stylesheet" href="../../assets/style.css?v=24">
 </head>
 <body data-page="tetel" data-slug="i-4-1" data-diff-tier="mid" data-diff-rank="15" data-diff-of="24" data-ev="D">
 
@@ -191,7 +191,12 @@ y(t) = 4t + 5
 <li><strong>Görbe:</strong> általánosabb, visszafordulhat, maga alá görbülhet (pl. egy kör), így egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-hez több <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is tartozhat.</li>
 <li><strong>Felület:</strong> ugyanez térben, eggyel több dimenzióval (pl. egy gömb felszíne).</li>
 </ul>
-<p>Mindhárom leírására három mód van: <strong>explicit, implicit, paraméteres</strong>.</p>
+<p>Mindhárom leírására három mód van:</p>
+<ul>
+<li><strong>explicit</strong></li>
+<li><strong>implicit</strong></li>
+<li><strong>paraméteres</strong></li>
+</ul>
 <h3 id="o-a-három-megadási-mód">A három megadási mód <a class="j-link" href="#függvények-és-görbék-megadási-módjai" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Explicit:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y = f(x)</annotation></semantics></math>, pl. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">y = 3x + 5</annotation></semantics></math>. Az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-ből közvetlenül kiszámoljuk az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>-t. Csak ez valódi függvény.</p>
 <p><strong>Implicit:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x, y) = 0</annotation></semantics></math>, pl. a kör: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2 + y^2 - 9 = 0</annotation></semantics></math>. Egy számpárról megmondja, rajta van-e a görbén. Egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-hez több <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is tartozhat, ezért általában nem írható át egyetlen explicit függvénnyé.</p>
@@ -239,7 +244,13 @@ y(t) = 4t + 5
 </tr>
 </tbody>
 </table></div>
-<p><strong>Milyen függvény jó erre?</strong> Ami gyorsan számolható, stabil (nem érzékeny a kerekítésre) és rugalmas. Ezért használunk <strong>polinomokat</strong>, főleg harmadfokúakat.</p>
+<p><strong>Milyen függvény jó erre?</strong></p>
+<ul>
+<li>gyorsan számolható</li>
+<li>stabil (nem érzékeny a kerekítésre)</li>
+<li>rugalmas</li>
+</ul>
+<p>Ezért használunk <strong>polinomokat</strong>, főleg harmadfokúakat.</p>
 <h3 id="o-görbék-és-felületek-térben">Görbék és felületek térben <a class="j-link" href="#görbék-térben" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Térgörbe:</strong> a gyakorlatban paraméteresen adjuk meg: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(t) = (x(t), y(t), z(t))</annotation></semantics></math>.</p>
 <p><strong>Felület:</strong></p>
@@ -263,7 +274,11 @@ y(t) = 4t + 5
 <li>Hátrány: az érintőket a felhasználónak kell megadnia, és ezt el is ronthatja.</li>
 </ul>
 <h3 id="o-bézier-görbe-spline">Bézier-görbe, spline <a class="j-link" href="#bézier-görbe" data-to-jegyzet>jegyzet →</a></h3>
-<p><strong>Bézier:</strong> a Hermite-ív kényelmesebb megadása. Érintővektorok helyett <strong>4 pont</strong> kell: a kezdőpont, a végpont és két köztes <strong>kontrollpont</strong>, amelyek kijelölik az érintők irányát. A görbe a két végponton átmegy, a kontrollpontok csak „húzzák” maguk felé.</p>
+<p><strong>Bézier:</strong> a Hermite-ív kényelmesebb megadása. Érintővektorok helyett <strong>4 pont</strong> kell:</p>
+<ul>
+<li>a <strong>kezdőpont</strong> és a <strong>végpont:</strong> ezeken a görbe átmegy</li>
+<li>két köztes <strong>kontrollpont:</strong> kijelölik az érintők irányát, és csak „húzzák” maguk felé a görbét</li>
+</ul>
 <p>Általánosítható <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> pontra, síkban, térben és felületekre is. Képlete, ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">t \in [0, 1]</annotation></semantics></math>: <span class="kieg">kiegészítés</span></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><msub><mi>P</mi><mn>0</mn></msub><mo>+</mo><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>t</mi><mspace width="0.167em"></mspace><msub><mi>P</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>+</mo><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mn>2</mn></msup><msub><mi>P</mi><mn>2</mn></msub><mo>+</mo><msup><mi>t</mi><mn>3</mn></msup><msub><mi>P</mi><mn>3</mn></msub></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned} B(t) = {} &amp; (1-t)^3 P_0 + 3(1-t)^2 t\, P_1 \\ &amp; + 3(1-t) t^2 P_2 + t^3 P_3 \end{aligned}</annotation></semantics></math></p>
 <p><strong>Spline:</strong> sok <strong>alacsony fokszámú</strong> ív simán összekapcsolva. Így hosszú görbét is le tudunk írni magas fokszám és oszcilláció nélkül.</p>
@@ -277,6 +292,6 @@ y(t) = 4t + 5
   </main>
 </div>
 
-<script src="../../assets/app.js?v=23"></script>
+<script src="../../assets/app.js?v=24"></script>
 </body>
 </html>

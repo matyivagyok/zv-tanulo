@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-2.2 Lépésszám, keresések, hash, gráfbejárás – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=23">
+<link rel="stylesheet" href="../../assets/style.css?v=24">
 </head>
 <body data-page="tetel" data-slug="i-2-2" data-diff-tier="hard" data-diff-rank="6" data-diff-of="24" data-ev="D">
 
@@ -254,12 +254,18 @@
 <h2 id="o-keresések-lineáris-és-log-lépésszámmal">Keresések lineáris és log lépésszámmal <a class="j-link" href="#keresések-lineáris-és-logaritmikus-lépésszámmal" data-to-jegyzet>jegyzet →</a></h2>
 <ul>
 <li><strong>Lineáris keresés, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>:</strong> sorban végignézzük az elemeket. Rendezetlen adaton is működik; legrosszabb esetben mind az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> elemet megnézzük. A jegyzet ide sorolja a gráfok szélességi és mélységi keresését is.</li>
-<li><strong>Bináris keresés, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math>:</strong> csak <strong>rendezett</strong> adaton. Megnézzük a középső elemet; ha a keresett kisebb, a bal, ha nagyobb, a jobb féllel folytatjuk. Minden lépés <strong>felezi</strong> a maradékot.</li>
+<li><strong>Bináris keresés, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math>:</strong> csak <strong>rendezett</strong> adaton. Megnézzük a középső elemet:
+<ul>
+<li>ha a keresett kisebb, a bal féllel folytatjuk</li>
+<li>ha nagyobb, a jobb féllel folytatjuk</li>
+<li>minden lépés <strong>felezi</strong> a maradékot</li>
+</ul></li>
 <li>A bináris keresés legrosszabb esete kb. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_2(n+1)</annotation></semantics></math>: 1000 elemnél nagyjából 10 lépés 1000 helyett.</li>
 </ul>
 <h2 id="o-táblázatok-hash-függvények-hash-táblák">Táblázatok, hash függvények, hash táblák</h2>
 <h3 id="o-táblázatok">Táblázatok <a class="j-link" href="#táblázatok" data-to-jegyzet>jegyzet →</a></h3>
 <p>A táblázat <strong>kulcs–érték párokat</strong> tárol; a kulcs egyedi, ez alapján keresünk. Műveletei: beszúrás, keresés, törlés.</p>
+<p>Fajtái:</p>
 <ul>
 <li><strong>Soros táblázat:</strong> egymás után az elemek, lineáris keresés.</li>
 <li><strong>Önátrendező:</strong> amit megtaláltunk, a tábla tetejére kerül. Akkor jó, ha pár elemet nagyon gyakran keresünk.</li>
@@ -273,18 +279,34 @@
 <li><strong>Ütközés:</strong> két különböző kulcs ugyanoda kerül (a 8 is az 1-esbe menne). Mivel több kulcs van, mint rekesz, ez elkerülhetetlen, fel kell oldani:
 <ul>
 <li><strong>Láncolás:</strong> egy rekeszben láncolt lista van, abba kerül minden odavaló elem.</li>
-<li><strong>Nyílt címzés:</strong> minden elem a táblában marad; ha foglalt a hely, másikat próbálunk, amíg üreset nem találunk. <strong>Lineáris próba:</strong> mindig a következő hely. <strong>Kvadratikus próba:</strong> négyzetesen növekvő lépések.</li>
+<li><strong>Nyílt címzés:</strong> minden elem a táblában marad; ha foglalt a hely, másikat próbálunk, amíg üreset nem találunk.
+<ul>
+<li><strong>Lineáris próba:</strong> mindig a következő hely.</li>
+<li><strong>Kvadratikus próba:</strong> négyzetesen növekvő lépések.</li>
+</ul></li>
 </ul></li>
 </ul>
 <h2 id="o-gráfok-szélességi-és-mélységi-bejárás">Gráfok, szélességi és mélységi bejárás</h2>
 <h3 id="o-gráfok">Gráfok <a class="j-link" href="#gráfok" data-to-jegyzet>jegyzet →</a></h3>
-<p><strong>Gráf:</strong> csúcsok és az őket összekötő élek, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G = (V, E)</annotation></semantics></math>. Hálós adatszerkezet. <strong>Irányítatlan</strong>, ha az élnek nincs iránya; <strong>irányított</strong>, ha van. <strong>Összefüggő</strong>, ha bármely két csúcs között van út.</p>
+<p><strong>Gráf:</strong> csúcsok és az őket összekötő élek, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G = (V, E)</annotation></semantics></math>. Hálós adatszerkezet.</p>
+<ul>
+<li><strong>Irányítatlan:</strong> az élnek nincs iránya.</li>
+<li><strong>Irányított:</strong> az élnek van iránya.</li>
+<li><strong>Összefüggő:</strong> bármely két csúcs között van út.</li>
+</ul>
+<p>Kétféleképp szokás tárolni:</p>
 <ul>
 <li><strong>Szomszédsági lista:</strong> minden csúcshoz felsoroljuk a szomszédait. Ritka gráfnál takarékos.</li>
 <li><strong>Szomszédsági mátrix:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n \times n</annotation></semantics></math>-es táblázat, 1, ha van él, 0, ha nincs. Gyorsan megnézhető, van-e él két csúcs között, de sok helyet foglal.</li>
 </ul>
 <h3 id="o-szélességi-és-mélységi-bejárás">Szélességi és mélységi bejárás <a class="j-link" href="#szélességi-keresés-bejárás" data-to-jegyzet>jegyzet →</a></h3>
-<p>Mindkettő minden elérhető csúcsot egyszer látogat meg. Egy csúcs három állapotban lehet: <strong>nem látogatott, már a sorban / veremben van, látogatott</strong>. Ezért nem járunk körbe a körökben.</p>
+<p>Mindkettő minden elérhető csúcsot egyszer látogat meg. Egy csúcs három állapotban lehet:</p>
+<ul>
+<li><strong>nem látogatott</strong></li>
+<li><strong>már a sorban / veremben van</strong></li>
+<li><strong>látogatott</strong></li>
+</ul>
+<p>Ezért nem járunk körbe a körökben.</p>
 <p><strong>Szélességi (BFS), eszköze a sor.</strong> Rétegenként halad: először a kezdőcsúcs összes szomszédja, aztán azok szomszédai.</p>
 <ol type="1">
 <li>Üres sor, beletesszük a kezdőcsúcsot.</li>
@@ -304,6 +326,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=23"></script>
+<script src="../../assets/app.js?v=24"></script>
 </body>
 </html>

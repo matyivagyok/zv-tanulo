@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>II-7 Web alapjai – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=23">
+<link rel="stylesheet" href="../../assets/style.css?v=24">
 </head>
 <body data-page="tetel" data-slug="ii-7" data-diff-tier="hard" data-diff-rank="7" data-diff-of="24" data-ev="D">
 
@@ -465,7 +465,15 @@
 <li><strong>Kölcsönhatás:</strong> a kliens és a szerver <strong>protokollal</strong> (HTTP) kommunikál.</li>
 <li><strong>Adatformátumok:</strong> az erőforrás állapotát egy <strong>reprezentáció</strong> írja le (HTML, JSON, kép).</li>
 </ul>
-<p><strong>Mi történik, ha megnyitsz egy oldalt?</strong> A böngésző az URI-ból kiolvassa a szerver nevét, DNS-sel megkeresi az IP-címét, HTTP-kérést küld, a szerver visszaadja a reprezentációt, a böngésző megjeleníti.</p>
+<p><strong>Mi történik, ha megnyitsz egy oldalt?</strong></p>
+<ol type="1">
+<li>A böngésző az URI-ból kiolvassa a szerver nevét.</li>
+<li>DNS-sel megkeresi az IP-címét.</li>
+<li>HTTP-kérést küld.</li>
+<li>A szerver visszaadja a reprezentációt.</li>
+<li>A böngésző megjeleníti.</li>
+</ol>
+<p>Két fogalom ehhez:</p>
 <ul>
 <li><strong>User agent:</strong> a felhasználó nevében eljáró szoftver, pl. a böngésző.</li>
 <li><strong>Dereferencing (feloldás):</strong> az URI használata az erőforrás elérésére.</li>
@@ -479,9 +487,20 @@
 </ul>
 <p><strong>Szervezetek:</strong></p>
 <ul>
-<li><strong>IANA:</strong> kiosztja az <strong>IP-címeket</strong>, kezeli a DNS gyökérzónát és a protokollazonosítókat (portszámok).</li>
+<li><strong>IANA:</strong>
+<ul>
+<li>kiosztja az <strong>IP-címeket</strong></li>
+<li>kezeli a DNS gyökérzónát</li>
+<li>kezeli a protokollazonosítókat (portszámok)</li>
+</ul></li>
 <li><strong>IETF:</strong> az internet protokolljai (<strong>TCP/IP, HTTP</strong>), dokumentumaik az <strong>RFC-k</strong>. Nincs hivatalos tagság.</li>
-<li><strong>W3C:</strong> webszabványok (<strong>CSS, XML</strong>). Szintek: munkaterv → javaslattervezet → javaslat → <strong>ajánlás</strong>.</li>
+<li><strong>W3C:</strong> webszabványok (<strong>CSS, XML</strong>). Egy szabvány szintjei:
+<ol type="1">
+<li>munkaterv</li>
+<li>javaslattervezet</li>
+<li>javaslat</li>
+<li><strong>ajánlás</strong></li>
+</ol></li>
 <li><strong>WHATWG:</strong> a <strong>HTML</strong>, a DOM és az URL élő szabványa.</li>
 </ul>
 <h2 id="o-uri-k-felépítésük">URI-k, felépítésük <a class="j-link" href="#uri-k-felépítéseik" data-to-jegyzet>jegyzet →</a></h2>
@@ -494,15 +513,27 @@
 <p>Példa: <code>https://pelda.hu:443/bolt/cipo?meret=42#leiras</code></p>
 <ul>
 <li><strong>séma:</strong> <code>https</code> (mások: <code>http</code>, <code>file</code>, <code>mailto</code>)</li>
-<li><strong>host és port:</strong> <code>pelda.hu</code>, <code>443</code></li>
+<li><strong>host:</strong> <code>pelda.hu</code></li>
+<li><strong>port:</strong> <code>443</code></li>
 <li><strong>útvonal:</strong> <code>/bolt/cipo</code></li>
 <li><strong>lekérdezés:</strong> <code>meret=42</code></li>
 <li><strong>erőforrásrész (fragment):</strong> <code>leiras</code>, az oldalon belüli hely; a böngésző nem küldi el a szervernek</li>
 </ul>
 <h2 id="o-http-kérések-és-válaszok-felépítése-metódusok-állapotkódok-tartalomegyeztetés">HTTP kérések és válaszok felépítése, metódusok, állapotkódok, tartalomegyeztetés</h2>
 <h3 id="o-http-kérés-és-válasz">HTTP: kérés és válasz <a class="j-link" href="#http" data-to-jegyzet>jegyzet →</a></h3>
-<p>Alkalmazásszintű, <strong>kliens–szerver, kérés–válasz</strong> protokoll. <strong>Állapot nélküli:</strong> minden kérés önálló, a szerver nem emlékszik az előzőre (ezért kellenek a sütik).</p>
-<p><strong>Üzenet részei:</strong> kezdősor (vezérlő adatok), fejlécmezők (metaadatok), üres sor, opcionális törzs (tartalom).</p>
+<p>Alkalmazásszintű protokoll, három jellemzője:</p>
+<ul>
+<li><strong>Kliens–szerver:</strong> a kliens kér, a szerver kiszolgál.</li>
+<li><strong>Kérés–válasz:</strong> minden kérésre egy válasz jön.</li>
+<li><strong>Állapot nélküli:</strong> minden kérés önálló, a szerver nem emlékszik az előzőre (ezért kellenek a sütik).</li>
+</ul>
+<p><strong>Üzenet részei:</strong></p>
+<ol type="1">
+<li>kezdősor (vezérlő adatok)</li>
+<li>fejlécmezők (metaadatok)</li>
+<li>üres sor</li>
+<li>opcionális törzs (tartalom)</li>
+</ol>
 <p>Kérés: <strong>metódus, cél, verzió</strong>, majd fejlécek:</p>
 <pre><code>GET /tetelek HTTP/1.1
 Host: pelda.hu
@@ -518,23 +549,63 @@ Content-Type: text/html
 <li><strong>HEAD:</strong> mint a GET, de csak a fejlécek jönnek vissza.</li>
 <li><strong>POST:</strong> adatot küld <strong>feldolgozásra</strong> (űrlap, új elem létrehozása).</li>
 <li><strong>PUT:</strong> az erőforrás állapotát a küldöttel <strong>lecseréli</strong> (vagy létrehozza).</li>
-<li><strong>DELETE:</strong> töröl. <strong>OPTIONS:</strong> mit támogat a szerver. <strong>CONNECT:</strong> alagút (proxy). <strong>TRACE:</strong> hibakeresés.</li>
+<li><strong>DELETE:</strong> töröl.</li>
+<li><strong>OPTIONS:</strong> mit támogat a szerver.</li>
+<li><strong>CONNECT:</strong> alagút (proxy).</li>
+<li><strong>TRACE:</strong> hibakeresés.</li>
 </ul>
-<p><strong>Biztonságos</strong>, ami nem módosít (GET, HEAD, OPTIONS, TRACE). <strong>Idempotens</strong>, ami többször küldve is ugyanazt eredményezi (ezek + PUT, DELETE). A POST egyik sem: kétszer elküldve két rendelés lehet belőle. <span class="kieg">kiegészítés</span></p>
+<p>Két fontos tulajdonság: <span class="kieg">kiegészítés</span></p>
+<ul>
+<li><strong>Biztonságos</strong>, ami nem módosít: GET, HEAD, OPTIONS, TRACE.</li>
+<li><strong>Idempotens</strong>, ami többször küldve is ugyanazt eredményezi: az előzőek + PUT, DELETE.</li>
+</ul>
+<p>A POST egyik sem: kétszer elküldve két rendelés lehet belőle.</p>
 <h3 id="o-állapotkódok">Állapotkódok <a class="j-link" href="#állapotkódok" data-to-jegyzet>jegyzet →</a></h3>
 <p>Háromjegyű szám, az első jegy adja a csoportot:</p>
 <ul>
 <li><strong>1xx:</strong> tájékoztató, folyamatban</li>
-<li><strong>2xx:</strong> siker (<strong>200</strong> OK, <strong>201</strong> létrejött)</li>
-<li><strong>3xx:</strong> átirányítás (<strong>301</strong> végleg elköltözött, <strong>304</strong> nem változott)</li>
-<li><strong>4xx:</strong> a <strong>kliens</strong> hibázott (<strong>400</strong> rossz kérés, <strong>403</strong> tilos, <strong>404</strong> nem található)</li>
-<li><strong>5xx:</strong> a <strong>szerver</strong> hibázott (<strong>500</strong> belső hiba, <strong>503</strong> nem elérhető)</li>
+<li><strong>2xx:</strong> siker
+<ul>
+<li><strong>200:</strong> OK</li>
+<li><strong>201:</strong> létrejött</li>
+</ul></li>
+<li><strong>3xx:</strong> átirányítás
+<ul>
+<li><strong>301:</strong> végleg elköltözött</li>
+<li><strong>304:</strong> nem változott</li>
+</ul></li>
+<li><strong>4xx:</strong> a <strong>kliens</strong> hibázott
+<ul>
+<li><strong>400:</strong> rossz kérés</li>
+<li><strong>403:</strong> tilos</li>
+<li><strong>404:</strong> nem található</li>
+</ul></li>
+<li><strong>5xx:</strong> a <strong>szerver</strong> hibázott
+<ul>
+<li><strong>500:</strong> belső hiba</li>
+<li><strong>503:</strong> nem elérhető</li>
+</ul></li>
 </ul>
 <h3 id="o-tartalomegyeztetés">Tartalomegyeztetés <a class="j-link" href="#tartalomegyeztetés" data-to-jegyzet>jegyzet →</a></h3>
 <p>Egy erőforrásnak <strong>több reprezentációja</strong> is lehet (magyar / angol, HTML / JSON). A tartalomegyeztetés kiválasztja a megfelelőt.</p>
 <ul>
-<li><strong>Proaktív (szervervezérelt):</strong> a kliens elküldi, mit szeret, és a <strong>szerver választ</strong>. Fejlécek: <code>Accept</code> (típus), <code>Accept-Language</code> (nyelv), <code>Accept-Encoding</code> (tömörítés), <code>Accept-Charset</code>. Egy kéréssel megvan, de a szerver csak tippel, és minden kérés hosszabb.</li>
-<li><strong>Reaktív (ágensvezérelt):</strong> a szerver <strong>listát ad</strong>, a kliens választ. Pontosabb, de plusz egy kérés.</li>
+<li><strong>Proaktív (szervervezérelt):</strong> a kliens elküldi, mit szeret, és a <strong>szerver választ</strong>.
+<ul>
+<li>Fejlécek:
+<ul>
+<li><code>Accept</code> (típus)</li>
+<li><code>Accept-Language</code> (nyelv)</li>
+<li><code>Accept-Encoding</code> (tömörítés)</li>
+<li><code>Accept-Charset</code> (karakterkódolás)</li>
+</ul></li>
+<li>Előny: egy kéréssel megvan.</li>
+<li>Hátrány: a szerver csak tippel, és minden kérés hosszabb.</li>
+</ul></li>
+<li><strong>Reaktív (ágensvezérelt):</strong> a szerver <strong>listát ad</strong>, a kliens választ.
+<ul>
+<li>Előny: pontosabb.</li>
+<li>Hátrány: plusz egy kérés.</li>
+</ul></li>
 </ul>
 <h2 id="o-sütik-a-web-jelölőnyelvei-xml-html-dokumentumok-felépítése">Sütik, A web jelölőnyelvei: XML / HTML dokumentumok felépítése</h2>
 <h3 id="o-sütik">Sütik <a class="j-link" href="#sütik" data-to-jegyzet>jegyzet →</a></h3>
@@ -544,8 +615,19 @@ Content-Type: text/html
 <li>A böngésző eltárolja, és minden további kérésnél visszaküldi: <code>Cookie: id=abc123</code></li>
 </ol>
 <ul>
-<li><strong>Mire jó?</strong> Munkamenet (bejelentkezve maradás, kosár), testreszabás (nyelv), követés (reklám).</li>
-<li><strong>Attribútumok:</strong> <code>Expires</code> / <code>Max-Age</code> (lejárat), <code>Domain</code> és <code>Path</code> (hova küldje), <code>Secure</code> (csak HTTPS-en), <code>HttpOnly</code> (JavaScriptből nem olvasható).</li>
+<li><strong>Mire jó?</strong>
+<ul>
+<li>munkamenet (bejelentkezve maradás, kosár)</li>
+<li>testreszabás (nyelv)</li>
+<li>követés (reklám)</li>
+</ul></li>
+<li><strong>Attribútumok:</strong>
+<ul>
+<li><code>Expires</code> / <code>Max-Age</code> (lejárat)</li>
+<li><code>Domain</code> és <code>Path</code> (hova küldje)</li>
+<li><code>Secure</code> (csak HTTPS-en)</li>
+<li><code>HttpOnly</code> (JavaScriptből nem olvasható)</li>
+</ul></li>
 </ul>
 <h3 id="o-xml-dokumentumok">XML-dokumentumok <a class="j-link" href="#xml" data-to-jegyzet>jegyzet →</a></h3>
 <p><strong>Jelölőnyelv:</strong> a szöveget címkékkel (tagekkel) látja el, hogy géppel feldolgozható legyen. Az <strong>XML</strong> általános célú, <strong>adatok leírására és cseréjére</strong> való; a címkéket mi találjuk ki.</p>
@@ -554,7 +636,12 @@ Content-Type: text/html
   &lt;cim&gt;Egri csillagok&lt;/cim&gt;
 &lt;/konyv&gt;</code></pre>
 <ul>
-<li><strong>Jólformált:</strong> egyetlen <strong>gyökérelem</strong>, minden nyitó címkének van zárója, az elemek szabályosan <strong>egymásba ágyazódnak</strong>.</li>
+<li><strong>Jólformált:</strong>
+<ul>
+<li>egyetlen <strong>gyökérelem</strong></li>
+<li>minden nyitó címkének van zárója</li>
+<li>az elemek szabályosan <strong>egymásba ágyazódnak</strong></li>
+</ul></li>
 <li><strong>Érvényes:</strong> jólformált, és megfelel egy előírt szerkezetnek is, amit pl. <strong>DTD</strong> ír le.</li>
 </ul>
 <h3 id="o-html-dokumentumok-dom">HTML-dokumentumok, DOM <a class="j-link" href="#html" data-to-jegyzet>jegyzet →</a></h3>
@@ -568,9 +655,15 @@ Content-Type: text/html
   &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <ul>
-<li><strong>head:</strong> metaadatok (cím, karakterkódolás, CSS). <strong>body:</strong> a látható tartalom.</li>
+<li><strong>head:</strong> metaadatok (cím, karakterkódolás, CSS).</li>
+<li><strong>body:</strong> a látható tartalom.</li>
 <li>Minden elemnek <strong>jelentése</strong> van (<code>h1</code> főcím, <code>p</code> bekezdés, <code>a</code> hivatkozás), eszerint kell használni.</li>
-<li><strong>XML vagy HTML:</strong> az XML adatot ír le saját címkékkel, a HTML megjelenítendő dokumentumot kötött címkékkel. Az <strong>XHTML</strong> a HTML szigorú, XML-szabályokat követő változata.</li>
+<li><strong>XML vagy HTML:</strong>
+<ul>
+<li>az XML adatot ír le saját címkékkel</li>
+<li>a HTML megjelenítendő dokumentumot kötött címkékkel</li>
+</ul></li>
+<li>Az <strong>XHTML</strong> a HTML szigorú, XML-szabályokat követő változata.</li>
 <li><strong>DOM:</strong> a dokumentum <strong>fája a memóriában</strong> és a hozzá tartozó API; ezen át módosítja a JavaScript az oldalt.</li>
 </ul>
 <h2 id="o-stíluslapxdddd-nyelvek">Stíluslap(XDDDD) nyelvek <a class="j-link" href="#stíluslap-nyelvek-css" data-to-jegyzet>jegyzet →</a></h2>
@@ -578,11 +671,35 @@ Content-Type: text/html
 <p>Egy szabály: <strong>szelektor { tulajdonság: érték; }</strong>, pl. <code>p { color: red; }</code></p>
 <p><strong>Szelektorok:</strong></p>
 <ul>
-<li><code>p</code> típus, <code>.menu</code> osztály, <code>#fejlec</code> azonosító, <code>*</code> minden, <code>[href]</code> attribútum, <code>:hover</code> pszeudoosztály, <code>::first-letter</code> pszeudoelem</li>
-<li><strong>Kombinátorok:</strong> <code>nav a</code> leszármazott, <code>nav &gt; a</code> közvetlen gyerek, <code>h1 + p</code> közvetlenül utána álló testvér, <code>h1 ~ p</code> bármely későbbi testvér</li>
+<li><code>p</code>: típus</li>
+<li><code>.menu</code>: osztály</li>
+<li><code>#fejlec</code>: azonosító</li>
+<li><code>*</code>: minden elem</li>
+<li><code>[href]</code>: attribútum</li>
+<li><code>:hover</code>: pszeudoosztály</li>
+<li><code>::first-letter</code>: pszeudoelem</li>
+<li><strong>Kombinátorok:</strong>
+<ul>
+<li><code>nav a</code>: leszármazott</li>
+<li><code>nav &gt; a</code>: közvetlen gyerek</li>
+<li><code>h1 + p</code>: közvetlenül utána álló testvér</li>
+<li><code>h1 ~ p</code>: bármely későbbi testvér</li>
+</ul></li>
 </ul>
-<p><strong>Specifikusság:</strong> ha több szabály ütközik, a pontosabb nyer: <strong>azonosító &gt; osztály, attribútum, pszeudoosztály &gt; típus</strong>. Egyenlőségnél a később megadott.</p>
-<p><strong>Dobozmodell:</strong> minden elem egy doboz, belülről kifelé: <strong>tartalom, padding</strong> (belső margó), <strong>border</strong> (szegély), <strong>margin</strong> (külső margó).</p>
+<p><strong>Specifikusság:</strong> ha több szabály ütközik, a pontosabb nyer. Sorrend, a legerősebbtől:</p>
+<ol type="1">
+<li><strong>azonosító</strong></li>
+<li><strong>osztály, attribútum, pszeudoosztály</strong></li>
+<li><strong>típus</strong></li>
+</ol>
+<p>Egyenlőségnél a később megadott nyer.</p>
+<p><strong>Dobozmodell:</strong> minden elem egy doboz, belülről kifelé:</p>
+<ol type="1">
+<li><strong>tartalom</strong></li>
+<li><strong>padding</strong> (belső margó)</li>
+<li><strong>border</strong> (szegély)</li>
+<li><strong>margin</strong> (külső margó)</li>
+</ol>
 <h2 id="o-json">JSON <a class="j-link" href="#json-javascript-object-notation" data-to-jegyzet>jegyzet →</a></h2>
 <p>Könnyű, <strong>szöveges, nyelvfüggetlen adatcsere-formátum</strong>. Embernek is olvasható, géppel könnyen feldolgozható; a webes API-k fő formátuma.</p>
 <pre><code>{
@@ -593,9 +710,24 @@ Content-Type: text/html
   &quot;cim&quot;: null
 }</code></pre>
 <ul>
-<li><strong>Primitív típusok:</strong> string, szám, logikai (<code>true</code> / <code>false</code>), <code>null</code>.</li>
-<li><strong>Strukturált típusok:</strong> <strong>objektum</strong> <code>{ }</code> (név–érték párok) és <strong>tömb</strong> <code>[ ]</code> (rendezett lista).</li>
-<li><strong>JSON vagy XML:</strong> a JSON <strong>adatorientált</strong>, tömörebb, egyszerűbb. Az XML <strong>dokumentumorientált</strong>, bőbeszédűbb, de van benne attribútum, névtér. Mindkettő önleíró, nyílt, platformfüggetlen.</li>
+<li><strong>Primitív típusok:</strong>
+<ul>
+<li>string</li>
+<li>szám</li>
+<li>logikai (<code>true</code> / <code>false</code>)</li>
+<li><code>null</code></li>
+</ul></li>
+<li><strong>Strukturált típusok:</strong>
+<ul>
+<li><strong>objektum</strong> <code>{ }</code> (név–érték párok)</li>
+<li><strong>tömb</strong> <code>[ ]</code> (rendezett lista)</li>
+</ul></li>
+<li><strong>JSON vagy XML:</strong>
+<ul>
+<li>A JSON <strong>adatorientált</strong>, tömörebb, egyszerűbb.</li>
+<li>Az XML <strong>dokumentumorientált</strong>, bőbeszédűbb, de van benne attribútum, névtér.</li>
+<li>Mindkettő önleíró, nyílt, platformfüggetlen.</li>
+</ul></li>
 </ul>
 
     </article>
@@ -607,6 +739,6 @@ Content-Type: text/html
   </main>
 </div>
 
-<script src="../../assets/app.js?v=23"></script>
+<script src="../../assets/app.js?v=24"></script>
 </body>
 </html>

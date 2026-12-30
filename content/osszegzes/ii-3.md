@@ -9,8 +9,13 @@ Négy alappillére:
 - **Absztrakció:** csak a lényeges tulajdonságokat modellezzük.
 
 ## Osztály, objektum, példányosítás {j="osztály"}
-- **Osztály:** összetett, saját típus, **tervrajz**. **Adattagokból** (mit tud magáról) és **metódusokból** (mit tud csinálni) áll.
-- **Objektum (példány):** a tervrajz alapján készült konkrét dolog. Van **állapota** (adattagjai értéke), **viselkedése** (metódusai) és önálló **azonossága**.
+- **Osztály:** összetett, saját típus, **tervrajz**. Részei:
+    - **adattagok:** mit tud magáról
+    - **metódusok:** mit tud csinálni
+- **Objektum (példány):** a tervrajz alapján készült konkrét dolog. Van:
+    - **állapota:** adattagjai értéke
+    - **viselkedése:** metódusai
+    - önálló **azonossága**
 - **Példányosítás:** objektum létrehozása az osztályból, általában **konstruktorral**, amely beállítja a kezdőállapotot.
 
 ```
@@ -28,10 +33,17 @@ A `Kutya` az osztály, a `k` által hivatkozott Bodri az objektum.
 Meglévő osztályból származtatunk újat. A **leszármazott** megkapja az **ős** adattagjait és metódusait, és kiegészítheti vagy **felüldefiniálhatja** őket. Példa: `class Kutya extends Allat`.
 
 - **„Az egy” (is-a) kapcsolat:** a kutya *az egy* állat.
-- **Osztályhierarchia:** az egymásból származó osztályok fája. **Közvetlen ős:** eggyel feljebb. **Ős:** bárhol feljebb. **Leszármazott:** lejjebb.
+- **Osztályhierarchia:** az egymásból származó osztályok fája.
+    - **Közvetlen ős:** eggyel feljebb.
+    - **Ős:** bárhol feljebb.
+    - **Leszármazott:** lejjebb.
 - A konstruktor és a destruktor **nem öröklődik**, de az ősé meghívható (`super(...)`).
-- Előnye az újrafelhasználás. **Lezárt** (`final`) osztályból nem lehet származtatni, lezárt metódust nem lehet felülírni.
-- **Egyszeres** öröklődés: egy közvetlen ős (Java). **Többszörös:** több is lehet (C++).
+- Előnye az újrafelhasználás.
+- **Lezárt** (`final`):
+    - lezárt osztályból nem lehet származtatni
+    - lezárt metódust nem lehet felülírni
+- **Egyszeres** öröklődés: egy közvetlen ős (Java).
+- **Többszörös:** több is lehet (C++).
 
 ## Polimorfizmus, metódustúlterhelés
 
@@ -47,7 +59,9 @@ Meglévő osztályból származtatunk újat. A **leszármazott** megkapja az **�
 
 - A megadott paraméterek alapján választódik ki a megfelelő.
 - Ez **fordítási időben** dől el: **statikus (korai) kötés**. (A jegyzet „futásidőt” ír mellé, de a statikus kötés fordítási idejű.)
-- **Ne keverd:** *túlterhelés* = azonos név, más paraméterek. *Felüldefiniálás* = azonos név, azonos paraméterek, a leszármazottban.
+- **Ne keverd:**
+    - *túlterhelés* = azonos név, más paraméterek
+    - *felüldefiniálás* = azonos név, azonos paraméterek, a leszármazottban
 
 ## A bezárási eszközrendszer {j="egységbezárás"}
 Az adatokat és a rajtuk dolgozó műveleteket egybe zárjuk, és a **belső állapotot elrejtjük**. Kívülről csak a nyilvános metódusokon át érhető el, így az objektum védheti a saját érvényességét.
@@ -72,7 +86,10 @@ Az adatokat és a rajtuk dolgozó műveleteket egybe zárjuk, és a **belső ál
 - Azt írja le, **mit tud** az objektum, nem azt, hogy mi ő. Pl. `Rendezheto`, `Mentheto`.
 - Egy osztály **több interfészt** is implementálhat, így pótolható a többszörös öröklődés.
 
-**Mikor melyik?** Absztrakt osztály: közeli rokonok, közös kóddal. Interfész: egymástól különböző osztályok, közös képességgel.
+**Mikor melyik?**
+
+- Absztrakt osztály: közeli rokonok, közös kóddal.
+- Interfész: egymástól különböző osztályok, közös képességgel.
 
 ## Típustagok {j="objektum-példány"}
 [Kiegészítés, a jegyzetben nincs kidolgozva.]{.kieg} Az osztály tagjai kétfélék:

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>II-3 Objektumorientált paradigma – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=23">
+<link rel="stylesheet" href="../../assets/style.css?v=24">
 </head>
 <body data-page="tetel" data-slug="ii-3" data-diff-tier="easy" data-diff-rank="21" data-diff-of="24" data-ev="A">
 
@@ -110,8 +110,17 @@
 </ul>
 <h2 id="o-osztály-objektum-példányosítás">Osztály, objektum, példányosítás <a class="j-link" href="#osztály" data-to-jegyzet>jegyzet →</a></h2>
 <ul>
-<li><strong>Osztály:</strong> összetett, saját típus, <strong>tervrajz</strong>. <strong>Adattagokból</strong> (mit tud magáról) és <strong>metódusokból</strong> (mit tud csinálni) áll.</li>
-<li><strong>Objektum (példány):</strong> a tervrajz alapján készült konkrét dolog. Van <strong>állapota</strong> (adattagjai értéke), <strong>viselkedése</strong> (metódusai) és önálló <strong>azonossága</strong>.</li>
+<li><strong>Osztály:</strong> összetett, saját típus, <strong>tervrajz</strong>. Részei:
+<ul>
+<li><strong>adattagok:</strong> mit tud magáról</li>
+<li><strong>metódusok:</strong> mit tud csinálni</li>
+</ul></li>
+<li><strong>Objektum (példány):</strong> a tervrajz alapján készült konkrét dolog. Van:
+<ul>
+<li><strong>állapota:</strong> adattagjai értéke</li>
+<li><strong>viselkedése:</strong> metódusai</li>
+<li>önálló <strong>azonossága</strong></li>
+</ul></li>
 <li><strong>Példányosítás:</strong> objektum létrehozása az osztályból, általában <strong>konstruktorral</strong>, amely beállítja a kezdőállapotot.</li>
 </ul>
 <pre><code>class Kutya {
@@ -125,10 +134,21 @@ Kutya k = new Kutya(&quot;Bodri&quot;);</code></pre>
 <p>Meglévő osztályból származtatunk újat. A <strong>leszármazott</strong> megkapja az <strong>ős</strong> adattagjait és metódusait, és kiegészítheti vagy <strong>felüldefiniálhatja</strong> őket. Példa: <code>class Kutya extends Allat</code>.</p>
 <ul>
 <li><strong>„Az egy” (is-a) kapcsolat:</strong> a kutya <em>az egy</em> állat.</li>
-<li><strong>Osztályhierarchia:</strong> az egymásból származó osztályok fája. <strong>Közvetlen ős:</strong> eggyel feljebb. <strong>Ős:</strong> bárhol feljebb. <strong>Leszármazott:</strong> lejjebb.</li>
+<li><strong>Osztályhierarchia:</strong> az egymásból származó osztályok fája.
+<ul>
+<li><strong>Közvetlen ős:</strong> eggyel feljebb.</li>
+<li><strong>Ős:</strong> bárhol feljebb.</li>
+<li><strong>Leszármazott:</strong> lejjebb.</li>
+</ul></li>
 <li>A konstruktor és a destruktor <strong>nem öröklődik</strong>, de az ősé meghívható (<code>super(...)</code>).</li>
-<li>Előnye az újrafelhasználás. <strong>Lezárt</strong> (<code>final</code>) osztályból nem lehet származtatni, lezárt metódust nem lehet felülírni.</li>
-<li><strong>Egyszeres</strong> öröklődés: egy közvetlen ős (Java). <strong>Többszörös:</strong> több is lehet (C++).</li>
+<li>Előnye az újrafelhasználás.</li>
+<li><strong>Lezárt</strong> (<code>final</code>):
+<ul>
+<li>lezárt osztályból nem lehet származtatni</li>
+<li>lezárt metódust nem lehet felülírni</li>
+</ul></li>
+<li><strong>Egyszeres</strong> öröklődés: egy közvetlen ős (Java).</li>
+<li><strong>Többszörös:</strong> több is lehet (C++).</li>
 </ul>
 <h2 id="o-polimorfizmus-metódustúlterhelés">Polimorfizmus, metódustúlterhelés</h2>
 <h3 id="o-polimorfizmus">Polimorfizmus <a class="j-link" href="#polimorfizmus-többalakúság" data-to-jegyzet>jegyzet →</a></h3>
@@ -143,7 +163,11 @@ Kutya k = new Kutya(&quot;Bodri&quot;);</code></pre>
 <ul>
 <li>A megadott paraméterek alapján választódik ki a megfelelő.</li>
 <li>Ez <strong>fordítási időben</strong> dől el: <strong>statikus (korai) kötés</strong>. (A jegyzet „futásidőt” ír mellé, de a statikus kötés fordítási idejű.)</li>
-<li><strong>Ne keverd:</strong> <em>túlterhelés</em> = azonos név, más paraméterek. <em>Felüldefiniálás</em> = azonos név, azonos paraméterek, a leszármazottban.</li>
+<li><strong>Ne keverd:</strong>
+<ul>
+<li><em>túlterhelés</em> = azonos név, más paraméterek</li>
+<li><em>felüldefiniálás</em> = azonos név, azonos paraméterek, a leszármazottban</li>
+</ul></li>
 </ul>
 <h2 id="o-a-bezárási-eszközrendszer">A bezárási eszközrendszer <a class="j-link" href="#egységbezárás" data-to-jegyzet>jegyzet →</a></h2>
 <p>Az adatokat és a rajtuk dolgozó műveleteket egybe zárjuk, és a <strong>belső állapotot elrejtjük</strong>. Kívülről csak a nyilvános metódusokon át érhető el, így az objektum védheti a saját érvényességét.</p>
@@ -166,7 +190,11 @@ Kutya k = new Kutya(&quot;Bodri&quot;);</code></pre>
 <li>Azt írja le, <strong>mit tud</strong> az objektum, nem azt, hogy mi ő. Pl. <code>Rendezheto</code>, <code>Mentheto</code>.</li>
 <li>Egy osztály <strong>több interfészt</strong> is implementálhat, így pótolható a többszörös öröklődés.</li>
 </ul>
-<p><strong>Mikor melyik?</strong> Absztrakt osztály: közeli rokonok, közös kóddal. Interfész: egymástól különböző osztályok, közös képességgel.</p>
+<p><strong>Mikor melyik?</strong></p>
+<ul>
+<li>Absztrakt osztály: közeli rokonok, közös kóddal.</li>
+<li>Interfész: egymástól különböző osztályok, közös képességgel.</li>
+</ul>
 <h2 id="o-típustagok">Típustagok <a class="j-link" href="#objektum-példány" data-to-jegyzet>jegyzet →</a></h2>
 <p><span class="kieg">Kiegészítés, a jegyzetben nincs kidolgozva.</span> Az osztály tagjai kétfélék:</p>
 <ul>
@@ -194,6 +222,6 @@ Kutya k = new Kutya(&quot;Bodri&quot;);</code></pre>
   </main>
 </div>
 
-<script src="../../assets/app.js?v=23"></script>
+<script src="../../assets/app.js?v=24"></script>
 </body>
 </html>

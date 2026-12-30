@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-7.2 Turing-gépek, eldönthetőség – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=23">
+<link rel="stylesheet" href="../../assets/style.css?v=24">
 </head>
 <body data-page="tetel" data-slug="i-7-2" data-diff-tier="easy" data-diff-rank="19" data-diff-of="24" data-ev="E">
 
@@ -125,15 +125,35 @@
 <p class="summary-note">Összegzés tételpontonként, érthetően. A <span class="kieg">kiegészítés</span> jelű részek nincsenek a jegyzetben, de a tételhez kellenek; a példák egy része is saját. A teljes szöveg a <a href="#" data-to-jegyzet>Jegyzet</a> fülön van; a „jegyzet →” linkek a megfelelő részhez visznek.</p>
 <h2 id="o-turing-gépek-algoritmus-eldönthetősége-eldönthetetlen-problémák">Turing gépek, algoritmus eldönthetősége, eldönthetetlen problémák</h2>
 <h3 id="o-turing-gép">Turing-gép <a class="j-link" href="#turing-gépek" data-to-jegyzet>jegyzet →</a></h3>
-<p>A számítógép <strong>matematikailag pontos, egyszerű modellje</strong>. Van egy végtelen szalagja (memória) és egy író-olvasó feje, amely jobbra-balra mozog. Egy lépésben: elolvassa a jelet a fej alatt, ír a helyére egyet, lép, és állapotot vált.</p>
+<p>A számítógép <strong>matematikailag pontos, egyszerű modellje</strong>. Van egy végtelen szalagja (memória) és egy író-olvasó feje, amely jobbra-balra mozog. Egy lépésben:</p>
+<ol type="1">
+<li>elolvassa a jelet a fej alatt</li>
+<li>ír a helyére egyet</li>
+<li>lép</li>
+<li>állapotot vált</li>
+</ol>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>Σ</mi><mo>,</mo><mi>Γ</mi><mo>,</mo><msub><mi>q</mi><mn>0</mn></msub><mo>,</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T = (Q, \Sigma, \Gamma, q_0, \delta)</annotation></semantics></math>:</p>
 <ul>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> állapotok, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math> kezdőállapot</li>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math> bemeneti ábécé, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>⊇</mo><mi>Σ</mi></mrow><annotation encoding="application/x-tex">\Gamma \supseteq \Sigma</annotation></semantics></math> szalagábécé, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> az üres cella jele</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> állapotok</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math> kezdőállapot</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math> bemeneti ábécé</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>⊇</mo><mi>Σ</mi></mrow><annotation encoding="application/x-tex">\Gamma \supseteq \Sigma</annotation></semantics></math> szalagábécé</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> az üres cella jele</li>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> az átmenetfüggvény: (állapot, olvasott jel) → (új állapot, írt jel, fejmozgás: jobbra, balra, helyben). A jegyzetben itt kérdőjelek állnak. <span class="kieg">kiegészítés</span></li>
 </ul>
-<p><strong>Konfiguráció:</strong> a gép pillanatnyi helyzete: állapot, szalagtartalom, a fej helye.</p>
-<p><strong>Három kimenetel</strong> egy szóra: <strong>elfogadja</strong> (elfogadó állapotban áll meg), <strong>elutasítja</strong> (nem elfogadóban áll meg), vagy <strong>sosem áll meg</strong> (végtelen ciklus). <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(T)</annotation></semantics></math> az elfogadott szavak nyelve.</p>
+<p><strong>Konfiguráció:</strong> a gép pillanatnyi helyzete:</p>
+<ul>
+<li>állapot</li>
+<li>szalagtartalom</li>
+<li>a fej helye</li>
+</ul>
+<p><strong>Három kimenetel</strong> egy szóra:</p>
+<ul>
+<li><strong>elfogadja:</strong> elfogadó állapotban áll meg</li>
+<li><strong>elutasítja:</strong> nem elfogadóban áll meg</li>
+<li><strong>sosem áll meg:</strong> végtelen ciklus</li>
+</ul>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(T)</annotation></semantics></math> az elfogadott szavak nyelve.</p>
 <p><strong>Változatok, amelyek nem tudnak többet:</strong></p>
 <ul>
 <li><strong>Többszalagos:</strong> minden <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> szalagos géphez van azonos nyelvű 1 szalagos.</li>
@@ -149,7 +169,16 @@
 <h3 id="o-eldönthetetlen-problémák">Eldönthetetlen problémák <a class="j-link" href="#eldönthetetlen-problémák" data-to-jegyzet>jegyzet →</a></h3>
 <p>A leghíresebb a <strong>megállási probléma</strong>: adott egy program és egy bemenet; megáll-e valaha? Erre <strong>nincs</strong> általános algoritmus.</p>
 <ul>
-<li><strong>Miért nincs?</strong> <span class="kieg">kiegészítés</span> Tegyük fel, hogy van egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> program, amely mindig helyesen megmondja. Írjunk egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> programot, amely megkérdezi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>-t önmagáról, és az <strong>ellenkezőjét</strong> teszi: ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> szerint megáll, végtelen ciklusba lép, ha szerinte nem, megáll. Így <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> biztosan téved <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-ről, ami ellentmondás.</li>
+<li><strong>Miért nincs?</strong> Indirekt bizonyítás: <span class="kieg">kiegészítés</span>
+<ol type="1">
+<li>Tegyük fel, hogy van egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> program, amely mindig helyesen megmondja.</li>
+<li>Írjunk egy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> programot, amely megkérdezi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>-t önmagáról, és az <strong>ellenkezőjét</strong> teszi:
+<ul>
+<li>ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> szerint megáll, végtelen ciklusba lép</li>
+<li>ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> szerint nem áll meg, megáll</li>
+</ul></li>
+<li>Így <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> biztosan téved <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-ről, ami ellentmondás.</li>
+</ol></li>
 <li>A megállási probléma <strong>rekurzívan felsorolható, de nem rekurzív</strong>: lefuttathatjuk a programot, és ha megáll, igent mondunk, de „nemet” sosem mondhatunk biztosan.</li>
 <li>Következmény: a programok helyessége sem ellenőrizhető általánosan, automatikusan.</li>
 </ul>
@@ -163,7 +192,14 @@
 </ul>
 <h2 id="o-generatív-grammatikák-nevezetes-nyelvosztályok">Generatív grammatikák, nevezetes nyelvosztályok</h2>
 <h3 id="o-generatív-grammatikák">Generatív grammatikák <a class="j-link" href="#nevezetes-nyelvosztályok" data-to-jegyzet>jegyzet →</a></h3>
-<p>A <strong>generatív grammatika</strong> szabályokkal állítja elő egy nyelv szavait: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>Σ</mi><mo>,</mo><mi>S</mi><mo>,</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G = (N, \Sigma, S, P)</annotation></semantics></math>, ahol <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> a nemterminálisok (segédjelek), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math> a terminálisok (a szavak betűi), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> a kezdőszimbólum, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> a helyettesítési szabályok. A nyelv azokból a szavakból áll, amelyek <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>-ből levezethetők.</p>
+<p>A <strong>generatív grammatika</strong> szabályokkal állítja elő egy nyelv szavait: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>Σ</mi><mo>,</mo><mi>S</mi><mo>,</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G = (N, \Sigma, S, P)</annotation></semantics></math>, ahol</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> a nemterminálisok (segédjelek)</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math> a terminálisok (a szavak betűi)</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> a kezdőszimbólum</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> a helyettesítési szabályok</li>
+</ul>
+<p>A nyelv azokból a szavakból áll, amelyek <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>-ből levezethetők.</p>
 <p>Példa: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>→</mo><mi>a</mi><mi>S</mi><mi>b</mi><mo>∣</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">S \to aSb \mid \lambda</annotation></semantics></math> az <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>n</mi></msup><msup><mi>b</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">a^nb^n</annotation></semantics></math> alakú szavakat adja.</p>
 <p>Minél <strong>szigorúbb</strong> a szabályok alakja, annál egyszerűbb a nyelv, és annál egyszerűbb gép is felismeri. Ezen alapul a Chomsky-hierarchia.</p>
 <h3 id="o-nevezetes-nyelvosztályok">Nevezetes nyelvosztályok <a class="j-link" href="#nevezetes-nyelvosztályok" data-to-jegyzet>jegyzet →</a></h3>
@@ -230,6 +266,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=23"></script>
+<script src="../../assets/app.js?v=24"></script>
 </body>
 </html>

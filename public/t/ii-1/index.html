@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>II-1 Adatbázisok – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=23">
+<link rel="stylesheet" href="../../assets/style.css?v=24">
 </head>
 <body data-page="tetel" data-slug="ii-1" data-diff-tier="hard" data-diff-rank="1" data-diff-of="24" data-ev="D">
 
@@ -550,10 +550,21 @@
 <li><strong>Adatbázis:</strong> logikailag összefüggő, jelentéssel bíró adatok összessége.</li>
 <li><strong>Adatbázis-kezelő rendszer (DBMS):</strong> a <strong>szoftver</strong>, amellyel adatbázist létrehozunk, karbantartunk és lekérdezünk (pl. Oracle, MySQL).</li>
 <li><strong>Adatbázisrendszer:</strong> a DBMS és az adatok <strong>együtt</strong>.</li>
-<li><strong>Adatmodell:</strong> fogalmak, amelyekkel leírjuk az adatok szerkezetét, műveleteit és megszorításait. Szintjei: <strong>koncepcionális</strong> (ahogy a felhasználó gondolkodik), <strong>implementációs</strong> (pl. relációs), <strong>fizikai</strong> (hogyan tároljuk).</li>
+<li><strong>Adatmodell:</strong> fogalmak, amelyekkel leírjuk az adatok szerkezetét, műveleteit és megszorításait. Szintjei:
+<ul>
+<li><strong>koncepcionális</strong> (ahogy a felhasználó gondolkodik)</li>
+<li><strong>implementációs</strong> (pl. relációs)</li>
+<li><strong>fizikai</strong> (hogyan tároljuk)</li>
+</ul></li>
 </ul>
 <h3 id="o-a-dbms-jellemzői">A DBMS jellemzői <a class="j-link" href="#dbms-jellemzői" data-to-jegyzet>jegyzet →</a></h3>
-<p><strong>Feladatai:</strong> az adatbázis definiálása, feltöltése, lekérdezése és módosítása, a konzisztencia fenntartása, többfelhasználós hozzáférés kezelése.</p>
+<p><strong>Feladatai:</strong></p>
+<ul>
+<li>az adatbázis definiálása és feltöltése</li>
+<li>lekérdezés és módosítás</li>
+<li>a konzisztencia fenntartása</li>
+<li>többfelhasználós hozzáférés kezelése</li>
+</ul>
 <p><strong>Háromséma-architektúra:</strong> ugyanazt az adatbázist három szinten írjuk le.</p>
 <ul>
 <li><strong>Belső séma:</strong> hogyan tároljuk fizikailag.</li>
@@ -565,8 +576,17 @@
 <li><strong>Logikai:</strong> a koncepcionális séma változhat a külső sémák változtatása nélkül.</li>
 <li><strong>Fizikai:</strong> a belső séma változhat a koncepcionális változtatása nélkül.</li>
 </ul>
-<p><strong>Architektúrák:</strong> centralizált (minden egy gépen), kétrétegű kliens–szerver, háromrétegű (kliens, alkalmazásszerver, adatbázisszerver).</p>
-<p><strong>Mikor kell DBMS?</strong> Ha az adat összetett és változó, és egyszerre többen használják.</p>
+<p><strong>Architektúrák:</strong></p>
+<ul>
+<li><strong>centralizált:</strong> minden egy gépen</li>
+<li><strong>kétrétegű:</strong> kliens–szerver</li>
+<li><strong>háromrétegű:</strong> kliens, alkalmazásszerver, adatbázisszerver</li>
+</ul>
+<p><strong>Mikor kell DBMS?</strong> Ha</p>
+<ul>
+<li>az adat összetett és változó</li>
+<li>egyszerre többen használják</li>
+</ul>
 <h2 id="o-egyed-tulajdonság-kapcsolat-fogalma-tulajdonságai">Egyed, tulajdonság, kapcsolat fogalma / tulajdonságai <a class="j-link" href="#egyed-tulajdonság-kapcsolat-fogalma-tulajdonságai" data-to-jegyzet>jegyzet →</a></h2>
 <ul>
 <li><strong>Egyed:</strong> amit modellezünk, pl. egy hallgató.</li>
@@ -576,23 +596,35 @@
 </ul>
 <p><strong>Tulajdonságok fajtái:</strong></p>
 <ul>
-<li><strong>atomi / összetett:</strong> születési hely / lakcím (irányítószám, város, utca)</li>
-<li><strong>egyértékű / többértékű:</strong> születési év / telefonszámok</li>
-<li><strong>tárolt / származtatott:</strong> születési dátum / életkor</li>
+<li><strong>atomi:</strong> nem bontható tovább, pl. születési hely</li>
+<li><strong>összetett:</strong> több részből áll, pl. lakcím (irányítószám, város, utca)</li>
+<li><strong>egyértékű:</strong> egy értéke van, pl. születési év</li>
+<li><strong>többértékű:</strong> több is lehet, pl. telefonszámok</li>
+<li><strong>tárolt:</strong> ezt mentjük el, pl. születési dátum</li>
+<li><strong>származtatott:</strong> a tároltból kiszámolható, pl. életkor</li>
 <li><strong>NULL érték:</strong> nem értelmezhető vagy nem ismert</li>
 </ul>
 <p><strong>Kapcsolatok jellemzői:</strong></p>
 <ul>
 <li><strong>fok:</strong> hány egyedtípus vesz részt (bináris: 2, ternáris: 3)</li>
-<li><strong>számosság:</strong> <strong>1:1</strong> (ország–főváros), <strong>1:N</strong> (osztály–dolgozó), <strong>M:N</strong> (hallgató–kurzus)</li>
+<li><strong>számosság:</strong>
+<ul>
+<li><strong>1:1</strong> (ország–főváros)</li>
+<li><strong>1:N</strong> (osztály–dolgozó)</li>
+<li><strong>M:N</strong> (hallgató–kurzus)</li>
+</ul></li>
 <li><strong>szorosság:</strong> kötelező, félig kötelező vagy opcionális a részvétel</li>
 </ul>
 <h2 id="o-relációs-objektum-relációs-és-nosql-adatbázisok-jellemzése">Relációs, objektum-relációs és NoSQL adatbázisok jellemzése</h2>
 <h3 id="o-relációs-adatbázisok">Relációs adatbázisok <a class="j-link" href="#relációs-adatbázisok-jellemzése" data-to-jegyzet>jegyzet →</a></h3>
-<p>Az adatokat <strong>táblákban (relációkban)</strong> tároljuk. Egy <strong>sor (rekord)</strong> egy előfordulás, egy <strong>oszlop</strong> egy attribútum.</p>
+<p>Az adatokat <strong>táblákban (relációkban)</strong> tároljuk.</p>
 <ul>
-<li>Matematikailag a reláció a tartományok Descartes-szorzatának részhalmaza: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊆</mo><mi>d</mi><mi>o</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>…</mi><mo>×</mo><mi>d</mi><mi>o</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(R) \subseteq dom(A_1) \times \dots \times dom(A_n)</annotation></semantics></math>. A <strong>relációséma</strong> állandó, a reláció a pillanatnyi tartalom.</li>
-<li><strong>Szuperkulcs:</strong> olyan attribútumhalmaz, amely egyértelműen azonosít minden sort. <strong>Kulcs:</strong> ebből a minimális, amelyből már semmi sem hagyható el.</li>
+<li>Egy <strong>sor (rekord)</strong> egy előfordulás</li>
+<li>Egy <strong>oszlop</strong> egy attribútum</li>
+<li>Matematikailag a reláció a tartományok Descartes-szorzatának részhalmaza: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊆</mo><mi>d</mi><mi>o</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>…</mi><mo>×</mo><mi>d</mi><mi>o</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(R) \subseteq dom(A_1) \times \dots \times dom(A_n)</annotation></semantics></math>.</li>
+<li>A <strong>relációséma</strong> állandó, a reláció a pillanatnyi tartalom.</li>
+<li><strong>Szuperkulcs:</strong> olyan attribútumhalmaz, amely egyértelműen azonosít minden sort.</li>
+<li><strong>Kulcs:</strong> ebből a minimális, amelyből már semmi sem hagyható el.</li>
 <li><strong>Külső kulcs:</strong> egy másik tábla kulcsára hivatkozik; így kapcsoljuk össze a táblákat.</li>
 </ul>
 <p><strong>Megszorítások:</strong></p>
@@ -607,7 +639,8 @@
 <h3 id="o-objektum-relációs-adatbázisok">Objektum-relációs adatbázisok <a class="j-link" href="#objektum-relációs-objektum-orientált-adatbázisrendszerek" data-to-jegyzet>jegyzet →</a></h3>
 <p>A relációs modell <strong>objektumorientált</strong> elemekkel bővítve, összetett adatokhoz. Az SQL-szabvány része (Oracle, MS SQL Server).</p>
 <ul>
-<li><strong>Objektum</strong> = állapot + viselkedés, saját azonosítóval (<strong>OID</strong>). Perzisztens, azaz a program leállása után is megmarad.</li>
+<li><strong>Objektum</strong> = állapot + viselkedés, saját azonosítóval (<strong>OID</strong>).</li>
+<li>Perzisztens, azaz a program leállása után is megmarad.</li>
 <li><strong>Felhasználói típus (UDT):</strong> <code>CREATE TYPE cim AS (...)</code>, saját műveletekkel, egységbezárással.</li>
 <li><strong>Kollekciók:</strong> ARRAY, MULTISET, LIST, SET.</li>
 <li><strong>Öröklődés</strong> az <code>UNDER</code> kulcsszóval.</li>
@@ -636,13 +669,32 @@
 <li><strong>Reflexivitás:</strong> ha <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>⊆</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">Y \subseteq X</annotation></semantics></math>, akkor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math></li>
 <li><strong>Augmentivitás (bővítés):</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math>-ból <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>Z</mi><mo>→</mo><mi>Y</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">XZ \to YZ</annotation></semantics></math></li>
 <li><strong>Tranzitivitás:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math> és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">Y \to Z</annotation></semantics></math>, akkor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X \to Z</annotation></semantics></math></li>
-<li>Az első három (Armstrong-axiómák) <strong>helyes és teljes</strong>: minden más levezethető belőlük, így a <strong>dekompozíció</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">X \to YZ</annotation></semantics></math>-ből <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math>), az <strong>additivitás</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math> és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X \to Z</annotation></semantics></math>, akkor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">X \to YZ</annotation></semantics></math>) és a <strong>pszeudotranzitivitás</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math> és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>Y</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">WY \to Z</annotation></semantics></math>, akkor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>X</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">WX \to Z</annotation></semantics></math>).</li>
+</ul>
+<p>Ez a három (Armstrong-axiómák) <strong>helyes és teljes</strong>: minden más levezethető belőlük, például:</p>
+<ul>
+<li><strong>Dekompozíció:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">X \to YZ</annotation></semantics></math>-ből <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math></li>
+<li><strong>Additivitás:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math> és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X \to Z</annotation></semantics></math>, akkor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">X \to YZ</annotation></semantics></math></li>
+<li><strong>Pszeudotranzitivitás:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math> és <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>Y</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">WY \to Z</annotation></semantics></math>, akkor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>X</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">WX \to Z</annotation></semantics></math></li>
 </ul>
 <p>Mire jó? Kulcsok megkeresésére és a redundancia csökkentésére (normalizálás).</p>
 <h2 id="o-koncepcionális-adatbázis-tervezés-er-modell-leképezése-relációs-modellre">Koncepcionális adatbázis-tervezés, ER modell leképezése relációs modellre</h2>
 <h3 id="o-koncepcionális-tervezés-er-modell">Koncepcionális tervezés, ER-modell <a class="j-link" href="#koncepcionális-adatbázis-tervezés" data-to-jegyzet>jegyzet →</a></h3>
-<p><strong>A tervezés lépései:</strong> kisvilág és igények felmérése → <strong>koncepcionális modell (ER-diagram)</strong> → <strong>logikai séma</strong> (táblák) → <strong>fizikai séma</strong>.</p>
-<p>Az <strong>ER-diagram</strong> jelei: téglalap = egyedtípus, rombusz = kapcsolat, ellipszis = attribútum, aláhúzott = kulcs, dupla ellipszis = többértékű, szaggatott ellipszis = származtatott.</p>
+<p><strong>A tervezés lépései:</strong></p>
+<ol type="1">
+<li>kisvilág és igények felmérése</li>
+<li><strong>koncepcionális modell</strong> (ER-diagram)</li>
+<li><strong>logikai séma</strong> (táblák)</li>
+<li><strong>fizikai séma</strong></li>
+</ol>
+<p>Az <strong>ER-diagram</strong> jelei:</p>
+<ul>
+<li>téglalap = egyedtípus</li>
+<li>rombusz = kapcsolat</li>
+<li>ellipszis = attribútum</li>
+<li>aláhúzott = kulcs</li>
+<li>dupla ellipszis = többértékű</li>
+<li>szaggatott ellipszis = származtatott</li>
+</ul>
 <p><strong>Gyenge egyedtípus</strong> (dupla téglalap): nincs saját kulcsa, csak <strong>részleges kulcsa</strong>; egy másik egyeddel együtt azonosítható. Pl. egy épület szobája: a „12-es szoba” csak az épülettel együtt egyértelmű.</p>
 <h3 id="o-er-modell-leképezése-relációsra">ER-modell leképezése relációsra <a class="j-link" href="#er-modell-leképezése" data-to-jegyzet>jegyzet →</a></h3>
 <ol type="1">
@@ -659,10 +711,18 @@
 <ul>
 <li><strong>DDL (Data Definition):</strong> a szerkezet: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>.</li>
 <li><strong>DML (Data Manipulation):</strong> az adatok: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>.</li>
-<li><strong>DCL (Data Control):</strong> a jogosultságok: <code>GRANT</code> (ad), <code>REVOKE</code> (visszavon).</li>
+<li><strong>DCL (Data Control):</strong> a jogosultságok:
+<ul>
+<li><code>GRANT</code>: ad</li>
+<li><code>REVOKE</code>: visszavon</li>
+</ul></li>
 </ul>
 <h3 id="o-egyszerű-lekérdezés">Egyszerű lekérdezés <a class="j-link" href="#egyszerű-lekérdezések" data-to-jegyzet>jegyzet →</a></h3>
-<p><code>SELECT</code> melyik oszlopok, <code>FROM</code> melyik tábla, <code>WHERE</code> milyen feltétellel.</p>
+<ul>
+<li><code>SELECT</code>: melyik oszlopok</li>
+<li><code>FROM</code>: melyik tábla</li>
+<li><code>WHERE</code>: milyen feltétellel</li>
+</ul>
 <pre><code>SELECT Vnev, Knev FROM DOLGOZO
 WHERE Osz = 4 AND Fizetes &gt; 325000;</code></pre>
 <h3 id="o-táblák-összekapcsolása">Táblák összekapcsolása <a class="j-link" href="#több-összekapcsolás" data-to-jegyzet>jegyzet →</a></h3>
@@ -684,6 +744,6 @@ WHERE Osz = 4 AND Fizetes &gt; 325000;</code></pre>
   </main>
 </div>
 
-<script src="../../assets/app.js?v=23"></script>
+<script src="../../assets/app.js?v=24"></script>
 </body>
 </html>

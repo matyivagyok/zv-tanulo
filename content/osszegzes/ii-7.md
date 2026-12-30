@@ -7,7 +7,15 @@ A **web** olyan információs tér, amelynek elemeit **URI-k** azonosítják. (N
 - **Kölcsönhatás:** a kliens és a szerver **protokollal** (HTTP) kommunikál.
 - **Adatformátumok:** az erőforrás állapotát egy **reprezentáció** írja le (HTML, JSON, kép).
 
-**Mi történik, ha megnyitsz egy oldalt?** A böngésző az URI-ból kiolvassa a szerver nevét, DNS-sel megkeresi az IP-címét, HTTP-kérést küld, a szerver visszaadja a reprezentációt, a böngésző megjeleníti.
+**Mi történik, ha megnyitsz egy oldalt?**
+
+1. A böngésző az URI-ból kiolvassa a szerver nevét.
+2. DNS-sel megkeresi az IP-címét.
+3. HTTP-kérést küld.
+4. A szerver visszaadja a reprezentációt.
+5. A böngésző megjeleníti.
+
+Két fogalom ehhez:
 
 - **User agent:** a felhasználó nevében eljáró szoftver, pl. a böngésző.
 - **Dereferencing (feloldás):** az URI használata az erőforrás elérésére.
@@ -21,9 +29,16 @@ A **szabvány** közös követelményrendszer, hogy minden mindennel együttműk
 
 **Szervezetek:**
 
-- **IANA:** kiosztja az **IP-címeket**, kezeli a DNS gyökérzónát és a protokollazonosítókat (portszámok).
+- **IANA:**
+    - kiosztja az **IP-címeket**
+    - kezeli a DNS gyökérzónát
+    - kezeli a protokollazonosítókat (portszámok)
 - **IETF:** az internet protokolljai (**TCP/IP, HTTP**), dokumentumaik az **RFC-k**. Nincs hivatalos tagság.
-- **W3C:** webszabványok (**CSS, XML**). Szintek: munkaterv → javaslattervezet → javaslat → **ajánlás**.
+- **W3C:** webszabványok (**CSS, XML**). Egy szabvány szintjei:
+    1. munkaterv
+    2. javaslattervezet
+    3. javaslat
+    4. **ajánlás**
 - **WHATWG:** a **HTML**, a DOM és az URL élő szabványa.
 
 ## URI-k, felépítésük {j="uri-k-felépítéseik"}
@@ -37,7 +52,8 @@ A **szabvány** közös követelményrendszer, hogy minden mindennel együttműk
 Példa: `https://pelda.hu:443/bolt/cipo?meret=42#leiras`
 
 - **séma:** `https` (mások: `http`, `file`, `mailto`)
-- **host és port:** `pelda.hu`, `443`
+- **host:** `pelda.hu`
+- **port:** `443`
 - **útvonal:** `/bolt/cipo`
 - **lekérdezés:** `meret=42`
 - **erőforrásrész (fragment):** `leiras`, az oldalon belüli hely; a böngésző nem küldi el a szervernek
@@ -45,9 +61,18 @@ Példa: `https://pelda.hu:443/bolt/cipo?meret=42#leiras`
 ## HTTP kérések és válaszok felépítése, metódusok, állapotkódok, tartalomegyeztetés
 
 ### HTTP: kérés és válasz {j="http"}
-Alkalmazásszintű, **kliens–szerver, kérés–válasz** protokoll. **Állapot nélküli:** minden kérés önálló, a szerver nem emlékszik az előzőre (ezért kellenek a sütik).
+Alkalmazásszintű protokoll, három jellemzője:
 
-**Üzenet részei:** kezdősor (vezérlő adatok), fejlécmezők (metaadatok), üres sor, opcionális törzs (tartalom).
+- **Kliens–szerver:** a kliens kér, a szerver kiszolgál.
+- **Kérés–válasz:** minden kérésre egy válasz jön.
+- **Állapot nélküli:** minden kérés önálló, a szerver nem emlékszik az előzőre (ezért kellenek a sütik).
+
+**Üzenet részei:**
+
+1. kezdősor (vezérlő adatok)
+2. fejlécmezők (metaadatok)
+3. üres sor
+4. opcionális törzs (tartalom)
 
 Kérés: **metódus, cél, verzió**, majd fejlécek:
 
@@ -71,24 +96,50 @@ Content-Type: text/html
 - **HEAD:** mint a GET, de csak a fejlécek jönnek vissza.
 - **POST:** adatot küld **feldolgozásra** (űrlap, új elem létrehozása).
 - **PUT:** az erőforrás állapotát a küldöttel **lecseréli** (vagy létrehozza).
-- **DELETE:** töröl. **OPTIONS:** mit támogat a szerver. **CONNECT:** alagút (proxy). **TRACE:** hibakeresés.
+- **DELETE:** töröl.
+- **OPTIONS:** mit támogat a szerver.
+- **CONNECT:** alagút (proxy).
+- **TRACE:** hibakeresés.
 
-**Biztonságos**, ami nem módosít (GET, HEAD, OPTIONS, TRACE). **Idempotens**, ami többször küldve is ugyanazt eredményezi (ezek + PUT, DELETE). A POST egyik sem: kétszer elküldve két rendelés lehet belőle. [kiegészítés]{.kieg}
+Két fontos tulajdonság: [kiegészítés]{.kieg}
+
+- **Biztonságos**, ami nem módosít: GET, HEAD, OPTIONS, TRACE.
+- **Idempotens**, ami többször küldve is ugyanazt eredményezi: az előzőek + PUT, DELETE.
+
+A POST egyik sem: kétszer elküldve két rendelés lehet belőle.
 
 ### Állapotkódok {j="állapotkódok"}
 Háromjegyű szám, az első jegy adja a csoportot:
 
 - **1xx:** tájékoztató, folyamatban
-- **2xx:** siker (**200** OK, **201** létrejött)
-- **3xx:** átirányítás (**301** végleg elköltözött, **304** nem változott)
-- **4xx:** a **kliens** hibázott (**400** rossz kérés, **403** tilos, **404** nem található)
-- **5xx:** a **szerver** hibázott (**500** belső hiba, **503** nem elérhető)
+- **2xx:** siker
+    - **200:** OK
+    - **201:** létrejött
+- **3xx:** átirányítás
+    - **301:** végleg elköltözött
+    - **304:** nem változott
+- **4xx:** a **kliens** hibázott
+    - **400:** rossz kérés
+    - **403:** tilos
+    - **404:** nem található
+- **5xx:** a **szerver** hibázott
+    - **500:** belső hiba
+    - **503:** nem elérhető
 
 ### Tartalomegyeztetés {j="tartalomegyeztetés"}
 Egy erőforrásnak **több reprezentációja** is lehet (magyar / angol, HTML / JSON). A tartalomegyeztetés kiválasztja a megfelelőt.
 
-- **Proaktív (szervervezérelt):** a kliens elküldi, mit szeret, és a **szerver választ**. Fejlécek: `Accept` (típus), `Accept-Language` (nyelv), `Accept-Encoding` (tömörítés), `Accept-Charset`. Egy kéréssel megvan, de a szerver csak tippel, és minden kérés hosszabb.
-- **Reaktív (ágensvezérelt):** a szerver **listát ad**, a kliens választ. Pontosabb, de plusz egy kérés.
+- **Proaktív (szervervezérelt):** a kliens elküldi, mit szeret, és a **szerver választ**.
+    - Fejlécek:
+        - `Accept` (típus)
+        - `Accept-Language` (nyelv)
+        - `Accept-Encoding` (tömörítés)
+        - `Accept-Charset` (karakterkódolás)
+    - Előny: egy kéréssel megvan.
+    - Hátrány: a szerver csak tippel, és minden kérés hosszabb.
+- **Reaktív (ágensvezérelt):** a szerver **listát ad**, a kliens választ.
+    - Előny: pontosabb.
+    - Hátrány: plusz egy kérés.
 
 ## Sütik, A web jelölőnyelvei: XML / HTML dokumentumok felépítése
 
@@ -98,8 +149,15 @@ Kis **név–érték pár**, amellyel az állapot nélküli HTTP mégis „emlé
 1. A szerver a válaszban küldi: `Set-Cookie: id=abc123`
 2. A böngésző eltárolja, és minden további kérésnél visszaküldi: `Cookie: id=abc123`
 
-- **Mire jó?** Munkamenet (bejelentkezve maradás, kosár), testreszabás (nyelv), követés (reklám).
-- **Attribútumok:** `Expires` / `Max-Age` (lejárat), `Domain` és `Path` (hova küldje), `Secure` (csak HTTPS-en), `HttpOnly` (JavaScriptből nem olvasható).
+- **Mire jó?**
+    - munkamenet (bejelentkezve maradás, kosár)
+    - testreszabás (nyelv)
+    - követés (reklám)
+- **Attribútumok:**
+    - `Expires` / `Max-Age` (lejárat)
+    - `Domain` és `Path` (hova küldje)
+    - `Secure` (csak HTTPS-en)
+    - `HttpOnly` (JavaScriptből nem olvasható)
 
 ### XML-dokumentumok {j="xml"}
 **Jelölőnyelv:** a szöveget címkékkel (tagekkel) látja el, hogy géppel feldolgozható legyen. Az **XML** általános célú, **adatok leírására és cseréjére** való; a címkéket mi találjuk ki.
@@ -111,7 +169,10 @@ Kis **név–érték pár**, amellyel az állapot nélküli HTTP mégis „emlé
 </konyv>
 ```
 
-- **Jólformált:** egyetlen **gyökérelem**, minden nyitó címkének van zárója, az elemek szabályosan **egymásba ágyazódnak**.
+- **Jólformált:**
+    - egyetlen **gyökérelem**
+    - minden nyitó címkének van zárója
+    - az elemek szabályosan **egymásba ágyazódnak**
 - **Érvényes:** jólformált, és megfelel egy előírt szerkezetnek is, amit pl. **DTD** ír le.
 
 ### HTML-dokumentumok, DOM {j="html"}
@@ -128,9 +189,13 @@ A **HTML** a weboldalak nyelve: **előre definiált** címkékkel írja le az ol
 </html>
 ```
 
-- **head:** metaadatok (cím, karakterkódolás, CSS). **body:** a látható tartalom.
+- **head:** metaadatok (cím, karakterkódolás, CSS).
+- **body:** a látható tartalom.
 - Minden elemnek **jelentése** van (`h1` főcím, `p` bekezdés, `a` hivatkozás), eszerint kell használni.
-- **XML vagy HTML:** az XML adatot ír le saját címkékkel, a HTML megjelenítendő dokumentumot kötött címkékkel. Az **XHTML** a HTML szigorú, XML-szabályokat követő változata.
+- **XML vagy HTML:**
+    - az XML adatot ír le saját címkékkel
+    - a HTML megjelenítendő dokumentumot kötött címkékkel
+- Az **XHTML** a HTML szigorú, XML-szabályokat követő változata.
 - **DOM:** a dokumentum **fája a memóriában** és a hozzá tartozó API; ezen át módosítja a JavaScript az oldalt.
 
 ## Stíluslap(XDDDD) nyelvek {j="stíluslap-nyelvek-css"}
@@ -140,12 +205,33 @@ Egy szabály: **szelektor { tulajdonság: érték; }**, pl. `p { color: red; }`
 
 **Szelektorok:**
 
-- `p` típus, `.menu` osztály, `#fejlec` azonosító, `*` minden, `[href]` attribútum, `:hover` pszeudoosztály, `::first-letter` pszeudoelem
-- **Kombinátorok:** `nav a` leszármazott, `nav > a` közvetlen gyerek, `h1 + p` közvetlenül utána álló testvér, `h1 ~ p` bármely későbbi testvér
+- `p`: típus
+- `.menu`: osztály
+- `#fejlec`: azonosító
+- `*`: minden elem
+- `[href]`: attribútum
+- `:hover`: pszeudoosztály
+- `::first-letter`: pszeudoelem
+- **Kombinátorok:**
+    - `nav a`: leszármazott
+    - `nav > a`: közvetlen gyerek
+    - `h1 + p`: közvetlenül utána álló testvér
+    - `h1 ~ p`: bármely későbbi testvér
 
-**Specifikusság:** ha több szabály ütközik, a pontosabb nyer: **azonosító > osztály, attribútum, pszeudoosztály > típus**. Egyenlőségnél a később megadott.
+**Specifikusság:** ha több szabály ütközik, a pontosabb nyer. Sorrend, a legerősebbtől:
 
-**Dobozmodell:** minden elem egy doboz, belülről kifelé: **tartalom, padding** (belső margó), **border** (szegély), **margin** (külső margó).
+1. **azonosító**
+2. **osztály, attribútum, pszeudoosztály**
+3. **típus**
+
+Egyenlőségnél a később megadott nyer.
+
+**Dobozmodell:** minden elem egy doboz, belülről kifelé:
+
+1. **tartalom**
+2. **padding** (belső margó)
+3. **border** (szegély)
+4. **margin** (külső margó)
 
 ## JSON {j="json-javascript-object-notation"}
 Könnyű, **szöveges, nyelvfüggetlen adatcsere-formátum**. Embernek is olvasható, géppel könnyen feldolgozható; a webes API-k fő formátuma.
@@ -160,6 +246,15 @@ Könnyű, **szöveges, nyelvfüggetlen adatcsere-formátum**. Embernek is olvash
 }
 ```
 
-- **Primitív típusok:** string, szám, logikai (`true` / `false`), `null`.
-- **Strukturált típusok:** **objektum** `{ }` (név–érték párok) és **tömb** `[ ]` (rendezett lista).
-- **JSON vagy XML:** a JSON **adatorientált**, tömörebb, egyszerűbb. Az XML **dokumentumorientált**, bőbeszédűbb, de van benne attribútum, névtér. Mindkettő önleíró, nyílt, platformfüggetlen.
+- **Primitív típusok:**
+    - string
+    - szám
+    - logikai (`true` / `false`)
+    - `null`
+- **Strukturált típusok:**
+    - **objektum** `{ }` (név–érték párok)
+    - **tömb** `[ ]` (rendezett lista)
+- **JSON vagy XML:**
+    - A JSON **adatorientált**, tömörebb, egyszerűbb.
+    - Az XML **dokumentumorientált**, bőbeszédűbb, de van benne attribútum, névtér.
+    - Mindkettő önleíró, nyílt, platformfüggetlen.
