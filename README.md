@@ -18,6 +18,7 @@ A tételek szövege a Word jegyzetből változatlanul került át (képletek, k�
 | `scripts/build_content.py` | A `.docx` fájlokból legenerálja a `public/` oldalait (pandoc kell hozzá) |
 | `content/abrak/` | Az elmosódott képek élesre újrarajzolt SVG-változatai; a build ezeket teszi az eredeti képek helyére |
 | `scripts/abrak/` | Az SVG-ket rajzoló kód (`rajzol.py`); csak akkor kell futtatni, ha egy ábra változik |
+| `scripts/abrak/grafok.py` | Az I-6.1 gráfábrái; a Markdownban a `<!-- gráf: név … -->` sor helyére teszi őket a build |
 | `public/` | A kész statikus oldal, ezt szolgálja ki a Cloudflare Pages (`index.html`, `t/<tétel>/`, `assets/`) |
 | `lib/sync.js` | Szinkron API logika (KV-ban tárolva) |
 | `src/worker.js`, `wrangler.jsonc` | Cloudflare Worker belépési pont és beállítás |

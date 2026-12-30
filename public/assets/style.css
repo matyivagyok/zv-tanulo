@@ -558,7 +558,19 @@ svg.zoom-pic { background: var(--paper); }
 .graph .g-node circle { fill: var(--paper); stroke: currentColor; stroke-width: 1.4; }
 .graph .g-node text { font: 13px var(--sans); fill: currentColor; text-anchor: middle; dominant-baseline: central; }
 .graph .g-note { font: italic 13px var(--serif); fill: var(--muted); }
-.graph-loop { max-width: 9rem; margin: .4rem 0 .8rem; }
+.graph .g-el { stroke: currentColor; stroke-width: 1.4; fill: none; }
+.graph .g-ut { stroke: var(--accent); stroke-width: 2.6; fill: none; }
+.graph .g-tip { fill: currentColor; }
+.graph .g-tip-ut { fill: var(--accent); }
+.graph .g-node-ut circle { stroke: var(--accent); stroke-width: 2.2; }
+.graph .g-node-b circle { fill: var(--ink); }
+.graph .g-node-b text { fill: var(--paper); }
+.graph .g-suly { font: 600 13px var(--sans); fill: var(--accent); text-anchor: middle; dominant-baseline: central; }
+/* ábrasor: laptopon legfeljebb három, telefonon kettő egymás mellett */
+.graphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 45%), 1fr)); gap: 1.1rem 1.4rem; margin: 1rem 0 1.4rem; }
+.graphs figure { margin: 0; min-width: 0; }
+.graphs .graph { max-width: 13rem; }
+.graphs figcaption { margin-top: .35rem; font-size: var(--fs-small); line-height: 1.4; color: var(--muted); }
 .content .graph-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 1.2rem 0 1.4rem; }
 .content .graph-fig { min-width: 0; }
 .content .graph-fig > p:first-child { margin: 0 0 .4rem; color: var(--muted); font-size: var(--fs-small); }

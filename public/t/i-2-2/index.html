@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-2.2 Lépésszám, keresések, hash, gráfbejárás – ZV tanuló</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238a3324'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23faf8f3'>Z</text></svg>">
-<link rel="stylesheet" href="../../assets/style.css?v=24">
+<link rel="stylesheet" href="../../assets/style.css?v=25">
 </head>
 <body data-page="tetel" data-slug="i-2-2" data-diff-tier="hard" data-diff-rank="6" data-diff-of="24" data-ev="D">
 
@@ -182,7 +182,12 @@
 <h5 id="egyszerű-gráf">Egyszerű gráf</h5>
 <p>Bármely két csúcs között legfeljebb egy él, nincs hurok</p>
 <h5 id="páros-gráf">Páros gráf</h5>
-<p>Minden csúcsának fokszáma – Páros számú él csatlakozik hozzá</p>
+<p><span class="kieg">javítva</span> Csúcsai két diszjunkt halmazra (<em>A</em> és <em>B</em>) oszthatók úgy, hogy minden él egy <em>A</em>-beli és egy <em>B</em>-beli csúcsot köt össze – Egy halmazon belül nincs él</p>
+<ul>
+<li><strong>Ellenőrzés:</strong> Pontosan akkor páros, ha nincs benne páratlan hosszú kör, vagyis két színnel színezhető úgy, hogy a szomszédos csúcsok különböző színűek</li>
+<li><strong>Nem ugyanaz</strong>, mint amikor minden csúcs fokszáma páros: utóbbi az Euler-körhöz kell</li>
+</ul>
+<div class="graphs"><figure><svg class="graph" viewBox="0 0 184 134" role="img" aria-label="Páros gráf: az A, B, C és az 1, 2, 3 csúcsok két csoportja, él csak a két csoport között fut"><path class="g-el" d="M42,20Q92,20 142,20"/><path class="g-el" d="M41.2,24.3Q92,43.5 142.8,62.7"/><path class="g-el" d="M42,67Q92,67 142,67"/><path class="g-el" d="M41.2,109.7Q92,90.5 142.8,71.3"/><path class="g-el" d="M42,114Q92,114 142,114"/><g class="g-node"><circle cx="30" cy="20" r="12"/><text x="30" y="20">A</text></g><g class="g-node"><circle cx="30" cy="67" r="12"/><text x="30" y="67">B</text></g><g class="g-node"><circle cx="30" cy="114" r="12"/><text x="30" y="114">C</text></g><g class="g-node g-node-b"><circle cx="154" cy="20" r="12"/><text x="154" y="20">1</text></g><g class="g-node g-node-b"><circle cx="154" cy="67" r="12"/><text x="154" y="67">2</text></g><g class="g-node g-node-b"><circle cx="154" cy="114" r="12"/><text x="154" y="114">3</text></g></svg><figcaption><b>Páros gráf:</b> két csoport, él csak a kettő között fut, csoporton belül nem. (A fokszám párossága nem számít.)</figcaption></figure><figure><svg class="graph" viewBox="0 0 184 134" role="img" aria-label="Háromszög: nem páros gráf, mert páratlan hosszú kör"><path class="g-el" d="M98.3,32.2Q119.5,67 140.7,101.8"/><path class="g-el" d="M135,112Q92,112 49,112"/><path class="g-el" d="M85.7,32.2Q64.5,67 43.3,101.8"/><g class="g-node"><circle cx="92" cy="22" r="12"/><text x="92" y="22">1</text></g><g class="g-node"><circle cx="147" cy="112" r="12"/><text x="147" y="112">2</text></g><g class="g-node"><circle cx="37" cy="112" r="12"/><text x="37" y="112">3</text></g></svg><figcaption><b>Nem páros gráf:</b> a háromszög 3 hosszú, azaz páratlan kör.</figcaption></figure></div>
 <h5 id="teljes-gráf">Teljes gráf</h5>
 <p>Olyan gráf, melynek bármely két csúcsa között van él</p>
 <h5 id="fa">Fa</h5>
@@ -326,6 +331,6 @@
   </main>
 </div>
 
-<script src="../../assets/app.js?v=24"></script>
+<script src="../../assets/app.js?v=25"></script>
 </body>
 </html>

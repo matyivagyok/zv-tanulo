@@ -25,11 +25,14 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "abrak"))
+from grafok import beilleszt  # noqa: E402  (az I-6.1 gráfábrái)
+
 SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "24"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "25"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -43,7 +46,7 @@ DIFF_TIERS = [("hard", 8), ("mid", 17), ("easy", 10**9)]  # rangsorhely-határok
 
 
 def diff_metrics(code: str, body: str, npoints: int) -> dict:
-    nomath = re.sub(r"<math.*?</math>|<svg.*?</svg>", " ", body, flags=re.S)
+    nomath = re.sub(r'<div class="graphs">.*?</div>|<math.*?</math>|<svg.*?</svg>', " ", body, flags=re.S)
     text = html.unescape(re.sub(r"<[^>]+>", " ", nomath))
     words = len(re.findall(r"\w+", text))
     img_area = sum(float(w) * float(h) for w, h in re.findall(r"width:([\d.]+)in;height:([\d.]+)in", body))
@@ -121,6 +124,26 @@ def sort_key(code: str):
     return (len(part), [int(x) for x in num.split(".")])
 
 
+# Tartalmi javítások a jegyzet szövegében, Matyi kérésére (a Word fájl változatlan). A „javítva” jel mutatja őket az oldalon.
+BODY_FIXES = [
+    ("I-2.2", "<p>Minden csúcsának fokszáma – Páros számú él csatlakozik hozzá</p>",
+     """<p><span class="kieg">javítva</span> Csúcsai két diszjunkt halmazra (<em>A</em> és <em>B</em>) oszthatók úgy, hogy minden él egy <em>A</em>-beli és egy <em>B</em>-beli csúcsot köt össze – Egy halmazon belül nincs él</p>
+<ul>
+<li><strong>Ellenőrzés:</strong> Pontosan akkor páros, ha nincs benne páratlan hosszú kör, vagyis két színnel színezhető úgy, hogy a szomszédos csúcsok különböző színűek</li>
+<li><strong>Nem ugyanaz</strong>, mint amikor minden csúcs fokszáma páros: utóbbi az Euler-körhöz kell</li>
+</ul>
+<!-- gráf: paros nem-paros -->"""),
+]
+
+
+def fix_body(code: str, body: str) -> str:
+    for c, old, new in BODY_FIXES:
+        if c == code:
+            assert body.count(old) == 1, f"BODY_FIXES: nem található ({code}): {old}"
+            body = body.replace(old, new)
+    return body
+
+
 ABRAK = SRC.parent / "abrak"
 
 
@@ -151,7 +174,7 @@ def convert(docx: Path, outdir: Path) -> str:
          "--extract-media=.", "--wrap=none"],
         cwd=outdir, check=True, capture_output=True, text=True,
     )
-    body = swap_figures(outdir, res.stdout)
+    body = beilleszt(fix_body(docx.stem.split(" ", 1)[0], swap_figures(outdir, res.stdout)))
     # képek: nem lusta betöltés, hogy az olvasási pozíció visszaállításakor ne ugráljon az oldal;
     # alt szöveg nélkül is legyen alt attribútum
     body = re.sub(r"<img (?![^>]*decoding=)", '<img decoding="async" ', body)
@@ -221,7 +244,7 @@ def convert_summary(slug: str, jegyzet: str, points: list[str]) -> str | None:
     assert heads == want, f"összegzés {slug}: a főcímek nem egyeznek a tételpontokkal: {heads} != {want}"
     res = subprocess.run(["pandoc", str(src), "-f", "markdown", "-t", "html5", "--mathml", "--wrap=none"],
                          check=True, capture_output=True, text=True)
-    out = res.stdout
+    out = beilleszt(res.stdout)
 
     def head(m):
         lvl, attrs, inner = m.group(1), m.group(2), m.group(3)
