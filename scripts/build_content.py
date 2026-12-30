@@ -25,11 +25,14 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "abrak"))
+from grafok import beilleszt  # noqa: E402  (az I-6.1 gráfábrái)
+
 SRC = ROOT / "content" / "tetelek"
 OUT = ROOT / "public"
 INDEX_MD = SRC / "00_Tételjegyzék.md"
 
-ASSET_VER = "24"  # növeld, ha a CSS/JS változik (cache-törés)
+ASSET_VER = "25"  # növeld, ha a CSS/JS változik (cache-törés)
 
 PARTS = {"I": "I. rész", "II": "II. rész"}
 
@@ -43,7 +46,7 @@ DIFF_TIERS = [("hard", 8), ("mid", 17), ("easy", 10**9)]  # rangsorhely-határok
 
 
 def diff_metrics(code: str, body: str, npoints: int) -> dict:
-    nomath = re.sub(r"<math.*?</math>|<svg.*?</svg>", " ", body, flags=re.S)
+    nomath = re.sub(r'<div class="graphs">.*?</div>|<math.*?</math>|<svg.*?</svg>', " ", body, flags=re.S)
     text = html.unescape(re.sub(r"<[^>]+>", " ", nomath))
     words = len(re.findall(r"\w+", text))
     img_area = sum(float(w) * float(h) for w, h in re.findall(r"width:([\d.]+)in;height:([\d.]+)in", body))
@@ -151,7 +154,7 @@ def convert(docx: Path, outdir: Path) -> str:
          "--extract-media=.", "--wrap=none"],
         cwd=outdir, check=True, capture_output=True, text=True,
     )
-    body = swap_figures(outdir, res.stdout)
+    body = beilleszt(swap_figures(outdir, res.stdout))
     # képek: nem lusta betöltés, hogy az olvasási pozíció visszaállításakor ne ugráljon az oldal;
     # alt szöveg nélkül is legyen alt attribútum
     body = re.sub(r"<img (?![^>]*decoding=)", '<img decoding="async" ', body)
@@ -221,7 +224,7 @@ def convert_summary(slug: str, jegyzet: str, points: list[str]) -> str | None:
     assert heads == want, f"összegzés {slug}: a főcímek nem egyeznek a tételpontokkal: {heads} != {want}"
     res = subprocess.run(["pandoc", str(src), "-f", "markdown", "-t", "html5", "--mathml", "--wrap=none"],
                          check=True, capture_output=True, text=True)
-    out = res.stdout
+    out = beilleszt(res.stdout)
 
     def head(m):
         lvl, attrs, inner = m.group(1), m.group(2), m.group(3)

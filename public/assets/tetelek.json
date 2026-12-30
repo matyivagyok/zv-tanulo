@@ -11,7 +11,7 @@
   "diff": {
    "rank": 23,
    "tier": "easy",
-   "score": -1.012
+   "score": -1.013
   },
   "ev": "C",
   "summary": true
@@ -48,7 +48,7 @@
   "diff": {
    "rank": 17,
    "tier": "mid",
-   "score": -0.345
+   "score": -0.346
   },
   "ev": "D",
   "summary": true
@@ -142,7 +142,7 @@
   "diff": {
    "rank": 16,
    "tier": "mid",
-   "score": -0.162
+   "score": -0.163
   },
   "ev": "D",
   "summary": true
@@ -198,7 +198,7 @@
   "diff": {
    "rank": 24,
    "tier": "easy",
-   "score": -1.147
+   "score": -1.138
   },
   "ev": "D",
   "summary": true
@@ -233,7 +233,7 @@
   "diff": {
    "rank": 22,
    "tier": "easy",
-   "score": -0.774
+   "score": -0.775
   },
   "ev": "E",
   "summary": true
@@ -252,7 +252,7 @@
   "diff": {
    "rank": 19,
    "tier": "easy",
-   "score": -0.612
+   "score": -0.613
   },
   "ev": "E",
   "summary": true
@@ -271,7 +271,7 @@
   "diff": {
    "rank": 14,
    "tier": "mid",
-   "score": -0.109
+   "score": -0.11
   },
   "ev": "C",
   "summary": true
@@ -312,7 +312,7 @@
   "diff": {
    "rank": 1,
    "tier": "hard",
-   "score": 1.254
+   "score": 1.255
   },
   "ev": "D",
   "summary": true
@@ -332,7 +332,7 @@
   "diff": {
    "rank": 18,
    "tier": "easy",
-   "score": -0.555
+   "score": -0.556
   },
   "ev": "B",
   "summary": true
@@ -354,7 +354,7 @@
   "diff": {
    "rank": 21,
    "tier": "easy",
-   "score": -0.666
+   "score": -0.668
   },
   "ev": "A",
   "summary": true
@@ -374,7 +374,7 @@
   "diff": {
    "rank": 9,
    "tier": "mid",
-   "score": 0.345
+   "score": 0.344
   },
   "ev": "C",
   "summary": true
@@ -415,7 +415,7 @@
   "diff": {
    "rank": 20,
    "tier": "easy",
-   "score": -0.638
+   "score": -0.639
   },
   "ev": "E",
   "summary": true
@@ -456,7 +456,7 @@
   "diff": {
    "rank": 5,
    "tier": "hard",
-   "score": 0.678
+   "score": 0.679
   },
   "ev": "E",
   "summary": true
